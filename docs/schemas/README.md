@@ -29,7 +29,7 @@ Une défaite ramène en ville, où la notion ratée est réexpliquée autrement.
 
 [Ouvrir la page interactive](parcours-eleve.html)
 
-Ce schéma illustre les décisions [D-002](../decisions.md#d-002-on-enseigne-avant-de-tester) on enseigne avant de tester, [D-009](../decisions.md#d-009-un-pack-de-cours-unique-indépendant-de-lunivers) un pack pour tous les univers, [D-010](../decisions.md#d-010-trois-questions-par-notion-deux-à-quatre-notions) trois questions par notion, [D-014](../decisions.md#d-014-le-tri-des-maquettes-avant-le-code) les écrans joués en démo (décision encore proposée).
+Ce schéma illustre les décisions [D-002](../decisions.md#d-002-on-enseigne-avant-de-tester) on enseigne avant de tester, [D-009](../decisions.md#d-009-un-pack-de-cours-unique-indépendant-de-lunivers) un pack pour tous les univers, [D-010](../decisions.md#d-010-trois-questions-par-notion-deux-à-quatre-notions) trois questions par notion, [D-014](../decisions.md#d-014-le-tri-des-maquettes-avant-le-code) les écrans joués en démo, [D-021](../decisions.md#d-021-un-seul-univers-jouable-en-démo-le-manoir-hanté) le Manoir hanté seul jouable en démo.
 
 ## 3. Le pilotage des agents
 

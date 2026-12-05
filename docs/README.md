@@ -15,7 +15,7 @@ Ce dossier est tenu à jour à chaque fusion sur `main`, il montre le travail de
 | Voir les schémas, le trajet d'un cours, le parcours élève et le pilotage des agents | [Voir les schémas](schemas/README.md) |
 | Vérifier la protection du code et des données | [La sécurité](securite.md) et [le RGPD](rgpd.md) |
 | Comprendre un mot du projet | [Le lexique](lexique.md) |
-| Voir les écrans avant le code | [Les maquettes en images](images/parcours-eleve.jpg), la maquette interactive et la spécification du jeu arrivent avec la pull request de Fred |
+| Voir les écrans avant le code | [Les maquettes en images](images/parcours-eleve.jpg), [la maquette interactive](maquettes/index.html) et [la spécification du jeu](specification/quetes-de-savoir.md) |
 
 ## Comment l'équipe travaille
 
