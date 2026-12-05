@@ -20,6 +20,8 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 Ce fichier est lu par toutes les IA de l'équipe (Codex, Claude Code, Cursor). `CLAUDE.md` le charge tel quel.
 
+**Avant toute action, lis `COMMUNICATION.md`.** Il fixe comment les agents se coordonnent, qui possède quels fichiers, et le rituel de début de session.
+
 ## Le projet
 
 Flamel, « Les quêtes du savoir ». Jeu de rôle éducatif. L'élève prend son cours en photo ou envoie un PDF, l'IA en fait une aventure.
@@ -49,6 +51,7 @@ Pas de moteur de jeu. Ville en point-and-click avec calques en parallaxe CSS, co
 - `src/components/game/` écrans et composants de jeu (Fred)
 - `src/lib/ai/` appels IA et format de l'aventure (Cyril)
 - `src/lib/supabase/` accès base (Cyril)
+- `src/lib/contracts/` formes de données partagées entre IA et écrans (Cyril, voir COMMUNICATION.md)
 - `public/worlds/<nom-univers>/` assets graphiques par univers
 - `docs/` plan, pitch, notes
 
