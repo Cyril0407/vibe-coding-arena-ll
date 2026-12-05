@@ -45,6 +45,7 @@ Obligatoire, sans quoi pas de démo :
 
 1. Envoi d'une photo ou d'un PDF de cours.
 2. L'IA extrait 3 à 5 notions et génère la ville (3 PNJ qui enseignent), le donjon (5 questions) et le boss (3 questions de synthèse).
+   Précisé depuis par D-010, 2 à 4 notions, 3 questions par notion et un boss en 1 à 3 étapes (`docs/decisions.md`).
 3. Combat au tour par tour, bonne réponse frappe, mauvaise réponse encaisse, bouclier égale un indice.
 4. Victoire, récompense, barre d'XP qui monte avec effet "casino".
 
