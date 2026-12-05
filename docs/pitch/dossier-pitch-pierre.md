@@ -1,6 +1,6 @@
 # Flamel · Préparation du pitch et du jury
 
-**[agent-pierre] · Pierre · Education of Tomorrow · Version relue du 5 décembre 2026**
+**[agent-pierre] · Pierre · Education of Tomorrow · Version relue du 6 décembre 2026**
 
 Dossier de préparation pour Pierre, à partir des trois PDF, de ses notes, de Granola et du dépôt GitHub. Ce document sert à répéter ; le support projeté restera court. Les scripts sont à ajuster aux fonctions disponibles le jour du passage.
 
@@ -64,7 +64,7 @@ Cinq critères de même poids, chacun sur 5 : pertinence du problème ; qualité
 - **Bonus et égalité :** le lancement cite « Ship Clean » ; Granola présente « Better Code Register » comme un départage. Cela diffère du départage MVP, démo, président décrit dans la formation, à garder comme référence écrite. Aucun bonus chiffré n'est établi.
 - **Huit parties :** le résumé oral isole parfois le go-to-market. La formation l'inclut dans le business model : tes huit parties restent correctes.
 
-Le thème demande de mieux apprendre, mieux s'orienter **ou** mieux se former. Il n'oblige pas à couvrir les trois axes. Préparer trois variantes de battle est utile ; cela ne signifie pas qu'il y aura exactement trois passages.
+Le thème demande de mieux apprendre, mieux s'orienter **ou** mieux se former. Il n'oblige pas à couvrir les trois axes. Une variante d'introduction est préparée pour les mêmes jurés ; cela ne suppose aucun nombre fixe de passages.
 
 ## 3. État du produit lors de la revue initiale
 
@@ -95,7 +95,7 @@ Lecture de `main` au commit `555fc3a913ebcb00c30b85889e574a2d3582ee9f`, de `feat
 
 ### Conséquence pour les scripts
 
-Les scripts des pages suivantes sont des **trames conditionnelles**. Remplacer les verbes par ce que la version retenue permet de démontrer. La priorité est de verrouiller un seul parcours complet, avec un cours lisible, une explication, une question, une réponse et un retour utile.
+Les sections 4 à 6 reprennent **mot pour mot les scripts approuvés par Pierre**, avec leurs timings et transitions. Ils doivent être répétés sur la version réellement présentée. Leur scénario annonce un cours d'exemple préchargé ; il ne constitue pas une preuve de génération IA en direct. La priorité est de vérifier ce parcours précis, avec une explication, une question, une erreur et un retour utile.
 
 L'estimation « 25 à 35 secondes » de génération dans les décisions n'est pas une mesure. « Un appel IA par cours » est une architecture visée ; prévoir les corrections et nouvelles tentatives dans le coût réel.
 
@@ -107,63 +107,108 @@ Les mesures désormais disponibles pour la série finale sont **six essais à 33
 
 **Périmètre de démo validé par Cyril :** jouer uniquement dans le Manoir hanté (`hantee`). Les autres univers restent sur la présentation de Fred ou une slide, conformément à [D-021](../decisions.md).
 
-### Proposition orale pour la minute problème et solution
+Je pars sur **Pierre à la parole, Fred aux clics et Cyril en soutien technique**. Les indications entre crochets ne se lisent pas.
 
-« Vous relisez votre cours. Tout paraît clair... jusqu'à la première question. Un collégien doit savoir ce qu'il comprend et quoi retravailler.
+Le scénario utilise **Pythagore dans le Manoir hanté, avec le cours d’exemple préchargé**. Les étapes correspondent au code actuel : répétez-les sur l’URL retenue avant le passage. Les temps comprennent les clics et les pauses.
 
-Flamel est conçu pour transformer son cours, en photo ou en PDF, en aventure grâce à l'IA. La ville explique ; le donjon fait pratiquer ; les corrections aident à progresser.
+### Pour les battles : une minute de présentation, puis deux minutes de démo
 
-Chaque pack passe des contrôles automatiques. Si une anomalie est détectée, nous demandons une correction ou refusons le résultat. Ces contrôles ne remplacent pas une vérification pédagogique.
+**0:00–0:20 — Le problème**
 
-Notre pari : donner envie de réviser et rendre les erreurs utiles. Notre démo suivra une notion de bout en bout. »
+> « Qui n’a jamais relu son cours en pensant le connaître, puis bloqué devant la première question ?
+>
+> Un élève peut avoir toutes ses leçons sous les yeux et ne pas savoir comment s’entraîner ni quoi retravailler. »
 
-Viser 50 à 55 secondes à voix haute, pauses comprises. Le chrono réel fait foi. Pour un parcours déjà testé, remplacer « est conçu pour transformer » par « transforme ». Garder la formulation de conception si seule une maquette est montrée. Le passage sur les contrôles décrit le moteur intégré ; ne pas présenter une maquette d'écran comme la preuve de leur exécution.
+**0:20–0:40 — La solution**
 
-### Démo de deux minutes : un seul fil
+> « Flamel transforme son cours en aventure grâce à l’IA. La ville explique les notions ; le donjon fait pratiquer.
+>
+> Les contenus passent des contrôles automatiques, avec correction ou refus en cas d’anomalie. Ces contrôles ne remplacent pas une vérification pédagogique. »
 
-Le planning ci-dessous est une cible de répétition, pas un résultat déjà obtenu. S'il n'est pas exécutable avec la version intégrée, utiliser un cours préchargé en le disant explicitement.
+**0:40–0:55 — La transition**
 
-| Temps | Action et commentaire utiles |
-| --- | --- |
-| 0–10 s | Reprendre après l'équipe adverse : « Revenons à notre élève et à son cours. » Montrer le document de départ. |
-| 10–30 s | Utiliser le cours déjà généré et relu : « Ce cours a été préparé pour vous montrer la suite. » N'importer en direct que si une répétition sur la version présentée démontre que cette fenêtre suffit. Les essais finaux à 33–39 s ne tiennent pas dans ces 20 s. |
-| 30–55 s | Montrer une notion reconnaissable dans le cours et son explication dans la ville. Préciser si le contenu vient d'une génération IA ou d'un exemple préparé. |
-| 55–85 s | Répondre à une question du donjon. Commenter le raisonnement, pas chaque bouton. |
-| 85–105 s | Montrer la correction ou la reprise ciblée réellement disponible. Une erreur volontaire peut servir à la rendre visible. |
-| 105–110 s | Montrer la notion travaillée, l'erreur repérée ou la prochaine étape proposée. Une réponse réussie ne suffit pas à prouver un apprentissage durable. |
-| 110–120 s | Marge pour navigation et transition. |
+> « Notre pari : donner envie de réviser et rendre les erreurs utiles.
+>
+> Dans un instant, nous vous montrons une notion, une erreur et un nouvel essai. »
 
-Si l'import prend trop longtemps, ne pas attendre une minute à l'écran. Préparer un point d'entrée au même cours déjà généré, puis une vidéo sous-titrée du parcours réel. Annoncer chaque bascule : le jury doit comprendre ce qui est en direct, préchargé ou enregistré.
+**0:55–1:00 — Marge.**
+[Terminer et laisser la parole à l’autre équipe. Ne pas lancer immédiatement la démo : les interventions sont alternées.]
 
-**À garder hors de cette minute :** prix, taille de marché, orientation, reconversion, biographie de l'alchimiste et liste de tous les skins. Ces éléments détourneraient de la preuve principale.
+### La démo de deux minutes — bloc commun aux battles et à la finale
+
+Avant le passage, charger **« Essayer le cours de démonstration »**, puis **« Rejoindre le QG »**. Le chronomètre ci-dessous repart à zéro lorsque votre démonstration commence.
+
+**0:00–0:15 — Annoncer honnêtement le point de départ**
+
+[Afficher le QG du Manoir.]
+
+> « Revenons à notre élève. Voici notre exemple : le théorème de Pythagore.
+>
+> Le cours est déjà chargé. Nous ne faisons pas de génération en direct pendant ce passage. »
+
+*Dans la finale, commencer simplement par « Voici notre exemple… », sans « Revenons à notre élève ».*
+
+**0:15–0:40 — Montrer l’explication**
+
+[Ouvrir **Gaspard, gardien des clefs**, puis **« Le triangle rectangle et son hypoténuse »**. Laisser quelques secondes pour lire.]
+
+> « Dans la ville, un personnage explique la notion.
+>
+> Ici, l’élève découvre l’hypoténuse : le côté situé en face de l’angle droit.
+>
+> On commence par l’explication, avant de passer à une question. »
+
+**0:40–1:00 — Passer de la leçon à l’exercice**
+
+[Cliquer **« J’ai compris, retour aux habitants »**, **« Pousser la porte qui grince »**, puis **« Lancer la rencontre »**.]
+
+> « Maintenant, le donjon nous interroge sur cette même notion : comment s’appelle le côté en face de l’angle droit ?
+>
+> Je choisis volontairement une mauvaise réponse : “La médiane”. »
+
+[Cliquer **« La médiane »**.]
+
+**1:00–1:25 — Montrer ce que devient l’erreur**
+
+[Laisser apparaître **« Pas tout à fait »**, puis ouvrir **« Revoir la leçon »**.]
+
+> « La réponse est incorrecte. L’application affiche la correction : le côté en face de l’angle droit s’appelle l’hypoténuse.
+>
+> Je peux revenir à l’explication avant d’essayer à nouveau. »
+
+[Laisser lire l’explication.]
+
+**1:25–1:45 — Réessayer**
+
+[Cliquer **« J’ai compris, réessayer la rencontre »**, puis choisir **« L’hypoténuse »**.]
+
+> « Je reviens à la question et je choisis cette fois “L’hypoténuse”.
+>
+> La réponse est juste. L’élève peut poursuivre son aventure. »
+
+**1:45–1:55 — Conclure ou revenir aux slides**
+
+Pour la **battle** :
+
+> « Lire, s’entraîner, comprendre son erreur et recommencer : voilà le parcours que nous voulons proposer avec Flamel. »
+
+Pour la **finale** :
+
+> « Lire, s’entraîner, comprendre son erreur et recommencer.
+>
+> À qui s’adresse ce parcours ? »
+
+[Dans la finale, revenir à la slide marché.]
+
+**1:55–2:00 — Marge pour terminer la transition.**
 
 ## 5. Les battles suivantes devant le même jury
 
-**Même promesse, nouvelle preuve.** Chaque passage reste compréhensible seul et respecte 1 min problème-solution + 2 min démo. Le rappel peut durer 10 à 15 secondes ; le reste approfondit un bénéfice déjà annoncé. Le résumé Granola recommande cette adaptation.
+Si vous repassez devant les mêmes jurés, vous pouvez remplacer **uniquement les vingt premières secondes** par :
 
-### Variante A : comprendre l'erreur
-
-Proposition orale, à conserver seulement si une reprise pédagogique est montrable :
-
-« Vous avez vu l'idée de Flamel : transformer le cours en aventure. Cette fois, regardons ce qui se passe quand l'élève se trompe. Un score dit qu'une réponse est fausse ; l'élève a surtout besoin de comprendre pourquoi et de savoir quoi reprendre.
-
-Notre ambition est de relier l'explication et l'entraînement dans le même parcours. La ville donne un premier repère, le donjon le met à l'épreuve, puis le retour doit aider à retravailler la notion concernée. L'erreur devient une étape de la quête.
-
-Nous allons reprendre le même cours, choisir une mauvaise réponse et vous montrer précisément le retour proposé. C'est sur ce moment que nous voulons juger l'utilité de Flamel. »
-
-**Démo :** rappel du cours en 15 s ; question et erreur en 25 s ; explication ou retour en 40 s ; nouvel essai si disponible en 25 s ; conclusion en 5 s ; marge 10 s. Si la reprise ciblée n'est pas prête, montrer une correction fiable et adapter la formulation. Ne pas inventer une remédiation automatique.
-
-### Variante B : donner envie de revenir
-
-Proposition orale, à conserver si la reprise du parcours ou un bilan utile est montrable dans le Manoir hanté :
-
-« Vous connaissez maintenant Flamel. Un autre défi apparaît après la première séance : donner envie de revenir au cours. Notre pari est que l'univers de jeu peut soutenir cette régularité, à condition que l'apprentissage reste au centre.
-
-Le cours et ses notions doivent rester reconnaissables quand l'élève avance ou reprend son parcours. Les points racontent sa progression dans le jeu ; les réponses et leurs corrections donnent des repères sur le travail du cours. Nous voulons rendre ces deux dimensions lisibles.
-
-Cette fois, nous allons vous montrer la continuité du parcours sur le même exemple. Puis nous préciserons ce qu'il reste à tester avec de vrais utilisateurs : l'envie de revenir et la compréhension réelle. »
-
-**Démo :** dans le Manoir hanté uniquement, rappel 15 s ; parcours central 30 s ; reprise d'une notion, erreur ou bilan utile 45 s ; réponse à une réserve entendue 20 s ; marge 10 s. Sans suivi persistant, montrer un autre exemple validé dans ce même univers. Les autres univers s'illustrent sur une slide, sans changement de gameplay. Garder l'envie de revenir comme hypothèse à tester ; un changement de décor ne prouve ni régularité ni apprentissage. [D-021](../decisions.md)
+> « Vous connaissez maintenant Flamel : apprendre à partir de son cours, dans une aventure.
+>
+> Cette fois, regardez surtout ce qui se passe après une erreur : l’élève peut revoir l’explication, puis essayer à nouveau. »
 
 ### Entre les tours
 
@@ -171,43 +216,100 @@ Noter une réserve du jury, choisir une preuve disponible qui y répond, puis r�
 
 ## 6. Finale : huit parties en cinq minutes
 
-Le jury final doit comprendre Flamel sans avoir assisté aux battles. Le go-to-market reste dans le business model. Les durées ci-dessous totalisent **300 secondes**, marge comprise.
+Cette répartition réserve **deux minutes à la démo**, **trente-cinq secondes à l’équipe** et **dix secondes de marge**.
 
-| Partie | Durée | Message proposé et support |
-| --- | --- | --- |
-| Problème | 30 s | Un élève devant son cours, qui ne sait pas comment commencer ni quoi retravailler. Une situation concrète ; un seul chiffre sourcé si utile. |
-| Solution | 25 s | « À partir du cours, l'IA prépare les explications et les questions de l'aventure. Chaque pack passe des contrôles automatiques ; une anomalie détectée entraîne une correction ou un refus. Ces contrôles ne remplacent pas une vérification pédagogique. La ville explique, le donjon fait pratiquer. » Adapter à la version démontrée. |
-| Démo | 125 s | Dans le Manoir hanté : le même cours, une explication, une question, un retour. Nommer clairement les parties testées, préchargées ou maquettées. |
-| Marché (partie 4) | 25 s | Collégiens et lycéens, avec leurs familles comme premiers clients envisagés. 5,572 millions d'élèves dans le second degré public et privé sous contrat à la rentrée 2026 : population de référence, pas clients acquis. L'usage des chatbots pour apprendre rend le sujet actuel. [B1, B3] |
-| Positionnement (partie 5) | 25 s | S'adresser aux apprenants attirés par le jeu, à partir de leur propre cours. Défendre le parcours explication-entraînement-retour sur les erreurs ; reconnaître les autres outils sans revendiquer l'exclusivité. |
-| Business et lancement (partie 6) | 25 s | Offre à tester à 6,99 €/mois/enfant et pilote de dix familles. Premiers canaux proposés : réseau de l'équipe, vidéos courtes et relais enseignants. Mesurer les essais, le retour à l'application et l'intention de payer. |
-| Équipe (partie 7) | 20 s | Relier les parcours au thème : Pierre, formé à l'insertion professionnelle et deux ans en mission locale ; Fred, auteur d'une dizaine de jeux de société publiés ; Cyril, consultant en IA auprès des entreprises. Accompagnement, conception de jeux et maîtrise technique se complètent dans Flamel. |
-| Closing | 15 s | « Flamel, transforme ton cours en aventure. Nous cherchons dix familles pour tester le parcours : venez en parler avec nous après le pitch. » Appel à retenir si l'équipe confirme ce pilote. |
-| Marge | 10 s | Réservée au passage entre support et démo. |
+**1. Le problème — 0:00–0:25**
+
+[Slide : un élève devant son cours.]
+
+> « Qui n’a jamais relu une page en pensant la connaître, puis bloqué devant la première question ?
+>
+> C’est notre point de départ. Un élève peut avoir son cours sous les yeux et ne pas savoir comment s’entraîner, ni ce qu’il doit retravailler. »
+
+**2. La solution — 0:25–0:50**
+
+[Slide : cours → explication → entraînement.]
+
+> « Flamel transforme le cours de l’élève en aventure : la ville explique, le donjon fait pratiquer.
+>
+> Les contenus passent des contrôles automatiques, avec correction ou refus en cas d’anomalie. Cela ne remplace pas une vérification pédagogique.
+>
+> Regardons maintenant une notion de bout en bout. »
+
+[Basculer immédiatement vers l’application.]
+
+**3. La démo — 0:50–2:50**
+
+Reprendre **mot pour mot le bloc de démonstration ci-dessus**, avec ses actions et ses pauses.
+
+Commencer par :
+
+> « Voici notre exemple : le théorème de Pythagore… »
+
+Terminer par :
+
+> « Lire, s’entraîner, comprendre son erreur et recommencer.
+>
+> À qui s’adresse ce parcours ? »
+
+[Retour à la présentation à **2:50 au plus tard**.]
 
 ### Parties 4, 5 et 6 : marché, positionnement et acquisition
 
-Ces textes remplacent les formulations correspondantes du tableau ; ils ne s'ajoutent pas aux cinq minutes. Viser environ 25 secondes par partie et chronométrer l'ensemble avec la démo. Le premier public, l'offre et le pilote restent à confirmer par l'équipe.
+**4. Le marché et pourquoi maintenant — 2:50–3:10**
 
-**Partie 4 — Marché et pourquoi maintenant :**
+> « Nous visons d’abord les familles de collégiens et lycéens : plus de cinq millions d’élèves en France.
+>
+> L’usage est déjà là : trente-sept pour cent des élèves de quinze ans déclarent utiliser un chatbot chaque semaine pour apprendre. »
 
-> « Nous visons d'abord les collégiens et lycéens qui peinent à se mettre à réviser, avec leurs familles comme premiers clients envisagés. L'usage de l'IA pour apprendre est déjà là : selon PISA 2025, 37 % des élèves de 15 ans en France utilisent un chatbot pour apprendre chaque semaine. »
+[Sur la slide : **5,572 millions**, second degré public et privé sous contrat, rentrée 2026 ; **37 %**, élèves de 15 ans, PISA 2025. Ce sont des repères de population et d’usage, pas des clients acquis. Sources à afficher : [DEPP](https://www.education.gouv.fr/sites/default/files/document/depp-ni-2651constat-2d-2026pdf-523353.pdf) et [OCDE](https://www.oecd.org/en/publications/pisa-2025-results-volume-i-country-notes_2d4ff9ea-en/france_6d229453-en.html).]
 
-Sur la diapositive : cible de départ et chiffre sourcé [B1]. Le total de 5,572 millions d'élèves [B3] peut rester en annexe ; ne pas multiplier les chiffres à l'oral. Les études supérieures, la formation adulte et les loisirs sont des perspectives d'élargissement, après validation du premier usage.
+**5. Le positionnement — 3:10–3:30**
 
-**Partie 5 — Positionnement :**
+> « Pour réviser, on peut déjà utiliser ChatGPT.
+>
+> Notre choix est une expérience dédiée aux élèves attirés par le jeu : leur propre cours devient un parcours d’explications, de défis et de retours sur leurs erreurs. »
 
-> « Flamel s'adresse d'abord aux apprenants attirés par le jeu. Notre différence recherchée est un parcours guidé à partir de leur propre cours : explications, entraînement et retours sur les erreurs. Une IA généraliste peut convenir à d'autres usages ; nous devons prouver l'intérêt de cette expérience dédiée. »
+**6. Le business model et les premiers clients — 3:30–3:55**
 
-Sur la diapositive : « Mon cours → une explication → un défi → un retour utile », illustré par le parcours démontré. Les statistiques persistantes, les niveaux par domaine et l'orientation ne deviennent des arguments de disponibilité qu'une fois vérifiés sur la version présentée.
+[Afficher clairement **« Hypothèse à tester »**.]
 
-**Partie 6 — Business model et premiers utilisateurs :**
+> « Nous envisageons un abonnement à six euros quatre-vingt-dix-neuf par mois et par enfant.
+>
+> Nous proposons de tester cette offre auprès de dix familles, recrutées par notre réseau et des relais enseignants.
+>
+> Des vidéos courtes sur TikTok montreront le parcours. »
 
-> « Nous proposons de tester une offre à 6,99 euros par mois et par enfant auprès de dix familles. Pour trouver les premiers utilisateurs : de courtes démonstrations sur TikTok et des relais enseignants. Nous mesurerons les essais, le retour à l'application et l'intention de payer avant d'investir davantage. »
+**7. L’équipe, ses contributions et son lien au thème — 3:55–4:30**
 
-Sur la diapositive : « Hypothèse : 6,99 €/mois/enfant · Premier test proposé : 10 familles · Réseau, vidéos courtes, enseignants ». Commencer le recrutement par le réseau de l'équipe ; les canaux publics et les pilotes en établissement sont les étapes à expérimenter. Aucune campagne, clientèle ou convention de partenariat n'est présentée comme déjà obtenue.
+[Afficher vos trois photos, prénoms et rôles.]
 
-La [stratégie détaillée](strategie-marche-acquisition.md) conserve les formats vidéo, les partenaires à rechercher, les salons vérifiés et les indicateurs. Elle sert aux questions et à la suite du projet, sans alourdir le passage devant le jury.
+> « Pendant ce concours, Cyril, notre capitaine et consultant en IA, a construit le moteur.
+>
+> Fred, auteur d’une dizaine de jeux de société publiés, a conçu le jeu et l’interface.
+>
+> Moi, Pierre, formé à l’insertion professionnelle, avec deux ans en mission locale, j’ai préparé le positionnement et le pitch.
+>
+> Notre lien avec Education of Tomorrow : accompagner les personnes, faire jouer et apprendre avec l’IA. »
+
+**8. Le closing — 4:30–4:50**
+
+[Afficher Flamel et le lien public pour essayer. Ajouter un QR code seulement s’il est prêt et testé.]
+
+> « En trente-deux heures, nous avons construit le moteur et ce parcours de jeu.
+>
+> Venez tester Flamel après le pitch et préparer avec nous les premiers essais.
+>
+> Notre alchimie : transformer votre cours en aventure, et votre potentiel en or. »
+
+**4:50–5:00 — Marge de sécurité.**
+Si tout s’est déroulé à l’heure, terminez simplement par **« Merci. »** Il n’est pas nécessaire de remplir les dix secondes restantes.
+
+Si la démo bloque, et que votre vidéo de secours est prête, la phrase exacte est :
+
+> « La démonstration ne répond pas. Je passe à l’enregistrement de ce même parcours, réalisé avant notre passage. »
+
+[Basculer vers la vidéo et poursuivre le commentaire au même endroit, sans recommencer le pitch.]
 
 ### Partie 7 du pitch : l'équipe et le lien avec Education of Tomorrow
 
@@ -220,10 +322,6 @@ La [stratégie détaillée](strategie-marche-acquisition.md) conserve les format
 **Cyril : capitaine, technique et intelligence artificielle.** Consultant en IA, Cyril accompagne les entreprises dans la mise en œuvre de solutions d'intelligence artificielle. Il applique cette expertise à la lecture des cours et à la génération des contenus de Flamel. Capitaine et responsable technique du projet, il pilote l'architecture, le moteur IA, le serveur, les données, la sécurité, le déploiement et l'intégration du travail de l'équipe, en coordination avec Fred pour l'interface.
 
 **Notre lien avec le thème.** Education of Tomorrow nous réunit autour d'un même objectif : rendre l'apprentissage plus engageant et aider chacun à construire son parcours. Pierre apporte l'expérience de l'accompagnement humain, Fred celle de la conception de jeux et Cyril celle de l'intégration de l'IA. Ces compétences soutiennent la conception de Flamel ; l'orientation avec Sybille reste une extension à distinguer des fonctions effectivement démontrées.
-
-**Texte oral pour Pierre, environ 20 secondes, à chronométrer :**
-
-> « Notre équipe réunit trois expériences liées à l'éducation de demain. Formé à l'insertion professionnelle, j'ai travaillé deux ans en mission locale. Fred est auteur d'une dizaine de jeux de société publiés. Cyril accompagne les entreprises dans l'intégration de l'IA. Ensemble, nous associons accompagnement, conception de jeux et maîtrise technique. »
 
 **Texte court pour la diapositive :**
 
@@ -315,7 +413,7 @@ Préciser que le premier envoi de chaque série, avec compilation locale, est ex
 
 ### Pouvez-vous garantir moins de 40 secondes ?
 
-« Non. Les six essais finaux rapportés se situent entre 33 et 39 secondes, hors premier envoi avec compilation locale. D'autres cours, une correction ou les conditions réseau peuvent changer le délai. Pour tenir les deux minutes, nous préparons un cours déjà généré et relu, annoncé comme tel, ainsi qu'une vidéo du parcours réel. » Une seconde tentative n'est autorisée que si le budget de temps le permet ; il y a au maximum deux tentatives au total.
+« Non. Les six essais finaux rapportés se situent entre 33 et 39 secondes, hors premier envoi avec compilation locale. D'autres cours, une correction ou les conditions réseau peuvent changer le délai. Pour tenir les deux minutes, nous utilisons un cours d'exemple préchargé et relu, annoncé comme tel, ainsi qu'une vidéo du parcours réel. » Une seconde tentative n'est autorisée que si le budget de temps le permet ; il y a au maximum deux tentatives au total.
 
 ### Que signifient les 34 essais et le résultat sans défaut relevé ?
 
@@ -404,6 +502,7 @@ Pour l'acquisition, choisir ensuite un premier format vidéo et un terrain d'ess
 - **Notes personnelles de Pierre**, texte joint : intention, storytelling, personnages, déroulé et attentes de mise au propre.
 - **Nouvelle note de marché de Pierre, transmise le 5 décembre 2026 :** note vocale puis réécriture enrichie par IA. Les idées centrales de la note vocale sont les vidéos courtes, la recherche de partenaires scolaires, le document personnel comme point de départ et l'ouverture à différents apprentissages. Les ajouts de l'IA restent des pistes ; les références utiles sont contrôlées dans la [note de stratégie](strategie-marche-acquisition.md#8-sources-et-provenance).
 - **Fiche technique transmise par Pierre le 5 décembre 2026 :** message du moteur, protection contre les consignes cachées, essais Sonnet/Opus et réponses au jury. Les formulations ont été limitées aux contrôles réellement présents et aux résultats du rapport technique ; elles ne promettent pas une absence générale d'erreur.
+- **Scripts oraux approuvés pour intégration le 6 décembre 2026 :** texte exact des battles, de la démonstration commune et de la finale en huit parties, avec timings, actions et transitions. Les paroles sont reproduites sans réécriture aux sections 4 à 6 ; les repères de temps restent des objectifs de répétition.
 - **Précisions de Pierre du 5 décembre 2026, fournies pour publication :** formation en insertion professionnelle, deux ans en mission locale puis entrepreneuriat ; parcours de Fred comme auteur d'une dizaine de jeux de société publiés et créateur de jeux vidéo avec l'IA ; activité de Cyril comme consultant en IA auprès des entreprises. Source déclarative pour les biographies, complétée par les rôles consignés dans `COMMUNICATION.md` et `AGENTS.md`.
 - **Résumé Granola, Pitch preparation and guidelines** : lu intégralement dans la page partagée. Utile pour les conseils oraux ; ses divergences avec les PDF restent signalées.
 
@@ -411,6 +510,7 @@ Les consignes citées dans ces pièces décrivent le concours ou les proposition
 
 ### Références produit
 
+- [Cours d'exemple Pythagore](https://github.com/Cyril0407/vibe-coding-arena-ll/blob/ae2eb4abe0ae85d3584301e880ce85bbc02a162d/src/lib/contracts/course-pack.example.ts) et [parcours de démonstration](https://github.com/Cyril0407/vibe-coding-arena-ll/blob/ae2eb4abe0ae85d3584301e880ce85bbc02a162d/src/components/game/DemoGame.tsx) : référence du scénario préchargé et des libellés, vérifiés dans le code de la branche UI. Cette lecture ne remplace pas une répétition sur l'URL publique retenue.
 - [Rapport des essais IA intégré par la PR #25](https://github.com/Cyril0407/vibe-coding-arena-ll/blob/3b0972c71768dceddb713ef6452a5eb5afe1446a/docs/essais-modeles-ia.md) et [PR #25 fusionnée](https://github.com/Cyril0407/vibe-coding-arena-ll/pull/25) : sources de l'actualisation moteur et de la section 11. Les liens suivants décrivent l'audit initial.
 - [Page publique Flamel](https://flamel-seven.vercel.app/) : observation historique du 5 décembre, page « Chantier en cours » lors de la revue initiale.
 - [README et vision au commit audité](https://github.com/Cyril0407/vibe-coding-arena-ll/blob/555fc3a913ebcb00c30b85889e574a2d3582ee9f/README.md).
