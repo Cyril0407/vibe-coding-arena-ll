@@ -20,7 +20,7 @@
 - **Régime de discipline** : celui des règles d'équipe (`AGENTS.md`, `COMMUNICATION.md`) : jamais de push sur `main`, fusion seulement si les contrôles sont verts, pas de modification hors de sa zone sans demande (arbitrage utilisateur).
 - **Dérogation au process de dev (Git et arborescence)** : le projet vit dans le dépôt partagé de l'équipe ([Cyril0407/vibe-coding-arena-ll](https://github.com/Cyril0407/vibe-coding-arena-ll)), dont les règles (`AGENTS.md` et `COMMUNICATION.md` du dépôt) remplacent le § 8 et l'arborescence du § 1 du process : une branche par personne (`feat/ui-game` pour Fred), pull request vers `main` fusionnée seulement si la CI est verte, commits au format conventionnel, documents dans `docs/`, zones de fichiers par agent, coordination par issues GitHub et contrats de données dans `src/lib/contracts/`. Justification : dépôt commun à 3 personnes, déployé sur Vercel depuis `main`.
 - **Documents du projet** :
-  - spécification : `docs/specification/quetes-de-savoir.md` (le présent document), version HTML générée à côté par `scripts/spec_to_html.py` ;
+  - spécification : `docs/specification/quetes-de-savoir.md` (le présent document) ;
   - plan stratégique de l'équipe : `docs/plan-strategie.md` ;
   - roadmap : **à écrire par l'équipe** ;
   - état applicatif : **emplacement à définir** ;
@@ -226,7 +226,7 @@ Univers prévus : fantasy toon mignon, fantasy RPG pixel art old school, pirates
 
 **Direction artistique fantasy** : style toon mignon, inspiré du genre aventure cosy mais original, sans reprise d'éléments de jeux existants. Les assets sont générés via Codex à partir de `prompt-codex-assets.md` (deux styles : toon dodu, et RPG pixel art old school).
 
-**Direction artistique pixel (arbitrage utilisateur)** : la version fantasy-pixel doit évoquer les anciens Final Fantasy, en pixel art rétro geek. Les sprites et décors restent originaux.
+**Direction artistique pixel (arbitrage utilisateur)** : la version fantasy-pixel adopte un pixel art rétro 16 bits. Sprites, décors, noms et musiques sont originaux, aucun jeu existant n'est cité ni imité.
 
 **Packs externes (arbitrage utilisateur)** : télécharger un pack gratuit pour le jeu rétro et des packs pour les autres ambiances quand ils sont disponibles. Les assets externes gratuits sont autorisés pour ces univers et sont branchés sur la maquette HTML.
 
