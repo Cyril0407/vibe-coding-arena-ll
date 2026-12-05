@@ -28,6 +28,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system
 .kit{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
 .kit h2{grid-column:1/-1;margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05}
 .kit .lead{grid-column:1/-1;margin:-14px 0 0;max-width:72ch}
+.kit .src{grid-column:1/-1;margin:-18px 0 0}
 .col{display:flex;flex-direction:column;gap:18px}
 .label{font:700 13px Nunito,sans-serif;opacity:.8;margin:0 0 -10px}
 .hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
@@ -40,7 +41,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system
 .slots{display:flex;gap:8px}
 .slots span{position:relative;display:grid;place-items:center;width:44px;height:44px;font-size:12px;font-weight:800;text-align:center;line-height:1}
 .slots span.used{opacity:.35;filter:grayscale(1)}
-.slots svg{width:32px;height:32px;display:block;image-rendering:pixelated}
+.slots svg,.slots img{width:32px;height:32px;display:block;image-rendering:pixelated;object-fit:contain}
 .slots b{position:absolute;right:-6px;bottom:-6px;font-size:11px;padding:1px 4px;line-height:1.2}
 .dlg{position:relative;padding:30px 20px 18px;cursor:pointer}
 .dlg .who{position:absolute;top:-16px;left:16px;padding:4px 12px;font-weight:800}
@@ -48,7 +49,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system
 .q{position:relative;padding:18px}
 .foe{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-weight:800}
 .foe .spr{width:48px;height:48px;flex:none}
-.foe .spr svg{width:48px;height:48px;display:block;image-rendering:pixelated}
+.foe .spr svg,.foe .spr img{width:48px;height:48px;display:block;image-rendering:pixelated;object-fit:contain}
 .pips{display:flex;gap:4px;margin-left:auto}
 .pips i{width:14px;height:14px;display:block}
 .pips i.off{opacity:.2}
@@ -94,6 +95,7 @@ pre{overflow-x:auto;padding:12px;border-radius:8px;font:13px/1.5 ui-monospace,Co
 .pixel .btn:active{box-shadow:0 0 0 3px #07081A,1px 1px 0 3px #07081A}
 .pixel .btn.alt{background:#4A4FA3;color:#F1EBD3}
 .pixel .btn svg{width:24px;height:24px;image-rendering:pixelated}
+.btn img{width:24px;height:24px;image-rendering:pixelated;object-fit:contain}
 .pixel .slots span{background:#141742;border:3px solid #EDE6CF;box-shadow:0 0 0 3px #07081A;width:48px;height:48px}
 .pixel .slots b{background:#07081A;color:#FFD866;border:2px solid #EDE6CF;font-family:"Jersey 10",monospace;font-weight:400;font-size:15px}
 .pixel .coins{font-family:"Jersey 10",monospace;font-weight:400;font-size:26px;color:#FFD866}
@@ -195,8 +197,9 @@ pre{overflow-x:auto;padding:12px;border-radius:8px;font:13px/1.5 ui-monospace,Co
 <nav aria-label="Univers"><a href="#pixel">Fantasy pixel</a><a href="#pirate">Pirates</a><a href="#rainbow">Arc-en-ciel</a></nav>
 </div></header>
 <main id="kits"></main>
-<footer class="band"><div class="wrap"><p class="note">Contenu d'exemple : noms des PNJ et des ennemis, question, nombre de pièces et gains sont illustratifs. Les PV suivent la spécification (5 cœurs, ennemi à 3 PV, 1 PV par coup). Icônes de jokers et sprite d'ennemi pixel : assets de l'univers fantasy-pixel (public/worlds/fantasy-pixel). Référence : spécification, § 4, § 6 et § 13 (champ ui), question ouverte Q39.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="note">Contenu d'exemple : noms des PNJ et des ennemis, question, nombre de pièces et gains sont illustratifs. Les PV suivent la spécification (5 cœurs, ennemi à 3 PV, 1 PV par coup). Chaque kit lit son univers dans public/worlds/worlds.js (fantasy-pixel, pirate, licorne) : nom du PNJ, ennemi, jokers et monnaie viennent des assets de Codex ; si l'univers manque, le kit garde son rendu intégré. Référence : spécification, § 4, § 6 et § 13 (champ ui), question ouverte Q39.</p></div></footer>
 <div class="fx" id="fx" aria-hidden="true"></div>
+<script src="../../public/worlds/worlds.js"></script>
 <script>
 {
   const CODEX = { shield: `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><g fill="#F6CE68"><rect x="6" y="1" width="2" height="1"/><rect x="5" y="2" width="4" height="1"/><rect x="3" y="3" width="2" height="1"/><rect x="8" y="3" width="3" height="1"/><rect x="3" y="4" width="1" height="4"/><rect x="9" y="4" width="2" height="1"/><rect x="10" y="5" width="1" height="2"/><rect x="6" y="6" width="1" height="3"/><rect x="9" y="7" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="3"/><rect x="4" y="9" width="3" height="1"/><rect x="5" y="10" width="1" height="2"/><rect x="7" y="11" width="1" height="1"/><rect x="6" y="12" width="2" height="1"/></g><g fill="#151627"><rect x="3" y="2" width="2" height="1"/><rect x="9" y="2" width="2" height="1"/><rect x="2" y="3" width="1" height="4"/><rect x="11" y="3" width="1" height="4"/><rect x="10" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="2"/><rect x="9" y="8" width="1" height="3"/><rect x="4" y="10" width="1" height="2"/><rect x="8" y="11" width="1" height="2"/><rect x="5" y="12" width="1" height="1"/><rect x="6" y="13" width="2" height="1"/></g><g fill="#FFFADE"><rect x="5" y="3" width="3" height="1"/></g><g fill="#234D7A"><rect x="4" y="4" width="5" height="1"/><rect x="4" y="5" width="1" height="3"/><rect x="7" y="5" width="3" height="1"/><rect x="8" y="6" width="2" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="7" y="8" width="1" height="2"/><rect x="6" y="10" width="1" height="2"/></g><g fill="#74BCC5"><rect x="5" y="5" width="2" height="1"/><rect x="7" y="6" width="1" height="2"/></g><g fill="#3E7FA6"><rect x="5" y="6" width="1" height="3"/></g></svg>`, hint: `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><g fill="#F6CE68"><rect x="7" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/></g><g fill="#FFFADE"><rect x="7" y="2" width="1" height="1"/><rect x="5" y="6" width="2" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="5" y="9" width="2" height="1"/><rect x="8" y="9" width="1" height="1"/></g><g fill="#151627"><rect x="3" y="4" width="4" height="1"/><rect x="8" y="4" width="4" height="1"/><rect x="2" y="5" width="1" height="8"/><rect x="7" y="5" width="1" height="7"/><rect x="12" y="5" width="1" height="7"/><rect x="7" y="12" width="2" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="3" y="13" width="4" height="1"/><rect x="8" y="13" width="4" height="1"/></g><g fill="#6B3D38"><rect x="3" y="5" width="1" height="7"/><rect x="8" y="5" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="3" y="12" width="4" height="1"/><rect x="9" y="12" width="3" height="1"/></g><g fill="#F5D6A0"><rect x="4" y="5" width="3" height="1"/><rect x="9" y="5" width="2" height="1"/><rect x="4" y="6" width="1" height="5"/><rect x="9" y="6" width="1" height="1"/><rect x="8" y="7" width="1" height="2"/><rect x="9" y="9" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="4" y="11" width="3" height="1"/><rect x="10" y="11" width="1" height="1"/></g><g fill="#E6AE6D"><rect x="11" y="5" width="1" height="1"/><rect x="10" y="6" width="2" height="1"/><rect x="5" y="7" width="2" height="2"/><rect x="9" y="7" width="3" height="2"/><rect x="10" y="9" width="2" height="1"/><rect x="5" y="10" width="2" height="1"/><rect x="9" y="10" width="3" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/></g></svg>`, fifty: `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><g fill="#151627"><rect x="6" y="1" width="4" height="1"/><rect x="4" y="2" width="2" height="1"/><rect x="10" y="2" width="2" height="1"/><rect x="3" y="3" width="1" height="2"/><rect x="12" y="3" width="1" height="2"/><rect x="2" y="5" width="1" height="6"/><rect x="13" y="5" width="1" height="2"/><rect x="14" y="7" width="1" height="2"/><rect x="13" y="9" width="1" height="2"/><rect x="3" y="11" width="1" height="2"/><rect x="12" y="11" width="1" height="2"/><rect x="4" y="13" width="2" height="1"/><rect x="10" y="13" width="2" height="1"/><rect x="6" y="14" width="4" height="1"/></g><g fill="#F6CE68"><rect x="6" y="2" width="3" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="4" y="4" width="2" height="1"/><rect x="3" y="5" width="2" height="6"/><rect x="4" y="11" width="1" height="1"/><rect x="4" y="12" width="4" height="1"/><rect x="6" y="13" width="3" height="1"/></g><g fill="#7757A6"><rect x="9" y="2" width="1" height="1"/><rect x="9" y="3" width="3" height="1"/><rect x="9" y="4" width="1" height="2"/><rect x="11" y="4" width="1" height="1"/><rect x="11" y="5" width="2" height="1"/><rect x="9" y="6" width="4" height="1"/><rect x="9" y="7" width="1" height="2"/><rect x="13" y="7" width="1" height="2"/><rect x="9" y="9" width="4" height="1"/><rect x="9" y="10" width="2" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="2"/></g><g fill="#FFFADE"><rect x="5" y="3" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="10" y="7" width="1" height="2"/></g><g fill="#E6AE6D"><rect x="7" y="3" width="1" height="1"/><rect x="6" y="4" width="2" height="2"/><rect x="5" y="6" width="3" height="4"/><rect x="5" y="10" width="2" height="1"/><rect x="5" y="11" width="1" height="1"/></g><g fill="#49346B"><rect x="8" y="3" width="1" height="8"/><rect x="11" y="10" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="9" y="11" width="2" height="1"/><rect x="8" y="12" width="3" height="1"/><rect x="9" y="13" width="1" height="1"/></g><g fill="#B994CE"><rect x="10" y="4" width="1" height="2"/><rect x="11" y="7" width="1" height="2"/></g><g fill="#6B3D38"><rect x="7" y="10" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/></g></svg>`, enemy: `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges"><g fill="#234D7A"><rect x="14" y="7" width="1" height="1"/><rect x="15" y="8" width="2" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="17" y="9" width="3" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="18" y="10" width="2" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="19" y="11" width="2" height="1"/><rect x="20" y="12" width="1" height="2"/><rect x="11" y="13" width="1" height="2"/><rect x="20" y="14" width="2" height="2"/><rect x="9" y="15" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="21" y="16" width="1" height="2"/><rect x="8" y="18" width="1" height="1"/><rect x="21" y="18" width="2" height="2"/><rect x="9" y="19" width="1" height="1"/><rect x="7" y="20" width="1" height="1"/><rect x="21" y="20" width="3" height="1"/><rect x="22" y="21" width="3" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="23" y="22" width="4" height="1"/><rect x="5" y="23" width="1" height="1"/><rect x="24" y="23" width="3" height="1"/><rect x="3" y="24" width="1" height="1"/><rect x="25" y="24" width="3" height="2"/><rect x="4" y="25" width="2" height="1"/><rect x="2" y="26" width="1" height="1"/><rect x="4" y="26" width="3" height="1"/><rect x="25" y="26" width="4" height="1"/><rect x="4" y="27" width="5" height="1"/><rect x="17" y="27" width="11" height="1"/><rect x="9" y="28" width="18" height="1"/><rect x="8" y="29" width="1" height="1"/><rect x="13" y="29" width="4" height="1"/></g><g fill="#151627"><rect x="15" y="7" width="2" height="1"/><rect x="13" y="8" width="2" height="1"/><rect x="17" y="8" width="3" height="1"/><rect x="12" y="9" width="1" height="2"/><rect x="20" y="9" width="1" height="2"/><rect x="11" y="11" width="1" height="2"/><rect x="21" y="11" width="1" height="3"/><rect x="10" y="13" width="1" height="3"/><rect x="22" y="14" width="1" height="4"/><rect x="9" y="16" width="1" height="3"/><rect x="23" y="18" width="1" height="2"/><rect x="8" y="19" width="1" height="2"/><rect x="24" y="20" width="1" height="1"/><rect x="6" y="21" width="2" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="25" y="21" width="2" height="1"/><rect x="5" y="22" width="1" height="1"/><rect x="12" y="22" width="1" height="1"/><rect x="19" y="22" width="2" height="2"/><rect x="27" y="22" width="1" height="2"/><rect x="4" y="23" width="1" height="2"/><rect x="11" y="23" width="2" height="2"/><rect x="28" y="24" width="1" height="2"/><rect x="3" y="25" width="1" height="2"/><rect x="29" y="26" width="1" height="2"/><rect x="2" y="27" width="2" height="1"/><rect x="4" y="28" width="2" height="1"/><rect x="27" y="28" width="2" height="1"/><rect x="6" y="29" width="2" height="1"/><rect x="18" y="29" width="9" height="1"/><rect x="8" y="30" width="10" height="1"/></g><g fill="#3E7FA6"><rect x="14" y="9" width="3" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="16" y="12" width="4" height="1"/><rect x="15" y="13" width="5" height="3"/><rect x="14" y="16" width="7" height="5"/><rect x="10" y="17" width="1" height="2"/><rect x="27" y="17" width="1" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="8" y="21" width="2" height="1"/><rect x="13" y="21" width="6" height="3"/><rect x="21" y="21" width="1" height="1"/><rect x="7" y="22" width="4" height="1"/><rect x="21" y="22" width="2" height="1"/><rect x="6" y="23" width="5" height="1"/><rect x="21" y="23" width="3" height="1"/><rect x="5" y="24" width="6" height="1"/><rect x="13" y="24" width="12" height="1"/><rect x="6" y="25" width="16" height="1"/><rect x="7" y="26" width="8" height="1"/><rect x="18" y="26" width="7" height="1"/><rect x="9" y="27" width="8" height="1"/></g><g fill="#FFFADE"><rect x="14" y="10" width="2" height="2"/></g><g fill="#74BCC5"><rect x="16" y="10" width="2" height="2"/><rect x="13" y="11" width="1" height="1"/><rect x="13" y="12" width="3" height="1"/><rect x="12" y="13" width="3" height="3"/><rect x="27" y="15" width="2" height="1"/><rect x="2" y="16" width="1" height="1"/><rect x="12" y="16" width="2" height="2"/><rect x="11" y="18" width="3" height="1"/><rect x="10" y="19" width="4" height="2"/><rect x="10" y="21" width="3" height="1"/><rect x="22" y="25" width="3" height="1"/><rect x="6" y="28" width="3" height="1"/><rect x="9" y="29" width="4" height="1"/></g><g fill="#DDE1D6"><rect x="11" y="15" width="1" height="3"/></g><g fill="#F6CE68"><rect x="19" y="21" width="1" height="1"/><rect x="11" y="22" width="1" height="1"/></g><g fill="#252744"><rect x="15" y="26" width="3" height="1"/></g></svg>` };
@@ -218,17 +221,17 @@ pre{overflow-x:auto;padding:12px;border-radius:8px;font:13px/1.5 ui-monospace,Co
   const PIXEL_HEART = (on) => `<svg viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="#07081A" d="M1 0h2v1h1V0h2v1h1v3H6v1H5v1H2V5H1V4H0V1h1z"/><path fill="${on ? '#FF4D6D' : '#3A3F7A'}" d="M1 1h2v1h1V1h2v2H5v1H4v1H3V4H2V3H1z"/></svg>`;
   const ROUND_HEART = (on, fill, empty, line) => `<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M13 22S2 15 2 8a5.5 5.5 0 0 1 11-1 5.5 5.5 0 0 1 11 1c0 7-11 14-11 14z" fill="${on ? fill : empty}" stroke="${line}" stroke-width="2"/></svg>`;
   const KITS = [
-    { id: 'pixel', title: 'Fantasy pixel, cadre de RPG rétro',
+    { id: 'pixel', world: 'fantasy-pixel', title: 'Fantasy pixel, cadre de RPG rétro',
       lead: "Fenêtres bleu nuit au cadre crénelé en pixels, police pixel lisible, icônes pixel art, curseur ▶ qui pointe le choix actif, animations en pas saccadés comme sur une console 16 bits.",
       npc: 'Maître Orin', foe: 'Gobelin des calculs', heart: (on) => PIXEL_HEART(on), cursor: '▶', pixel: true,
       parts: ['#FFD866', '#FF4D6D', '#7CF29A', '#5CC8FF', '#FFF6D8'], ease: 'steps(6)',
       css: "--ui-frame: url(ui/frame.svg) 3 repeat; /* cadre 9x9 pixels, image-rendering: pixelated */\n--ui-bg: linear-gradient(#262B78, #141742);\n--ui-ink: #F1EBD3;\n--ui-accent: #FFD866;\n--ui-font-display: 'Jersey 10';\n--ui-font-body: 'DotGothic16';\n--ui-motion: steps(6);" },
-    { id: 'pirate', title: 'Pirates, bois et parchemin',
+    { id: 'pirate', world: 'pirate', title: 'Pirates, bois et parchemin',
       lead: "Panneaux de parchemin cerclés de bois, cartouche de nom façon planche clouée, choix en pointillés comme une carte au trésor, boutons rouge corsaire.",
       npc: 'Vieux Loup', foe: 'Crabe grognon', heart: (on) => ROUND_HEART(on, '#C8323A', '#E9D3A1', '#3A2412'), cursor: '✕',
       parts: ['#FFE39A', '#C9952E', '#F6E7C1', '#9C2F2F'], ease: 'cubic-bezier(.2,.7,.3,1)',
       css: "--ui-bg: linear-gradient(160deg, #F7E8C4, #E9D3A1);\n--ui-border: 7px solid #7A4E2A;\n--ui-ink: #3A2412;\n--ui-accent: #9C2F2F;\n--ui-font-display: 'Pirata One';\n--ui-font-body: 'Nunito';" },
-    { id: 'rainbow', title: 'Arc-en-ciel, nuages et bordure arc-en-ciel',
+    { id: 'rainbow', world: 'licorne', title: 'Arc-en-ciel, nuages et bordure arc-en-ciel',
       lead: "Bulles blanches très arrondies avec une bordure arc-en-ciel, boutons en pastille qui s'enfoncent, couleurs douces et texte bien contrasté pour les plus jeunes.",
       npc: 'Plume', foe: 'Nuage boudeur', heart: (on) => ROUND_HEART(on, '#FF5FA2', '#FFFFFF', '#C2358E'), cursor: '★',
       parts: ['#FF7A7A', '#FFB347', '#FFE066', '#6EDC8C', '#5CC8FF', '#A78BFA'], ease: 'cubic-bezier(.2,.8,.3,1.2)',
@@ -244,11 +247,29 @@ pre{overflow-x:auto;padding:12px;border-radius:8px;font:13px/1.5 ui-monospace,Co
     { name: 'Carte', sub: '4 rencontres et le boss', ic: 'map' }
   ];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Les kits prennent les noms et les sprites de leur univers dans public/worlds/worlds.js (assets de Codex).
+  const WORLDS = Array.isArray(globalThis.FLAMEL_WORLDS) ? globalThis.FLAMEL_WORLDS : [];
+  const assetUrl = (w, file) => new URL(`${w.id}/${file}`, globalThis.FLAMEL_ASSET_BASE).href;
+  const img = (w, file) => `<img src="${esc(assetUrl(w, file))}" alt="" aria-hidden="true">`;
+  KITS.forEach((k) => {
+    k.icons = k.pixel ? CODEX : {};
+    k.names = { shield: 'Bou\u00ADclier', hint: 'In\u00ADdice', fifty: '50/50' };
+    k.currency = 'pièces';
+    k.source = null;
+    const w = WORLDS.find((entry) => entry.id === k.world);
+    if (!w) return;
+    k.source = w;
+    k.npc = w.npcs[0].name;
+    k.foe = w.zones[0].enemyName;
+    k.currency = w.vocab.currency.toLowerCase();
+    k.icons = { shield: img(w, w.items.shield.sprite), hint: img(w, w.items.hint.sprite), fifty: img(w, w.items.fiftyFifty.sprite), enemy: img(w, w.zones[0].enemy) };
+    k.names = { shield: w.items.shield.name, hint: w.items.hint.name, fifty: w.items.fiftyFifty.name };
+  });
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fx = document.getElementById('fx');
   const host = document.getElementById('kits');
 
-  const slot = (k, key, label, icon) => `<span data-j="${key}" title="${label.replace(/­/g, '')}">${k.pixel ? icon : esc(label)}<b>x1</b></span>`;
+  const slot = (k, key) => `<span data-j="${key}" title="${esc(k.names[key].replace(/\u00AD/g, ''))}">${k.icons[key] || esc(k.names[key])}<b>x1</b></span>`;
   const qgPixel = () => `<div class="win qg"><div class="stars">${Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 37) % 100}%;top:${(i * 53) % 100}%;animation-delay:${-(i * 0.37).toFixed(2)}s"></i>`).join('')}</div>
       <h3>Quartier général</h3>
       <ul class="tiles">${QG.map((t) => `<li><button type="button" class="tile" data-name="${esc(t.name)}"><span class="arrow" aria-hidden="true">▶</span><span class="ic">${ICON[t.ic]}</span><span><strong>${esc(t.name)}</strong><small>${esc(t.sub)}</small></span>${t.isNew ? '<span class="new">NEW</span>' : ''}</button></li>`).join('')}</ul>
@@ -259,19 +280,20 @@ pre{overflow-x:auto;padding:12px;border-radius:8px;font:13px/1.5 ui-monospace,Co
   <section class="band ${k.id}" id="${k.id}"><div class="wrap kit">
     <h2>${esc(k.title)}</h2>
     <p class="lead">${esc(k.lead)}</p>
+    <p class="label src">${k.source ? `Assets : univers « ${esc(k.source.name)} » (public/worlds/${esc(k.source.id)})` : (WORLDS.length ? `Univers ${esc(k.world)} absent de public/worlds/worlds.js` : 'Assets des univers non chargés (public/worlds/worlds.js introuvable)') + ' : rendu intégré'}</p>
     <div class="col">
       <p class="label">Boîte de dialogue d'un PNJ (cliquez pour la rejouer)</p>
       <div class="win dlg" tabindex="0"><span class="who">${esc(k.npc)}</span><p>${esc(LINE)}</p></div>
       <p class="label">Combat : menu de réponses</p>
       <div class="win q">
-        <div class="foe">${k.pixel ? `<span class="spr">${CODEX.enemy}</span>` : ''}<span>${esc(k.foe)}</span><span class="pips" aria-label="PV de l'ennemi">${[0, 1, 2].map(() => `<i>${k.pixel ? ICON.pip : ''}</i>`).join('')}</span></div>
+        <div class="foe">${k.icons.enemy ? `<span class="spr">${k.icons.enemy}</span>` : ''}<span>${esc(k.foe)}</span><span class="pips" aria-label="PV de l'ennemi">${[0, 1, 2].map(() => `<i>${k.pixel ? ICON.pip : ''}</i>`).join('')}</span></div>
         <h3>${esc(Q.text)}</h3>
         <ul>${Q.opts.map((o, i) => `<li><button type="button" class="opt" data-i="${i}" aria-pressed="false"><span class="cur" aria-hidden="true">${k.cursor}</span>${esc(o)}</button></li>`).join('')}</ul>
         <div class="row">
           <button type="button" class="btn ok">Valider</button>
-          <button type="button" class="btn alt use" data-j="hint">${k.pixel ? CODEX.hint : ''}Indice</button>
-          <button type="button" class="btn alt use" data-j="fifty">${k.pixel ? CODEX.fifty : ''}50/50</button>
-          <button type="button" class="btn alt use shieldbtn" data-j="shield" hidden>${k.pixel ? CODEX.shield : ''}Bouclier</button>
+          <button type="button" class="btn alt use" data-j="hint">${k.icons.hint || ''}${esc(k.names.hint)}</button>
+          <button type="button" class="btn alt use" data-j="fifty">${k.icons.fifty || ''}${esc(k.names.fifty)}</button>
+          <button type="button" class="btn alt use shieldbtn" data-j="shield" hidden>${k.icons.shield || ''}${esc(k.names.shield)}</button>
           <button type="button" class="btn alt reset" hidden>Rejouer</button>
         </div>
         <p class="fb" aria-live="polite"></p>
@@ -281,8 +303,8 @@ pre{overflow-x:auto;padding:12px;border-radius:8px;font:13px/1.5 ui-monospace,Co
       <p class="label">Barre d'état</p>
       <div class="win hud">
         <div class="hearts" aria-label="Cœurs"></div>
-        <div class="coins">${k.pixel ? ICON.coin : '<i aria-hidden="true"></i>'}<span class="n">42</span>&nbsp;pièces</div>
-        <div class="slots" aria-label="Jokers">${slot(k, 'shield', 'Bou­clier', CODEX.shield)}${slot(k, 'hint', 'In­dice', CODEX.hint)}${slot(k, 'fifty', '50/50', CODEX.fifty)}</div>
+        <div class="coins">${k.pixel ? ICON.coin : '<i aria-hidden="true"></i>'}<span class="n">42</span>&nbsp;${esc(k.currency)}</div>
+        <div class="slots" aria-label="Jokers">${slot(k, 'shield')}${slot(k, 'hint')}${slot(k, 'fifty')}</div>
       </div>
       <p class="label">Menu du QG</p>
       ${k.pixel ? qgPixel() : qgPlain(k)}
