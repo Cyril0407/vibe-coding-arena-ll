@@ -88,11 +88,11 @@ Chacun de ces tests a d'abord été lancé contre l'ancienne version du contrat,
 
 | Contrôle | Ce qu'il vérifie | Statut |
 |---|---|---|
-| Migrations versionnées | Chaque changement de la base est un fichier relu, rejouable, jamais un clic dans une console | Prévu |
-| Règles d'accès sur chaque table | Un élève ne lit et n'écrit que ses propres lignes | Prévu |
-| Test d'intrusion entre élèves | Un test se connecte en élève A et tente de lire les réponses de l'élève B, il doit échouer | Prévu |
-| Conseiller Supabase | L'outil d'analyse de Supabase signale toute table sans règle d'accès ou index manquant, zéro alerte de sécurité exigée | Prévu |
-| Relecture base de données | Le relecteur spécialisé valide chaque migration | Prévu |
+| Migrations versionnées | Chaque changement de la base est un fichier relu, rejouable, jamais un clic dans une console | En place, `supabase/migrations/` |
+| Règles d'accès sur chaque table | Un élève ne lit et n'écrit que ses propres lignes | En place, les 5 tables |
+| Test d'intrusion entre élèves | Un test se connecte en élève B et tente de lire et d'écrire chez l'élève A, il doit échouer | En place, `supabase/tests/`, 11 tentatives bloquées et un contrôle positif |
+| Conseiller Supabase | L'outil d'analyse de Supabase signale toute table sans règle d'accès ou index manquant, zéro alerte de sécurité exigée | En place, zéro alerte, une seule information voulue (`generation_events` sans règle, donc fermée au navigateur) |
+| Relecture base de données | Le relecteur spécialisé valide chaque migration | En place, compte rendu dans la pull request |
 
 ## 6. Les contrôles cyber
 

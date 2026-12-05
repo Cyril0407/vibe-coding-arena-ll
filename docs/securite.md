@@ -10,7 +10,7 @@ Statut, en place (vérifiable dans le code), prévue (décidée, pas encore cod�
 |---|---|---|---|
 | Vol de la clé de l'IA | La clé vit seulement dans les variables Vercel, utilisée côté serveur, jamais dans un composant du navigateur | Variables Vercel, `src/lib/ai/` | Prévue |
 | Facture qui explose | 10 générations par heure et par élève, 150 par jour pour l'application, plafond de dépenses sur l'espace Anthropic du projet | `src/app/api/`, console Anthropic | Plafond en place, limites prévues |
-| Un élève lit les données d'un autre | Règles d'accès par ligne (RLS) sur chaque table, un élève ne voit que ses lignes | `supabase/migrations/` | Prévue |
+| Un élève lit les données d'un autre | Règles d'accès par ligne (RLS) sur chaque table, un élève ne voit que ses lignes | `supabase/migrations/`, `supabase/tests/` | En place (testée sur la vraie base) |
 | Un cours piégé donne des ordres à l'IA | Le cours est passé dans un bloc délimité avec l'ordre d'ignorer toute consigne qu'il contient, et la réponse doit respecter le contrat ou elle est refusée (textes bornés, sans lien, sans balise HTML, sans caractère invisible, 40 000 caractères au plus) | `src/lib/ai/`, `src/lib/contracts/` | Contrat en place, consigne prévue |
 | Fichier malveillant envoyé | Type réel vérifié (image ou PDF), 10 Mo au plus, contrôle côté serveur | `src/lib/upload/`, `src/app/api/` | Taille et type déclaré en place (testés), type réel et route prévus |
 | Secret commité par erreur | `.env*` ignorés par Git, aucun secret dans le dépôt, une issue ou une pull request | `.gitignore`, `COMMUNICATION.md` §10 | En place |
