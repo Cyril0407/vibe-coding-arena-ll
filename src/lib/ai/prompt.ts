@@ -22,6 +22,7 @@ Chaque notion a 3 questions dans cet ordre, une facile en QCM à 4 choix différ
 Les réponses courtes acceptées sont écrites sans faute, de la plus attendue à la plus tolérée.
 Une variante tolérée diffère seulement par les majuscules, les accents, les espaces ou les traits d'union, jamais par une faute d'orthographe.
 Avant d'écrire chaque bonne réponse, vérifie qu'elle est juste et correctement orthographiée.
+Dans un QCM, un mauvais choix ne doit jamais être une autre écriture acceptable de la bonne réponse. Les écritures avec et sans traits d'union sont toutes deux justes (quatre-vingts et quatre vingts) : ne propose jamais l'une comme bonne réponse et l'autre comme piège.
 Pour les nombres en lettres, suis l'orthographe de 1990 : des traits d'union entre tous les mots (deux-cent-quarante-cinq), et cent ou vingt ne prennent un s que multipliés et en fin de nombre (deux-cents, quatre-vingts, mais deux-cent-trois, quatre-vingt-un).
 Le boss est un problème final de 1 à 3 étapes qui mobilise plusieurs notions.
 Les identifiants suivent la forme n1, n1_q1, boss_q1.

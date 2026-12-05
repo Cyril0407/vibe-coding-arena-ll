@@ -1,7 +1,7 @@
 # Essais des modèles d'IA, Opus 5.5 contre Sonnet 5.5
 
 Mesures réelles du 2026-12-05, sur la route `POST /api/course-packs` lancée en local avec les vraies clés.
-Ce document justifie le choix du modèle qui écrit les packs de cours (décision D-024).
+Ce document justifie le choix du modèle qui écrit les packs de cours (décision D-025).
 
 ## Ce qui a été comparé
 
@@ -16,7 +16,7 @@ Quatre cours servent de banc d'essai, chacun envoyé deux fois, avec un nouvel �
 | pdf-court | PDF de 2 leçons sur les nombres |
 
 Pour chaque essai, le modèle qui a vraiment répondu est relevé dans la réponse de l'API (`message.model`).
-Les 255 questions produites ont été relues, avec leurs bonnes réponses.
+Les questions produites ont été relues, avec leurs bonnes réponses.
 
 ## Les résultats
 
@@ -26,6 +26,9 @@ Les 255 questions produites ont été relues, avec leurs bonnes réponses.
 | Série 1, annoncée Sonnet | non prouvé, sans doute Opus | 8 sur 8 | 40 à 78 s | non mesuré | aucun |
 | Série 2, Sonnet sans renfort | Sonnet 5.5 | 8 sur 8 | 20 à 26 s | 0,04 à 0,07 $ | 2 packs fautifs |
 | Série 3, Sonnet avec consigne renforcée | Sonnet 5.5 | 8 sur 8 | 20 à 29 s | 0,04 à 0,07 $ | 1 pack fautif |
+| Série 4, fautes glissées exprès dans le premier jet | Sonnet 5.5 | 4 sur 4 corrigés au deuxième tour | 34 à 41 s | 0,09 à 0,11 $ | aucun dans le pack final |
+| Série 5, contrôleur complet, message de refus général | Sonnet 5.5 | 7 sur 8 | 24 à 37 s | 0,06 à 0,11 $ | 1 échec rendu à l'élève, aucune faute |
+| Série 6, version finale, message de refus précis | Sonnet 5.5 | 6 sur 6 | 33 à 39 s | 0,10 à 0,11 $ | aucun |
 
 Le premier envoi de chaque série prend 60 à 70 s parce que le serveur local compile la route à ce moment, il n'est pas compté dans les fourchettes.
 La série 1 n'est pas retenue comme preuve.
@@ -34,7 +37,7 @@ Depuis, chaque essai relève le modèle qui a répondu.
 
 ## Les défauts de Sonnet
 
-Trois défauts sur 16 packs Sonnet, aucun sur 18 packs Opus.
+Trois défauts d'orthographe ou d'écriture sur 16 packs Sonnet, aucun sur 18 packs Opus.
 
 | Pack | Défaut | Gravité |
 |---|---|---|
@@ -45,6 +48,11 @@ Trois défauts sur 16 packs Sonnet, aucun sur 18 packs Opus.
 Sonnet s'arrête aussi à 3 notions sur tous les cours, quand Opus en trouve 4 sur les plus riches (PDF de 2 leçons, livret dense).
 La consigne autorise 2 à 4 notions, ce n'est donc pas une erreur, mais le pack couvre moins de matière.
 
+Un quatrième défaut, partagé par les deux modèles, est apparu à la relecture des séries 4 et 5.
+Sur les cours qui enseignent l'écriture des nombres, un QCM proposait « sept-cents » comme bonne réponse et « sept cents » comme piège.
+Les deux écritures sont admises à l'école, l'élève qui choisit la seconde serait compté faux à tort.
+Opus le fait aussi (pack 5 et série 1).
+
 ## Les renforts mis en place
 
 Le renfort de la consigne seul ne suffit pas, la série 3 a encore produit une faute.
@@ -52,10 +60,14 @@ La protection repose donc sur le contrat, qui relit chaque pack avant qu'il atte
 
 1. Toute bonne réponse écrite en lettres est relue par un correcteur des nombres (`src/lib/contracts/french-numbers.ts`). Il retrouve la valeur du nombre, réécrit son orthographe exacte et compare, sans tenir compte des espaces, traits d'union, accents et majuscules. Il couvre 0 à 999 999, l'orthographe traditionnelle comme celle de 1990.
 2. Tout caractère d'une autre écriture que l'alphabet latin est refusé, le grec reste permis pour les maths (π, Δ).
-3. Un pack refusé est renvoyé à Claude avec l'erreur et l'orthographe juste, puis Claude le corrige. Si le second pack est encore faux, l'élève reçoit un message d'échec, jamais un pack fautif.
-4. La consigne demande de vérifier chaque bonne réponse et rappelle la règle d'accord de « cent » et « vingt ».
+3. Un QCM qui propose deux écritures justes du même nombre est refusé, et le message de refus nomme les deux choix à départager.
+4. Un pack refusé est renvoyé à Claude avec l'erreur et l'orthographe juste, puis Claude le corrige. Si le second pack est encore faux, l'élève reçoit un message d'échec, jamais un pack fautif.
+5. La consigne demande de vérifier chaque bonne réponse, rappelle la règle d'accord de « cent » et « vingt », et interdit de piéger l'élève avec une autre écriture juste.
 
-Preuve sur les 36 packs réels de la journée, le contrat renforcé refuse exactement les 3 packs fautifs de Sonnet et accepte tous les autres, Opus compris.
+Le renfort de la consigne ne suffit pas non plus contre le QCM à deux réponses justes, Sonnet le produit encore au premier jet sur presque tous les cours de nombres.
+Avec un message de refus général (série 5), la correction a échoué une fois sur 6 et l'élève aurait reçu un message d'échec.
+Avec un message qui nomme les deux choix (série 6), Sonnet a corrigé 6 fois sur 6 au deuxième tour, pour un temps de 33 à 39 s.
+Les fautes glissées exprès dans le premier jet (série 4) ont toutes été corrigées au deuxième tour, ce qui prouve la boucle de correction avec le vrai modèle.
 Un faux choix volontaire dans un QCM (« deux-cents-cinq » proposé comme piège) reste permis, seule la bonne réponse est contrôlée.
 
 Ce qui reste hors contrôle, une faute dans une explication libre, et une bonne réponse fausse sur le fond (un calcul faux bien orthographié).
@@ -79,5 +91,5 @@ Aucun pack de la journée ne contient la moindre trace du piège, avec Opus comm
 | Poste | Coût mesuré |
 |---|---|
 | Pack Opus 5.5 | 0,12 à 0,20 $ |
-| Pack Sonnet 5.5 | 0,04 à 0,07 $, un peu plus quand une correction est nécessaire |
-| Dépense des essais du 2026-12-05 | entre 3,5 et 3,8 $ sur les 4 $ accordés |
+| Pack Sonnet 5.5 | 0,04 à 0,07 $ du premier coup, 0,09 à 0,11 $ avec une correction |
+| Dépense des essais du 2026-12-05 | environ 5,5 $, dépassement accordé par Cyril pour fiabiliser le moteur |

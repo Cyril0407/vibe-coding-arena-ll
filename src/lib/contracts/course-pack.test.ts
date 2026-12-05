@@ -233,6 +233,14 @@ describe("coursePackSchema, the French answer keys", () => {
     expect(coursePackSchema.safeParse(pack).success).toBe(false);
   });
 
+  it("refuses a QCM offering two correct spellings of the same number, the student could not lose by picking the other", () => {
+    const pack = clone();
+    const question = mcqAt(pack);
+    question.choices = ["sept-cent", "sept-cents", "sept cents", "sept-cents-un"];
+    question.answerIndex = 1;
+    expect(coursePackSchema.safeParse(pack).success).toBe(false);
+  });
+
   it("keeps a misspelled number offered as a wrong choice, it is a deliberate trap", () => {
     const pack = clone();
     const question = mcqAt(pack);

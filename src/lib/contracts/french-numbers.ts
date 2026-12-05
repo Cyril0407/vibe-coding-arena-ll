@@ -88,3 +88,13 @@ export function misspelledNumber(answer: string): string | null {
   const expected = frenchNumberWords(value);
   return normalize(answer) === normalize(expected) ? null : expected;
 }
+
+/**
+ * La valeur d'un nombre en lettres bien orthographié, ou null.
+ * Sert à repérer un QCM qui propose deux écritures justes du même nombre (« sept-cents » et « sept cents »).
+ */
+export function correctlySpelledNumber(answer: string): number | null {
+  const value = readNumberWords(answer);
+  if (value === null || value > 999_999) return null;
+  return misspelledNumber(answer) === null ? value : null;
+}

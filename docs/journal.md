@@ -3,6 +3,23 @@
 Une entrée par session de travail, la plus récente en haut.
 Chaque entrée raconte l'image du moment, ce qui a été fait, pourquoi, et ce qui a été corrigé en route.
 
+## 2026-12-05, fin de soirée, le ménage des branches
+
+### L'image
+
+Une branche, c'est un brouillon qu'on recopie au propre dans `main`. Ce soir, trois brouillons déjà recopiés traînaient encore sur la table, et Fred ne savait plus lesquels étaient en cours.
+
+### Fait
+
+Les trois branches déjà fusionnées (`docs/coulisses`, `feat/data`, `docs/schemas`) sont supprimées, après vérification commit par commit que leur travail est dans `main`.
+GitHub supprime désormais chaque branche à sa fusion, et le gardien fusionne avec `--delete-branch`.
+Le script `scripts/branches-orphelines.sh` liste toute branche sans pull request ouverte, il a été essayé sur une branche de test.
+La règle devient une branche par pull request (D-024), écrite dans `AGENTS.md`, `COMMUNICATION.md` et la procédure du gardien.
+
+### Pourquoi
+
+Le gardien fusionnait sans supprimer la branche, et le dépôt ne le faisait pas non plus. La fusion en « squash » cachait le problème, une branche fusionnée affichait encore des dizaines de commits « absents de main ».
+
 ## 2026-12-05, nuit, la base des élèves et la route de l'IA entrent dans main
 
 ### L'image

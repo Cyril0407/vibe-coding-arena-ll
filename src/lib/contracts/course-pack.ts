@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { misspelledNumber } from "./french-numbers";
+import { correctlySpelledNumber, misspelledNumber } from "./french-numbers";
 
 /**
  * Contrat du pack de cours, la seule source de vérité entre le moteur IA et les écrans.
@@ -193,6 +193,21 @@ function checkMcqChoices(question: PackShape["boss"]["steps"][number], path: Pat
   if (new Set(normalized).size !== normalized.length) {
     ctx.addIssue({ code: "custom", message: "Deux choix identiques dans le QCM", path: [...path, "choices"] });
   }
+  const firstChoiceOfValue = new Map<number, string>();
+  question.choices.forEach((choice) => {
+    const value = correctlySpelledNumber(choice);
+    if (value === null) return;
+    const twin = firstChoiceOfValue.get(value);
+    if (twin === undefined) {
+      firstChoiceOfValue.set(value, choice);
+      return;
+    }
+    ctx.addIssue({
+      code: "custom",
+      message: `Les choix « ${twin} » et « ${choice} » sont deux écritures justes du même nombre, l'élève qui prend l'autre serait compté faux. Garde la bonne réponse et remplace l'autre choix par une écriture vraiment fausse (faute d'accord ou de trait d'union, par exemple).`,
+      path: [...path, "choices"],
+    });
+  });
 }
 
 /** Vérifie ce que la forme seule ne peut pas garantir : identifiants uniques, renvois valides, ordre des difficultés. */
