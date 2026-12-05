@@ -2,7 +2,7 @@
 
 **[agent-pierre] · Pierre · Education of Tomorrow · Version relue du 6 décembre 2026**
 
-Dossier de préparation pour Pierre, à partir des trois PDF, de ses notes, de Granola et du dépôt GitHub. Ce document sert à répéter ; le support projeté restera court. Les scripts sont à ajuster aux fonctions disponibles le jour du passage.
+Dossier de préparation pour Pierre, à partir des trois PDF, de ses notes, de Granola et du dépôt GitHub. Ce document sert à répéter ; le support projeté restera court. Vérifier le parcours décrit et répéter les scripts sur la version disponible le jour du passage.
 
 ## 1. Le message à porter
 
