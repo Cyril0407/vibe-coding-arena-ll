@@ -22,7 +22,26 @@
     const size = { logo: light ? [1536, 1024] : [800, 728], symbol: light ? [1254, 1254] : [400, 336] }[artwork];
     [logo.width, logo.height] = size;
     logo.decoding = 'async';
-    element.append(logo);
+    if (variant === 'hero' && !light) {
+      // Logo de la présentation : le portail, puis l'étoile qui y apparaît.
+      const art = document.createElement('span');
+      art.className = 'fm-brand-logo fm-brand-art';
+      art.setAttribute('role', 'img');
+      art.setAttribute('aria-label', logo.alt);
+      logo.className = '';
+      logo.alt = '';
+      logo.src = new URL('flamel-logo-portal.png', assetBase).href;
+      const star = document.createElement('img');
+      star.className = 'fm-brand-star';
+      star.src = new URL('flamel-logo-star.png', assetBase).href;
+      star.alt = '';
+      star.width = 149;
+      star.height = 154;
+      art.append(logo, star);
+      element.append(art);
+    } else {
+      element.append(logo);
+    }
     if (context) {
       const label = document.createElement('span');
       label.className = 'fm-brand-context';

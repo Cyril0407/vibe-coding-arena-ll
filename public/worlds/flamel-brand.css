@@ -45,6 +45,28 @@
   margin-inline: auto;
 }
 .fm-brand--hero .fm-brand-logo { width: 340px; }
+/* L'étoile du portail apparaît à l'ouverture de la présentation, puis luit doucement. */
+.fm-brand-art { position: relative; }
+.fm-brand-art > img { display: block; width: 100%; height: auto; }
+.fm-brand-art > .fm-brand-star {
+  position: absolute;
+  left: 40.625%;
+  top: 22.25%;
+  width: 18.625%;
+  animation: fm-star-in 1.4s cubic-bezier(.2, .9, .25, 1.15) .4s both, fm-star-glow 3.2s ease-in-out 1.8s infinite;
+}
+@keyframes fm-star-in {
+  0% { opacity: 0; transform: scale(.1) rotate(-200deg); filter: drop-shadow(0 0 0 rgb(255 228 160 / 0%)); }
+  60% { opacity: 1; transform: scale(1.3) rotate(12deg); filter: drop-shadow(0 0 22px rgb(255 228 160 / 95%)); }
+  100% { opacity: 1; transform: scale(1) rotate(0); filter: drop-shadow(0 0 6px rgb(255 228 160 / 45%)); }
+}
+@keyframes fm-star-glow {
+  0%, 100% { filter: drop-shadow(0 0 6px rgb(255 228 160 / 45%)); }
+  50% { filter: drop-shadow(0 0 16px rgb(255 228 160 / 85%)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fm-brand-art > .fm-brand-star { animation: none; }
+}
 @media (max-width: 1100px) {
   .brand.fm-brand .fm-brand-context { display: none; }
 }
