@@ -1,0 +1,452 @@
+# Quêtes de Savoir — Spécification
+
+> **Statut : BROUILLON à valider par l'équipe.**
+> Rédigé à partir du brief de lancement du hackathon. Tout ce qui n'était pas tranché dans le brief
+> est marqué **[À TRANCHER Qx]** et renvoie à la liste des questions ouvertes (§ 15).
+> Aucune valeur numérique n'a été inventée : celles qui manquent sont des questions ouvertes.
+> Une fois validé, ce document devient la source unique de vérité du projet.
+
+---
+
+## 0. Cadre du projet
+
+- **Nom provisoire** : Quêtes de Savoir.
+- **Contexte** : hackathon « Vibe Coding Arena 2 », 32 h, équipe de 3 personnes en vibe coding.
+- **Pitch** : « apprendre, s'orienter, se former ».
+- **Langue des échanges** : français.
+- **Langue de l'interface** : français. **[À TRANCHER Q1]** Le projet est-il déclaré mono-langue sans i18n, ce qui lève la règle « aucun texte utilisateur en dur » ?
+- **Langue du code** : anglais (noms de code) ; textes affichés en français (règles d'équipe, `AGENTS.md` du dépôt).
+- **Langue des messages de commit** : **[À TRANCHER Q2]** (format conventionnel imposé par les règles d'équipe).
+- **Régime de discipline** : **[À TRANCHER Q3]** Règle d'arrêt uniforme, ou régime proportionné (zone stricte / zone souple) ?
+- **Dérogation au process de dev (Git et arborescence)** : le projet vit dans le dépôt partagé de l'équipe ([Cyril0407/vibe-coding-arena-ll](https://github.com/Cyril0407/vibe-coding-arena-ll)), dont les règles (`AGENTS.md` du dépôt) remplacent le § 8 et l'arborescence du § 1 du process : une branche par personne (`feat/ui-game` pour Fred), pull request vers `main` fusionnée seulement si la CI est verte, commits au format conventionnel, documents dans `docs/`. Justification : dépôt commun à 3 personnes, déployé sur Vercel depuis `main`.
+- **Documents du projet** :
+  - spécification : `docs/specification/quetes-de-savoir.md` (le présent document), version HTML générée à côté par `scripts/spec_to_html.py` ;
+  - plan stratégique de l'équipe : `docs/plan-strategie.md` ;
+  - roadmap : **à écrire par l'équipe** ;
+  - état applicatif : **emplacement à définir** ;
+  - maquettes : `docs/maquettes/index.html` (12 écrans interactifs) ; le prompt d'assets Codex `prompt-codex-assets.md` reste **à rapatrier**.
+- **Liens externes** : page d'équipe avec les maquettes (artifact « Quêtes de Savoir – maquettes ») et canevas modifiable (artifact « Maquettes – Jeu d'aventure éducatif IA »).
+
+---
+
+## 1. Vision
+
+Jeu d'aventure éducatif basé sur l'IA. L'élève révise **n'importe quel cours** : l'IA lit le cours et le transforme en aventure, jouable dans l'univers de son choix et adaptée à son âge et à son niveau. Une conseillère d'orientation (PNJ) propose ensuite des pistes de formation à partir des réussites, des goûts et du niveau du joueur.
+
+---
+
+## 2. Profils et rôles
+
+### 2.1 Élève (joueur)
+
+- Profil : **âge** et **niveau** scolaire (ou situation d'adulte diplômé, pour la conseillère).
+- **[À TRANCHER Q4]** Liste fermée des niveaux proposés (CP → Terminale, études supérieures, adulte diplômé ?) et bornes d'âge.
+- Univers préféré mémorisé dans le profil.
+
+### 2.2 Professeur
+
+- Crée une **classe** avec un **code d'accès**.
+- Génère un pack de cours (photo, dictée ou PDF), le **relit**, puis l'**envoie** à la classe.
+- **[À TRANCHER Q5]** Le professeur peut-il corriger le pack à la relecture (édition des questions), ou seulement valider / rejeter / régénérer ?
+
+---
+
+## 3. Boucle de jeu
+
+1. **Profil** : âge et niveau.
+2. **Choix de l'univers**.
+3. **Entrée du cours** : photo ou dictée par l'élève, ou pack reçu d'un professeur.
+4. **QG** : écran fixe avec PNJ cliquables :
+   - PNJ enseignants : expliquent les notions du cours ;
+   - marchand de jokers ;
+   - conseillère d'orientation.
+5. **Carte** : ligne droite avec **4 rencontres**, puis le **boss**.
+6. **Récompense** : relique, XP, montée de niveau, succès.
+
+**En cas de défaite** : retour au QG ; les PNJ réexpliquent les notions ratées (remédiation, § 8.5).
+**[À TRANCHER Q6]** Après une défaite, la carte repart-elle de la première rencontre, ou de la rencontre perdue ? Les PV sont-ils restaurés ?
+
+**[À TRANCHER Q7]** Combien de PNJ enseignants au QG : un par notion, ou un nombre fixe qui se partage les notions ?
+
+---
+
+## 4. Combat
+
+- Chaque rencontre est **une question** (QCM ou réponse courte).
+- **Bonne réponse** : l'ennemi perd des PV.
+- **Mauvaise réponse** : le joueur perd des PV, **sauf** s'il sacrifie un joker.
+- Une rencontre enchaîne **plusieurs questions, jusqu'à ce que l'ennemi tombe**.
+- Les PV sont comptés en **cœurs** :
+
+| Valeur | Réglage |
+|---|---|
+| PV du joueur | 5 cœurs ; une mauvaise réponse retire 1 cœur, sauf bouclier |
+| PV d'un ennemi | 3 ; une bonne réponse retire 1 PV |
+| PV du boss | 1 par étape du problème du boss |
+| Cœurs entre deux rencontres | non restaurés |
+
+- Pour tenir la démo en 3 minutes, les valeurs de combat restent inchangées : la démo montre **un seul combat, puis passe directement au boss** (§ 14).
+- **[À TRANCHER Q9]** Choix des questions d'une rencontre : une notion par rencontre ? Quelle difficulté selon la position sur la carte ?
+- Les questions **les plus faciles** sont des **QCM**. Certaines questions **libres** exigent une réponse **écrite ou vocale**.
+- Une réponse libre est jugée en **mixte** : elle est d'abord comparée à la **liste des réponses acceptées** de la question ; si elle n'y figure pas, elle est jugée par l'**IA**.
+- **[À TRANCHER Q34]** Normalisation appliquée avant la comparaison à la liste (casse, accents, articles, espaces, tolérance aux fautes ?), et conduite si l'IA est injoignable (pack de secours hors ligne).
+- **[À TRANCHER Q33]** Réponse vocale : transcription par la reconnaissance vocale du navigateur, ou par un service côté serveur ?
+
+### 4.1 Jokers
+
+Trois jokers :
+
+| Joker | Effet |
+|---|---|
+| Bouclier | Annule la perte de PV d'une mauvaise réponse. |
+| Indice | Affiche l'indice de la question. |
+| 50/50 | Retire la moitié des mauvais choix d'un QCM. |
+
+- **[À TRANCHER Q11]** « 3 jokers » dans la démo : trois types, ou trois exemplaires au départ ? Le 50/50 est-il interdit en réponse courte ? Le bouclier se déclenche-t-il avant ou après la réponse ?
+- **[À TRANCHER Q12]** Marchand : monnaie (pièces gagnées en combat ?), prix des jokers.
+
+### 4.2 Boss
+
+- Le boss porte le **problème du boss** défini dans le pack.
+- Selon la **difficulté du cours** (§ 7.4), le problème du boss est soit une **question unique**, soit un **problème en plusieurs étapes**.
+
+---
+
+## 5. Progression
+
+- **XP** et **niveaux** du joueur.
+- **Inventaire** : jokers, reliques.
+- **Succès** : 5 dans la démo.
+- **[À TRANCHER Q14]** Gains d'XP (par bonne réponse, par victoire, par boss), courbe de niveaux, liste et conditions des 5 succès.
+
+---
+
+## 6. Univers
+
+Un univers est un **fichier JSON sans IA** accompagné de ses assets (sprites SVG, musiques, sons). Ajouter un univers = ajouter un JSON et ses assets, sans code.
+
+### 6.1 Système d'assets
+
+L'application fonctionne avec un **système d'assets**. Un univers est **essentiellement un jeu d'assets accompagné de quelques réglages** : l'application peut donc proposer un très grand nombre d'univers différents.
+
+Un **professeur peut créer son propre univers**, en générant des assets en rapport avec son cours (ex. un prof de SVT qui travaille sur la forêt, la montagne ou les couches géologiques).
+
+**[À TRANCHER Q29]** Comment le prof produit-il ses assets : génération par IA dans l'application, import de fichiers, ou génération hors application (ex. via le prompt Codex) puis import ?
+**[À TRANCHER Q30]** Liste des assets obligatoires pour qu'un univers soit jouable, et conduite si un asset manque.
+**[À TRANCHER Q31]** Portée d'un univers créé par un prof : sa classe seulement, ou partagé à tous ? Validation avant publication ?
+La création d'univers par un prof est **hors du périmètre de la démo** : elle viendra après.
+
+### 6.2 Univers prévus
+
+Univers prévus : fantasy toon mignon, fantasy RPG pixel art old school, pirates, maison hantée, zombies, arc-en-ciel / licornes, espace.
+
+**Direction artistique fantasy** : style toon mignon, inspiré du genre aventure cosy mais original, sans reprise d'éléments de jeux existants. Les assets sont générés via Codex à partir de `prompt-codex-assets.md` (deux styles : toon dodu, et RPG pixel art old school).
+
+L'univers porte : noms, PNJ, sprites, musiques, palette, et **vocabulaire** (ex. les PV s'appellent « coque » chez les pirates). Le schéma est au § 13.
+
+**Univers de la démo** : fantasy RPG pixel art old school, pirates, arc-en-ciel / licornes.
+
+---
+
+## 7. Pack de cours
+
+### 7.1 Principe
+
+Le **pack de cours** est généré **une seule fois** par l'IA, en JSON, **indépendamment de l'univers**. Un même pack se joue dans n'importe quel univers.
+
+Il contient :
+- les **notions** du cours ;
+- pour chaque notion, une **explication** et une **explication alternative** (utilisée en remédiation) ;
+- des **questions par notion et par difficulté** ;
+- le **problème du boss**.
+
+Aucun texte du pack ne contient de vocabulaire d'univers (pas de « coque », « navire »…) : l'habillage est appliqué à l'affichage.
+
+### 7.2 Âge et pack
+
+Le pack est **généré une seule fois**, puis **adapté** à l'âge et au niveau du joueur.
+
+L'adaptation est **mixte** :
+- la **difficulté** est réglée par **sélection** : l'âge et le niveau du joueur déterminent quelles questions du pack sont posées ;
+- le **ton et le vocabulaire** sont réglés par une **réécriture IA** des explications et des questions au lancement de l'aventure, sans changer les notions ni les réponses.
+
+**[À TRANCHER Q28]** Tranches d'âge de la réécriture ; mise en cache de la réécriture (par pack × tranche d'âge ?) ; les réponses réécrites repassent-elles par la vérification (§ 8) ?
+
+### 7.3 Quantités
+
+Le **nombre de notions** d'un pack n'est pas fixé : il dépend de ce que contient le cours scanné.
+
+Les questions ont **3 niveaux de difficulté** : facile, moyen, difficile (mêmes noms que la difficulté du cours, § 7.4, mais notion distincte). Le type de question dépend de la difficulté :
+
+| Difficulté | Type de question |
+|---|---|
+| Facile | QCM |
+| Moyen | QCM ou réponse libre courte, au choix de l'IA |
+| Difficile | Réponse libre, écrite ou vocale |
+
+Le pack contient **3 questions par notion et par difficulté**, soit 9 questions par notion.
+
+### 7.4 Difficulté du cours
+
+Chaque pack porte une **difficulté du cours**, sur **3 niveaux explicites** : facile, moyen, difficile. Elle détermine notamment la forme du boss (§ 4.2).
+
+**[À TRANCHER Q27]** Qui fixe la difficulté du cours (IA, prof, IA corrigeable par le prof) ; quels niveaux donnent un boss en une question ou en étapes ; nombre d'étapes.
+
+---
+
+## 8. Chaîne IA
+
+1. **Vision** : lecture de la photo (ou du PDF, ou de la transcription de dictée).
+2. **Génération du pack** JSON (sortie structurée conforme au schéma du § 12).
+3. **Vérification des réponses** par une seconde passe IA.
+4. **Répliques des PNJ**, générées en tâche de fond (elles dépendent de l'univers).
+5. **Remédiation** par notion ratée.
+
+- **[À TRANCHER Q18]** Que se passe-t-il si la seconde passe détecte une réponse fausse : la question est-elle corrigée, régénérée ou retirée ?
+- **[À TRANCHER Q19]** Répliques des PNJ : stockées par couple (pack, univers) ? Que voit le joueur tant qu'elles ne sont pas prêtes ?
+- **[À TRANCHER Q20]** Modèle(s) Claude utilisé(s) pour chaque étape (qualité vs latence en démo).
+
+### 8.5 Remédiation
+
+Les erreurs sont comptées **par notion** dans l'aventure. Après une défaite, les PNJ réexpliquent les notions ratées, en s'appuyant sur l'explication alternative du pack. **[À TRANCHER Q21]** La remédiation est-elle une génération IA à la volée, ou uniquement l'explication alternative déjà présente dans le pack ?
+
+---
+
+## 9. Adaptation à l'âge
+
+L'âge et le niveau sont ajoutés aux prompts et règlent : le **ton**, le **vocabulaire**, la **difficulté** et le **type de questions**.
+
+---
+
+## 10. Conseillère d'orientation
+
+PNJ du QG. Propose des pistes selon les **réussites**, les **goûts** et le **niveau actuel** :
+
+| Situation | Pistes |
+|---|---|
+| Après le brevet | Bac et spécialités |
+| Après le bac | Licence, BTS, BUT |
+| Adulte diplômé | Formations en ligne, titres professionnels, formations CPF |
+
+Règles :
+- toujours **plusieurs pistes** ;
+- uniquement de **vraies formations**, issues de sources publiques (ONISEP, Parcoursup, Mon Compte Formation) ;
+- renvoie toujours vers le **professeur principal** ou le **psy-EN**.
+
+**Démo** : version légère, **3 pistes**, à partir d'un petit extrait de données préparé à l'avance.
+
+**[À TRANCHER Q22]** Comment sont recueillis les « goûts » du joueur ? Les pistes sont-elles choisies par l'IA dans l'extrait de données, ou par une règle fixe ?
+
+---
+
+## 11. Bloc technique
+
+### 11.1 Stack
+
+- **Front** : Next.js, Tailwind, Framer Motion. Jeu découpé en **scènes**, sans moteur de jeu. Utilisable sur mobile.
+- **Back** : Supabase — authentification avec rôles **élève** et **prof**, Postgres, stockage des photos.
+- **IA** : API Claude — vision et sorties JSON structurées. La clé d'API vit dans une variable d'environnement côté serveur, jamais commitée, jamais exposée au navigateur.
+
+### 11.2 Tables
+
+| Table | Contenu |
+|---|---|
+| `users` | rôle, âge, niveau, xp, univers |
+| `classes` | classe d'un prof, code d'accès |
+| `course_packs` | pack JSON, auteur, classe destinataire |
+| `adventures` | progression, erreurs par notion |
+| `inventory` | jokers, reliques |
+| `achievements` | succès débloqués |
+
+**[À TRANCHER Q23]** L'élève doit-il avoir un compte pour jouer, ou un mode invité est-il prévu (démo devant jury) ?
+
+### 11.3 Où vivent les valeurs
+
+**[À TRANCHER Q24]** Emplacement des valeurs du produit (PV, dégâts, XP, prix…) : un fichier de configuration versionné unique (ex. `Code/config/game.json`) ?
+
+### 11.4 Pack de secours
+
+Un pack déjà généré est embarqué pour jouer **hors ligne** si le réseau lâche pendant la démo. **[À TRANCHER Q25]** Bascule manuelle (bouton caché) ou automatique ? (Une bascule automatique est un fallback : elle doit être explicitement décidée.)
+
+### 11.5 Tests
+
+**[À TRANCHER Q26]** Tests imposés : au minimum, validation des JSON de pack et d'univers contre leur schéma ?
+
+---
+
+## 12. Schéma du pack de cours (PROPOSITION)
+
+```json
+{
+  "schema_version": 1,
+  "id": "pack_photosynthese_6e",
+  "title": "La photosynthèse",
+  "subject": "SVT",
+  "course_difficulty": "…",
+  "audience": { "age": 11, "level": "6e" },
+  "source": { "kind": "photo", "author_role": "student" },
+  "notions": [
+    {
+      "id": "n1",
+      "title": "Ce dont la plante a besoin",
+      "summary": "Lumière, eau, dioxyde de carbone.",
+      "explanation": "Texte d'explication principal.",
+      "alt_explanation": "Autre façon d'expliquer, avec un exemple concret.",
+      "questions": [
+        {
+          "id": "n1_q1",
+          "difficulty": "easy",
+          "type": "mcq",
+          "prompt": "De quoi la plante a-t-elle besoin pour fabriquer sa nourriture ?",
+          "choices": ["De lumière", "De sable", "De sel", "De bruit"],
+          "answer": 0,
+          "hint": "Pense au soleil.",
+          "explanation_if_wrong": "La plante capte la lumière du soleil…"
+        },
+        {
+          "id": "n1_q2",
+          "difficulty": "medium",
+          "type": "short",
+          "prompt": "Quel gaz la plante absorbe-t-elle ?",
+          "accepted_answers": ["dioxyde de carbone", "CO2", "gaz carbonique"],
+          "hint": "On le rejette en respirant.",
+          "explanation_if_wrong": "La plante absorbe le dioxyde de carbone…"
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "title": "Le grand problème",
+    "notion_ids": ["n1", "n2"],
+    "questions": ["… même format que les questions de notion …"]
+  },
+  "generation": {
+    "model": "…",
+    "created_at": "2026-12-05T10:00:00Z",
+    "answers_verified": true
+  }
+}
+```
+
+Règles proposées :
+- `id` des notions et questions stables, uniques dans le pack (référencés par les erreurs de l'aventure).
+- `type` : `mcq` (avec `choices` + `answer` = index) ou `short` (avec `accepted_answers`, première étape de la correction mixte du § 4).
+- `difficulty` : `"easy"`, `"medium"` ou `"hard"` (§ 7.3) ; 3 questions par notion et par difficulté.
+- `course_difficulty` : difficulté du cours (§ 7.4) : `"easy"`, `"medium"` ou `"hard"`.
+- `boss` : question unique ou problème en étapes selon `course_difficulty` (§ 4.2).
+- `audience` : le pack étant adapté à l'âge après génération (§ 7.2), sa présence dépend de Q28.
+
+---
+
+## 13. Schéma d'univers (PROPOSITION)
+
+```json
+{
+  "schema_version": 1,
+  "id": "pirate",
+  "name": "Les Mers Oubliées",
+  "style": "toon",
+  "palette": {
+    "background": "#…", "surface": "#…", "primary": "#…",
+    "accent": "#…", "text": "#…", "danger": "#…", "success": "#…"
+  },
+  "vocabulary": {
+    "hp": "Coque",
+    "xp": "Renommée",
+    "coins": "Doublons",
+    "hq": "Le Navire",
+    "map": "Carte au trésor",
+    "encounter": "Abordage",
+    "boss": "Capitaine fantôme",
+    "relic": "Trésor"
+  },
+  "jokers": {
+    "shield": { "name": "Bouclier de bois", "icon": "jokers/shield.svg" },
+    "hint":   { "name": "Longue-vue",       "icon": "jokers/hint.svg" },
+    "fifty":  { "name": "Boussole",         "icon": "jokers/fifty.svg" }
+  },
+  "player": { "sprite": "player.svg" },
+  "hq": {
+    "background": "hq.svg",
+    "npcs": [
+      { "id": "teacher_1", "role": "teacher",   "name": "Vieux Loup", "sprite": "npc_teacher_1.svg" },
+      { "id": "merchant",  "role": "merchant",  "name": "Mama Rhum",  "sprite": "npc_merchant.svg" },
+      { "id": "counselor", "role": "counselor", "name": "Cap'taine Boussole", "sprite": "npc_counselor.svg" }
+    ]
+  },
+  "map": { "background": "map.svg" },
+  "enemies": [
+    { "id": "crab", "name": "Crabe grognon", "sprite": "enemy_crab.svg" }
+  ],
+  "boss": { "name": "Capitaine fantôme", "sprite": "boss.svg" },
+  "relic": { "name": "Perle de sagesse", "sprite": "relic.svg" },
+  "audio": {
+    "hq": "music/hq.mp3", "map": "music/map.mp3", "battle": "music/battle.mp3",
+    "boss": "music/boss.mp3", "victory": "music/victory.mp3",
+    "sfx": { "hit": "sfx/hit.mp3", "hurt": "sfx/hurt.mp3", "joker": "sfx/joker.mp3" }
+  }
+}
+```
+
+Règles proposées :
+- Chemins d'assets relatifs au dossier de l'univers (`public/worlds/<id>/`, convention du dépôt d'équipe).
+- `style` : `toon` ou `pixel`.
+- Le jeu n'affiche **jamais** un terme de jeu générique en dur : il passe par `vocabulary`.
+- Nombre de PNJ enseignants dépendant de Q7 ; nombre d'ennemis dépendant de Q9.
+- Ce schéma doit être aligné avec le JSON par univers déjà prévu dans `prompt-codex-assets.md` (à vérifier quand le zip sera dans le dépôt).
+
+---
+
+## 14. Périmètre de la démo
+
+- 3 univers : fantasy RPG pixel art old school, pirates, arc-en-ciel / licornes.
+- QG en écran fixe avec PNJ cliquables ; carte en ligne droite avec 4 rencontres et le boss.
+- QCM et réponse courte, PV, 3 jokers.
+- XP, niveaux, inventaire, 5 succès.
+- Côté prof : classe avec code d'accès, générer, relire et envoyer un pack.
+- Conseillère en version légère : 3 pistes, données préparées à l'avance.
+- Pack de secours hors ligne.
+- Un **raccourci** permet de passer directement au boss après le premier combat. **[À TRANCHER Q36]** Forme du raccourci (bouton caché, réglage, paramètre d'URL ?).
+
+**Scénario de démo (3 min)** :
+1. Photo en direct d'une page de manuel choisie par le jury.
+2. L'IA trouve les notions ; un PNJ explique une notion.
+3. Un combat : une bonne réponse, puis une mauvaise sauvée par le bouclier.
+4. Le même cours dans un autre univers, pour un enfant de 9 ans.
+5. Le boss, la récompense et la conseillère (élève, puis adulte avec CPF).
+6. Côté prof : générer et envoyer une aventure à une classe.
+
+---
+
+## 15. Questions ouvertes
+
+| # | Question |
+|---|---|
+| Q1 | Projet mono-langue français sans i18n (textes en dur autorisés) ? |
+| Q2 | Langue du code (identifiants, commentaires) et des messages de commit ? |
+| Q3 | Régime de discipline : arrêt uniforme, ou zones stricte / souple (lesquelles) ? |
+| Q4 | Liste des niveaux du profil et bornes d'âge. |
+| Q5 | Le prof peut-il éditer le pack à la relecture ? |
+| Q6 | Après une défaite : point de reprise sur la carte, restauration des PV. |
+| Q7 | Nombre de PNJ enseignants au QG. |
+| Q9 | Choix des questions et des difficultés le long de la carte. |
+| Q11 | Jokers : nombre de départ, 50/50 en réponse courte, moment d'activation du bouclier. |
+| Q12 | Monnaie du marchand et prix des jokers. |
+| Q14 | XP, courbe de niveaux, liste des 5 succès. |
+| Q18 | Conduite si la seconde passe trouve une réponse fausse. |
+| Q19 | Stockage et attente des répliques de PNJ. |
+| Q20 | Modèle(s) Claude par étape. |
+| Q21 | Remédiation : IA à la volée ou explication alternative seule ? |
+| Q22 | Recueil des goûts et sélection des pistes de la conseillère. |
+| Q23 | Compte élève obligatoire ou mode invité ? |
+| Q24 | Emplacement des valeurs du produit (fichier de config). |
+| Q25 | Pack de secours : bascule manuelle ou automatique ? |
+| Q26 | Tests imposés. |
+| Q27 | Difficulté du cours : qui la fixe (IA à la génération, prof à la relecture ?), seuil entre boss en une question et boss en étapes, nombre d'étapes. |
+| Q28 | Réécriture d'âge : tranches d'âge, mise en cache, re-vérification des réponses réécrites. |
+| Q29 | Production des assets d'un univers de prof (génération IA in-app, import, Codex puis import). |
+| Q30 | Assets obligatoires d'un univers, conduite si un asset manque. |
+| Q31 | Portée et validation d'un univers créé par un prof. |
+| Q33 | Transcription des réponses vocales (navigateur ou service serveur). |
+| Q34 | Normalisation avant comparaison à la liste, conduite si l'IA est injoignable. |
+| Q36 | Forme du raccourci de démo vers le boss. |
