@@ -42,14 +42,14 @@ Jeu d'aventure éducatif basé sur l'IA. L'élève révise **n'importe quel cour
 - Profil : **âge** et **niveau** scolaire (ou situation d'adulte diplômé, pour la conseillère).
 - **Pseudo obligatoire** : l'élève doit choisir son pseudo avant de commencer l'aventure.
 - **Avatar facultatif** : l'élève peut choisir un avatar ou continuer sans en sélectionner.
-- **[À TRANCHER Q4]** Liste fermée des niveaux proposés (CP → Terminale, études supérieures, adulte diplômé ?) et bornes d'âge.
+- Niveaux proposés (liste fermée) : CE2, CM1, CM2, 6e, 5e, 4e, 3e, 2nde, 1re, Terminale, Études supérieures, Adulte. L'âge va de **8 ans à adulte**. L'âge fixe la tranche de réécriture (§ 7.2) ; le niveau oriente les pistes de la conseillère (§ 10).
 - Univers préféré mémorisé dans le profil.
 
 ### 2.2 Professeur
 
 - Crée une **classe** avec un **code d'accès**.
 - Génère un pack de cours (photo, dictée ou PDF), le **relit**, puis l'**envoie** à la classe.
-- **[À TRANCHER Q5]** Le professeur peut-il corriger le pack à la relecture (édition des questions), ou seulement valider / rejeter / régénérer ?
+- À la relecture, le prof peut **modifier ou supprimer une question**, **régénérer une notion**, puis **valider** le pack. Toute question modifiée repasse par la vérification (§ 8).
 
 ---
 
@@ -65,7 +65,7 @@ Nicolas Flamel explique, dans l'ordre :
 3. pour un élève invité par un professeur, comment **se brancher sur le compte du professeur** (rejoindre sa classe) ;
 4. comment **partir à l'aventure** et **choisir son univers**.
 
-**[À TRANCHER Q37]** Nicolas Flamel garde-t-il la même apparence dans tous les univers, ou est-il décliné par univers ? Le tutoriel peut-il être passé ou rejoué ? Apparaît-il seulement au premier lancement ?
+Nicolas Flamel garde **la même apparence dans tous les univers** : il incarne l'application, pas un univers. Le tutoriel s'affiche **au premier lancement** ; il peut être **passé** et **rejoué** depuis le menu.
 
 ### 3.2 Déroulé d'une aventure
 
@@ -106,8 +106,9 @@ Le QG compte **3 PNJ enseignants fixes**, qui se partagent les notions du cours 
 - Les notions sont **réparties entre les rencontres**, de sorte que chaque notion soit interrogée au moins une fois avant le boss.
 - Les questions **les plus faciles** sont des **QCM**. Certaines questions **libres** exigent une réponse **écrite ou vocale**.
 - Une réponse libre est jugée en **mixte** : elle est d'abord comparée à la **liste des réponses acceptées** de la question ; si elle n'y figure pas, elle est jugée par l'**IA**.
-- **[À TRANCHER Q34]** Normalisation appliquée avant la comparaison à la liste (casse, accents, articles, espaces, tolérance aux fautes ?), et conduite si l'IA est injoignable (pack de secours hors ligne).
-- **[À TRANCHER Q33]** Réponse vocale : transcription par la reconnaissance vocale du navigateur, ou par un service côté serveur ?
+- Avant la comparaison à la liste, la réponse est **normalisée** : casse, accents, articles et espaces ignorés ; **une faute de frappe tolérée** pour les mots de 6 lettres ou plus.
+- Si l'IA est injoignable, la question libre est **présentée en QCM**, avec un message qui le signale, et le joueur n'est pas pénalisé.
+- La réponse vocale est transcrite par la **reconnaissance vocale du navigateur**. Si elle n'est pas disponible, le micro est grisé et le joueur répond par écrit.
 
 ### 4.1 Jokers
 
@@ -185,7 +186,7 @@ L'univers porte : noms, PNJ, sprites, musiques, palette, et **vocabulaire** (ex.
 
 **Styles de menu** : chaque univers a ses propres **styles de menu**, assortis à son habillage : cadres de fenêtre, boîtes de dialogue, boutons, menus de réponse et barre d'état. Exemple : un **cadre pixel art de RPG rétro** pour l'univers fantasy pixel. Planche de référence : `docs/maquettes/styles-menus.html`.
 
-**[À TRANCHER Q39]** Réalisation des styles de menu : thème CSS par univers (variables, bordures en image) déclaré dans le JSON d'univers, ou images de cadre fournies avec les assets ?
+Les styles de menu sont réalisés par un **thème CSS** (couleurs, polices, effets) déclaré dans le JSON de chaque univers (champ `ui`), complété d'une **image de cadre** pour l'univers pixel.
 
 **Univers de la démo** : fantasy RPG pixel art old school, pirates, arc-en-ciel / licornes.
 
@@ -245,7 +246,7 @@ La difficulté du cours est **fixée par l'IA à la génération** ; le **prof p
 4. **Répliques des PNJ**, générées en tâche de fond (elles dépendent de l'univers).
 5. **Remédiation** par notion ratée.
 
-- **[À TRANCHER Q18]** Que se passe-t-il si la seconde passe détecte une réponse fausse : la question est-elle corrigée, régénérée ou retirée ?
+- Si la seconde passe détecte une réponse fausse, la question est **régénérée une fois** ; si elle reste fausse, elle est **retirée** du pack, et ce retrait est signalé au prof à la relecture.
 - **[À TRANCHER Q19]** Répliques des PNJ : stockées par couple (pack, univers) ? Que voit le joueur tant qu'elles ne sont pas prêtes ?
 - **[À TRANCHER Q20]** Modèle(s) Claude utilisé(s) pour chaque étape (qualité vs latence en démo).
 
@@ -437,7 +438,7 @@ Règles proposées :
 - `style` : `toon` ou `pixel`.
 - Le jeu n'affiche **jamais** un terme de jeu générique en dur : il passe par `vocabulary`.
 - Nombre de PNJ enseignants dépendant de Q7 ; nombre d'ennemis dépendant de Q9.
-- `ui` : styles de menu de l'univers (§ 6), forme dépendant de Q39.
+- `ui` : styles de menu de l'univers (§ 6) : thème CSS, plus une image de cadre pour l'univers pixel.
 - Ce schéma doit être aligné avec le JSON par univers déjà prévu dans `prompt-codex-assets.md` (à vérifier quand le zip sera dans le dépôt).
 
 ---
@@ -451,7 +452,7 @@ Règles proposées :
 - Côté prof : classe avec code d'accès, générer, relire et envoyer un pack.
 - Conseillère en version légère : 3 pistes, données préparées à l'avance.
 - Pack de secours hors ligne.
-- Un **raccourci** permet de passer directement au boss après le premier combat. **[À TRANCHER Q36]** Forme du raccourci (bouton caché, réglage, paramètre d'URL ?).
+- Un **raccourci** permet de passer directement au boss après le premier combat. Il s'active par un **paramètre d'URL** (`?demo=1`), qui affiche un bouton « Aller au boss » après le premier combat ; sans ce paramètre, rien ne change.
 
 **Scénario de démo (3 min)** :
 1. L'accueil par Nicolas Flamel (§ 3.1).
@@ -471,9 +472,6 @@ Règles proposées :
 | Q1 | Projet mono-langue français sans i18n (textes en dur autorisés) ? |
 | Q2 | Langue du code (identifiants, commentaires) et des messages de commit ? |
 | Q3 | Régime de discipline : arrêt uniforme, ou zones stricte / souple (lesquelles) ? |
-| Q4 | Liste des niveaux du profil et bornes d'âge. |
-| Q5 | Le prof peut-il éditer le pack à la relecture ? |
-| Q18 | Conduite si la seconde passe trouve une réponse fausse. |
 | Q19 | Stockage et attente des répliques de PNJ. |
 | Q20 | Modèle(s) Claude par étape. |
 | Q22 | Recueil des goûts et sélection des pistes de la conseillère. |
@@ -482,8 +480,3 @@ Règles proposées :
 | Q29 | Production des assets d'un univers de prof (génération IA in-app, import, Codex puis import). |
 | Q30 | Assets obligatoires d'un univers, conduite si un asset manque. |
 | Q31 | Portée et validation d'un univers créé par un prof. |
-| Q33 | Transcription des réponses vocales (navigateur ou service serveur). |
-| Q34 | Normalisation avant comparaison à la liste, conduite si l'IA est injoignable. |
-| Q36 | Forme du raccourci de démo vers le boss. |
-| Q37 | Nicolas Flamel : apparence selon l'univers, tutoriel passable ou rejouable, premier lancement seulement ? |
-| Q39 | Styles de menu : thème CSS déclaré dans le JSON d'univers, ou images de cadre. |
