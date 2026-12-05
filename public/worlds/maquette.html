@@ -123,9 +123,9 @@ section.grp h2{padding-bottom:12px;font-size:20px;line-height:28px;box-shadow:in
 kbd{display:inline-block;min-width:20px;padding:0 4px;border:1px solid var(--line-strong);border-radius:4px;color:var(--mute);font:600 13px/18px var(--text);text-align:center}
 .focus .main{display:flex;justify-content:center}
 .focus.fluid{grid-template-columns:minmax(0,1fr);gap:24px}
-.tap-hint{display:inline-flex;align-items:center;gap:10px;margin:8px 0 0;font:700 19px/1.3 var(--display);letter-spacing:.01em;color:#F0CF7E}
+.tap-hint{display:inline-flex;align-items:center;gap:10px;margin:12px 0 0;font:700 24px/1.3 var(--display);letter-spacing:.01em;color:#F0CF7E}
 .tap-hint span{background:linear-gradient(100deg,#B98A35 0%,#F0CF7E 30%,#FFF6D8 50%,#F0CF7E 70%,#B98A35 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tap-shimmer 3.6s linear infinite}
-.tap-hint .icon{flex:none;width:22px;height:22px;fill:none;stroke:#F0CF7E;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:tap-nudge 1.8s ease-in-out infinite}
+.tap-hint .icon{flex:none;width:26px;height:26px;fill:none;stroke:#F0CF7E;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:tap-nudge 1.8s ease-in-out infinite}
 .focus.fluid .tap-hint .icon{transform:rotate(90deg);animation:none}
 @keyframes tap-shimmer{from{background-position:125% 0}to{background-position:-125% 0}}
 @keyframes tap-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
@@ -146,6 +146,25 @@ kbd{display:inline-block;min-width:20px;padding:0 4px;border:1px solid var(--lin
 .doc p,.doc li{margin:0 0 12px;color:var(--ink);max-width:68ch}
 .doc .lead{font-size:17px;line-height:26px}
 .doc .note{color:var(--mute)}
+.showcase-worlds{display:grid;gap:10px;margin:8px 0 0;min-width:0}
+.world-pills{display:flex;justify-content:space-between;gap:4px;overflow-x:auto;margin:-2px;padding:2px;scrollbar-width:none}
+.showcase-worlds-label{position:relative;justify-self:start;margin:0;font:700 24px/1.3 var(--display);letter-spacing:.01em;color:#F0CF7E}
+/* Même étincelle que le titre de la présentation, sur le contour des lettres. */
+.showcase-worlds-label::after{content:attr(data-spark);content:attr(data-spark) / "";position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.2px #fff1c4;pointer-events:none;filter:drop-shadow(0 0 3px #ffd36e) drop-shadow(0 0 8px rgb(255 190 80 / 70%));-webkit-mask:linear-gradient(100deg,transparent 46%,#000 49.5%,#000 50.5%,transparent 54%) 75% 0/400% 100% no-repeat;mask:linear-gradient(100deg,transparent 46%,#000 49.5%,#000 50.5%,transparent 54%) 75% 0/400% 100% no-repeat;animation:title-spark 5.5s cubic-bezier(.45,.05,.55,.95) 2.5s infinite}
+@media (prefers-reduced-motion: reduce){.showcase-worlds-label::after{content:none}}
+.world-pill{display:inline-flex;align-items:center;flex:none;gap:5px;min-height:32px;padding:3px 8px 3px 3px;border:0;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);font:600 12.5px/18px var(--text);white-space:nowrap;cursor:pointer;transition:background-color .16s,color .16s,box-shadow .16s}
+.world-pill img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.world-pill.is-pixel img{image-rendering:pixelated}
+.world-pill:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.world-pill[aria-pressed=true]{color:var(--ink);background:var(--gold-soft);box-shadow:inset 0 0 0 2px var(--gold)}
+.world-pill:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.showcase{display:flex;justify-content:space-between;gap:20px;margin:8px 0 4px;overflow-x:auto;scrollbar-width:thin;padding-bottom:8px}
+.showcase .shot{flex:none;gap:0}
+.showcase .shot .stage{margin-top:0}
+.showcase .shot h3{font-size:14px;line-height:20px;max-width:var(--cw);margin-top:10px}
+.showcase .shot h3 a{min-height:0;color:var(--mute)}
+.showcase .shot h3 a:hover{color:var(--ink)}
+@media (max-width:999px){.showcase{justify-content:flex-start;margin-inline:-16px;padding-inline:16px;scroll-snap-type:x mandatory}.showcase .shot{scroll-snap-align:start}}
 .keypoints{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .keypoints p{margin:0;padding:16px 20px;border-radius:12px;background:var(--elevated);box-shadow:inset 3px 0 0 var(--gold);font-size:15px;line-height:22px;max-width:none}
 .keypoints strong{display:block;margin-bottom:4px;color:var(--ink)}
@@ -385,6 +404,44 @@ pre{margin:16px 0 0;padding:16px;overflow-x:auto;border:1px solid var(--line);bo
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.12s!important;transition-property:opacity!important;scroll-behavior:auto!important}
 }
+/* Écran d'accueil d'un téléphone quelconque : l'élève y trouve l'icône de Flamel. */
+.phone-home{position:relative;width:390px;height:844px;overflow:hidden;color:#fff;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(120% 70% at 15% 10%,#6d4fd8 0%,transparent 60%),radial-gradient(90% 60% at 100% 55%,#e06a8c 0%,transparent 60%),radial-gradient(100% 60% at 0% 100%,#1f8fa3 0%,transparent 65%),#241b4f}
+.phone-status{display:flex;justify-content:space-between;align-items:center;padding:16px 28px 0;font-size:15px;font-weight:600}
+.phone-status svg{display:block;height:12px;fill:#fff}
+.phone-clock{margin:40px 0 0;text-align:center;line-height:1}
+.phone-clock strong{display:block;font-size:76px;font-weight:300;letter-spacing:-.02em}
+.phone-clock span{display:block;margin-top:10px;font-size:17px;font-weight:500;opacity:.9}
+.phone-grid{display:grid;grid-template-columns:repeat(4,64px);justify-content:space-between;row-gap:22px;margin:56px 28px 0}
+.phone-app{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:12px;font-weight:500;text-decoration:none;text-shadow:0 1px 2px rgb(0 0 0 / 35%)}
+.phone-icon{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:16px;box-shadow:0 4px 12px rgb(0 0 0 / 25%)}
+.phone-icon svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.phone-flamel .phone-icon{background:#12142a;box-shadow:0 0 0 1px rgb(240 207 126 / 55%),0 4px 18px rgb(240 207 126 / 35%)}
+.phone-flamel .phone-icon img{width:54px;height:auto}
+.phone-flamel .phone-icon::after{content:"";position:absolute;inset:-6px;border-radius:21px;border:2px solid #F0CF7E;opacity:0;animation:phone-ping 2.2s ease-out infinite}
+.phone-flamel:hover .phone-icon,.phone-flamel:focus-visible .phone-icon{transform:scale(1.06)}
+.phone-flamel:focus-visible{outline:none}
+.phone-flamel:focus-visible .phone-icon{box-shadow:0 0 0 3px #F0CF7E}
+.phone-flamel .phone-badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#ff453a;font-size:12px;font-weight:700;line-height:20px;text-align:center}
+@keyframes phone-ping{0%{opacity:.9;transform:scale(.92)}70%,100%{opacity:0;transform:scale(1.18)}}
+.phone-dock{position:absolute;left:16px;right:16px;bottom:22px;display:grid;grid-template-columns:repeat(4,64px);justify-content:space-between;padding:14px 18px;border-radius:30px;background:rgb(255 255 255 / 18%);backdrop-filter:blur(18px)}
+.phone-dots{position:absolute;left:0;right:0;bottom:122px;display:flex;justify-content:center;gap:8px}
+.phone-dots i{width:7px;height:7px;border-radius:50%;background:rgb(255 255 255 / 45%)}
+.phone-dots i:first-child{background:#fff}
+@media (prefers-reduced-motion: reduce){.phone-flamel .phone-icon::after{animation:none;opacity:.8}}
+/* Lancement de l'appli : le téléphone s'efface en fondu, l'accueil de Flamel jaillit dans une gerbe d'étincelles. */
+.stage.app-launch-out>.scr{opacity:0;filter:brightness(1.6);transition:opacity .45s ease-in,filter .45s ease-in}
+.stage.app-launch-in>.scr{animation:app-launch-in .8s ease-out both}
+@keyframes app-launch-in{from{opacity:0;filter:brightness(2.2) saturate(.6)}to{opacity:1;filter:none}}
+.spark-burst{position:fixed;z-index:50;width:0;height:0;pointer-events:none}
+.spark-burst .flash{position:absolute;left:-160px;top:-160px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgb(255 246 216 / 95%) 0%,rgb(240 207 126 / 60%) 25%,transparent 70%);animation:spark-flash .7s ease-out forwards}
+.spark-burst i{position:absolute;left:calc(var(--s) / -2);top:calc(var(--s) / -2);width:var(--s);height:var(--s);background:#FFE7A8;box-shadow:0 0 8px 2px rgb(255 200 90 / 85%);border-radius:50%;animation:spark-fly var(--d) cubic-bezier(.15,.7,.3,1) forwards}
+.spark-burst i.star{border-radius:0;background:#FFF6D8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes spark-flash{0%{opacity:0;transform:scale(.2)}25%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
+@keyframes spark-fly{0%{opacity:1;transform:translate(0,0) scale(.4) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r))}}
+/* Accueil de Flamel : d'abord le logo seul, qui s'anime, puis l'écran apparaît. */
+.scr>.fm-splash{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#0E1020;animation:fm-splash-out .5s ease-in 2.3s forwards}
+.fm-splash .fm-brand--hero .fm-brand-logo{width:300px}
+@keyframes fm-splash-out{to{opacity:0;visibility:hidden}}
 </style>
 <link rel="stylesheet" href="./atelier.css">
 <link rel="stylesheet" href="./flamel-brand.css">
@@ -413,8 +470,10 @@ pre{margin:16px 0 0;padding:16px;overflow-x:auto;border:1px solid var(--line);bo
 <main class="wrap" id="view"></main>
 <template id="resume"><article class="doc">
   <div class="doc-head">
-    <div class="doc-title-row"><div><p class="atelier-eyebrow">L’alchimie de l’apprentissage</p><h1>Chaque savoir<br>ouvre un monde.</h1><p class="doc-tagline">Un cours. Une quête. Mille découvertes.</p></div><div class="doc-brand-art" aria-label="Flamel, les quêtes du savoir"><div data-flamel-brand="hero">Flamel</div></div></div>
+    <div class="doc-title-row"><div><p class="atelier-eyebrow">L’alchimie de l’apprentissage</p><h1 data-spark="Chaque savoir&#10;ouvre un monde.">Chaque savoir<br>ouvre un monde.</h1><p class="doc-tagline">Un cours. Une quête. Mille découvertes.</p></div><div class="doc-brand-art" aria-label="Flamel, les quêtes du savoir"><div data-flamel-brand="hero">Flamel</div></div></div>
     <p class="lead">Un jeu d'aventure où l'élève révise <strong>n'importe quel cours</strong> : il le prend en photo (ou son prof le lui envoie), l'IA le transforme en aventure dans l'univers qu'il préfère, et chaque combat est une question. Le même outil l'aide ensuite à <strong>s'orienter</strong> et à <strong>se former</strong>, selon son âge et son niveau.</p>
+    <div class="showcase-worlds" role="group" aria-label="Univers de l’aperçu"><p class="showcase-worlds-label" data-spark="Changez d’univers :">Changez d’univers :</p><div class="world-pills"></div></div>
+    <div class="showcase" aria-label="Aperçu du jeu"></div>
     <p class="note">Nicolas Flamel accueille l'élève et l'accompagne dans ses apprentissages. Depuis le menu général, on peut lui parler ou consulter Sybille pour explorer son orientation. Les maquettes sont vivantes : boutons et liens fonctionnent. Choisissez un univers, puis parcourez les écrans.</p>
     <div class="keypoints">
       <p><strong>Tous les domaines, sans limite.</strong> Flamel gère n’importe quelle matière : scolaire, mais aussi couture, cuisine, pêche, astronomie, aéronautique… Le cours est scanné, rien n’est codé matière par matière.</p>
@@ -621,6 +680,42 @@ function refineFlamelScreens(screens) {
     tile.innerHTML = '<span class="fm-world-thumb"><img src="{{w.thumb}}" alt=""></span><span class="fm-world-name">{{w.label}}</span>';
   });
   editScreen(get('scan'), (root) => { root.querySelector('a[href="Hub.dc.html"]').textContent = '{{hubEntry}}'; });
+  // Écran 1 : un téléphone quelconque, où l'élève touche l'icône de Flamel pour lancer l'appli.
+  const glyph = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const app = (label, color, d) => `<span class="phone-app" aria-hidden="true"><span class="phone-icon" style="background:${color}">${glyph(d)}</span>${label}</span>`;
+  const GLYPHS = {
+    calendrier: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    photos: '<circle cx="12" cy="8" r="3"/><circle cx="8" cy="14" r="3"/><circle cx="16" cy="14" r="3"/>',
+    meteo: '<circle cx="9" cy="9" r="3.5"/><path d="M9 2.5v1.5M2.5 9H4M4.5 4.5l1 1M13.5 4.5l-1 1"/><path d="M8 19h9a3.5 3.5 0 0 0 0-7 4.5 4.5 0 0 0-8.6 1.5A2.8 2.8 0 0 0 8 19z"/>',
+    horloge: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+    plans: '<path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
+    musique: '<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/>',
+    notes: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+    reglages: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+    jeux: '<rect x="3" y="8" width="18" height="10" rx="4"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="12" r=".6"/><circle cx="18" cy="14" r=".6"/>',
+    livres: '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h6"/>',
+    telephone: '<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    messages: '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/>',
+    web: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/>',
+    photo: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  };
+  const symbol = new URL('branding/flamel-symbol-on-dark.png', globalThis.FLAMEL_ASSET_BASE).href;
+  const flamelApp = `<a class="phone-app phone-flamel" href="Bienvenue.dc.html" aria-label="Ouvrir l’appli Flamel"><span class="phone-icon"><img src="${symbol}" alt=""><span class="phone-badge">1</span></span>Flamel</a>`;
+  const signal = '<svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="28" y="1" width="22" height="10" rx="3" fill="none" stroke="#fff" stroke-width="1.2"/><rect x="30" y="3" width="15" height="6" rx="1.5"/><rect x="51" y="4" width="2" height="4" rx="1"/></svg>';
+  screens.unshift({
+    file: 'Telephone', id: 'telephone', title: 'Le téléphone de l’élève', group: 'Parcours élève',
+    desc: 'Un téléphone comme un autre. L’icône de Flamel attend parmi les applis du quotidien : un toucher, et l’aventure commence.',
+    tpl: `<div class="flamel-screen phone-home" data-screen-id="telephone">`
+      + `<div class="phone-status" aria-hidden="true"><span>9:41</span>${signal}</div>`
+      + `<p class="phone-clock" aria-hidden="true"><strong>9:41</strong><span>samedi 5 décembre</span></p>`
+      + `<div class="phone-grid">${app('Calendrier', '#ff6b5e', GLYPHS.calendrier)}${app('Photos', '#f5a524', GLYPHS.photos)}${app('Météo', '#3d8bfd', GLYPHS.meteo)}${app('Horloge', '#2b2f3a', GLYPHS.horloge)}`
+      + `${app('Plans', '#2fb36d', GLYPHS.plans)}${app('Musique', '#e8416b', GLYPHS.musique)}${flamelApp}${app('Notes', '#e8b62c', GLYPHS.notes)}`
+      + `${app('Jeux', '#7b5cf0', GLYPHS.jeux)}${app('Livres', '#f08a24', GLYPHS.livres)}${app('Réglages', '#6b7280', GLYPHS.reglages)}</div>`
+      + `<div class="phone-dots" aria-hidden="true"><i></i><i></i></div>`
+      + `<div class="phone-dock">${app('Téléphone', '#34c759', GLYPHS.telephone)}${app('Messages', '#30b0f0', GLYPHS.messages)}${app('Internet', '#2d6cdf', GLYPHS.web)}${app('Appareil', '#4b5563', GLYPHS.photo)}</div>`
+      + `</div>`,
+    code: '\nclass Component extends DCLogic { renderVals() { return {}; } }\n',
+  });
   get('accueil').tpl = get('accueil').tpl.replace('Passer le tutoriel · Menu général', 'Passer le tutoriel');
   for (const id of ['hub', 'combat']) get(id).tpl = get(id).tpl.replaceAll('fill="{{h}}"', 'style="fill: {{h}}"');
   const welcome = screens.find((s) => s.id === 'bienvenue');
@@ -746,7 +841,13 @@ function build(node, ctx, out) {
   if (tag === 'a') {
     const h = el.getAttribute('href') || '';
     const m = h.match(/([A-Za-z]+)\.dc\.html$/);
-    if (m && byFile[m[1]]) el.addEventListener('click', (e) => { e.preventDefault(); location.hash = 'ecran-' + byFile[m[1]].id; });
+    if (m && byFile[m[1]]) el.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = 'ecran-' + byFile[m[1]].id, stage = el.closest('.focus .stage');
+      if (!el.classList.contains('phone-flamel') || !stage || matchMedia('(prefers-reduced-motion: reduce)').matches) { location.hash = target; return; }
+      stage.classList.add('app-launch-out');
+      setTimeout(() => { appLaunch = true; location.hash = target; }, 450);
+    });
     else if (h === '#' || h === '') el.addEventListener('click', (e) => e.preventDefault());
   }
   node.childNodes.forEach((n) => build(n, ctx, el));
@@ -813,6 +914,7 @@ function univers(slot) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'univers-choice' + (w.style === 'pixel' ? ' is-pixel' : '');
+    button.dataset.world = w.id;
     button.style.setProperty('--univers-bg', w.palette.bg);
     button.setAttribute('aria-label', `${labels[w.id] || w.name} : découvrir ${w.name}`);
     button.setAttribute('aria-pressed', String(select.value === w.id));
@@ -853,8 +955,8 @@ function univers(slot) {
   slot.appendChild(board);
 }
 
-function card(s) {
-  const sc = s.fluid ? 0.36 : 0.62, w = s.fluid ? 1280 : 390, h = s.fluid ? 1000 : 844;
+function card(s, scale) {
+  const sc = scale || (s.fluid ? 0.36 : 0.62), w = s.fluid ? 1280 : 390, h = s.fluid ? 1000 : 844;
   const d = document.createElement('article');
   d.className = 'card'; d.style.setProperty('--cw', Math.round(w * sc) + 'px'); d.style.setProperty('--ch', Math.round(h * sc) + 'px');
   d.innerHTML = `<h3><a href="#ecran-${s.id}"><span class="n">${s.index + 1}</span><span class="t"></span></a></h3><p></p><a class="stage" href="#ecran-${s.id}"><div class="scr" inert aria-hidden="true" style="width:${w}px;transform:scale(${sc})"></div></a>`;
@@ -872,6 +974,44 @@ function card(s) {
   });
   return d;
 }
+// Quatre écrans vivants en tête de la présentation, pour montrer le concept d'un coup d'œil.
+const SHOWCASE = [['hub', 'Au QG, les habitants enseignent le cours'], ['lecon', 'Une notion expliquée simplement'], ['combat', 'Chaque attaque est une question'], ['victoire', 'Le boss vaincu, la relique gagnée']];
+function showcase(slot) {
+  SHOWCASE.forEach(([id, caption]) => {
+    const s = SCREENS.find((x) => x.id === id);
+    if (!s) return;
+    const shot = card(s, 0.5);
+    shot.classList.add('shot');
+    shot.querySelector('p').remove();
+    shot.querySelector('h3 .n').remove();
+    shot.querySelector('h3 .t').textContent = caption;
+    shot.appendChild(shot.querySelector('h3'));
+    slot.appendChild(shot);
+  });
+}
+// Boutons d'univers au-dessus de l'aperçu : on change de monde et les écrans se redessinent sur place.
+function showcaseWorlds(slot) {
+  const worlds = globalThis.FLAMEL_WORLDS;
+  const select = document.getElementById('flamel-world-select');
+  if (!Array.isArray(worlds) || !select) { slot.remove(); return; }
+  const order = Object.keys(WORLD_LABELS);
+  const rank = (w) => { const i = order.indexOf(w.id); return i < 0 ? order.length : i; };
+  [...worlds].sort((a, b) => rank(a) - rank(b)).forEach((w) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'world-pill' + (w.style === 'pixel' ? ' is-pixel' : '');
+    b.dataset.world = w.id;
+    b.setAttribute('aria-pressed', String(select.value === w.id));
+    const img = document.createElement('img');
+    img.src = new URL(`${w.id}/${w.hub}`, globalThis.FLAMEL_ASSET_BASE).href;
+    img.alt = '';
+    const name = document.createElement('span');
+    name.textContent = WORLD_LABELS[w.id] || w.name;
+    b.append(img, name);
+    b.addEventListener('click', () => { select.value = w.id; select.dispatchEvent(new Event('change')); });
+    slot.querySelector('.world-pills').appendChild(b);
+  });
+}
 function overview() {
   view.innerHTML = `<div class="view-head"><h1>Parcours</h1><p>Les ${SCREENS.length} écrans d’un coup d’œil, de l’accueil à l’espace prof.<br>Ouvrez un écran pour le parcourir en grand.</p></div>`;
   [...new Set(SCREENS.map((s) => s.group))].forEach((g) => {
@@ -880,6 +1020,31 @@ function overview() {
     SCREENS.filter((s) => s.group === g).forEach((s) => sec.querySelector('.grid').appendChild(card(s)));
     view.appendChild(sec);
   });
+}
+// Lancement de l'appli depuis le téléphone : le premier écran de Flamel apparaît dans une gerbe d'étincelles dorées.
+let appLaunch = false;
+function sparkBurst(stage) {
+  stage.classList.add('app-launch-in');
+  const box = stage.getBoundingClientRect();
+  const burst = document.createElement('div');
+  burst.className = 'spark-burst';
+  burst.setAttribute('aria-hidden', 'true');
+  burst.style.left = box.left + box.width / 2 + 'px';
+  burst.style.top = box.top + box.height * 0.4 + 'px';
+  burst.innerHTML = '<span class="flash"></span>';
+  for (let i = 0; i < 44; i++) {
+    const spark = document.createElement('i');
+    const angle = Math.random() * Math.PI * 2, reach = 90 + Math.random() * 230;
+    if (i % 3 === 0) spark.className = 'star';
+    spark.style.setProperty('--x', Math.cos(angle) * reach + 'px');
+    spark.style.setProperty('--y', Math.sin(angle) * reach + 'px');
+    spark.style.setProperty('--s', (i % 3 === 0 ? 12 + Math.random() * 10 : 3 + Math.random() * 5) + 'px');
+    spark.style.setProperty('--d', 700 + Math.random() * 700 + 'ms');
+    spark.style.setProperty('--r', (Math.random() * 360 - 180) + 'deg');
+    burst.appendChild(spark);
+  }
+  document.body.appendChild(burst);
+  setTimeout(() => burst.remove(), 1600);
 }
 function focus(s) {
   view.innerHTML = `<div class="focus${s.fluid ? ' fluid' : ''}"><div class="side">
@@ -909,6 +1074,15 @@ function focus(s) {
   view.querySelector('.side').appendChild(hint);
   const stage = view.querySelector('.stage'), scr = view.querySelector('.scr');
   mount(s, scr);
+  if (s.id === 'bienvenue' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const splash = document.createElement('div');
+    splash.className = 'fm-splash';
+    splash.setAttribute('aria-hidden', 'true');
+    splash.innerHTML = '<div data-flamel-brand="hero">Flamel</div>';
+    scr.appendChild(splash);
+  }
+  const launched = appLaunch;
+  appLaunch = false;
   if (!s.fluid) {
     let ro = null;
     const box = view.querySelector('.main');
@@ -922,6 +1096,7 @@ function focus(s) {
     };
     fit(); ro = new ResizeObserver(fit); ro.observe(box);
   }
+  if (launched) requestAnimationFrame(() => sparkBurst(stage));
 }
 let current = null;
 function labelCells() { view.querySelectorAll('table.stack').forEach((t) => { const hs = [...t.querySelectorAll('thead th')].map((h) => h.textContent); t.querySelectorAll('tbody tr').forEach((r) => [...r.cells].forEach((c, i) => { c.dataset.l = hs[i] || ''; })); }); }
@@ -937,7 +1112,7 @@ function route() {
   document.body.dataset.section = s ? 'ecrans' : isDoc ? 'presentation' : id;
   if (isDoc && view.querySelector('.doc')) { const t = document.getElementById(id); if (t && id !== 'presentation') t.scrollIntoView(); else window.scrollTo(0, 0); return; }
   view.replaceChildren();
-  if (s) focus(s); else if (isDoc) { view.appendChild(document.getElementById('resume').content.cloneNode(true)); labelCells(); univers(view.querySelector('.univers-slot')); const t = id !== 'presentation' && document.getElementById(id); requestAnimationFrame(() => { if (t) t.scrollIntoView(); else window.scrollTo(0, 0); }); } else overview();
+  if (s) focus(s); else if (isDoc) { view.appendChild(document.getElementById('resume').content.cloneNode(true)); labelCells(); univers(view.querySelector('.univers-slot')); showcaseWorlds(view.querySelector('.showcase-worlds')); showcase(view.querySelector('.showcase')); const t = id !== 'presentation' && document.getElementById(id); requestAnimationFrame(() => { if (t) t.scrollIntoView(); else window.scrollTo(0, 0); }); } else overview();
   const key = s ? 'ecran-' + (s.variantOf || s.id) : (isDoc ? 'presentation' : 'parcours');
   const section = s ? 'ecrans' : key;
   nav.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-current', c.getAttribute('href') === '#' + key ? 'page' : 'false'));
@@ -962,7 +1137,15 @@ function syncArrows() {
 arrows.forEach((b) => b.addEventListener('click', () => nav.scrollBy({ left: Number(b.dataset.dir) * nav.clientWidth * 0.8 })));
 nav.addEventListener('scroll', syncArrows, { passive: true });
 window.addEventListener('resize', syncArrows);
-document.addEventListener('flamelworldchange', route);
+// Sur la présentation, un changement d'univers redessine l'aperçu sans quitter l'endroit où l'on lit.
+document.addEventListener('flamelworldchange', () => {
+  const slot = document.body.dataset.view === 'resume' && view.querySelector('.showcase');
+  if (!slot) { route(); return; }
+  const value = document.getElementById('flamel-world-select').value;
+  view.querySelectorAll('.world-pill, .univers-choice').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.world === value)));
+  slot.replaceChildren();
+  showcase(slot);
+});
 window.addEventListener('hashchange', route);
 route();
 }
