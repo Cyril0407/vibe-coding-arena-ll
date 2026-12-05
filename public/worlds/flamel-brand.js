@@ -23,12 +23,12 @@
     [logo.width, logo.height] = size;
     logo.decoding = 'async';
     if (variant === 'hero' && !light) {
-      // Logo de la présentation, en calques : le livre s'ouvre, l'arc-en-ciel se trace, le nom se révèle, l'étoile s'allume.
+      // Logo de la présentation, en calques : les pages du livre s'ouvrent, l'arc-en-ciel se trace, un trait de lumière écrit le nom, l'étoile s'allume.
       const art = document.createElement('span');
       art.className = 'fm-brand-logo fm-brand-art';
       art.setAttribute('role', 'img');
       art.setAttribute('aria-label', logo.alt);
-      for (const [name, file] of [['rainbow', 'rainbow'], ['book', 'book'], ['title', 'text'], ['tagline', 'text'], ['star', 'star']]) {
+      for (const [name, file] of [['rainbow', 'rainbow'], ['page-left', 'book'], ['page-right', 'book'], ['title', 'text'], ['title-shine', 'text'], ['tagline', 'text'], ['tagline-shine', 'text'], ['star', 'star']]) {
         const layer = document.createElement('img');
         layer.className = `fm-brand-${name}`;
         layer.src = new URL(`flamel-logo-${file}.png`, assetBase).href;
