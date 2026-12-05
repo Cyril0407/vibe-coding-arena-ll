@@ -40,6 +40,8 @@ Jeu d'aventure éducatif basé sur l'IA. L'élève révise **n'importe quel cour
 ### 2.1 Élève (joueur)
 
 - Profil : **âge** et **niveau** scolaire (ou situation d'adulte diplômé, pour la conseillère).
+- **Pseudo obligatoire** : l'élève doit choisir son pseudo avant de commencer l'aventure.
+- **Avatar facultatif** : l'élève peut choisir un avatar ou continuer sans en sélectionner.
 - **[À TRANCHER Q4]** Liste fermée des niveaux proposés (CP → Terminale, études supérieures, adulte diplômé ?) et bornes d'âge.
 - Univers préféré mémorisé dans le profil.
 
@@ -58,7 +60,7 @@ Jeu d'aventure éducatif basé sur l'IA. L'élève révise **n'importe quel cour
 À son arrivée dans l'application, l'utilisateur est accueilli par **Nicolas Flamel, l'alchimiste**, qui lui explique comment fonctionne l'application. **Tout le tutoriel est déroulé par Nicolas Flamel** ; c'est aussi ce personnage qui justifie le nom de l'application.
 
 Nicolas Flamel explique, dans l'ordre :
-1. comment **créer son compte** ;
+1. comment **créer son compte**, **choisir son pseudo (obligatoire)** et, s'il le souhaite, **choisir un avatar (facultatif)** ;
 2. comment **charger du contenu** (son cours) ;
 3. pour un élève invité par un professeur, comment **se brancher sur le compte du professeur** (rejoindre sa classe) ;
 4. comment **partir à l'aventure** et **choisir son univers**.
@@ -67,7 +69,7 @@ Nicolas Flamel explique, dans l'ordre :
 
 ### 3.2 Déroulé d'une aventure
 
-1. **Profil** : âge et niveau.
+1. **Profil** : choix obligatoire du pseudo, âge et niveau ; choix facultatif d'un avatar.
 2. **Choix de l'univers**.
 3. **Entrée du cours** : photo ou dictée par l'élève, ou pack reçu d'un professeur.
 4. **QG** : écran fixe avec PNJ cliquables :
@@ -117,7 +119,10 @@ Trois jokers :
 | 50/50 | Retire la moitié des mauvais choix d'un QCM. |
 
 - **[À TRANCHER Q11]** « 3 jokers » dans la démo : trois types, ou trois exemplaires au départ ? Le 50/50 est-il interdit en réponse courte ? Le bouclier se déclenche-t-il avant ou après la réponse ?
-- **[À TRANCHER Q12]** Marchand : monnaie (pièces gagnées en combat ?), prix des jokers.
+- Les jokers s'**achètent avec l'argent du jeu**, les **pièces**, à la **boutique du QG**.
+- Quand le joueur **échoue trop**, il reçoit des **jokers rares et puissants**, pour le soutenir.
+- **[À TRANCHER Q12]** Façon de gagner des pièces, prix des jokers ; le nom « pièces » est-il le même dans tous les univers, ou suit-il le vocabulaire de l'univers (`vocabulary.coins`, ex. « doublons » chez les pirates) ?
+- **[À TRANCHER Q38]** Jokers rares : lesquels et leurs effets ; à partir de combien d'échecs le joueur en reçoit ; combien.
 
 ### 4.2 Boss
 
@@ -156,7 +161,17 @@ Univers prévus : fantasy toon mignon, fantasy RPG pixel art old school, pirates
 
 **Direction artistique fantasy** : style toon mignon, inspiré du genre aventure cosy mais original, sans reprise d'éléments de jeux existants. Les assets sont générés via Codex à partir de `prompt-codex-assets.md` (deux styles : toon dodu, et RPG pixel art old school).
 
+**Direction artistique pixel (arbitrage utilisateur)** : la version fantasy-pixel doit évoquer les anciens Final Fantasy, en pixel art rétro geek. Les sprites et décors restent originaux.
+
+**Packs externes (arbitrage utilisateur)** : télécharger un pack gratuit pour le jeu rétro et des packs pour les autres ambiances quand ils sont disponibles. Les assets externes gratuits sont autorisés pour ces univers et sont branchés sur la maquette HTML.
+
+**Cohérence des cartes (arbitrage utilisateur)** : les cartes doivent être cohérentes, sans demi-montagne ni montagne au-dessus de l'eau. Cette conversation se concentre sur l'univers pixel.
+
 L'univers porte : noms, PNJ, sprites, musiques, palette, et **vocabulaire** (ex. les PV s'appellent « coque » chez les pirates). Le schéma est au § 13.
+
+**Styles de menu** : chaque univers a ses propres **styles de menu**, assortis à son habillage : cadres de fenêtre, boîtes de dialogue, boutons, menus de réponse et barre d'état. Exemple : un **cadre pixel art de RPG rétro** pour l'univers fantasy pixel. Planche de référence : `docs/maquettes/styles-menus.html`.
+
+**[À TRANCHER Q39]** Réalisation des styles de menu : thème CSS par univers (variables, bordures en image) déclaré dans le JSON d'univers, ou images de cadre fournies avec les assets ?
 
 **Univers de la démo** : fantasy RPG pixel art old school, pirates, arc-en-ciel / licornes.
 
@@ -265,7 +280,7 @@ Règles :
 
 | Table | Contenu |
 |---|---|
-| `users` | rôle, âge, niveau, xp, univers |
+| `users` | rôle, pseudo obligatoire pour l'élève, avatar facultatif, âge, niveau, xp, univers |
 | `classes` | classe d'un prof, code d'accès |
 | `course_packs` | pack JSON, auteur, classe destinataire |
 | `adventures` | progression, erreurs par notion |
@@ -379,6 +394,7 @@ Règles proposées :
     "hint":   { "name": "Longue-vue",       "icon": "jokers/hint.svg" },
     "fifty":  { "name": "Boussole",         "icon": "jokers/fifty.svg" }
   },
+  "ui": { "frame": "ui/frame.svg", "font_display": "…", "font_body": "…", "button": "…", "dialog": "…" },
   "player": { "sprite": "player.svg" },
   "hq": {
     "background": "hq.svg",
@@ -407,6 +423,7 @@ Règles proposées :
 - `style` : `toon` ou `pixel`.
 - Le jeu n'affiche **jamais** un terme de jeu générique en dur : il passe par `vocabulary`.
 - Nombre de PNJ enseignants dépendant de Q7 ; nombre d'ennemis dépendant de Q9.
+- `ui` : styles de menu de l'univers (§ 6), forme dépendant de Q39.
 - Ce schéma doit être aligné avec le JSON par univers déjà prévu dans `prompt-codex-assets.md` (à vérifier quand le zip sera dans le dépôt).
 
 ---
@@ -446,7 +463,7 @@ Règles proposées :
 | Q7 | Nombre de PNJ enseignants au QG. |
 | Q9 | Choix des questions et des difficultés le long de la carte. |
 | Q11 | Jokers : nombre de départ, 50/50 en réponse courte, moment d'activation du bouclier. |
-| Q12 | Monnaie du marchand et prix des jokers. |
+| Q12 | Gain des pièces, prix des jokers, nom fixe ou selon l'univers. |
 | Q14 | XP, courbe de niveaux, liste des 5 succès. |
 | Q18 | Conduite si la seconde passe trouve une réponse fausse. |
 | Q19 | Stockage et attente des répliques de PNJ. |
@@ -466,3 +483,5 @@ Règles proposées :
 | Q34 | Normalisation avant comparaison à la liste, conduite si l'IA est injoignable. |
 | Q36 | Forme du raccourci de démo vers le boss. |
 | Q37 | Nicolas Flamel : apparence selon l'univers, tutoriel passable ou rejouable, premier lancement seulement ? |
+| Q38 | Jokers rares : lesquels, effets, seuil d'échecs, quantité. |
+| Q39 | Styles de menu : thème CSS déclaré dans le JSON d'univers, ou images de cadre. |
