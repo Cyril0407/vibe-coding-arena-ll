@@ -404,6 +404,30 @@ pre{margin:16px 0 0;padding:16px;overflow-x:auto;border:1px solid var(--line);bo
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.12s!important;transition-property:opacity!important;scroll-behavior:auto!important}
 }
+/* Écran d'accueil d'un téléphone quelconque : l'élève y trouve l'icône de Flamel. */
+.phone-home{position:relative;width:390px;height:844px;overflow:hidden;color:#fff;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(120% 70% at 15% 10%,#6d4fd8 0%,transparent 60%),radial-gradient(90% 60% at 100% 55%,#e06a8c 0%,transparent 60%),radial-gradient(100% 60% at 0% 100%,#1f8fa3 0%,transparent 65%),#241b4f}
+.phone-status{display:flex;justify-content:space-between;align-items:center;padding:16px 28px 0;font-size:15px;font-weight:600}
+.phone-status svg{display:block;height:12px;fill:#fff}
+.phone-clock{margin:40px 0 0;text-align:center;line-height:1}
+.phone-clock strong{display:block;font-size:76px;font-weight:300;letter-spacing:-.02em}
+.phone-clock span{display:block;margin-top:10px;font-size:17px;font-weight:500;opacity:.9}
+.phone-grid{display:grid;grid-template-columns:repeat(4,64px);justify-content:space-between;row-gap:22px;margin:56px 28px 0}
+.phone-app{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:12px;font-weight:500;text-decoration:none;text-shadow:0 1px 2px rgb(0 0 0 / 35%)}
+.phone-icon{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:16px;box-shadow:0 4px 12px rgb(0 0 0 / 25%)}
+.phone-icon svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.phone-flamel .phone-icon{background:#12142a;box-shadow:0 0 0 1px rgb(240 207 126 / 55%),0 4px 18px rgb(240 207 126 / 35%)}
+.phone-flamel .phone-icon img{width:54px;height:auto}
+.phone-flamel .phone-icon::after{content:"";position:absolute;inset:-6px;border-radius:21px;border:2px solid #F0CF7E;opacity:0;animation:phone-ping 2.2s ease-out infinite}
+.phone-flamel:hover .phone-icon,.phone-flamel:focus-visible .phone-icon{transform:scale(1.06)}
+.phone-flamel:focus-visible{outline:none}
+.phone-flamel:focus-visible .phone-icon{box-shadow:0 0 0 3px #F0CF7E}
+.phone-flamel .phone-badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#ff453a;font-size:12px;font-weight:700;line-height:20px;text-align:center}
+@keyframes phone-ping{0%{opacity:.9;transform:scale(.92)}70%,100%{opacity:0;transform:scale(1.18)}}
+.phone-dock{position:absolute;left:16px;right:16px;bottom:22px;display:grid;grid-template-columns:repeat(4,64px);justify-content:space-between;padding:14px 18px;border-radius:30px;background:rgb(255 255 255 / 18%);backdrop-filter:blur(18px)}
+.phone-dots{position:absolute;left:0;right:0;bottom:122px;display:flex;justify-content:center;gap:8px}
+.phone-dots i{width:7px;height:7px;border-radius:50%;background:rgb(255 255 255 / 45%)}
+.phone-dots i:first-child{background:#fff}
+@media (prefers-reduced-motion: reduce){.phone-flamel .phone-icon::after{animation:none;opacity:.8}}
 </style>
 <link rel="stylesheet" href="../../public/worlds/atelier.css">
 <link rel="stylesheet" href="../../public/worlds/flamel-brand.css">
@@ -642,6 +666,42 @@ function refineFlamelScreens(screens) {
     tile.innerHTML = '<span class="fm-world-thumb"><img src="{{w.thumb}}" alt=""></span><span class="fm-world-name">{{w.label}}</span>';
   });
   editScreen(get('scan'), (root) => { root.querySelector('a[href="Hub.dc.html"]').textContent = '{{hubEntry}}'; });
+  // Écran 1 : un téléphone quelconque, où l'élève touche l'icône de Flamel pour lancer l'appli.
+  const glyph = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const app = (label, color, d) => `<span class="phone-app" aria-hidden="true"><span class="phone-icon" style="background:${color}">${glyph(d)}</span>${label}</span>`;
+  const GLYPHS = {
+    calendrier: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    photos: '<circle cx="12" cy="8" r="3"/><circle cx="8" cy="14" r="3"/><circle cx="16" cy="14" r="3"/>',
+    meteo: '<circle cx="9" cy="9" r="3.5"/><path d="M9 2.5v1.5M2.5 9H4M4.5 4.5l1 1M13.5 4.5l-1 1"/><path d="M8 19h9a3.5 3.5 0 0 0 0-7 4.5 4.5 0 0 0-8.6 1.5A2.8 2.8 0 0 0 8 19z"/>',
+    horloge: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+    plans: '<path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
+    musique: '<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/>',
+    notes: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+    reglages: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+    jeux: '<rect x="3" y="8" width="18" height="10" rx="4"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="12" r=".6"/><circle cx="18" cy="14" r=".6"/>',
+    livres: '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h6"/>',
+    telephone: '<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    messages: '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/>',
+    web: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/>',
+    photo: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  };
+  const symbol = new URL('branding/flamel-symbol-on-dark.png', globalThis.FLAMEL_ASSET_BASE).href;
+  const flamelApp = `<a class="phone-app phone-flamel" href="Bienvenue.dc.html" aria-label="Ouvrir l’appli Flamel"><span class="phone-icon"><img src="${symbol}" alt=""><span class="phone-badge">1</span></span>Flamel</a>`;
+  const signal = '<svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="28" y="1" width="22" height="10" rx="3" fill="none" stroke="#fff" stroke-width="1.2"/><rect x="30" y="3" width="15" height="6" rx="1.5"/><rect x="51" y="4" width="2" height="4" rx="1"/></svg>';
+  screens.unshift({
+    file: 'Telephone', id: 'telephone', title: 'Le téléphone de l’élève', group: 'Parcours élève',
+    desc: 'Un téléphone comme un autre. L’icône de Flamel attend parmi les applis du quotidien : un toucher, et l’aventure commence.',
+    tpl: `<div class="flamel-screen phone-home" data-screen-id="telephone">`
+      + `<div class="phone-status" aria-hidden="true"><span>9:41</span>${signal}</div>`
+      + `<p class="phone-clock" aria-hidden="true"><strong>9:41</strong><span>samedi 5 décembre</span></p>`
+      + `<div class="phone-grid">${app('Calendrier', '#ff6b5e', GLYPHS.calendrier)}${app('Photos', '#f5a524', GLYPHS.photos)}${app('Météo', '#3d8bfd', GLYPHS.meteo)}${app('Horloge', '#2b2f3a', GLYPHS.horloge)}`
+      + `${app('Plans', '#2fb36d', GLYPHS.plans)}${app('Musique', '#e8416b', GLYPHS.musique)}${flamelApp}${app('Notes', '#e8b62c', GLYPHS.notes)}`
+      + `${app('Jeux', '#7b5cf0', GLYPHS.jeux)}${app('Livres', '#f08a24', GLYPHS.livres)}${app('Réglages', '#6b7280', GLYPHS.reglages)}</div>`
+      + `<div class="phone-dots" aria-hidden="true"><i></i><i></i></div>`
+      + `<div class="phone-dock">${app('Téléphone', '#34c759', GLYPHS.telephone)}${app('Messages', '#30b0f0', GLYPHS.messages)}${app('Internet', '#2d6cdf', GLYPHS.web)}${app('Appareil', '#4b5563', GLYPHS.photo)}</div>`
+      + `</div>`,
+    code: '\nclass Component extends DCLogic { renderVals() { return {}; } }\n',
+  });
   get('accueil').tpl = get('accueil').tpl.replace('Passer le tutoriel · Menu général', 'Passer le tutoriel');
   for (const id of ['hub', 'combat']) get(id).tpl = get(id).tpl.replaceAll('fill="{{h}}"', 'style="fill: {{h}}"');
   const welcome = screens.find((s) => s.id === 'bienvenue');
