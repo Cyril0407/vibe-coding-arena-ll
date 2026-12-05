@@ -1,5 +1,6 @@
 {
   "id": "hantee",
+  "status": "ready",
   "name": "Le Manoir des Murmures",
   "style": "toon",
   "layout": {
@@ -66,6 +67,13 @@
     "ink": "#2E2A3A"
   },
   "ui": {
+    "--ui-bg": "#251D34",
+    "--ui-ink": "#FFF3D6",
+    "--ui-accent": "#E3B66F",
+    "--ui-font-display": "'Nunito', 'Trebuchet MS', sans-serif",
+    "--ui-font-body": "'Nunito', 'Trebuchet MS', sans-serif",
+    "--ui-motion": "cubic-bezier(.2,.7,.3,1)",
+    "--ui-border": "2px solid #A789B8",
     "background": "#251D34",
     "surface": "#372B49",
     "elevated": "#49375E",
@@ -188,8 +196,8 @@
     ]
   },
   "music": {
-    "hub": "TODO",
-    "battle": "TODO",
-    "victory": "TODO"
+    "hub": null,
+    "battle": null,
+    "victory": null
   }
 }

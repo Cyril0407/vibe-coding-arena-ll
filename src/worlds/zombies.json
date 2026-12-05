@@ -1,0 +1,210 @@
+{
+  "id": "zombies",
+  "status": "ready",
+  "name": "Les Veilleurs de Saint-Orme",
+  "style": "toon",
+  "layout": {
+    "hub": [
+      [
+        88,
+        235
+      ],
+      [
+        297,
+        235
+      ],
+      [
+        92,
+        330
+      ],
+      [
+        292,
+        330
+      ]
+    ],
+    "player": [
+      198,
+      325
+    ],
+    "nodes": [
+      [
+        82,
+        406
+      ],
+      [
+        248,
+        330
+      ],
+      [
+        98,
+        254
+      ],
+      [
+        247,
+        175
+      ],
+      [
+        180,
+        77
+      ]
+    ],
+    "mapOffset": 0,
+    "sprite": [
+      64,
+      64
+    ],
+    "scale": 1,
+    "hubSize": [
+      390,
+      390
+    ]
+  },
+  "description": "Un refuge tient encore au milieu de Saint-Orme. Préparez votre sortie, traversez la ville et rétablissez le contact au terminal de quarantaine.",
+  "palette": {
+    "bg": "#354D51",
+    "accent": "#C4B37E",
+    "panel": "#233D47",
+    "ink": "#E0E2CA"
+  },
+  "ui": {
+    "--ui-bg": "#1A2B30",
+    "--ui-ink": "#E0E2CA",
+    "--ui-accent": "#C4B37E",
+    "--ui-font-display": "'Trebuchet MS', Arial, sans-serif",
+    "--ui-font-body": "'Trebuchet MS', Arial, sans-serif",
+    "--ui-motion": "cubic-bezier(.2,.7,.3,1)",
+    "--ui-border": "2px solid #7C9491",
+    "background": "#1A2B30",
+    "surface": "#233D47",
+    "elevated": "#354D51",
+    "ink": "#E0E2CA",
+    "muted": "#BBC7BC",
+    "accent": "#C4B37E",
+    "accentInk": "#1B2D33",
+    "border": "#7C9491",
+    "success": "#A5C997",
+    "danger": "#E3A28E",
+    "radius": "3px",
+    "borderWidth": "2px",
+    "fontFamily": "'Trebuchet MS', Arial, sans-serif",
+    "frame": null
+  },
+  "vocab": {
+    "hub": "Le refuge des Veilleurs",
+    "hp": "Cœurs",
+    "damage": "Riposte",
+    "currency": "Jetons de réserve",
+    "boss": "Le Gardien du confinement",
+    "adventureStart": "Préparer la sortie"
+  },
+  "hub": "bg-hub.png",
+  "map": "map.png",
+  "icon": "icon.png",
+  "player": {
+    "front": "player-front.png",
+    "back": "player-back.png"
+  },
+  "npcs": [
+    {
+      "role": "guide",
+      "name": "Samuel, coordinateur du refuge",
+      "sprite": "npc-guide.png",
+      "color": "#839B8A"
+    },
+    {
+      "role": "teacher-2",
+      "name": "Noé, médecin de terrain",
+      "sprite": "npc-teacher-2.png",
+      "color": "#789B99"
+    },
+    {
+      "role": "merchant",
+      "name": "Idriss, responsable des réserves",
+      "sprite": "npc-merchant.png",
+      "color": "#B3A177"
+    },
+    {
+      "role": "advisor",
+      "name": "Alexis, passeur de relais",
+      "sprite": "npc-advisor.png",
+      "color": "#8EAA9A"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Le boulevard silencieux",
+      "bg": "bg-zone-1.png",
+      "enemy": "enemy-1.png",
+      "enemyName": "Le Rôdeur du boulevard"
+    },
+    {
+      "name": "La supérette des Halles",
+      "bg": "bg-zone-2.png",
+      "enemy": "enemy-2.png",
+      "enemyName": "Le Veilleur des rayons"
+    },
+    {
+      "name": "L’hôpital Saint-Orme",
+      "bg": "bg-zone-3.png",
+      "enemy": "enemy-3.png",
+      "enemyName": "L’Errant des urgences"
+    },
+    {
+      "name": "Le terminal de quarantaine",
+      "bg": "bg-zone-4.png",
+      "enemy": "enemy-4.png",
+      "enemyName": "L’Ouvrier du cordon"
+    }
+  ],
+  "boss": {
+    "name": "Le Gardien du confinement",
+    "sprite": "boss.png",
+    "bg": "bg-zone-4.png"
+  },
+  "items": {
+    "shield": {
+      "name": "Plaque de protection",
+      "sprite": "items/shield.png",
+      "description": "Pour vous protéger et reprendre votre raisonnement sereinement."
+    },
+    "hint": {
+      "name": "Radio de liaison",
+      "sprite": "items/hint.png",
+      "description": "Le refuge vous transmet une piste. La prochaine étape vous appartient."
+    },
+    "fiftyFifty": {
+      "name": "Fiche de repérage",
+      "sprite": "items/fifty-fifty.png",
+      "description": "Écartez des pistes pour mieux examiner les choix qui restent."
+    },
+    "relics": [
+      {
+        "name": "Insigne des Veilleurs",
+        "sprite": "items/relic-1.png",
+        "description": "Le souvenir d’un cap franchi avec méthode et persévérance."
+      },
+      {
+        "name": "Batterie de secours",
+        "sprite": "items/relic-2.png",
+        "description": "Une réserve pour entretenir l’envie de poursuivre votre parcours."
+      },
+      {
+        "name": "Semences préservées",
+        "sprite": "items/relic-3.png",
+        "description": "Apprendre, c’est aussi préparer ce qui pourra grandir après nous."
+      }
+    ]
+  },
+  "music": {
+    "hub": null,
+    "battle": null,
+    "victory": null
+  },
+  "assetPack": {
+    "name": "Ruined Modern City +LPC Modern Streets +Helix +Zombie Sprites",
+    "author": "Viktor Hahn, Faufilage, DeMoNiCaTeD, Clint Bellanger",
+    "license": "CC-BY-4.0 /CC0-1.0 /CC-BY-SA-4.0 /CC-BY-3.0",
+    "source": "https://opengameart.org/content/ruined-modern-city-tileset",
+    "licenseFile": "CREDITS.md"
+  }
+}

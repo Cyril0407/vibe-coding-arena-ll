@@ -1,11 +1,19 @@
 {
   "id": "fantasy-toon",
+  "status": "ready",
   "name": "Le Val des Lucioles",
   "style": "toon",
   "layout": { "hub": [[117, 215], [273, 215], [117, 281], [273, 281]], "player": [195, 265], "nodes": [[91, 411], [247, 337], [111, 260], [238, 175], [181, 80]], "mapOffset": 0, "sprite": [64, 64], "scale": 1, "hubSize": [390, 390] },
   "description": "Un village tout rond, des sous-bois malicieux et un sorcier qui a perdu le fil de son cours.",
   "palette": { "bg": "#9CCB78", "accent": "#8170BD", "panel": "#FFF3D6", "ink": "#2E2A3A" },
   "ui": {
+    "--ui-bg": "#E7F0DA",
+    "--ui-ink": "#2E2A3A",
+    "--ui-accent": "#6C579F",
+    "--ui-font-display": "'Nunito', 'Trebuchet MS', sans-serif",
+    "--ui-font-body": "'Nunito', 'Trebuchet MS', sans-serif",
+    "--ui-motion": "cubic-bezier(.2,.7,.3,1)",
+    "--ui-border": "3px solid #4C405B",
     "background": "#E7F0DA",
     "surface": "#FFF3D6",
     "elevated": "#FFFAEC",
@@ -49,5 +57,5 @@
       { "name": "Couronne des Lucioles", "sprite": "items/relic-3.svg", "description": "Une récompense qui brille même sans pile." }
     ]
   },
-  "music": { "hub": "TODO", "battle": "TODO", "victory": "TODO" }
+  "music": { "hub": null, "battle": null, "victory": null }
 }

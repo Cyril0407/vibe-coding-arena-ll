@@ -70,7 +70,7 @@ tr:target td{background:var(--hl);color:var(--hlink)}
 <header class="band head"><div class="wrap">
 <h1>Flamel, les quêtes du savoir — Spécification</h1>
 <p class="lede">Version HTML générée depuis la spécification Markdown, qui reste la seule source de vérité. Brouillon en cours d'arbitrage par l'équipe.</p>
-<p><a href="../../public/worlds/comparaison.html">Ouvrir la planche de présentation et de comparaison des univers ↗</a></p>
+<p><a href="../maquettes/index.html#univers">Voir tous les univers dans les maquettes ↗</a></p>
 <div class="score">
 <div><b class="k-done">33</b> <span>questions tranchées</span></div>
 <div><b><span class="k-open">6</span></b> <span>encore à trancher, sur 39</span></div>
@@ -114,7 +114,7 @@ tr:target td{background:var(--hl);color:var(--hlink)}
 <ul><li><strong>XP</strong> et <strong>niveaux</strong> du joueur.</li><li><strong>Inventaire</strong> : jokers, reliques.</li><li><strong>Succès</strong> : 5 dans la démo.</li><li>Gains d&#x27;XP : <strong>10 par bonne réponse</strong>, <strong>50 par ennemi vaincu</strong>, <strong>150 pour le boss</strong>.</li><li>Passer au niveau suivant demande <strong>100 XP × le niveau actuel</strong>.</li><li>Les 5 succès :<ul><li><strong>Premier cours</strong> : finir sa première aventure ;</li><li><strong>Sans faute</strong> : battre un boss sans perdre de cœur ;</li><li><strong>Persévérant</strong> : gagner une aventure après une défaite ;</li><li><strong>Voyageur</strong> : jouer dans 3 univers différents ;</li><li><strong>Maître des notions</strong> : réussir toutes les notions d&#x27;un cours du premier coup.</li></ul></li></ul>
 <h2 id="6-univers">6. Univers</h2>
 <p>Un univers est un <strong>fichier JSON sans IA</strong> accompagné de ses assets (sprites SVG, musiques, sons). Ajouter un univers = ajouter un JSON et ses assets, sans code.</p>
-<p><strong>Planche de présentation et de comparaison de tous les univers</strong> : <code>public/worlds/comparaison.html</code>. Elle réunit les décors de QG, les cartes, les combats, les personnages, les palettes, les intentions de menu et un tableau des repères de jeu. Des filtres permettent de comparer les styles et les ambiances adultes ; le statut de chaque univers distingue les configurations, les assets, les ressources de référence et les univers à concevoir.</p>
+<p><strong>Présentation des univers</strong> : dans le même HTML que les maquettes, <code>docs/maquettes/index.html#univers</code>. Les huit univers sont réunis sur un écran, sous forme de vignettes avec leur décor de QG et quelques personnages. Un clic sélectionne l&#x27;univers et ouvre son QG dans les maquettes. Cette vue simple remplace la planche comparative séparée.</p>
 <h3 id="61-système-dassets">6.1 Système d&#x27;assets</h3>
 <p>L&#x27;application fonctionne avec un <strong>système d&#x27;assets</strong>. Un univers est <strong>essentiellement un jeu d&#x27;assets accompagné de quelques réglages</strong> : l&#x27;application peut donc proposer un très grand nombre d&#x27;univers différents.</p>
 <p>Un <strong>professeur peut créer son propre univers</strong>, en générant des assets en rapport avec son cours (ex. un prof de SVT qui travaille sur la forêt, la montagne ou les couches géologiques).</p>

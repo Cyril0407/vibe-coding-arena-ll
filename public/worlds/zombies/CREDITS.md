@@ -1,14 +1,33 @@
-# Origine des assets · Zombies
+# Origine des assets · Les Veilleurs de Saint-Orme
 
-Les SVG situés à la racine de ce dossier et dans `items/` sont des dessins vectoriels originaux réalisés pour l’équipe Flamel : décors, personnages, ennemis, boss, carte, objets et icône. Ils ne contiennent aucun extrait d’atlas ni image tierce intégrée. Le code SVG constitue leur source modifiable.
+Les images actives de cet univers sont des PNG composés pour Flamel à partir de quatre packs gratuits aux licences conservées ci-dessous. La famille technique `toon` conserve les dimensions déjà gérées par le projet ; la planche utilise `image-rendering: pixelated` pour préserver les pixels des sources.
 
-La planche `preview.html` présente ces images à leur dimension native ; les personnages y sont superposés aux décors sans les modifier. Le rendu emploie la famille technique `toon` du projet, en illustration vectorielle adulte à proportions élancées.
+## Packs utilisés et attribution
 
-## Packs conservés dans vendor
+| Pack | Auteur | Licence retenue | Fichiers actifs dérivés |
+| --- | --- | --- | --- |
+| [Ruined Modern City Tileset](https://opengameart.org/content/ruined-modern-city-tileset) | **Viktor Hahn (Viktor.Hahn@web.de)** | [CC BY 4.0](vendor/viktor-hahn-ruins/LICENSE-CC-BY-4.0.txt) | `bg-hub.png`, `bg-zone-1.png` à `bg-zone-4.png`, `map.png`, brique de `icon.png` |
+| [LPC Modern Streets](https://opengameart.org/content/lpc-modern-streets) | **Faufilage** | [CC0 1.0](vendor/lpc-modern-streets/LICENSE-CC0-1.0.txt) | Chaussées et fissures des décors et de la carte |
+| [8 Directional 2D Point and Click Male Character](https://opengameart.org/content/8-directional-2d-point-and-click-male-character) | **DeMoNiCaTeD** | [CC BY-SA 4.0](vendor/demonicated-helix/LICENSE-CC-BY-SA-4.0.txt), choisie parmi les deux licences proposées | `player-front.png`, `player-back.png`, `npc-guide.png`, `npc-teacher-2.png`, `npc-merchant.png`, `npc-advisor.png` |
+| [Zombie Sprites](https://opengameart.org/node/3034) | **Clint Bellanger** | [CC BY 3.0](vendor/bellanger-zombie/LICENSE-CC-BY-3.0.txt) | `enemy-1.png` à `enemy-4.png`, `boss.png`, personnage de `icon.png` |
 
-Les ressources locales ont été inspectées avant la réalisation du lot. Leurs vues du dessus ou leurs personnages cartoon ne correspondent pas aux proportions retenues ici ; aucun de leurs pixels, formes ou découpages n’est repris dans les SVG actifs. Les fichiers d’origine sont conservés sans modification.
+Les dérivés de personnages Helix sont distribués sous **CC BY-SA 4.0**. Ils modifient les couleurs des vestes et ajoutent des accessoires originaux, en gardant les proportions et les cadres entiers du pack. La pose de dos provient d’une véritable direction arrière.
 
-- **Top-down Shooter**, Kenney / Kenney Vleugels : [page officielle](https://kenney.nl/assets/top-down-shooter), licence **CC0-1.0**. Licence fournie : [License.txt](vendor/kenney-top-down-shooter/License.txt). Provenance et empreinte de l’archive : [source.json](vendor/kenney-top-down-shooter/source.json).
-- **Toon Characters · Zombie**, Kenney : [site officiel](https://kenney.nl), licence **CC0-1.0**. Licence fournie : [License.txt](vendor/kenney-toon-zombie/License.txt). Provenance de téléchargement : [source.json](vendor/kenney-toon-zombie/source.json).
+Les décors modifient la composition et la colorimétrie des sources. Ils utilisent des textures répétables et des fenêtres entières, complétées par du mobilier et du matériel originaux en pixels. Les dérivés du tileset de Viktor Hahn conservent l’attribution et la licence **CC BY 4.0**.
 
-Les licences CC0 autorisent les usages personnels, éducatifs et commerciaux, sans attribution obligatoire. Elles concernent ces packs conservés, pas une licence automatiquement attribuée aux créations originales de l’équipe.
+Les sprites de zombie sont extraits de cadres d’animation complets, recadrés sur leur emprise alpha puis redimensionnés au plus proche. Les rougeurs sont désaturées. Chaque rencontre reçoit une pose et du matériel distincts ; le boss ajoute un équipement de confinement complet et deux réservoirs qui modifient sa silhouette. Ces dérivés conservent l’attribution **Clint Bellanger** et la licence **CC BY 3.0**.
+
+Les coordonnées des cadres, les recadrages alpha et les transformations réellement utilisés sont disponibles dans [pack/source.json](pack/source.json). Chaque source a également son propre `vendor/<pack>/source.json`. Les fichiers source sont conservés sans modifier leur contenu.
+
+## Compléments originaux
+
+Les six objets dans `items/` sont des dessins originaux réalisés pour l’équipe Flamel : protection, radio, fiche de repérage, insigne, batterie et semences. Leur source SVG est conservée à côté du PNG. Ils sont rendus sur une grille puis agrandis au plus proche. Aucune licence de diffusion supplémentaire n’est attribuée à ces créations de l’équipe.
+
+Le mobilier et les équipements ajoutés aux compositions ne proviennent d’aucune franchise existante. Les ajouts intégrés à un dérivé sous partage à l’identique suivent la licence de ce dérivé.
+
+## Packs déjà présents, non incorporés
+
+Les ressources Kenney locales ont été inspectées. Leurs vues du dessus ou leurs personnages cartoon ne correspondent pas aux proportions retenues ici ; aucun de leurs pixels n’est repris dans les images actives de ce lot. Elles sont conservées sans modification avec leurs licences et leur provenance préexistantes :
+
+- **Top-down Shooter**, Kenney / Kenney Vleugels, **CC0-1.0** : [page officielle](https://kenney.nl/assets/top-down-shooter), [licence](vendor/kenney-top-down-shooter/License.txt), [provenance](vendor/kenney-top-down-shooter/source.json).
+- **Toon Characters · Zombie**, Kenney, **CC0-1.0** : [licence](vendor/kenney-toon-zombie/License.txt), [provenance](vendor/kenney-toon-zombie/source.json).

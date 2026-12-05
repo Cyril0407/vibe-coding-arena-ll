@@ -1,23 +1,31 @@
 {
   "id": "licorne",
+  "status": "ready",
   "name": "Arc-en-ciel et licornes",
   "style": "toon",
   "layout": { "hub": [[112, 232], [278, 232], [112, 312], [278, 312]], "player": [195, 273], "nodes": [[91, 411], [247, 337], [111, 260], [238, 175], [181, 80]], "mapOffset": 0, "sprite": [64, 64], "scale": 1, "hubSize": [390, 390] },
   "description": "Une maison dans les nuages, des jardins de bonbons et cinq rencontres à apprivoiser, une idée lumineuse à la fois.",
   "palette": { "bg": "#CDEBDD", "accent": "#AA8BE1", "panel": "#FFF8E8", "ink": "#3D304F" },
   "ui": {
+    "--ui-bg": "#FFFFFF",
+    "--ui-ink": "#3B2A5C",
+    "--ui-accent": "#C2358E",
+    "--ui-font-display": "'Baloo 2'",
+    "--ui-font-body": "'Nunito'",
+    "--ui-motion": "cubic-bezier(.2,.8,.3,1.2)",
+    "--ui-border": "5px solid",
     "background": "#F8E8F0",
-    "surface": "#FFF8E8",
+    "surface": "#FFFFFF",
     "elevated": "#F5E9FF",
-    "ink": "#3D304F",
+    "ink": "#3B2A5C",
     "muted": "#6D587C",
-    "accent": "#AA8BE1",
-    "accentInk": "#251D35",
-    "border": "#3D304F",
+    "accent": "#C2358E",
+    "accentInk": "#FFFFFF",
+    "border": "#C2358E",
     "success": "#256A55",
     "danger": "#AA3B5D",
     "radius": "22px",
-    "borderWidth": "3px",
+    "borderWidth": "5px",
     "fontFamily": "'Nunito', 'Trebuchet MS', sans-serif",
     "frame": null
   },
@@ -50,5 +58,5 @@
       { "name": "Couronne des aurores", "sprite": "items/relic-3.svg", "description": "Le trésor de celles et ceux qui osent poser des questions." }
     ]
   },
-  "music": { "hub": "TODO", "battle": "TODO", "victory": "TODO" }
+  "music": { "hub": null, "battle": null, "victory": null }
 }

@@ -3,6 +3,7 @@
 .flamel-screen{position:relative;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--fm-accent) var(--fm-surface);accent-color:var(--fm-accent)}
 .flamel-screen *{box-sizing:border-box}
 .flamel-screen :is(h1,h2,h3,strong,button,input,select,a){font-family:var(--fm-font)}
+.flamel-screen svg text{font-family:var(--fm-font)}
 .flamel-screen :is(button,input,select){min-height:44px}
 .flamel-screen :is(button,a,input,select):focus-visible{outline:3px solid var(--fm-accent);outline-offset:3px}
 .flamel-screen button{color:inherit}

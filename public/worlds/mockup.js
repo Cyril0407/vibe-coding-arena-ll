@@ -159,7 +159,7 @@
     if (screen.id === 'orientation') extra.pistes = base.pistes.map((entry) => ({
       ...entry, desc: entry.desc.replaceAll('Sybille', current.npcs[3].name),
     }));
-    if (Array.isArray(base.hearts)) extra.hearts = base.hearts.map((color) => color === '#E3D6B5' ? current.ui.elevated : current.ui.danger);
+    if (Array.isArray(base.hearts)) extra.hearts = base.hearts.map((color) => /^#[\da-f]{3,8}$/i.test(color) ? (color === '#E3D6B5' ? current.ui.elevated : current.ui.danger) : color);
     return extra;
   }
 
@@ -322,6 +322,17 @@
           const original = node.getAttribute('style');
           node.setAttribute('style', themeStyle(original));
           if (/background\s*:/.test(original) && /padding\s*:/.test(original) && ['div', 'section', 'nav', 'article'].includes(node.localName)) node.classList.add('fm-panel');
+        }
+        for (const svg of root.querySelectorAll('svg')) {
+          if (screen.id === 'accueil') continue;
+          for (const node of [svg, ...svg.querySelectorAll('*')]) {
+            for (const attribute of ['fill', 'stroke']) {
+              const paint = node.getAttribute(attribute);
+              if (paint === null || !/^#[\da-f]{3,8}$/i.test(paint)) continue;
+              const paper = ['#FFFFFF', '#FFF', '#FFF3D6', '#F4E9D3'].includes(paint.toUpperCase());
+              node.setAttribute(attribute, attribute === 'fill' && node.localName !== 'text' && paper ? 'var(--fm-elevated)' : 'currentColor');
+            }
+          }
         }
         root.setAttribute('style', `${themeStyle(root.getAttribute('style'))};background:var(--fm-background);color:var(--fm-ink);font-family:var(--fm-font);overflow-x:hidden;overflow-y:auto;{{worldThemeStyle}}`);
         root.setAttribute('data-world-id', '{{worldId}}');

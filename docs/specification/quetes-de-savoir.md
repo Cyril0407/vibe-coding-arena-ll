@@ -159,7 +159,7 @@ Trois jokers :
 
 Un univers est un **fichier JSON sans IA** accompagné de ses assets (sprites SVG, musiques, sons). Ajouter un univers = ajouter un JSON et ses assets, sans code.
 
-**Planche de présentation et de comparaison de tous les univers** : `public/worlds/comparaison.html`. Elle réunit les décors de QG, les cartes, les combats, les personnages, les palettes, les intentions de menu et un tableau des repères de jeu. Des filtres permettent de comparer les styles et les ambiances adultes ; le statut de chaque univers distingue les configurations, les assets, les ressources de référence et les univers à concevoir.
+**Présentation des univers** : dans le même HTML que les maquettes, `docs/maquettes/index.html#univers`. Les huit univers sont réunis sur un écran, sous forme de vignettes avec leur décor de QG et quelques personnages. Un clic sélectionne l'univers et ouvre son QG dans les maquettes. Cette vue simple remplace la planche comparative séparée.
 
 ### 6.1 Système d'assets
 

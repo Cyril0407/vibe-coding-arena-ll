@@ -1,7 +1,12 @@
-globalThis.FLAMEL_ASSET_BASE = new URL("./", document.currentScript.src).href;
-globalThis.FLAMEL_WORLDS = [
+// Fichier généré, ne pas modifier.
+// Source : src/worlds/*.json ; node scripts/build-world-preview.ts
+(() => {
+  globalThis.FLAMEL_ASSET_BASE = new URL("./", document.currentScript.src).href;
+  const includeDrafts = new URLSearchParams(location.search).get("drafts") === "1";
+  globalThis.FLAMEL_WORLDS = [
   {
     "id": "espace",
+    "status": "ready",
     "name": "La Brigade des Étoiles",
     "style": "toon",
     "layout": {
@@ -68,6 +73,13 @@ globalThis.FLAMEL_WORLDS = [
       "ink": "#2E2A3A"
     },
     "ui": {
+      "--ui-bg": "#101C32",
+      "--ui-ink": "#EFF8FB",
+      "--ui-accent": "#80D9D4",
+      "--ui-font-display": "'Nunito', 'Trebuchet MS', sans-serif",
+      "--ui-font-body": "'Nunito', 'Trebuchet MS', sans-serif",
+      "--ui-motion": "cubic-bezier(.2,.7,.3,1)",
+      "--ui-border": "2px solid #6096B0",
       "background": "#101C32",
       "surface": "#182847",
       "elevated": "#24395B",
@@ -190,807 +202,14 @@ globalThis.FLAMEL_WORLDS = [
       ]
     },
     "music": {
-      "hub": "TODO",
-      "battle": "TODO",
-      "victory": "TODO"
-    }
-  },
-  {
-    "id": "fantasy-toon",
-    "name": "Le Val des Lucioles",
-    "style": "toon",
-    "layout": {
-      "hub": [
-        [
-          117,
-          215
-        ],
-        [
-          273,
-          215
-        ],
-        [
-          117,
-          281
-        ],
-        [
-          273,
-          281
-        ]
-      ],
-      "player": [
-        195,
-        265
-      ],
-      "nodes": [
-        [
-          91,
-          411
-        ],
-        [
-          247,
-          337
-        ],
-        [
-          111,
-          260
-        ],
-        [
-          238,
-          175
-        ],
-        [
-          181,
-          80
-        ]
-      ],
-      "mapOffset": 0,
-      "sprite": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "hubSize": [
-        390,
-        390
-      ]
-    },
-    "description": "Un village tout rond, des sous-bois malicieux et un sorcier qui a perdu le fil de son cours.",
-    "palette": {
-      "bg": "#9CCB78",
-      "accent": "#8170BD",
-      "panel": "#FFF3D6",
-      "ink": "#2E2A3A"
-    },
-    "ui": {
-      "background": "#E7F0DA",
-      "surface": "#FFF3D6",
-      "elevated": "#FFFAEC",
-      "ink": "#2E2A3A",
-      "muted": "#655A6B",
-      "accent": "#6C579F",
-      "accentInk": "#FFF8E8",
-      "border": "#4C405B",
-      "success": "#2F7051",
-      "danger": "#AB465A",
-      "radius": "18px",
-      "borderWidth": "3px",
-      "fontFamily": "'Nunito', 'Trebuchet MS', sans-serif",
-      "frame": null
-    },
-    "vocab": {
-      "hub": "La place des Lucioles",
-      "hp": "Cœurs",
-      "damage": "Étincelle",
-      "currency": "Graines d'or",
-      "boss": "Le sorcier Tournebulle",
-      "adventureStart": "Suivre les lucioles"
-    },
-    "hub": "bg-hub.svg",
-    "map": "map.svg",
-    "icon": "icon.svg",
-    "player": {
-      "front": "player-front.svg",
-      "back": "player-back.svg"
-    },
-    "npcs": [
-      {
-        "role": "guide",
-        "name": "Maître Brindille",
-        "sprite": "npc-guide.svg",
-        "color": "#8170BD"
-      },
-      {
-        "role": "teacher-2",
-        "name": "Professeure Pimprenelle",
-        "sprite": "npc-teacher-2.svg",
-        "color": "#68B8A0"
-      },
-      {
-        "role": "merchant",
-        "name": "Basile Troc-et-Tout",
-        "sprite": "npc-merchant.svg",
-        "color": "#E69B61"
-      },
-      {
-        "role": "advisor",
-        "name": "Sybille, chercheuse de chemins",
-        "sprite": "npc-advisor.svg",
-        "color": "#D47CA1"
-      }
-    ],
-    "zones": [
-      {
-        "name": "Le bois Chuchoteur",
-        "bg": "bg-zone-1.svg",
-        "enemy": "enemy-1.svg",
-        "enemyName": "Le gobelin Gribouille"
-      },
-      {
-        "name": "La grotte aux Échos",
-        "bg": "bg-zone-2.svg",
-        "enemy": "enemy-2.svg",
-        "enemyName": "Le troll du petit pont"
-      },
-      {
-        "name": "Les ruines Feuille-à-Feuille",
-        "bg": "bg-zone-3.svg",
-        "enemy": "enemy-3.svg",
-        "enemyName": "Le slime Menthol"
-      },
-      {
-        "name": "La tour Tournebulle",
-        "bg": "bg-zone-4.svg",
-        "enemy": "enemy-4.svg",
-        "enemyName": "La chauve-souris Chut"
-      }
-    ],
-    "boss": {
-      "name": "Le sorcier Tournebulle",
-      "sprite": "boss.svg",
-      "bg": "bg-zone-4.svg"
-    },
-    "items": {
-      "shield": {
-        "name": "Bouclier de feuille",
-        "sprite": "items/shield.svg",
-        "description": "Une feuille solide pour garder le sourire."
-      },
-      "hint": {
-        "name": "Carnet à idées",
-        "sprite": "items/hint.svg",
-        "description": "Une petite lecture quand tout semble touffu."
-      },
-      "fiftyFifty": {
-        "name": "Fioles jumelles",
-        "sprite": "items/fifty-fifty.svg",
-        "description": "Deux petites fioles pour éclaircir les réponses."
-      },
-      "relics": [
-        {
-          "name": "Médaillon de curiosité",
-          "sprite": "items/relic-1.svg",
-          "description": "Chaque question fait pousser quelque chose."
-        },
-        {
-          "name": "Grimoire des sous-bois",
-          "sprite": "items/relic-2.svg",
-          "description": "Pour ouvrir la prochaine page de l'aventure."
-        },
-        {
-          "name": "Couronne des Lucioles",
-          "sprite": "items/relic-3.svg",
-          "description": "Une récompense qui brille même sans pile."
-        }
-      ]
-    },
-    "music": {
-      "hub": "TODO",
-      "battle": "TODO",
-      "victory": "TODO"
-    }
-  },
-  {
-    "id": "hantee",
-    "name": "Le Manoir des Murmures",
-    "style": "toon",
-    "layout": {
-      "hub": [
-        [
-          117,
-          224
-        ],
-        [
-          273,
-          224
-        ],
-        [
-          117,
-          309
-        ],
-        [
-          273,
-          309
-        ]
-      ],
-      "player": [
-        195,
-        282
-      ],
-      "nodes": [
-        [
-          91,
-          411
-        ],
-        [
-          247,
-          337
-        ],
-        [
-          111,
-          260
-        ],
-        [
-          238,
-          175
-        ],
-        [
-          181,
-          80
-        ]
-      ],
-      "mapOffset": 0,
-      "sprite": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "hubSize": [
-        390,
-        390
-      ]
-    },
-    "description": "Un manoir plein de petits frissons, de grands livres et de fantômes qui disent pardon quand ils traversent les murs.",
-    "palette": {
-      "bg": "#B8A0B9",
-      "accent": "#7963A6",
-      "panel": "#FFF3D6",
-      "ink": "#2E2A3A"
-    },
-    "ui": {
-      "background": "#251D34",
-      "surface": "#372B49",
-      "elevated": "#49375E",
-      "ink": "#FFF3D6",
-      "muted": "#D6BFD7",
-      "accent": "#E3B66F",
-      "accentInk": "#2E2238",
-      "border": "#A789B8",
-      "success": "#8DDDC9",
-      "danger": "#F1A2A8",
-      "radius": "16px",
-      "borderWidth": "2px",
-      "fontFamily": "'Nunito', 'Trebuchet MS', sans-serif",
-      "frame": null
-    },
-    "vocab": {
-      "hub": "Le hall des Petits Frissons",
-      "hp": "Bravoure",
-      "damage": "Éclat de courage",
-      "currency": "Luciolettes",
-      "boss": "Le spectre Chut-de-Lune",
-      "adventureStart": "Pousser la porte qui grince"
-    },
-    "hub": "bg-hub.svg",
-    "map": "map.svg",
-    "icon": "icon.svg",
-    "player": {
-      "front": "player-front.svg",
-      "back": "player-back.svg"
-    },
-    "npcs": [
-      {
-        "role": "guide",
-        "name": "Gaspard, gardien des clefs",
-        "sprite": "npc-guide.svg",
-        "color": "#7963A6"
-      },
-      {
-        "role": "teacher-2",
-        "name": "Professeure Lune",
-        "sprite": "npc-teacher-2.svg",
-        "color": "#679F9A"
-      },
-      {
-        "role": "merchant",
-        "name": "Mirette, chineuse de bougies",
-        "sprite": "npc-merchant.svg",
-        "color": "#BE8F6F"
-      },
-      {
-        "role": "advisor",
-        "name": "Isaline, éclaireuse de chemins",
-        "sprite": "npc-advisor.svg",
-        "color": "#B586B7"
-      }
-    ],
-    "zones": [
-      {
-        "name": "La bibliothèque des Chuchotis",
-        "bg": "bg-zone-1.svg",
-        "enemy": "enemy-1.svg",
-        "enemyName": "Plumo, fantôme distrait"
-      },
-      {
-        "name": "Le grenier des Trouvailles",
-        "bg": "bg-zone-2.svg",
-        "enemy": "enemy-2.svg",
-        "enemyName": "Potiron, roi de la grimace"
-      },
-      {
-        "name": "La cave aux Bocaux",
-        "bg": "bg-zone-3.svg",
-        "enemy": "enemy-3.svg",
-        "enemyName": "Filomène, huit petites chaussettes"
-      },
-      {
-        "name": "La galerie de Minuit",
-        "bg": "bg-zone-4.svg",
-        "enemy": "enemy-4.svg",
-        "enemyName": "Sir Cling, armure désaccordée"
-      }
-    ],
-    "boss": {
-      "name": "Le spectre Chut-de-Lune",
-      "sprite": "boss.svg",
-      "bg": "bg-zone-4.svg"
-    },
-    "items": {
-      "shield": {
-        "name": "Bougie de courage",
-        "sprite": "items/shield.svg",
-        "description": "Une petite flamme pour les grands moments de doute."
-      },
-      "hint": {
-        "name": "Loupe des indices",
-        "sprite": "items/hint.svg",
-        "description": "Les idées timides adorent se cacher dans les détails."
-      },
-      "fiftyFifty": {
-        "name": "Miroir jumeau",
-        "sprite": "items/fifty-fifty.svg",
-        "description": "Deux reflets pour faire le ménage dans les réponses."
-      },
-      "relics": [
-        {
-          "name": "La clef des Mystères",
-          "sprite": "items/relic-1.svg",
-          "description": "Elle ouvre les portes, surtout celles de la curiosité."
-        },
-        {
-          "name": "Le livre de Minuit",
-          "sprite": "items/relic-2.svg",
-          "description": "Un ouvrage qui garde ses meilleures histoires pour toi."
-        },
-        {
-          "name": "La lanterne des Braves",
-          "sprite": "items/relic-3.svg",
-          "description": "Pour éclairer ta prochaine aventure, même en plein jour."
-        }
-      ]
-    },
-    "music": {
-      "hub": "TODO",
-      "battle": "TODO",
-      "victory": "TODO"
-    }
-  },
-  {
-    "id": "licorne",
-    "name": "Arc-en-ciel et licornes",
-    "style": "toon",
-    "layout": {
-      "hub": [
-        [
-          112,
-          232
-        ],
-        [
-          278,
-          232
-        ],
-        [
-          112,
-          312
-        ],
-        [
-          278,
-          312
-        ]
-      ],
-      "player": [
-        195,
-        273
-      ],
-      "nodes": [
-        [
-          91,
-          411
-        ],
-        [
-          247,
-          337
-        ],
-        [
-          111,
-          260
-        ],
-        [
-          238,
-          175
-        ],
-        [
-          181,
-          80
-        ]
-      ],
-      "mapOffset": 0,
-      "sprite": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "hubSize": [
-        390,
-        390
-      ]
-    },
-    "description": "Une maison dans les nuages, des jardins de bonbons et cinq rencontres à apprivoiser, une idée lumineuse à la fois.",
-    "palette": {
-      "bg": "#CDEBDD",
-      "accent": "#AA8BE1",
-      "panel": "#FFF8E8",
-      "ink": "#3D304F"
-    },
-    "ui": {
-      "background": "#F8E8F0",
-      "surface": "#FFF8E8",
-      "elevated": "#F5E9FF",
-      "ink": "#3D304F",
-      "muted": "#6D587C",
-      "accent": "#AA8BE1",
-      "accentInk": "#251D35",
-      "border": "#3D304F",
-      "success": "#256A55",
-      "danger": "#AA3B5D",
-      "radius": "22px",
-      "borderWidth": "3px",
-      "fontFamily": "'Nunito', 'Trebuchet MS', sans-serif",
-      "frame": null
-    },
-    "vocab": {
-      "hub": "La maison des nuages",
-      "hp": "Cœurs",
-      "damage": "Étincelle",
-      "currency": "Perles de rosée",
-      "boss": "La reine des ombres",
-      "adventureStart": "Suivre l'arc-en-ciel"
-    },
-    "hub": "bg-hub.svg",
-    "map": "map.svg",
-    "icon": "icon.svg",
-    "assetPack": {
-      "name": "Candy Caverns · référence d'accessoires",
-      "author": "Kenney / Kenney Vleugels",
-      "license": "CC0-1.0",
-      "source": "https://kenney.nl/assets/platformer-art-candy",
-      "licenseFile": "vendor/kenney-candy-caverns/license.txt"
-    },
-    "player": {
-      "front": "player-front.svg",
-      "back": "player-back.svg"
-    },
-    "npcs": [
-      {
-        "role": "guide",
-        "name": "Céleste, licorne des idées",
-        "sprite": "npc-guide.svg",
-        "color": "#AA8BE1"
-      },
-      {
-        "role": "teacher-2",
-        "name": "Flora, fée des découvertes",
-        "sprite": "npc-teacher-2.svg",
-        "color": "#F49BC0"
-      },
-      {
-        "role": "merchant",
-        "name": "Pralin, ourson confiseur",
-        "sprite": "npc-merchant.svg",
-        "color": "#8DDDC9"
-      },
-      {
-        "role": "advisor",
-        "name": "Nova, éclaireuse des possibles",
-        "sprite": "npc-advisor.svg",
-        "color": "#9EDCF0"
-      }
-    ],
-    "zones": [
-      {
-        "name": "Les champs de fleurs",
-        "bg": "bg-zone-1.svg",
-        "enemy": "enemy-1.svg",
-        "enemyName": "Le nuage grognon"
-      },
-      {
-        "name": "La forêt de bonbons",
-        "bg": "bg-zone-2.svg",
-        "enemy": "enemy-2.svg",
-        "enemyName": "La sorcière boudeuse"
-      },
-      {
-        "name": "Le château de cristal",
-        "bg": "bg-zone-3.svg",
-        "enemy": "enemy-3.svg",
-        "enemyName": "Le troll farceur"
-      },
-      {
-        "name": "Le domaine de la reine des ombres",
-        "bg": "bg-zone-4.svg",
-        "enemy": "enemy-4.svg",
-        "enemyName": "Le dragon d'orage"
-      }
-    ],
-    "boss": {
-      "name": "La reine des ombres",
-      "sprite": "boss.svg",
-      "bg": "bg-zone-4.svg"
-    },
-    "items": {
-      "shield": {
-        "name": "Bouclier de nuage",
-        "sprite": "items/shield.svg",
-        "description": "Un nuage tout doux protège un cœur après une mauvaise réponse."
-      },
-      "hint": {
-        "name": "Étincelle d'idée",
-        "sprite": "items/hint.svg",
-        "description": "Une petite lumière révèle l'indice de la question."
-      },
-      "fiftyFifty": {
-        "name": "Rubans jumeaux",
-        "sprite": "items/fifty-fifty.svg",
-        "description": "Deux rubans écartent la moitié des mauvais choix d'un QCM."
-      },
-      "relics": [
-        {
-          "name": "Perle de rosée",
-          "sprite": "items/relic-1.svg",
-          "description": "Une petite découverte à garder au creux d'une fleur."
-        },
-        {
-          "name": "Cristal d'aurore",
-          "sprite": "items/relic-2.svg",
-          "description": "Toutes les couleurs d'une idée enfin comprise."
-        },
-        {
-          "name": "Couronne des aurores",
-          "sprite": "items/relic-3.svg",
-          "description": "Le trésor de celles et ceux qui osent poser des questions."
-        }
-      ]
-    },
-    "music": {
-      "hub": "TODO",
-      "battle": "TODO",
-      "victory": "TODO"
-    }
-  },
-  {
-    "id": "pirate",
-    "name": "L’Archipel des Petits Savoirs",
-    "style": "toon",
-    "layout": {
-      "hub": [
-        [
-          113,
-          218
-        ],
-        [
-          277,
-          218
-        ],
-        [
-          114,
-          295
-        ],
-        [
-          276,
-          295
-        ]
-      ],
-      "player": [
-        195,
-        280
-      ],
-      "nodes": [
-        [
-          74,
-          406
-        ],
-        [
-          257,
-          330
-        ],
-        [
-          102,
-          256
-        ],
-        [
-          251,
-          179
-        ],
-        [
-          178,
-          82
-        ]
-      ],
-      "mapOffset": 0,
-      "sprite": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "hubSize": [
-        390,
-        390
-      ]
-    },
-    "description": "Toutes voiles dehors ! Un équipage curieux, des îles à explorer et un kraken qui adore les grandes questions.",
-    "palette": {
-      "bg": "#83CBC7",
-      "accent": "#ED826E",
-      "panel": "#FFF1CF",
-      "ink": "#233C50"
-    },
-    "ui": {
-      "background": "#152D42",
-      "surface": "#203E52",
-      "elevated": "#2B5062",
-      "ink": "#FFF1CF",
-      "muted": "#CED9CF",
-      "accent": "#ED826E",
-      "accentInk": "#172B3B",
-      "border": "#A7855C",
-      "success": "#A5DBBC",
-      "danger": "#FFB0A0",
-      "radius": "10px",
-      "borderWidth": "3px",
-      "fontFamily": "'Nunito', 'Trebuchet MS', sans-serif",
-      "frame": null
-    },
-    "vocab": {
-      "hub": "Le pont de l’Étoile Curieuse",
-      "hp": "Coque",
-      "damage": "Abordage",
-      "currency": "Doublons",
-      "boss": "Krakou, gardien des marées",
-      "adventureStart": "Lever l’ancre"
-    },
-    "hub": "bg-hub.svg",
-    "map": "map.svg",
-    "icon": "icon.svg",
-    "assetPack": {
-      "name": "Pirate Pack · voilier de la carte",
-      "author": "Kenney Vleugels / Kenney",
-      "license": "CC0-1.0",
-      "source": "https://kenney.nl/assets/pirate-pack",
-      "licenseFile": "vendor/kenney-pirate-pack/License.txt"
-    },
-    "player": {
-      "front": "player-front.svg",
-      "back": "player-back.svg"
-    },
-    "npcs": [
-      {
-        "role": "guide",
-        "name": "Capitaine Barbécume",
-        "sprite": "npc-guide.svg",
-        "color": "#427A9C"
-      },
-      {
-        "role": "teacher-2",
-        "name": "Alma, maîtresse des vents",
-        "sprite": "npc-teacher-2.svg",
-        "color": "#53BDB5"
-      },
-      {
-        "role": "merchant",
-        "name": "Paco, roi du troc",
-        "sprite": "npc-merchant.svg",
-        "color": "#ED826E"
-      },
-      {
-        "role": "advisor",
-        "name": "Naya, traceuse d’horizons",
-        "sprite": "npc-advisor.svg",
-        "color": "#9475BF"
-      }
-    ],
-    "zones": [
-      {
-        "name": "Le port des Alizés",
-        "bg": "bg-zone-1.svg",
-        "enemy": "enemy-1.svg",
-        "enemyName": "Le marchand Vent-en-Poupe"
-      },
-      {
-        "name": "L’île aux Coquillages",
-        "bg": "bg-zone-2.svg",
-        "enemy": "enemy-2.svg",
-        "enemyName": "Le corsaire Corail"
-      },
-      {
-        "name": "La mer des Mille Vagues",
-        "bg": "bg-zone-3.svg",
-        "enemy": "enemy-3.svg",
-        "enemyName": "Le galion Doré"
-      },
-      {
-        "name": "Le repaire des Marées",
-        "bg": "bg-zone-4.svg",
-        "enemy": "enemy-4.svg",
-        "enemyName": "Requin Fripon"
-      }
-    ],
-    "boss": {
-      "name": "Krakou, gardien des marées",
-      "sprite": "boss.svg",
-      "bg": "bg-zone-4.svg"
-    },
-    "items": {
-      "shield": {
-        "name": "Voile de secours",
-        "sprite": "items/shield.svg",
-        "description": "Une voile solide pour protéger la coque après une mauvaise réponse."
-      },
-      "hint": {
-        "name": "Longue-vue",
-        "sprite": "items/hint.svg",
-        "description": "Un coup d’œil au loin pour découvrir l’indice de la question."
-      },
-      "fiftyFifty": {
-        "name": "Carte au trésor",
-        "sprite": "items/fifty-fifty.svg",
-        "description": "Une route plus claire pour écarter la moitié des mauvais choix du QCM."
-      },
-      "relics": [
-        {
-          "name": "Boussole des savoirs",
-          "sprite": "items/relic-1.svg",
-          "description": "La curiosité indique toujours un nouvel horizon."
-        },
-        {
-          "name": "Perle des marées",
-          "sprite": "items/relic-2.svg",
-          "description": "Un petit trésor pour les grandes découvertes."
-        },
-        {
-          "name": "Couronne des Sept Mers",
-          "sprite": "items/relic-3.svg",
-          "description": "Le trésor d’un équipage qui apprend ensemble."
-        }
-      ]
-    },
-    "music": {
-      "hub": "TODO",
-      "battle": "TODO",
-      "victory": "TODO"
+      "hub": null,
+      "battle": null,
+      "victory": null
     }
   },
   {
     "id": "fantasy-pixel",
+    "status": "ready",
     "name": "Les Marches d'Ambre",
     "style": "pixel",
     "layout": {
@@ -1064,20 +283,27 @@ globalThis.FLAMEL_WORLDS = [
       "ink": "#FFFADE"
     },
     "ui": {
-      "background": "#151627",
-      "surface": "#252744",
-      "elevated": "#3F4366",
-      "ink": "#FFFADE",
+      "--ui-bg": "linear-gradient(#262B78, #141742)",
+      "--ui-ink": "#F1EBD3",
+      "--ui-accent": "#FFD866",
+      "--ui-font-display": "'Jersey 10'",
+      "--ui-font-body": "'DotGothic16'",
+      "--ui-motion": "steps(6)",
+      "--ui-frame": "url(ui/frame.svg) 3 repeat",
+      "background": "#141742",
+      "surface": "#262B78",
+      "elevated": "#303680",
+      "ink": "#F1EBD3",
       "muted": "#DDE1D6",
-      "accent": "#F6CE68",
-      "accentInk": "#252744",
+      "accent": "#FFD866",
+      "accentInk": "#141742",
       "border": "#9DA4B9",
       "success": "#A1C878",
       "danger": "#F0A0A3",
       "radius": "0px",
       "borderWidth": "4px",
-      "fontFamily": "'Pixelify Sans', monospace",
-      "frame": "vendor/ninja-adventure/Ui/Theme/Wip/ThemeDark/nine_path_panel.png"
+      "fontFamily": "'DotGothic16', monospace",
+      "frame": "ui/frame.svg"
     },
     "pixelPalette": [
       "#151627",
@@ -1213,9 +439,1256 @@ globalThis.FLAMEL_WORLDS = [
       ]
     },
     "music": {
-      "hub": "TODO",
-      "battle": "TODO",
-      "victory": "TODO"
+      "hub": null,
+      "battle": null,
+      "victory": null
+    }
+  },
+  {
+    "id": "fantasy-toon",
+    "status": "ready",
+    "name": "Le Val des Lucioles",
+    "style": "toon",
+    "layout": {
+      "hub": [
+        [
+          117,
+          215
+        ],
+        [
+          273,
+          215
+        ],
+        [
+          117,
+          281
+        ],
+        [
+          273,
+          281
+        ]
+      ],
+      "player": [
+        195,
+        265
+      ],
+      "nodes": [
+        [
+          91,
+          411
+        ],
+        [
+          247,
+          337
+        ],
+        [
+          111,
+          260
+        ],
+        [
+          238,
+          175
+        ],
+        [
+          181,
+          80
+        ]
+      ],
+      "mapOffset": 0,
+      "sprite": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "hubSize": [
+        390,
+        390
+      ]
+    },
+    "description": "Un village tout rond, des sous-bois malicieux et un sorcier qui a perdu le fil de son cours.",
+    "palette": {
+      "bg": "#9CCB78",
+      "accent": "#8170BD",
+      "panel": "#FFF3D6",
+      "ink": "#2E2A3A"
+    },
+    "ui": {
+      "--ui-bg": "#E7F0DA",
+      "--ui-ink": "#2E2A3A",
+      "--ui-accent": "#6C579F",
+      "--ui-font-display": "'Nunito', 'Trebuchet MS', sans-serif",
+      "--ui-font-body": "'Nunito', 'Trebuchet MS', sans-serif",
+      "--ui-motion": "cubic-bezier(.2,.7,.3,1)",
+      "--ui-border": "3px solid #4C405B",
+      "background": "#E7F0DA",
+      "surface": "#FFF3D6",
+      "elevated": "#FFFAEC",
+      "ink": "#2E2A3A",
+      "muted": "#655A6B",
+      "accent": "#6C579F",
+      "accentInk": "#FFF8E8",
+      "border": "#4C405B",
+      "success": "#2F7051",
+      "danger": "#AB465A",
+      "radius": "18px",
+      "borderWidth": "3px",
+      "fontFamily": "'Nunito', 'Trebuchet MS', sans-serif",
+      "frame": null
+    },
+    "vocab": {
+      "hub": "La place des Lucioles",
+      "hp": "Cœurs",
+      "damage": "Étincelle",
+      "currency": "Graines d'or",
+      "boss": "Le sorcier Tournebulle",
+      "adventureStart": "Suivre les lucioles"
+    },
+    "hub": "bg-hub.svg",
+    "map": "map.svg",
+    "icon": "icon.svg",
+    "player": {
+      "front": "player-front.svg",
+      "back": "player-back.svg"
+    },
+    "npcs": [
+      {
+        "role": "guide",
+        "name": "Maître Brindille",
+        "sprite": "npc-guide.svg",
+        "color": "#8170BD"
+      },
+      {
+        "role": "teacher-2",
+        "name": "Professeure Pimprenelle",
+        "sprite": "npc-teacher-2.svg",
+        "color": "#68B8A0"
+      },
+      {
+        "role": "merchant",
+        "name": "Basile Troc-et-Tout",
+        "sprite": "npc-merchant.svg",
+        "color": "#E69B61"
+      },
+      {
+        "role": "advisor",
+        "name": "Sybille, chercheuse de chemins",
+        "sprite": "npc-advisor.svg",
+        "color": "#D47CA1"
+      }
+    ],
+    "zones": [
+      {
+        "name": "Le bois Chuchoteur",
+        "bg": "bg-zone-1.svg",
+        "enemy": "enemy-1.svg",
+        "enemyName": "Le gobelin Gribouille"
+      },
+      {
+        "name": "La grotte aux Échos",
+        "bg": "bg-zone-2.svg",
+        "enemy": "enemy-2.svg",
+        "enemyName": "Le troll du petit pont"
+      },
+      {
+        "name": "Les ruines Feuille-à-Feuille",
+        "bg": "bg-zone-3.svg",
+        "enemy": "enemy-3.svg",
+        "enemyName": "Le slime Menthol"
+      },
+      {
+        "name": "La tour Tournebulle",
+        "bg": "bg-zone-4.svg",
+        "enemy": "enemy-4.svg",
+        "enemyName": "La chauve-souris Chut"
+      }
+    ],
+    "boss": {
+      "name": "Le sorcier Tournebulle",
+      "sprite": "boss.svg",
+      "bg": "bg-zone-4.svg"
+    },
+    "items": {
+      "shield": {
+        "name": "Bouclier de feuille",
+        "sprite": "items/shield.svg",
+        "description": "Une feuille solide pour garder le sourire."
+      },
+      "hint": {
+        "name": "Carnet à idées",
+        "sprite": "items/hint.svg",
+        "description": "Une petite lecture quand tout semble touffu."
+      },
+      "fiftyFifty": {
+        "name": "Fioles jumelles",
+        "sprite": "items/fifty-fifty.svg",
+        "description": "Deux petites fioles pour éclaircir les réponses."
+      },
+      "relics": [
+        {
+          "name": "Médaillon de curiosité",
+          "sprite": "items/relic-1.svg",
+          "description": "Chaque question fait pousser quelque chose."
+        },
+        {
+          "name": "Grimoire des sous-bois",
+          "sprite": "items/relic-2.svg",
+          "description": "Pour ouvrir la prochaine page de l'aventure."
+        },
+        {
+          "name": "Couronne des Lucioles",
+          "sprite": "items/relic-3.svg",
+          "description": "Une récompense qui brille même sans pile."
+        }
+      ]
+    },
+    "music": {
+      "hub": null,
+      "battle": null,
+      "victory": null
+    }
+  },
+  {
+    "id": "hantee",
+    "status": "ready",
+    "name": "Le Manoir des Murmures",
+    "style": "toon",
+    "layout": {
+      "hub": [
+        [
+          117,
+          224
+        ],
+        [
+          273,
+          224
+        ],
+        [
+          117,
+          309
+        ],
+        [
+          273,
+          309
+        ]
+      ],
+      "player": [
+        195,
+        282
+      ],
+      "nodes": [
+        [
+          91,
+          411
+        ],
+        [
+          247,
+          337
+        ],
+        [
+          111,
+          260
+        ],
+        [
+          238,
+          175
+        ],
+        [
+          181,
+          80
+        ]
+      ],
+      "mapOffset": 0,
+      "sprite": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "hubSize": [
+        390,
+        390
+      ]
+    },
+    "description": "Un manoir plein de petits frissons, de grands livres et de fantômes qui disent pardon quand ils traversent les murs.",
+    "palette": {
+      "bg": "#B8A0B9",
+      "accent": "#7963A6",
+      "panel": "#FFF3D6",
+      "ink": "#2E2A3A"
+    },
+    "ui": {
+      "--ui-bg": "#251D34",
+      "--ui-ink": "#FFF3D6",
+      "--ui-accent": "#E3B66F",
+      "--ui-font-display": "'Nunito', 'Trebuchet MS', sans-serif",
+      "--ui-font-body": "'Nunito', 'Trebuchet MS', sans-serif",
+      "--ui-motion": "cubic-bezier(.2,.7,.3,1)",
+      "--ui-border": "2px solid #A789B8",
+      "background": "#251D34",
+      "surface": "#372B49",
+      "elevated": "#49375E",
+      "ink": "#FFF3D6",
+      "muted": "#D6BFD7",
+      "accent": "#E3B66F",
+      "accentInk": "#2E2238",
+      "border": "#A789B8",
+      "success": "#8DDDC9",
+      "danger": "#F1A2A8",
+      "radius": "16px",
+      "borderWidth": "2px",
+      "fontFamily": "'Nunito', 'Trebuchet MS', sans-serif",
+      "frame": null
+    },
+    "vocab": {
+      "hub": "Le hall des Petits Frissons",
+      "hp": "Bravoure",
+      "damage": "Éclat de courage",
+      "currency": "Luciolettes",
+      "boss": "Le spectre Chut-de-Lune",
+      "adventureStart": "Pousser la porte qui grince"
+    },
+    "hub": "bg-hub.svg",
+    "map": "map.svg",
+    "icon": "icon.svg",
+    "player": {
+      "front": "player-front.svg",
+      "back": "player-back.svg"
+    },
+    "npcs": [
+      {
+        "role": "guide",
+        "name": "Gaspard, gardien des clefs",
+        "sprite": "npc-guide.svg",
+        "color": "#7963A6"
+      },
+      {
+        "role": "teacher-2",
+        "name": "Professeure Lune",
+        "sprite": "npc-teacher-2.svg",
+        "color": "#679F9A"
+      },
+      {
+        "role": "merchant",
+        "name": "Mirette, chineuse de bougies",
+        "sprite": "npc-merchant.svg",
+        "color": "#BE8F6F"
+      },
+      {
+        "role": "advisor",
+        "name": "Isaline, éclaireuse de chemins",
+        "sprite": "npc-advisor.svg",
+        "color": "#B586B7"
+      }
+    ],
+    "zones": [
+      {
+        "name": "La bibliothèque des Chuchotis",
+        "bg": "bg-zone-1.svg",
+        "enemy": "enemy-1.svg",
+        "enemyName": "Plumo, fantôme distrait"
+      },
+      {
+        "name": "Le grenier des Trouvailles",
+        "bg": "bg-zone-2.svg",
+        "enemy": "enemy-2.svg",
+        "enemyName": "Potiron, roi de la grimace"
+      },
+      {
+        "name": "La cave aux Bocaux",
+        "bg": "bg-zone-3.svg",
+        "enemy": "enemy-3.svg",
+        "enemyName": "Filomène, huit petites chaussettes"
+      },
+      {
+        "name": "La galerie de Minuit",
+        "bg": "bg-zone-4.svg",
+        "enemy": "enemy-4.svg",
+        "enemyName": "Sir Cling, armure désaccordée"
+      }
+    ],
+    "boss": {
+      "name": "Le spectre Chut-de-Lune",
+      "sprite": "boss.svg",
+      "bg": "bg-zone-4.svg"
+    },
+    "items": {
+      "shield": {
+        "name": "Bougie de courage",
+        "sprite": "items/shield.svg",
+        "description": "Une petite flamme pour les grands moments de doute."
+      },
+      "hint": {
+        "name": "Loupe des indices",
+        "sprite": "items/hint.svg",
+        "description": "Les idées timides adorent se cacher dans les détails."
+      },
+      "fiftyFifty": {
+        "name": "Miroir jumeau",
+        "sprite": "items/fifty-fifty.svg",
+        "description": "Deux reflets pour faire le ménage dans les réponses."
+      },
+      "relics": [
+        {
+          "name": "La clef des Mystères",
+          "sprite": "items/relic-1.svg",
+          "description": "Elle ouvre les portes, surtout celles de la curiosité."
+        },
+        {
+          "name": "Le livre de Minuit",
+          "sprite": "items/relic-2.svg",
+          "description": "Un ouvrage qui garde ses meilleures histoires pour toi."
+        },
+        {
+          "name": "La lanterne des Braves",
+          "sprite": "items/relic-3.svg",
+          "description": "Pour éclairer ta prochaine aventure, même en plein jour."
+        }
+      ]
+    },
+    "music": {
+      "hub": null,
+      "battle": null,
+      "victory": null
+    }
+  },
+  {
+    "id": "licorne",
+    "status": "ready",
+    "name": "Arc-en-ciel et licornes",
+    "style": "toon",
+    "layout": {
+      "hub": [
+        [
+          112,
+          232
+        ],
+        [
+          278,
+          232
+        ],
+        [
+          112,
+          312
+        ],
+        [
+          278,
+          312
+        ]
+      ],
+      "player": [
+        195,
+        273
+      ],
+      "nodes": [
+        [
+          91,
+          411
+        ],
+        [
+          247,
+          337
+        ],
+        [
+          111,
+          260
+        ],
+        [
+          238,
+          175
+        ],
+        [
+          181,
+          80
+        ]
+      ],
+      "mapOffset": 0,
+      "sprite": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "hubSize": [
+        390,
+        390
+      ]
+    },
+    "description": "Une maison dans les nuages, des jardins de bonbons et cinq rencontres à apprivoiser, une idée lumineuse à la fois.",
+    "palette": {
+      "bg": "#CDEBDD",
+      "accent": "#AA8BE1",
+      "panel": "#FFF8E8",
+      "ink": "#3D304F"
+    },
+    "ui": {
+      "--ui-bg": "#FFFFFF",
+      "--ui-ink": "#3B2A5C",
+      "--ui-accent": "#C2358E",
+      "--ui-font-display": "'Baloo 2'",
+      "--ui-font-body": "'Nunito'",
+      "--ui-motion": "cubic-bezier(.2,.8,.3,1.2)",
+      "--ui-border": "5px solid",
+      "background": "#F8E8F0",
+      "surface": "#FFFFFF",
+      "elevated": "#F5E9FF",
+      "ink": "#3B2A5C",
+      "muted": "#6D587C",
+      "accent": "#C2358E",
+      "accentInk": "#FFFFFF",
+      "border": "#C2358E",
+      "success": "#256A55",
+      "danger": "#AA3B5D",
+      "radius": "22px",
+      "borderWidth": "5px",
+      "fontFamily": "'Nunito', 'Trebuchet MS', sans-serif",
+      "frame": null
+    },
+    "vocab": {
+      "hub": "La maison des nuages",
+      "hp": "Cœurs",
+      "damage": "Étincelle",
+      "currency": "Perles de rosée",
+      "boss": "La reine des ombres",
+      "adventureStart": "Suivre l'arc-en-ciel"
+    },
+    "hub": "bg-hub.svg",
+    "map": "map.svg",
+    "icon": "icon.svg",
+    "assetPack": {
+      "name": "Candy Caverns · référence d'accessoires",
+      "author": "Kenney / Kenney Vleugels",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/platformer-art-candy",
+      "licenseFile": "vendor/kenney-candy-caverns/license.txt"
+    },
+    "player": {
+      "front": "player-front.svg",
+      "back": "player-back.svg"
+    },
+    "npcs": [
+      {
+        "role": "guide",
+        "name": "Céleste, licorne des idées",
+        "sprite": "npc-guide.svg",
+        "color": "#AA8BE1"
+      },
+      {
+        "role": "teacher-2",
+        "name": "Flora, fée des découvertes",
+        "sprite": "npc-teacher-2.svg",
+        "color": "#F49BC0"
+      },
+      {
+        "role": "merchant",
+        "name": "Pralin, ourson confiseur",
+        "sprite": "npc-merchant.svg",
+        "color": "#8DDDC9"
+      },
+      {
+        "role": "advisor",
+        "name": "Nova, éclaireuse des possibles",
+        "sprite": "npc-advisor.svg",
+        "color": "#9EDCF0"
+      }
+    ],
+    "zones": [
+      {
+        "name": "Les champs de fleurs",
+        "bg": "bg-zone-1.svg",
+        "enemy": "enemy-1.svg",
+        "enemyName": "Le nuage grognon"
+      },
+      {
+        "name": "La forêt de bonbons",
+        "bg": "bg-zone-2.svg",
+        "enemy": "enemy-2.svg",
+        "enemyName": "La sorcière boudeuse"
+      },
+      {
+        "name": "Le château de cristal",
+        "bg": "bg-zone-3.svg",
+        "enemy": "enemy-3.svg",
+        "enemyName": "Le troll farceur"
+      },
+      {
+        "name": "Le domaine de la reine des ombres",
+        "bg": "bg-zone-4.svg",
+        "enemy": "enemy-4.svg",
+        "enemyName": "Le dragon d'orage"
+      }
+    ],
+    "boss": {
+      "name": "La reine des ombres",
+      "sprite": "boss.svg",
+      "bg": "bg-zone-4.svg"
+    },
+    "items": {
+      "shield": {
+        "name": "Bouclier de nuage",
+        "sprite": "items/shield.svg",
+        "description": "Un nuage tout doux protège un cœur après une mauvaise réponse."
+      },
+      "hint": {
+        "name": "Étincelle d'idée",
+        "sprite": "items/hint.svg",
+        "description": "Une petite lumière révèle l'indice de la question."
+      },
+      "fiftyFifty": {
+        "name": "Rubans jumeaux",
+        "sprite": "items/fifty-fifty.svg",
+        "description": "Deux rubans écartent la moitié des mauvais choix d'un QCM."
+      },
+      "relics": [
+        {
+          "name": "Perle de rosée",
+          "sprite": "items/relic-1.svg",
+          "description": "Une petite découverte à garder au creux d'une fleur."
+        },
+        {
+          "name": "Cristal d'aurore",
+          "sprite": "items/relic-2.svg",
+          "description": "Toutes les couleurs d'une idée enfin comprise."
+        },
+        {
+          "name": "Couronne des aurores",
+          "sprite": "items/relic-3.svg",
+          "description": "Le trésor de celles et ceux qui osent poser des questions."
+        }
+      ]
+    },
+    "music": {
+      "hub": null,
+      "battle": null,
+      "victory": null
+    }
+  },
+  {
+    "id": "pirate",
+    "status": "ready",
+    "name": "L’Archipel des Petits Savoirs",
+    "style": "toon",
+    "layout": {
+      "hub": [
+        [
+          113,
+          218
+        ],
+        [
+          277,
+          218
+        ],
+        [
+          114,
+          295
+        ],
+        [
+          276,
+          295
+        ]
+      ],
+      "player": [
+        195,
+        280
+      ],
+      "nodes": [
+        [
+          74,
+          406
+        ],
+        [
+          257,
+          330
+        ],
+        [
+          102,
+          256
+        ],
+        [
+          251,
+          179
+        ],
+        [
+          178,
+          82
+        ]
+      ],
+      "mapOffset": 0,
+      "sprite": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "hubSize": [
+        390,
+        390
+      ]
+    },
+    "description": "Toutes voiles dehors ! Un équipage curieux, des îles à explorer et un kraken qui adore les grandes questions.",
+    "palette": {
+      "bg": "#83CBC7",
+      "accent": "#ED826E",
+      "panel": "#FFF1CF",
+      "ink": "#233C50"
+    },
+    "ui": {
+      "--ui-bg": "linear-gradient(160deg, #F7E8C4, #E9D3A1)",
+      "--ui-ink": "#3A2412",
+      "--ui-accent": "#9C2F2F",
+      "--ui-font-display": "'Pirata One'",
+      "--ui-font-body": "'Nunito'",
+      "--ui-motion": "cubic-bezier(.2,.7,.3,1)",
+      "--ui-border": "7px solid #7A4E2A",
+      "background": "#E9D3A1",
+      "surface": "#F7E8C4",
+      "elevated": "#FFF1CF",
+      "ink": "#3A2412",
+      "muted": "#6E5031",
+      "accent": "#9C2F2F",
+      "accentInk": "#FFFFFF",
+      "border": "#7A4E2A",
+      "success": "#A5DBBC",
+      "danger": "#FFB0A0",
+      "radius": "10px",
+      "borderWidth": "7px",
+      "fontFamily": "'Nunito', 'Trebuchet MS', sans-serif",
+      "frame": null
+    },
+    "vocab": {
+      "hub": "Le pont de l’Étoile Curieuse",
+      "hp": "Coque",
+      "damage": "Abordage",
+      "currency": "Doublons",
+      "boss": "Krakou, gardien des marées",
+      "adventureStart": "Lever l’ancre"
+    },
+    "hub": "bg-hub.svg",
+    "map": "map.svg",
+    "icon": "icon.svg",
+    "assetPack": {
+      "name": "Pirate Pack · voilier de la carte",
+      "author": "Kenney Vleugels / Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/pirate-pack",
+      "licenseFile": "vendor/kenney-pirate-pack/License.txt"
+    },
+    "player": {
+      "front": "player-front.svg",
+      "back": "player-back.svg"
+    },
+    "npcs": [
+      {
+        "role": "guide",
+        "name": "Capitaine Barbécume",
+        "sprite": "npc-guide.svg",
+        "color": "#427A9C"
+      },
+      {
+        "role": "teacher-2",
+        "name": "Alma, maîtresse des vents",
+        "sprite": "npc-teacher-2.svg",
+        "color": "#53BDB5"
+      },
+      {
+        "role": "merchant",
+        "name": "Paco, roi du troc",
+        "sprite": "npc-merchant.svg",
+        "color": "#ED826E"
+      },
+      {
+        "role": "advisor",
+        "name": "Naya, traceuse d’horizons",
+        "sprite": "npc-advisor.svg",
+        "color": "#9475BF"
+      }
+    ],
+    "zones": [
+      {
+        "name": "Le port des Alizés",
+        "bg": "bg-zone-1.svg",
+        "enemy": "enemy-1.svg",
+        "enemyName": "Le marchand Vent-en-Poupe"
+      },
+      {
+        "name": "L’île aux Coquillages",
+        "bg": "bg-zone-2.svg",
+        "enemy": "enemy-2.svg",
+        "enemyName": "Le corsaire Corail"
+      },
+      {
+        "name": "La mer des Mille Vagues",
+        "bg": "bg-zone-3.svg",
+        "enemy": "enemy-3.svg",
+        "enemyName": "Le galion Doré"
+      },
+      {
+        "name": "Le repaire des Marées",
+        "bg": "bg-zone-4.svg",
+        "enemy": "enemy-4.svg",
+        "enemyName": "Requin Fripon"
+      }
+    ],
+    "boss": {
+      "name": "Krakou, gardien des marées",
+      "sprite": "boss.svg",
+      "bg": "bg-zone-4.svg"
+    },
+    "items": {
+      "shield": {
+        "name": "Voile de secours",
+        "sprite": "items/shield.svg",
+        "description": "Une voile solide pour protéger la coque après une mauvaise réponse."
+      },
+      "hint": {
+        "name": "Longue-vue",
+        "sprite": "items/hint.svg",
+        "description": "Un coup d’œil au loin pour découvrir l’indice de la question."
+      },
+      "fiftyFifty": {
+        "name": "Carte au trésor",
+        "sprite": "items/fifty-fifty.svg",
+        "description": "Une route plus claire pour écarter la moitié des mauvais choix du QCM."
+      },
+      "relics": [
+        {
+          "name": "Boussole des savoirs",
+          "sprite": "items/relic-1.svg",
+          "description": "La curiosité indique toujours un nouvel horizon."
+        },
+        {
+          "name": "Perle des marées",
+          "sprite": "items/relic-2.svg",
+          "description": "Un petit trésor pour les grandes découvertes."
+        },
+        {
+          "name": "Couronne des Sept Mers",
+          "sprite": "items/relic-3.svg",
+          "description": "Le trésor d’un équipage qui apprend ensemble."
+        }
+      ]
+    },
+    "music": {
+      "hub": null,
+      "battle": null,
+      "victory": null
+    }
+  },
+  {
+    "id": "post-apo",
+    "status": "draft",
+    "name": "Les Terres du Renouveau",
+    "style": "toon",
+    "layout": {
+      "hub": [
+        [
+          94,
+          237
+        ],
+        [
+          291,
+          237
+        ],
+        [
+          107,
+          316
+        ],
+        [
+          285,
+          316
+        ]
+      ],
+      "player": [
+        195,
+        285
+      ],
+      "nodes": [
+        [
+          80,
+          410
+        ],
+        [
+          249,
+          331
+        ],
+        [
+          107,
+          257
+        ],
+        [
+          240,
+          169
+        ],
+        [
+          177,
+          71
+        ]
+      ],
+      "mapOffset": 0,
+      "sprite": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "hubSize": [
+        390,
+        390
+      ]
+    },
+    "description": "Un abri de béton, des routes dévastées et des machines oubliées : reconstruire dans un monde qui reverdit.",
+    "palette": {
+      "bg": "#65775C",
+      "accent": "#D8B875",
+      "panel": "#293F34",
+      "ink": "#E3DFC7"
+    },
+    "ui": {
+      "--ui-bg": "#1B2922",
+      "--ui-ink": "#E3DFC7",
+      "--ui-accent": "#D8B875",
+      "--ui-font-display": "'Trebuchet MS', Arial, sans-serif",
+      "--ui-font-body": "'Trebuchet MS', Arial, sans-serif",
+      "--ui-motion": "cubic-bezier(.2,.7,.3,1)",
+      "--ui-border": "2px solid #8C9B72",
+      "background": "#1B2922",
+      "surface": "#293F34",
+      "elevated": "#344B3B",
+      "ink": "#E3DFC7",
+      "muted": "#C4CBB5",
+      "accent": "#D8B875",
+      "accentInk": "#24352B",
+      "border": "#8C9B72",
+      "success": "#AED092",
+      "danger": "#E3A28E",
+      "radius": "4px",
+      "borderWidth": "2px",
+      "fontFamily": "'Trebuchet MS', Arial, sans-serif",
+      "frame": null
+    },
+    "vocab": {
+      "hub": "L’Abri des Semences",
+      "hp": "Énergie",
+      "damage": "Déclic",
+      "currency": "Pièces de récupération",
+      "boss": "Le Gardien des Racines",
+      "adventureStart": "Reprendre la route"
+    },
+    "hub": "pack/bg-hub.png",
+    "map": "pack/map.png",
+    "icon": "icon.svg",
+    "player": {
+      "front": "pack/player-front.png",
+      "back": "pack/player-back.png"
+    },
+    "npcs": [
+      {
+        "role": "guide",
+        "name": "Élias, mémoire de l’abri",
+        "sprite": "pack/npc-guide.png",
+        "color": "#6F7F5E"
+      },
+      {
+        "role": "teacher-2",
+        "name": "Nora, agronome",
+        "sprite": "pack/npc-teacher-2.png",
+        "color": "#657F75"
+      },
+      {
+        "role": "merchant",
+        "name": "Samir, récupérateur",
+        "sprite": "pack/npc-merchant.png",
+        "color": "#9A7951"
+      },
+      {
+        "role": "advisor",
+        "name": "Jeanne, traceuse de voies",
+        "sprite": "pack/npc-advisor.png",
+        "color": "#8A8B67"
+      }
+    ],
+    "zones": [
+      {
+        "name": "La Rocade verte",
+        "bg": "pack/bg-zone-1.png",
+        "enemy": "pack/enemy-1.png",
+        "enemyName": "Le Drone des chaussées"
+      },
+      {
+        "name": "Le Triage des oubliés",
+        "bg": "pack/bg-zone-2.png",
+        "enemy": "pack/enemy-2.png",
+        "enemyName": "L’Arpenteur des voies"
+      },
+      {
+        "name": "Les Serres dormantes",
+        "bg": "pack/bg-zone-3.png",
+        "enemy": "pack/enemy-3.png",
+        "enemyName": "Le Régulateur des serres"
+      },
+      {
+        "name": "Le Relais des racines",
+        "bg": "pack/bg-zone-4.png",
+        "enemy": "pack/enemy-4.png",
+        "enemyName": "La Sentinelle du relais"
+      }
+    ],
+    "boss": {
+      "name": "Le Gardien des Racines",
+      "sprite": "pack/boss.png",
+      "bg": "pack/bg-zone-4.png"
+    },
+    "items": {
+      "shield": {
+        "name": "Plaque de protection",
+        "sprite": "items/shield.svg",
+        "description": "Pour conserver son énergie et reprendre le raisonnement."
+      },
+      "hint": {
+        "name": "Carnet de terrain",
+        "sprite": "items/hint.svg",
+        "description": "Une piste à consulter quand le chemin se brouille."
+      },
+      "fiftyFifty": {
+        "name": "Plans recoupés",
+        "sprite": "items/fifty-fifty.svg",
+        "description": "Comparer les pistes permet d’écarter des réponses."
+      },
+      "relics": [
+        {
+          "name": "Clé de l’abri",
+          "sprite": "items/relic-1.svg",
+          "description": "Les connaissances ouvrent de nouveaux lieux."
+        },
+        {
+          "name": "Réserve de semences",
+          "sprite": "items/relic-2.svg",
+          "description": "Ce que l’on apprend prépare ce qui grandira demain."
+        },
+        {
+          "name": "Balise du renouveau",
+          "sprite": "items/relic-3.svg",
+          "description": "Un signal à transmettre à celles et ceux qui suivent."
+        }
+      ]
+    },
+    "music": {
+      "hub": null,
+      "battle": null,
+      "victory": null
+    },
+    "assetPack": {
+      "name": "Ruined Modern City + Helix + Mechs",
+      "author": "Viktor Hahn, TokyoGeisha, DeMoNiCaTeD et Skorpio",
+      "license": "CC-BY-4.0 / CC0-1.0 / CC-BY-SA-4.0 / CC-BY-SA-3.0",
+      "source": "https://opengameart.org/content/ruined-modern-city-tileset",
+      "licenseFile": "CREDITS.md"
+    }
+  },
+  {
+    "id": "zombies",
+    "status": "ready",
+    "name": "Les Veilleurs de Saint-Orme",
+    "style": "toon",
+    "layout": {
+      "hub": [
+        [
+          88,
+          235
+        ],
+        [
+          297,
+          235
+        ],
+        [
+          92,
+          330
+        ],
+        [
+          292,
+          330
+        ]
+      ],
+      "player": [
+        198,
+        325
+      ],
+      "nodes": [
+        [
+          82,
+          406
+        ],
+        [
+          248,
+          330
+        ],
+        [
+          98,
+          254
+        ],
+        [
+          247,
+          175
+        ],
+        [
+          180,
+          77
+        ]
+      ],
+      "mapOffset": 0,
+      "sprite": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "hubSize": [
+        390,
+        390
+      ]
+    },
+    "description": "Un refuge tient encore au milieu de Saint-Orme. Préparez votre sortie, traversez la ville et rétablissez le contact au terminal de quarantaine.",
+    "palette": {
+      "bg": "#354D51",
+      "accent": "#C4B37E",
+      "panel": "#233D47",
+      "ink": "#E0E2CA"
+    },
+    "ui": {
+      "--ui-bg": "#1A2B30",
+      "--ui-ink": "#E0E2CA",
+      "--ui-accent": "#C4B37E",
+      "--ui-font-display": "'Trebuchet MS', Arial, sans-serif",
+      "--ui-font-body": "'Trebuchet MS', Arial, sans-serif",
+      "--ui-motion": "cubic-bezier(.2,.7,.3,1)",
+      "--ui-border": "2px solid #7C9491",
+      "background": "#1A2B30",
+      "surface": "#233D47",
+      "elevated": "#354D51",
+      "ink": "#E0E2CA",
+      "muted": "#BBC7BC",
+      "accent": "#C4B37E",
+      "accentInk": "#1B2D33",
+      "border": "#7C9491",
+      "success": "#A5C997",
+      "danger": "#E3A28E",
+      "radius": "3px",
+      "borderWidth": "2px",
+      "fontFamily": "'Trebuchet MS', Arial, sans-serif",
+      "frame": null
+    },
+    "vocab": {
+      "hub": "Le refuge des Veilleurs",
+      "hp": "Cœurs",
+      "damage": "Riposte",
+      "currency": "Jetons de réserve",
+      "boss": "Le Gardien du confinement",
+      "adventureStart": "Préparer la sortie"
+    },
+    "hub": "bg-hub.png",
+    "map": "map.png",
+    "icon": "icon.png",
+    "player": {
+      "front": "player-front.png",
+      "back": "player-back.png"
+    },
+    "npcs": [
+      {
+        "role": "guide",
+        "name": "Samuel, coordinateur du refuge",
+        "sprite": "npc-guide.png",
+        "color": "#839B8A"
+      },
+      {
+        "role": "teacher-2",
+        "name": "Noé, médecin de terrain",
+        "sprite": "npc-teacher-2.png",
+        "color": "#789B99"
+      },
+      {
+        "role": "merchant",
+        "name": "Idriss, responsable des réserves",
+        "sprite": "npc-merchant.png",
+        "color": "#B3A177"
+      },
+      {
+        "role": "advisor",
+        "name": "Alexis, passeur de relais",
+        "sprite": "npc-advisor.png",
+        "color": "#8EAA9A"
+      }
+    ],
+    "zones": [
+      {
+        "name": "Le boulevard silencieux",
+        "bg": "bg-zone-1.png",
+        "enemy": "enemy-1.png",
+        "enemyName": "Le Rôdeur du boulevard"
+      },
+      {
+        "name": "La supérette des Halles",
+        "bg": "bg-zone-2.png",
+        "enemy": "enemy-2.png",
+        "enemyName": "Le Veilleur des rayons"
+      },
+      {
+        "name": "L’hôpital Saint-Orme",
+        "bg": "bg-zone-3.png",
+        "enemy": "enemy-3.png",
+        "enemyName": "L’Errant des urgences"
+      },
+      {
+        "name": "Le terminal de quarantaine",
+        "bg": "bg-zone-4.png",
+        "enemy": "enemy-4.png",
+        "enemyName": "L’Ouvrier du cordon"
+      }
+    ],
+    "boss": {
+      "name": "Le Gardien du confinement",
+      "sprite": "boss.png",
+      "bg": "bg-zone-4.png"
+    },
+    "items": {
+      "shield": {
+        "name": "Plaque de protection",
+        "sprite": "items/shield.png",
+        "description": "Pour vous protéger et reprendre votre raisonnement sereinement."
+      },
+      "hint": {
+        "name": "Radio de liaison",
+        "sprite": "items/hint.png",
+        "description": "Le refuge vous transmet une piste. La prochaine étape vous appartient."
+      },
+      "fiftyFifty": {
+        "name": "Fiche de repérage",
+        "sprite": "items/fifty-fifty.png",
+        "description": "Écartez des pistes pour mieux examiner les choix qui restent."
+      },
+      "relics": [
+        {
+          "name": "Insigne des Veilleurs",
+          "sprite": "items/relic-1.png",
+          "description": "Le souvenir d’un cap franchi avec méthode et persévérance."
+        },
+        {
+          "name": "Batterie de secours",
+          "sprite": "items/relic-2.png",
+          "description": "Une réserve pour entretenir l’envie de poursuivre votre parcours."
+        },
+        {
+          "name": "Semences préservées",
+          "sprite": "items/relic-3.png",
+          "description": "Apprendre, c’est aussi préparer ce qui pourra grandir après nous."
+        }
+      ]
+    },
+    "music": {
+      "hub": null,
+      "battle": null,
+      "victory": null
+    },
+    "assetPack": {
+      "name": "Ruined Modern City +LPC Modern Streets +Helix +Zombie Sprites",
+      "author": "Viktor Hahn, Faufilage, DeMoNiCaTeD, Clint Bellanger",
+      "license": "CC-BY-4.0 /CC0-1.0 /CC-BY-SA-4.0 /CC-BY-3.0",
+      "source": "https://opengameart.org/content/ruined-modern-city-tileset",
+      "licenseFile": "CREDITS.md"
     }
   }
-];
+].filter((world) => world.status === "ready" || includeDrafts);
+})();

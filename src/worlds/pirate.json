@@ -1,5 +1,6 @@
 {
   "id": "pirate",
+  "status": "ready",
   "name": "L’Archipel des Petits Savoirs",
   "style": "toon",
   "layout": {
@@ -66,18 +67,25 @@
     "ink": "#233C50"
   },
   "ui": {
-    "background": "#152D42",
-    "surface": "#203E52",
-    "elevated": "#2B5062",
-    "ink": "#FFF1CF",
-    "muted": "#CED9CF",
-    "accent": "#ED826E",
-    "accentInk": "#172B3B",
-    "border": "#A7855C",
+    "--ui-bg": "linear-gradient(160deg, #F7E8C4, #E9D3A1)",
+    "--ui-ink": "#3A2412",
+    "--ui-accent": "#9C2F2F",
+    "--ui-font-display": "'Pirata One'",
+    "--ui-font-body": "'Nunito'",
+    "--ui-motion": "cubic-bezier(.2,.7,.3,1)",
+    "--ui-border": "7px solid #7A4E2A",
+    "background": "#E9D3A1",
+    "surface": "#F7E8C4",
+    "elevated": "#FFF1CF",
+    "ink": "#3A2412",
+    "muted": "#6E5031",
+    "accent": "#9C2F2F",
+    "accentInk": "#FFFFFF",
+    "border": "#7A4E2A",
     "success": "#A5DBBC",
     "danger": "#FFB0A0",
     "radius": "10px",
-    "borderWidth": "3px",
+    "borderWidth": "7px",
     "fontFamily": "'Nunito', 'Trebuchet MS', sans-serif",
     "frame": null
   },
@@ -195,8 +203,8 @@
     ]
   },
   "music": {
-    "hub": "TODO",
-    "battle": "TODO",
-    "victory": "TODO"
+    "hub": null,
+    "battle": null,
+    "victory": null
   }
 }

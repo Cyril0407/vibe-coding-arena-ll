@@ -1,5 +1,6 @@
 {
   "id": "espace",
+  "status": "ready",
   "name": "La Brigade des Étoiles",
   "style": "toon",
   "layout": {
@@ -66,6 +67,13 @@
     "ink": "#2E2A3A"
   },
   "ui": {
+    "--ui-bg": "#101C32",
+    "--ui-ink": "#EFF8FB",
+    "--ui-accent": "#80D9D4",
+    "--ui-font-display": "'Nunito', 'Trebuchet MS', sans-serif",
+    "--ui-font-body": "'Nunito', 'Trebuchet MS', sans-serif",
+    "--ui-motion": "cubic-bezier(.2,.7,.3,1)",
+    "--ui-border": "2px solid #6096B0",
     "background": "#101C32",
     "surface": "#182847",
     "elevated": "#24395B",
@@ -188,8 +196,8 @@
     ]
   },
   "music": {
-    "hub": "TODO",
-    "battle": "TODO",
-    "victory": "TODO"
+    "hub": null,
+    "battle": null,
+    "victory": null
   }
 }

@@ -1,0 +1,210 @@
+{
+  "id": "post-apo",
+  "status": "draft",
+  "name": "Les Terres du Renouveau",
+  "style": "toon",
+  "layout": {
+    "hub": [
+      [
+        94,
+        237
+      ],
+      [
+        291,
+        237
+      ],
+      [
+        107,
+        316
+      ],
+      [
+        285,
+        316
+      ]
+    ],
+    "player": [
+      195,
+      285
+    ],
+    "nodes": [
+      [
+        80,
+        410
+      ],
+      [
+        249,
+        331
+      ],
+      [
+        107,
+        257
+      ],
+      [
+        240,
+        169
+      ],
+      [
+        177,
+        71
+      ]
+    ],
+    "mapOffset": 0,
+    "sprite": [
+      64,
+      64
+    ],
+    "scale": 1,
+    "hubSize": [
+      390,
+      390
+    ]
+  },
+  "description": "Un abri de béton, des routes dévastées et des machines oubliées : reconstruire dans un monde qui reverdit.",
+  "palette": {
+    "bg": "#65775C",
+    "accent": "#D8B875",
+    "panel": "#293F34",
+    "ink": "#E3DFC7"
+  },
+  "ui": {
+    "--ui-bg": "#1B2922",
+    "--ui-ink": "#E3DFC7",
+    "--ui-accent": "#D8B875",
+    "--ui-font-display": "'Trebuchet MS', Arial, sans-serif",
+    "--ui-font-body": "'Trebuchet MS', Arial, sans-serif",
+    "--ui-motion": "cubic-bezier(.2,.7,.3,1)",
+    "--ui-border": "2px solid #8C9B72",
+    "background": "#1B2922",
+    "surface": "#293F34",
+    "elevated": "#344B3B",
+    "ink": "#E3DFC7",
+    "muted": "#C4CBB5",
+    "accent": "#D8B875",
+    "accentInk": "#24352B",
+    "border": "#8C9B72",
+    "success": "#AED092",
+    "danger": "#E3A28E",
+    "radius": "4px",
+    "borderWidth": "2px",
+    "fontFamily": "'Trebuchet MS', Arial, sans-serif",
+    "frame": null
+  },
+  "vocab": {
+    "hub": "L’Abri des Semences",
+    "hp": "Énergie",
+    "damage": "Déclic",
+    "currency": "Pièces de récupération",
+    "boss": "Le Gardien des Racines",
+    "adventureStart": "Reprendre la route"
+  },
+  "hub": "pack/bg-hub.png",
+  "map": "pack/map.png",
+  "icon": "icon.svg",
+  "player": {
+    "front": "pack/player-front.png",
+    "back": "pack/player-back.png"
+  },
+  "npcs": [
+    {
+      "role": "guide",
+      "name": "Élias, mémoire de l’abri",
+      "sprite": "pack/npc-guide.png",
+      "color": "#6F7F5E"
+    },
+    {
+      "role": "teacher-2",
+      "name": "Nora, agronome",
+      "sprite": "pack/npc-teacher-2.png",
+      "color": "#657F75"
+    },
+    {
+      "role": "merchant",
+      "name": "Samir, récupérateur",
+      "sprite": "pack/npc-merchant.png",
+      "color": "#9A7951"
+    },
+    {
+      "role": "advisor",
+      "name": "Jeanne, traceuse de voies",
+      "sprite": "pack/npc-advisor.png",
+      "color": "#8A8B67"
+    }
+  ],
+  "zones": [
+    {
+      "name": "La Rocade verte",
+      "bg": "pack/bg-zone-1.png",
+      "enemy": "pack/enemy-1.png",
+      "enemyName": "Le Drone des chaussées"
+    },
+    {
+      "name": "Le Triage des oubliés",
+      "bg": "pack/bg-zone-2.png",
+      "enemy": "pack/enemy-2.png",
+      "enemyName": "L’Arpenteur des voies"
+    },
+    {
+      "name": "Les Serres dormantes",
+      "bg": "pack/bg-zone-3.png",
+      "enemy": "pack/enemy-3.png",
+      "enemyName": "Le Régulateur des serres"
+    },
+    {
+      "name": "Le Relais des racines",
+      "bg": "pack/bg-zone-4.png",
+      "enemy": "pack/enemy-4.png",
+      "enemyName": "La Sentinelle du relais"
+    }
+  ],
+  "boss": {
+    "name": "Le Gardien des Racines",
+    "sprite": "pack/boss.png",
+    "bg": "pack/bg-zone-4.png"
+  },
+  "items": {
+    "shield": {
+      "name": "Plaque de protection",
+      "sprite": "items/shield.svg",
+      "description": "Pour conserver son énergie et reprendre le raisonnement."
+    },
+    "hint": {
+      "name": "Carnet de terrain",
+      "sprite": "items/hint.svg",
+      "description": "Une piste à consulter quand le chemin se brouille."
+    },
+    "fiftyFifty": {
+      "name": "Plans recoupés",
+      "sprite": "items/fifty-fifty.svg",
+      "description": "Comparer les pistes permet d’écarter des réponses."
+    },
+    "relics": [
+      {
+        "name": "Clé de l’abri",
+        "sprite": "items/relic-1.svg",
+        "description": "Les connaissances ouvrent de nouveaux lieux."
+      },
+      {
+        "name": "Réserve de semences",
+        "sprite": "items/relic-2.svg",
+        "description": "Ce que l’on apprend prépare ce qui grandira demain."
+      },
+      {
+        "name": "Balise du renouveau",
+        "sprite": "items/relic-3.svg",
+        "description": "Un signal à transmettre à celles et ceux qui suivent."
+      }
+    ]
+  },
+  "music": {
+    "hub": null,
+    "battle": null,
+    "victory": null
+  },
+  "assetPack": {
+    "name": "Ruined Modern City + Helix + Mechs",
+    "author": "Viktor Hahn, TokyoGeisha, DeMoNiCaTeD et Skorpio",
+    "license": "CC-BY-4.0 / CC0-1.0 / CC-BY-SA-4.0 / CC-BY-SA-3.0",
+    "source": "https://opengameart.org/content/ruined-modern-city-tileset",
+    "licenseFile": "CREDITS.md"
+  }
+}

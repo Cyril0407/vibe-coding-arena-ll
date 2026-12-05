@@ -1,5 +1,6 @@
 {
   "id": "fantasy-pixel",
+  "status": "ready",
   "name": "Les Marches d'Ambre",
   "style": "pixel",
   "layout": { "hub": [[30, 58], [67, 58], [30, 78], [67, 78]], "player": [49, 87], "nodes": [[43, 104], [22, 81], [63, 62], [25, 41], [49, 18]], "mapOffset": 1, "sprite": [16, 24], "scale": 4, "hubSize": [98, 98] },
@@ -7,20 +8,27 @@
   "assetPack": { "name": "Ninja Adventure", "author": "Pixel-Boy et AAA", "license": "CC0-1.0", "source": "https://pixel-boy.itch.io/ninja-adventure-asset-pack", "licenseFile": "vendor/ninja-adventure/LICENSE.txt" },
   "palette": { "bg": "#3A7050", "accent": "#7757A6", "panel": "#252744", "ink": "#FFFADE" },
   "ui": {
-    "background": "#151627",
-    "surface": "#252744",
-    "elevated": "#3F4366",
-    "ink": "#FFFADE",
+    "--ui-bg": "linear-gradient(#262B78, #141742)",
+    "--ui-ink": "#F1EBD3",
+    "--ui-accent": "#FFD866",
+    "--ui-font-display": "'Jersey 10'",
+    "--ui-font-body": "'DotGothic16'",
+    "--ui-motion": "steps(6)",
+    "--ui-frame": "url(ui/frame.svg) 3 repeat",
+    "background": "#141742",
+    "surface": "#262B78",
+    "elevated": "#303680",
+    "ink": "#F1EBD3",
     "muted": "#DDE1D6",
-    "accent": "#F6CE68",
-    "accentInk": "#252744",
+    "accent": "#FFD866",
+    "accentInk": "#141742",
     "border": "#9DA4B9",
     "success": "#A1C878",
     "danger": "#F0A0A3",
     "radius": "0px",
     "borderWidth": "4px",
-    "fontFamily": "'Pixelify Sans', monospace",
-    "frame": "vendor/ninja-adventure/Ui/Theme/Wip/ThemeDark/nine_path_panel.png"
+    "fontFamily": "'DotGothic16', monospace",
+    "frame": "ui/frame.svg"
   },
   "pixelPalette": ["#151627", "#252744", "#3F4366", "#686C89", "#9DA4B9", "#DDE1D6", "#FFFADE", "#1F473E", "#3A7050", "#6BA660", "#A1C878", "#6B3D38", "#AB6A43", "#E6AE6D", "#F5D6A0", "#49346B", "#7757A6", "#B994CE", "#234D7A", "#3E7FA6", "#74BCC5", "#F6CE68", "#CE5B60", "#7D3449"],
   "vocab": { "hub": "L'auberge du Départ", "hp": "Cœurs", "damage": "Coup d'éclat", "currency": "Écus", "boss": "Le dragon Bibliogriffe", "adventureStart": "Emprunter le vieux chemin" },
@@ -52,5 +60,5 @@
       { "name": "Cristal violet", "sprite": "pack/items/relic-3.png", "description": "Bibliogriffe vous confie un peu de sa magie." }
     ]
   },
-  "music": { "hub": "TODO", "battle": "TODO", "victory": "TODO" }
+  "music": { "hub": null, "battle": null, "victory": null }
 }
