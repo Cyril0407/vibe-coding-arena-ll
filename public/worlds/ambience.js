@@ -2,6 +2,25 @@
   const mounted = new Set();
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let time = 'day';
+  const assetBase = new URL('./', document.currentScript.src);
+  let dinosaurLoading = false;
+
+  function loadDinosaurArt() {
+    if (globalThis.FLAMEL_DINOSAURS || dinosaurLoading) return;
+    dinosaurLoading = true;
+    if (!document.querySelector('link[data-dinosaur-art]')) {
+      const style = document.createElement('link');
+      style.rel = 'stylesheet';
+      style.href = new URL('dinosaures/bestiary.css', assetBase).href;
+      style.dataset.dinosaurArt = '';
+      document.head.appendChild(style);
+    }
+    const script = document.createElement('script');
+    script.src = new URL('dinosaures/bestiary.js', assetBase).href;
+    script.onload = () => mounted.forEach((root) => globalThis.FLAMEL_DINOSAURS?.mount(root));
+    script.onerror = () => { dinosaurLoading = false; script.remove(); };
+    document.head.appendChild(script);
+  }
 
   function atmosphere(stage, worldId) {
     if (stage.querySelector(':scope > .fm-atmosphere')) return;
@@ -18,6 +37,7 @@
     mounted.add(root);
     root.dataset.time = time;
     root.classList.toggle('fm-motion-paused', paused || document.hidden);
+    if (root.dataset.worldId === 'dinosaures') loadDinosaurArt();
     root.querySelectorAll('.fm-hub-stage,.fm-battle-stage,.fm-map-stage').forEach((stage) => atmosphere(stage, root.dataset.worldId));
     globalThis.FLAMEL_ACTORS?.mount(root);
     globalThis.FLAMEL_DINOSAURS?.mount(root);
