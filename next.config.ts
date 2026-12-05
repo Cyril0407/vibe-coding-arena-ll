@@ -8,10 +8,18 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
 ];
 
+// Pages d'atelier de Fred (planches d'assets, catalogue des packs) : visibles sur les
+// prévisualisations Vercel, absentes de la production que le jury ouvre (décision de Cyril, PR #13).
+const workshopPages = ["/worlds/preview.html", "/worlds/packs.html", "/worlds/:world/preview.html"];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  async redirects() {
+    if (process.env.VERCEL_ENV !== "production") return [];
+    return workshopPages.map((source) => ({ source, destination: "/worlds/maquette.html", permanent: false }));
   },
   cacheComponents: true,
   partialPrefetching: true,
