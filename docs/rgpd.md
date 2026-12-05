@@ -24,7 +24,7 @@ Ni adresse précise, ni contact des parents, ni traceur publicitaire.
 | Service | Rôle | Lieu |
 |---|---|---|
 | Supabase | Base de données et comptes anonymes | Région Paris (`eu-west-3`) |
-| Vercel | Hébergement de l'application | Fonctions serveur à régler sur Paris (`cdg1`) |
+| Vercel | Hébergement de l'application | Fonctions serveur à Paris (`cdg1`, D-026) |
 | Anthropic (Claude) | Lecture du cours et écriture du pack | États-Unis |
 
 Le cours transite par Anthropic le temps de la génération.
