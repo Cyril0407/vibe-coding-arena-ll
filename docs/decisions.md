@@ -87,7 +87,7 @@ Un cours donne ainsi 12 questions au plus, une génération estimée à 25 à 35
 ## D-011, un seul appel à Claude par cours
 
 Date, 2026-12-05. Auteur, Cyril. Statut, validée.
-Claude lit directement la photo (Sonnet 5.5 depuis D-024) ou le PDF et renvoie le pack entier en sortie structurée, refusée si elle ne respecte pas le contrat.
+Claude lit directement la photo (Sonnet 5.5 depuis D-025) ou le PDF et renvoie le pack entier en sortie structurée, refusée si elle ne respecte pas le contrat.
 Le cours est passé dans un bloc délimité, avec l'instruction d'ignorer tout ordre qu'il contiendrait.
 Tout le reste du jeu, y compris la réexplication après une défaite, se joue sans nouvel appel.
 Écartés, une lecture du texte puis une génération en deux appels (double l'attente), une seconde passe de vérification des réponses (même raison, gardée pour après le concours), un modèle plus léger (questions moins justes).
@@ -191,19 +191,6 @@ L'élève est reconnu par une connexion anonyme Supabase, un identifiant tiré a
 Claude ne reçoit que le cours et le niveau scolaire, jamais le pseudonyme, l'âge ni l'identifiant, d'après l'analyse juridique du 2026-12-05.
 Écartés, un travail en arrière-plan avec un écran qui revient demander l'état (une table et une route de plus pour un seul cas), le dépôt du fichier dans le stockage Supabase (le cours serait stocké, même quelques secondes), l'offre Vercel payante à 20 Mo (20 $ par mois), un compte de démonstration partagé (le jury partagerait la même limite).
 
-<<<<<<< HEAD
-## D-024, Claude Sonnet 5.5 écrit les packs à la place d'Opus 5.5, sous contrôle du contrat
-
-Date, 2026-12-05. Auteur, Cyril. Statut, en attente de la décision finale de Cyril après le renfort.
-L'essentiel du coût d'un pack vient de ce que Claude écrit (explications, questions, boss), pas de la lecture des photos.
-Sonnet 5.5 coûte deux fois moins cher par jeton qu'Opus 5.5 (2 $ et 10 $ par million de jetons en entrée et en sortie, contre 4 $ et 20 $).
-Essais réels, 16 packs Sonnet au modèle prouvé contre 18 packs Opus, détail dans `docs/essais-modeles-ia.md`.
-Sonnet répond en 20 à 29 s pour 0,04 à 0,07 $ le pack, Opus en 42 à 118 s pour 0,12 à 0,20 $.
-Sonnet a produit 3 packs fautifs sur 16 (deux nombres en lettres mal orthographiés acceptés comme bonnes réponses, un caractère chinois), Opus aucun.
-Le contrat relit désormais chaque bonne réponse écrite en lettres et refuse toute autre écriture que le français, un pack fautif est renvoyé à Claude pour correction et n'atteint jamais l'élève.
-Sur les 36 packs réels de la journée, le contrat renforcé refuse exactement les 3 packs fautifs et accepte tous les autres.
-Écartés, rester sur Opus sans renfort (deux à trois fois plus cher et plus lent pour une qualité que le contrat rattrape) et Sonnet sans contrôle (une faute enseignée à un élève).
-=======
 ## D-024, une branche par pull request, supprimée à la fusion
 
 Date, 2026-12-05. Auteur, Cyril. Statut, validée.
@@ -211,4 +198,15 @@ Chaque sujet part de `main` à jour sur une branche neuve nommée `<type>/<sujet
 La raison, le soir du 2026-12-05, trois branches déjà fusionnées (`docs/coulisses`, `feat/data`, `docs/schemas`) restaient visibles, et Fred ne savait plus ce qui était en cours. Le gardien fusionnait sans supprimer la branche, et le dépôt ne le faisait pas non plus. La fusion en « squash » rendait le piège invisible, `feat/ui-game` affichait 24 commits absents de `main` alors que la plupart y étaient entrés avec la #13.
 Trois protections, le réglage GitHub de suppression automatique, l'option `--delete-branch` dans la commande du gardien, et le script `scripts/branches-orphelines.sh` lancé après chaque fusion (`docs/gardien-de-main.md` §5).
 Écartés, garder une branche par personne en la remettant à jour après chaque fusion (un geste de plus pour chacun, celui qui a été oublié), et passer à la fusion classique sans squash (l'historique de `main` deviendrait illisible pour le jury, et les branches resteraient quand même).
->>>>>>> origin/main
+
+## D-025, Claude Sonnet 5.5 écrit les packs à la place d'Opus 5.5, sous contrôle du contrat
+
+Date, 2026-12-05. Auteur, Cyril. Statut, validée par Cyril après les essais réels de correction.
+L'essentiel du coût d'un pack vient de ce que Claude écrit (explications, questions, boss), pas de la lecture des photos.
+Sonnet 5.5 coûte deux fois moins cher par jeton qu'Opus 5.5 (2 $ et 10 $ par million de jetons en entrée et en sortie, contre 4 $ et 20 $).
+Essais réels, 34 envois à Sonnet au modèle prouvé contre 18 packs Opus, détail dans `docs/essais-modeles-ia.md`.
+Sonnet répond en 20 à 39 s pour 0,04 à 0,11 $ le pack, Opus en 42 à 118 s pour 0,12 à 0,20 $.
+Sonnet a produit des nombres en lettres mal orthographiés acceptés comme bonnes réponses et un caractère chinois, et les deux modèles proposaient des QCM à deux réponses justes (« sept-cents » et « sept cents »).
+Le contrat relit désormais chaque nombre en lettres, refuse toute écriture autre que le français et tout QCM à deux réponses justes. Un pack fautif est renvoyé à Claude avec un message qui nomme la correction, et n'atteint jamais l'élève.
+Version finale, 6 cours de nombres sur 6 corrigés au deuxième tour, et 4 fautes glissées exprès sur 4 corrigées.
+Écartés, rester sur Opus (deux à trois fois plus cher et deux fois plus lent, avec le même défaut de QCM) et Sonnet sans contrôle (une faute enseignée à un élève).
