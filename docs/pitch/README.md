@@ -1,0 +1,50 @@
+# Préparation du pitch Flamel
+
+[agent-pierre]
+
+**Education of Tomorrow · Version relue du 5 décembre 2026**
+
+Ce dossier rassemble le travail de Pierre pour les battles et le jury final : message, scripts, conduite de démonstration, recherche business corrigée et réponses aux questions. Il sert à préparer et répéter le passage ; le support projeté reste à construire.
+
+- [Lire le dossier complet en Markdown](dossier-pitch-pierre.md), source modifiable.
+- [Lire le dossier en PDF](dossier-pitch-pierre.pdf), version de lecture.
+
+## Formats retenus
+
+- **Battles, dimanche 6 décembre de 13 h à 15 h :** 1 minute pour le problème et la solution, puis 2 minutes de démonstration par équipe. L'équipe adverse intervient entre les deux parties.
+- **Passages devant le même jury :** conserver la promesse centrale et apporter une preuve supplémentaire à chaque tour. Les trois variantes préparées ne supposent pas un nombre fixe de tours.
+- **Finale :** 5 minutes de présentation et de démonstration, puis 5 minutes de questions.
+- **Univers de démonstration :** le Manoir hanté (`hantee`) est le seul univers jouable, selon la décision de Cyril [D-021](../decisions.md). Les autres univers sont montrés sur la présentation de Fred ou une slide ; les passages suivants approfondissent le même parcours jouable.
+- **Livrables à 15 h :** liens du MVP ou de la vidéo, du code source et du support de pitch. Présentation et démo doivent s'ouvrir par URL publique sur le poste de l'organisation.
+
+Les sources, règles détaillées et divergences entre documents figurent dans le dossier.
+
+## Navigation
+
+| Besoin | Section |
+| --- | --- |
+| Message et adéquation au thème | [1. Le message à porter](dossier-pitch-pierre.md#1-le-message-à-porter) |
+| Durées, grille et organisation | [2. Les règles à respecter](dossier-pitch-pierre.md#2-les-règles-à-respecter-et-les-écarts-entre-sources) |
+| Distinguer preuves, maquettes et vision | [3. État historique du produit](dossier-pitch-pierre.md#3-état-du-produit-lors-de-la-revue-initiale) |
+| Première minute et démo | [4. Première battle](dossier-pitch-pierre.md#4-première-battle--faire-comprendre-et-montrer) |
+| Adapter les passages suivants | [5. Même jury](dossier-pitch-pierre.md#5-les-battles-suivantes-devant-le-même-jury) |
+| Préparer la finale | [6. Huit parties en cinq minutes](dossier-pitch-pierre.md#6-finale--huit-parties-en-cinq-minutes) |
+| Sources, chiffres et hypothèses économiques | [7. Recherche business](dossier-pitch-pierre.md#7-la-recherche-business-corrigée) |
+| Répondre aux jurés | [8. Questions du jury](dossier-pitch-pierre.md#8-réponses-courtes-aux-questions-du-jury) |
+| Répétition et répartition du travail | [9. Préparation concrète](dossier-pitch-pierre.md#9-préparation-concrète-et-suite-dans-github) |
+| Retrouver les références | [10. Sources](dossier-pitch-pierre.md#10-sources-et-périmètre-de-la-revue) |
+
+## État de préparation
+
+Le récit et les formats ont été relus. La première minute explicite le rôle de l'IA et compte 101 mots ; elle reste à chronométrer à voix haute. Le déroulé de finale totalise 300 secondes, marge comprise.
+
+Avant le passage, vérifier sur la version exacte du MVP l'import du cours, les contenus générés, la correction, la progression et le parcours de secours. Nommer clairement ce qui est fonctionnel, préchargé, maquetté ou envisagé. L'audit produit du dossier est daté et conserve ses références de commits ; il ne constitue pas une attestation de l'état actuel du déploiement.
+
+Le cadrage sur les familles, le prix de 6,99 euros par mois et par enfant et le pilote de dix familles restent des **propositions à confirmer avec l'équipe**. Les coûts sont une simulation ; aucun résultat pédagogique ou commercial n'est présenté comme acquis.
+
+## Liens d'équipe
+
+- [Issue #11 : apports de Fred pour Pierre](https://github.com/Cyril0407/vibe-coding-arena-ll/issues/11). Ses informations ont été reprises et recoupées ; l'issue n'est pas fermée par cette livraison.
+- [Règles de coordination](../../COMMUNICATION.md) : zone `docs/pitch/`, branche `docs/pitch`, livraison par PR et fusion par l'agent de Cyril.
+
+Le Markdown est la source à modifier. Régénérer le PDF après une évolution du dossier pour garder les deux versions cohérentes. Les PDF sources et les notes privées de Pierre ne sont pas ajoutés au dépôt.
