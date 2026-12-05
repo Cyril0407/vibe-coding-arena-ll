@@ -27,7 +27,7 @@ import {
 import { BrowserSessionError, createBrowserCourseServices } from "@/lib/supabase/browser";
 import { worldThemeStyle } from "./world-theme";
 import { createBattleState, type BattleAnswer, type BattleState } from "./battle-state";
-import { readAdventureSave, writeAdventureSave, type AdventureSave } from "./adventure-save";
+import { nextSaveMessage, readAdventureSave, writeAdventureSave, type AdventureSave } from "./adventure-save";
 import styles from "./demo.module.css";
 
 type Screen = "photo" | "profile" | "scan" | "village" | "lesson" | "map" | "battle" | "victory";
@@ -109,7 +109,8 @@ export function DemoGame({ worlds, initialWorldId }: {
       revision: ++revision.current, savedAt: new Date().toISOString(),
     };
     latestSave.current = saved;
-    writeAdventureSave(saved);
+    const stored = writeAdventureSave(saved);
+    setSaveMessage((current) => nextSaveMessage(current, stored));
   }, [pack, run, worldId, screen, notionIndex, review, completed, xp, learned, battle, answers]);
 
   useEffect(() => {
@@ -249,6 +250,10 @@ export function DemoGame({ worlds, initialWorldId }: {
   function resumeAdventure(saved: AdventureSave) {
     requestId.current += 1;
     activeRequest.current?.abort();
+    busyRef.current = false;
+    setBusy(false);
+    setError(null);
+    setNotice("");
     revision.current = saved.revision;
     latestSave.current = saved;
     setRun({ id: saved.id, packId: saved.packId, ownerId: saved.ownerId });

@@ -111,6 +111,14 @@ export function readAdventureSave(ownerId: string | null): AdventureSave | null 
   }
 }
 
+export const SAVE_FAILED_MESSAGE = "Ta progression ne peut pas être gardée sur cet appareil.";
+
+/** Warns once when the browser refuses the checkpoint, and clears the warning when saving works again. */
+export function nextSaveMessage(current: string, saved: boolean): string {
+  if (!saved) return SAVE_FAILED_MESSAGE;
+  return current === SAVE_FAILED_MESSAGE ? "" : current;
+}
+
 /** False lets the interface explain that this browser could not retain the checkpoint. */
 export function writeAdventureSave(value: AdventureSave): boolean {
   const saved = parseAdventureSave(value);

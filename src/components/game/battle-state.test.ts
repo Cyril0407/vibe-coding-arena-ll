@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { pythagorasPack } from "../../lib/contracts/course-pack.example";
-import { createBattleState, getReviewNotions, parseBattleState } from "./battle-state";
+import { createBattleState, getReviewNotions, isCheckpointChange, parseBattleState } from "./battle-state";
 
 const questions = pythagorasPack.notions[0].questions;
 
@@ -60,5 +60,15 @@ describe("battle checkpoint", () => {
     expect(parseBattleState(state, questions)).toEqual(state);
     expect(parseBattleState({ ...state, selected: 1 }, questions)).toBeNull();
     expect(parseBattleState({ ...state, result: true, answer: "réponse inventée" }, questions)).toBeNull();
+  });
+});
+
+describe("gardien, sauvegarde pendant la saisie", () => {
+  it("does not rewrite the whole checkpoint for each typed letter, only for game moves", () => {
+    expect(isCheckpointChange({ answer: "1" })).toBe(false);
+    expect(isCheckpointChange({ answer: "10 c" })).toBe(false);
+    expect(isCheckpointChange({ answer: "10 cm", result: true })).toBe(true);
+    expect(isCheckpointChange({ hint: true, hintsLeft: 1 })).toBe(true);
+    expect(isCheckpointChange(createBattleState())).toBe(true);
   });
 });

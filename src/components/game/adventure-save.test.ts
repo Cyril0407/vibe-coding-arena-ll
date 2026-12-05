@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { pythagorasPack } from "../../lib/contracts/course-pack.example";
 import { createBattleState } from "./battle-state";
-import { parseAdventureSave, readAdventureSave, writeAdventureSave, type AdventureSave } from "./adventure-save";
+import { nextSaveMessage, parseAdventureSave, readAdventureSave, SAVE_FAILED_MESSAGE, writeAdventureSave, type AdventureSave } from "./adventure-save";
 
 const adventureId = "1b21c679-388f-44fb-aa8b-14a07c3f341b";
 const eventId = "2e4d07b9-7ef7-4e29-b023-57f01d22af03";
@@ -144,5 +144,14 @@ describe("adventure checkpoint", () => {
     expect(readAdventureSave(null)).toBeNull();
     vi.stubGlobal("localStorage", { getItem: () => JSON.stringify({ version: 99 }) });
     expect(readAdventureSave(null)).toBeNull();
+  });
+});
+
+describe("gardien, stockage refusé", () => {
+  it("tells the student when this device cannot keep the progress, then clears the warning once saving works", () => {
+    expect(nextSaveMessage("", false)).toBe(SAVE_FAILED_MESSAGE);
+    expect(nextSaveMessage("Aventure reprise sur cet appareil.", false)).toBe(SAVE_FAILED_MESSAGE);
+    expect(nextSaveMessage(SAVE_FAILED_MESSAGE, true)).toBe("");
+    expect(nextSaveMessage("Aventure reprise sur cet appareil.", true)).toBe("Aventure reprise sur cet appareil.");
   });
 });

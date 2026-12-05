@@ -44,6 +44,11 @@ export function createBattleState(): BattleState {
   };
 }
 
+/** Typing a short answer stays on screen; only a real game move is worth a full checkpoint. */
+export function isCheckpointChange(patch: Partial<BattleState>): boolean {
+  return Object.keys(patch).some((key) => key !== "answer");
+}
+
 /** A checkpoint is browser data, so it must still fit the question being resumed. */
 export function parseBattleState(value: unknown, questions: readonly Question[]): BattleState | null {
   const parsed = battleStateSchema.safeParse(value);

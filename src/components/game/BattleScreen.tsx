@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import type { CoursePack } from "@/lib/contracts/course-pack";
 import { worldAsset, type WorldConfig } from "@/worlds";
 import { isShortAnswerCorrect } from "./answer-matching";
-import { createBattleState, getReviewNotions, type BattleAnswer, type BattleState } from "./battle-state";
+import { createBattleState, getReviewNotions, isCheckpointChange, type BattleAnswer, type BattleState } from "./battle-state";
 import styles from "./adventure.module.css";
 
 interface BattleScreenProps {
@@ -35,7 +35,7 @@ export function BattleScreen({ pack, world, notionIndex, onComplete, onRetreat, 
   function updateBattle(patch: Partial<BattleState>) {
     const next = { ...battle, ...patch };
     setBattle(next);
-    onStateChange?.(next);
+    if (isCheckpointChange(patch)) onStateChange?.(next);
   }
 
   function reviewLesson() {
@@ -121,7 +121,7 @@ export function BattleScreen({ pack, world, notionIndex, onComplete, onRetreat, 
         ) : (
           <form onSubmit={submitAnswer} className={styles.shortForm}>
             <label htmlFor="short-answer" className={styles.small}>Ta réponse</label>
-            <input id="short-answer" className={styles.shortInput} value={answer} onChange={(event) => updateBattle({ answer: event.target.value })} disabled={result !== null} maxLength={120} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="send" />
+            <input id="short-answer" className={styles.shortInput} value={answer} onChange={(event) => updateBattle({ answer: event.target.value })} onBlur={() => onStateChange?.(battle)} disabled={result !== null} maxLength={120} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="send" />
             <button type="submit" className={`fm-btn fm-btn-primary ${styles.primary}`} disabled={!answer.trim() || result !== null}>Valider ma réponse</button>
           </form>
         )}
