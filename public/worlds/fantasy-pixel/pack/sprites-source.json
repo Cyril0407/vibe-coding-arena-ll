@@ -1,0 +1,657 @@
+{
+  "pack": "Ninja Adventure",
+  "authors": [
+    "Pixel-Boy",
+    "AAA"
+  ],
+  "source_url": "https://pixel-boy.itch.io/ninja-adventure-asset-pack",
+  "license": "CC0-1.0",
+  "license_file": "../vendor/ninja-adventure/LICENSE.txt",
+  "source_root": "../vendor/ninja-adventure/",
+  "created_on": "2026-12-05",
+  "processing": "Découpes entières de PNG natifs et placement sur des canevas transparents. Échelle des pixels source conservée ; aucune recoloration ni interpolation.",
+  "assets": [
+    {
+      "file": "npc-guide.png",
+      "width": 16,
+      "height": 24,
+      "source_name": "Master",
+      "notes": "Frame native de face ; huit pixels transparents au-dessus, aucun étirement.",
+      "layers": [
+        {
+          "source": "Actor/Character/Master/SpriteSheet.png",
+          "source_size": {
+            "width": 64,
+            "height": 112
+          },
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "width": 16,
+            "height": 16
+          },
+          "placement": {
+            "left": 0,
+            "top": 8
+          },
+          "scale": 1
+        }
+      ],
+      "padding": {
+        "left": 0,
+        "top": 8,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "file": "npc-teacher-2.png",
+      "width": 16,
+      "height": 24,
+      "source_name": "OldWoman",
+      "notes": "Frame native de face ; huit pixels transparents au-dessus, aucun étirement.",
+      "layers": [
+        {
+          "source": "Actor/Character/OldWoman/SpriteSheet.png",
+          "source_size": {
+            "width": 64,
+            "height": 32
+          },
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "width": 16,
+            "height": 16
+          },
+          "placement": {
+            "left": 0,
+            "top": 8
+          },
+          "scale": 1
+        }
+      ],
+      "padding": {
+        "left": 0,
+        "top": 8,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "file": "npc-merchant.png",
+      "width": 16,
+      "height": 24,
+      "source_name": "ManGreen",
+      "notes": "Frame native de face ; huit pixels transparents au-dessus, aucun étirement.",
+      "layers": [
+        {
+          "source": "Actor/Character/ManGreen/SpriteSheet.png",
+          "source_size": {
+            "width": 64,
+            "height": 112
+          },
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "width": 16,
+            "height": 16
+          },
+          "placement": {
+            "left": 0,
+            "top": 8
+          },
+          "scale": 1
+        }
+      ],
+      "padding": {
+        "left": 0,
+        "top": 8,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "file": "npc-advisor.png",
+      "width": 16,
+      "height": 24,
+      "source_name": "Princess",
+      "notes": "Frame native de face ; huit pixels transparents au-dessus, aucun étirement.",
+      "layers": [
+        {
+          "source": "Actor/Character/Princess/SpriteSheet.png",
+          "source_size": {
+            "width": 64,
+            "height": 112
+          },
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "width": 16,
+            "height": 16
+          },
+          "placement": {
+            "left": 0,
+            "top": 8
+          },
+          "scale": 1
+        }
+      ],
+      "padding": {
+        "left": 0,
+        "top": 8,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "file": "player-front.png",
+      "width": 16,
+      "height": 24,
+      "source_name": "Boy",
+      "notes": "Frame native de face ; huit pixels transparents au-dessus, aucun étirement.",
+      "layers": [
+        {
+          "source": "Actor/Character/Boy/SpriteSheet.png",
+          "source_size": {
+            "width": 64,
+            "height": 112
+          },
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "width": 16,
+            "height": 16
+          },
+          "placement": {
+            "left": 0,
+            "top": 8
+          },
+          "scale": 1
+        }
+      ],
+      "padding": {
+        "left": 0,
+        "top": 8,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "file": "player-back.png",
+      "width": 16,
+      "height": 24,
+      "source_name": "Boy",
+      "notes": "Vraie frame de dos : deuxième colonne de la première ligne, vérifiée visuellement.",
+      "layers": [
+        {
+          "source": "Actor/Character/Boy/SpriteSheet.png",
+          "source_size": {
+            "width": 64,
+            "height": 112
+          },
+          "rect": {
+            "left": 16,
+            "top": 0,
+            "width": 16,
+            "height": 16
+          },
+          "placement": {
+            "left": 0,
+            "top": 8
+          },
+          "scale": 1
+        }
+      ],
+      "padding": {
+        "left": 0,
+        "top": 8,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "file": "enemy-1.png",
+      "width": 32,
+      "height": 32,
+      "source_name": "Slime",
+      "notes": "Frame gonflée du slime, padding transparent sans agrandissement.",
+      "layers": [
+        {
+          "source": "Actor/Monster/Slime/Slime.png",
+          "source_size": {
+            "width": 64,
+            "height": 64
+          },
+          "rect": {
+            "left": 0,
+            "top": 16,
+            "width": 16,
+            "height": 16
+          },
+          "placement": {
+            "left": 8,
+            "top": 12
+          },
+          "scale": 1
+        }
+      ],
+      "padding": {
+        "left": 8,
+        "top": 12,
+        "right": 8,
+        "bottom": 4
+      }
+    },
+    {
+      "file": "enemy-2.png",
+      "width": 32,
+      "height": 32,
+      "source_name": "Skeleton",
+      "notes": "Frame native de face, padding transparent.",
+      "layers": [
+        {
+          "source": "Actor/Character/Skeleton/SpriteSheet.png",
+          "source_size": {
+            "width": 64,
+            "height": 112
+          },
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "width": 16,
+            "height": 16
+          },
+          "placement": {
+            "left": 8,
+            "top": 12
+          },
+          "scale": 1
+        }
+      ],
+      "padding": {
+        "left": 8,
+        "top": 12,
+        "right": 8,
+        "bottom": 4
+      }
+    },
+    {
+      "file": "enemy-3.png",
+      "width": 32,
+      "height": 32,
+      "source_name": "Beast",
+      "notes": "Bête rouge du pack ; remplace le loup de la précédente illustration.",
+      "layers": [
+        {
+          "source": "Actor/Monster/Beast/Beast.png",
+          "source_size": {
+            "width": 64,
+            "height": 64
+          },
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "width": 16,
+            "height": 16
+          },
+          "placement": {
+            "left": 8,
+            "top": 12
+          },
+          "scale": 1
+        }
+      ],
+      "padding": {
+        "left": 8,
+        "top": 12,
+        "right": 8,
+        "bottom": 4
+      }
+    },
+    {
+      "file": "enemy-4.png",
+      "width": 32,
+      "height": 32,
+      "source_name": "Knight",
+      "notes": "Chevalier gris du pack, couleur native conservée.",
+      "layers": [
+        {
+          "source": "Actor/Character/Knight/SpriteSheet.png",
+          "source_size": {
+            "width": 64,
+            "height": 112
+          },
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "width": 16,
+            "height": 16
+          },
+          "placement": {
+            "left": 8,
+            "top": 12
+          },
+          "scale": 1
+        }
+      ],
+      "padding": {
+        "left": 8,
+        "top": 12,
+        "right": 8,
+        "bottom": 4
+      }
+    },
+    {
+      "file": "boss.png",
+      "width": 64,
+      "height": 64,
+      "source_name": "DragonBlue",
+      "notes": "Pose frontale assemblée avec la queue, les deux éléments de corps et la tête natifs ; aucun pixel dessiné, recoloré ou redimensionné.",
+      "layers": [
+        {
+          "source": "Actor/Boss/DragonBlue/BodyEnd.png",
+          "source_size": {
+            "width": 29,
+            "height": 40
+          },
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "width": 29,
+            "height": 40
+          },
+          "placement": {
+            "left": 17,
+            "top": 24
+          },
+          "scale": 1
+        },
+        {
+          "source": "Actor/Boss/DragonBlue/Body1.png",
+          "source_size": {
+            "width": 31,
+            "height": 27
+          },
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "width": 31,
+            "height": 27
+          },
+          "placement": {
+            "left": 16,
+            "top": 31
+          },
+          "scale": 1
+        },
+        {
+          "source": "Actor/Boss/DragonBlue/Body2.png",
+          "source_size": {
+            "width": 31,
+            "height": 27
+          },
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "width": 31,
+            "height": 27
+          },
+          "placement": {
+            "left": 16,
+            "top": 28
+          },
+          "scale": 1
+        },
+        {
+          "source": "Actor/Boss/DragonBlue/Head.png",
+          "source_size": {
+            "width": 44,
+            "height": 46
+          },
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "width": 44,
+            "height": 46
+          },
+          "placement": {
+            "left": 10,
+            "top": 0
+          },
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "file": "items/shield.png",
+      "width": 16,
+      "height": 16,
+      "source_name": "Shield",
+      "notes": "Recadrage sur les pixels opaques et centrage entier sur fond transparent, sans changement de résolution.",
+      "layers": [
+        {
+          "source": "Items/Equipment/Weapon/Shield.png",
+          "source_size": {
+            "width": 24,
+            "height": 24
+          },
+          "rect": {
+            "left": 4,
+            "top": 6,
+            "width": 16,
+            "height": 15
+          },
+          "placement": {
+            "left": 0,
+            "top": 0
+          },
+          "scale": 1
+        }
+      ],
+      "padding": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 1
+      }
+    },
+    {
+      "file": "items/hint.png",
+      "width": 16,
+      "height": 16,
+      "source_name": "Book",
+      "notes": "Recadrage sur les pixels opaques et centrage entier sur fond transparent, sans changement de résolution.",
+      "layers": [
+        {
+          "source": "Items/Object/Book.png",
+          "source_size": {
+            "width": 16,
+            "height": 16
+          },
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "width": 16,
+            "height": 16
+          },
+          "placement": {
+            "left": 0,
+            "top": 0
+          },
+          "scale": 1
+        }
+      ],
+      "padding": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "file": "items/fifty-fifty.png",
+      "width": 16,
+      "height": 16,
+      "source_name": "Coin2",
+      "notes": "Première frame ronde de la pièce animée native, centrée à échelle inchangée.",
+      "layers": [
+        {
+          "source": "Items/Treasure/Coin2.png",
+          "source_size": {
+            "width": 40,
+            "height": 10
+          },
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "width": 10,
+            "height": 10
+          },
+          "placement": {
+            "left": 3,
+            "top": 3
+          },
+          "scale": 1
+        }
+      ],
+      "padding": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 3
+      }
+    },
+    {
+      "file": "items/relic-1.png",
+      "width": 16,
+      "height": 16,
+      "source_name": "GoldKey",
+      "notes": "Recadrage sur les pixels opaques et centrage entier sur fond transparent, sans changement de résolution.",
+      "layers": [
+        {
+          "source": "Items/Treasure/GoldKey.png",
+          "source_size": {
+            "width": 12,
+            "height": 8
+          },
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "width": 12,
+            "height": 8
+          },
+          "placement": {
+            "left": 2,
+            "top": 4
+          },
+          "scale": 1
+        }
+      ],
+      "padding": {
+        "left": 2,
+        "top": 4,
+        "right": 2,
+        "bottom": 4
+      }
+    },
+    {
+      "file": "items/relic-2.png",
+      "width": 16,
+      "height": 16,
+      "source_name": "GoldCup",
+      "notes": "Recadrage sur les pixels opaques et centrage entier sur fond transparent, sans changement de résolution.",
+      "layers": [
+        {
+          "source": "Items/Treasure/GoldCup.png",
+          "source_size": {
+            "width": 9,
+            "height": 11
+          },
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "width": 9,
+            "height": 11
+          },
+          "placement": {
+            "left": 3,
+            "top": 2
+          },
+          "scale": 1
+        }
+      ],
+      "padding": {
+        "left": 3,
+        "top": 2,
+        "right": 4,
+        "bottom": 3
+      }
+    },
+    {
+      "file": "items/relic-3.png",
+      "width": 16,
+      "height": 16,
+      "source_name": "GemPurple",
+      "notes": "Recadrage sur les pixels opaques et centrage entier sur fond transparent, sans changement de résolution.",
+      "layers": [
+        {
+          "source": "Items/Resource/GemPurple.png",
+          "source_size": {
+            "width": 16,
+            "height": 16
+          },
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "width": 16,
+            "height": 16
+          },
+          "placement": {
+            "left": 0,
+            "top": 0
+          },
+          "scale": 1
+        }
+      ],
+      "padding": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    {
+      "file": "icon.png",
+      "width": 24,
+      "height": 24,
+      "source_name": "GemGreen",
+      "notes": "Recadrage sur les pixels opaques et centrage entier sur fond transparent, sans changement de résolution.",
+      "layers": [
+        {
+          "source": "Items/Resource/GemGreen.png",
+          "source_size": {
+            "width": 16,
+            "height": 16
+          },
+          "rect": {
+            "left": 0,
+            "top": 1,
+            "width": 16,
+            "height": 15
+          },
+          "placement": {
+            "left": 4,
+            "top": 4
+          },
+          "scale": 1
+        }
+      ],
+      "padding": {
+        "left": 4,
+        "top": 4,
+        "right": 4,
+        "bottom": 5
+      }
+    }
+  ]
+}

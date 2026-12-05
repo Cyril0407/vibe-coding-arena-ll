@@ -1,0 +1,61 @@
+{
+  "id": "licorne",
+  "status": "ready",
+  "name": "Arc-en-ciel et licornes",
+  "style": "toon",
+  "layout": { "hub": [[112, 232], [278, 232], [112, 312], [278, 312]], "player": [195, 273], "nodes": [[91, 411], [247, 337], [111, 260], [238, 175], [181, 80]], "mapOffset": 0, "sprite": [64, 64], "scale": 1, "hubSize": [390, 390] },
+  "description": "Une maison dans les nuages, des jardins de bonbons et cinq rencontres à apprivoiser, une idée lumineuse à la fois.",
+  "palette": { "bg": "#CDEBDD", "accent": "#AA8BE1", "panel": "#FFF8E8", "ink": "#3D304F" },
+  "ui": {
+    "--ui-bg": "#FFFFFF",
+    "--ui-ink": "#3B2A5C",
+    "--ui-accent": "#C2358E",
+    "--ui-font-display": "'Baloo 2'",
+    "--ui-font-body": "'Nunito'",
+    "--ui-motion": "cubic-bezier(.2,.8,.3,1.2)",
+    "--ui-border": "5px solid",
+    "background": "#F8E8F0",
+    "surface": "#FFFFFF",
+    "elevated": "#F5E9FF",
+    "ink": "#3B2A5C",
+    "muted": "#6D587C",
+    "accent": "#C2358E",
+    "accentInk": "#FFFFFF",
+    "border": "#C2358E",
+    "success": "#256A55",
+    "danger": "#AA3B5D",
+    "radius": "22px",
+    "borderWidth": "5px",
+    "fontFamily": "'Nunito', 'Trebuchet MS', sans-serif",
+    "frame": null
+  },
+  "vocab": { "hub": "La maison des nuages", "hp": "Cœurs", "damage": "Étincelle", "currency": "Perles de rosée", "boss": "La reine des ombres", "adventureStart": "Suivre l'arc-en-ciel" },
+  "hub": "bg-hub.svg",
+  "map": "map.svg",
+  "icon": "icon.svg",
+  "assetPack": { "name": "Candy Caverns · référence d'accessoires", "author": "Kenney / Kenney Vleugels", "license": "CC0-1.0", "source": "https://kenney.nl/assets/platformer-art-candy", "licenseFile": "vendor/kenney-candy-caverns/license.txt" },
+  "player": { "front": "player-front.svg", "back": "player-back.svg" },
+  "npcs": [
+    { "role": "guide", "name": "Céleste, licorne des idées", "sprite": "npc-guide.svg", "color": "#AA8BE1" },
+    { "role": "teacher-2", "name": "Flora, fée des découvertes", "sprite": "npc-teacher-2.svg", "color": "#F49BC0" },
+    { "role": "merchant", "name": "Pralin, ourson confiseur", "sprite": "npc-merchant.svg", "color": "#8DDDC9" }
+  ],
+  "zones": [
+    { "name": "Les champs de fleurs", "bg": "bg-zone-1.svg", "enemy": "enemy-1.svg", "enemyName": "Le nuage grognon" },
+    { "name": "La forêt de bonbons", "bg": "bg-zone-2.svg", "enemy": "enemy-2.svg", "enemyName": "La sorcière boudeuse" },
+    { "name": "Le château de cristal", "bg": "bg-zone-3.svg", "enemy": "enemy-3.svg", "enemyName": "Le troll farceur" },
+    { "name": "Le domaine de la reine des ombres", "bg": "bg-zone-4.svg", "enemy": "enemy-4.svg", "enemyName": "Le dragon d'orage" }
+  ],
+  "boss": { "name": "La reine des ombres", "sprite": "boss.svg", "bg": "bg-zone-4.svg" },
+  "items": {
+    "shield": { "name": "Bouclier de nuage", "sprite": "items/shield.svg", "description": "Un nuage tout doux protège un cœur après une mauvaise réponse." },
+    "hint": { "name": "Étincelle d'idée", "sprite": "items/hint.svg", "description": "Une petite lumière révèle l'indice de la question." },
+    "fiftyFifty": { "name": "Rubans jumeaux", "sprite": "items/fifty-fifty.svg", "description": "Deux rubans écartent la moitié des mauvais choix d'un QCM." },
+    "relics": [
+      { "name": "Perle de rosée", "sprite": "items/relic-1.svg", "description": "Une petite découverte à garder au creux d'une fleur." },
+      { "name": "Cristal d'aurore", "sprite": "items/relic-2.svg", "description": "Toutes les couleurs d'une idée enfin comprise." },
+      { "name": "Couronne des aurores", "sprite": "items/relic-3.svg", "description": "Le trésor de celles et ceux qui osent poser des questions." }
+    ]
+  },
+  "music": { "hub": null, "battle": null, "victory": null }
+}

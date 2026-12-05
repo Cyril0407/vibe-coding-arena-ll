@@ -1,0 +1,144 @@
+/* Rainbow portal: complete logo in heroes, symbol in compact navigation. */
+.flamel-screen[data-world-style="brand"] {
+  --fm-background: #0e1020;
+  --fm-surface: #171a30;
+  --fm-elevated: #20243f;
+  --fm-ink: #ede8da;
+  --fm-muted: #b6a387;
+  --fm-accent: #e4bb73;
+  --fm-accent-ink: #17120a;
+  --fm-border: #4a5080;
+  --fm-success: #7fcb97;
+  --fm-danger: #ee8290;
+  --fm-radius: 6px;
+  --fm-border-width: 1px;
+  --fm-frame: none;
+  --fm-font: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+}
+.fm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: 100%;
+  text-decoration: none;
+}
+.brand.fm-brand { align-items: center; padding-block: 8px; }
+.fm-brand .fm-brand-logo {
+  display: block;
+  flex: none;
+  width: 64px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.brand.fm-brand .fm-brand-context {
+  align-self: center;
+  margin-left: 8px;
+  padding: 4px 0 4px 18px;
+  border-left: 1px solid rgb(228 187 115 / 18%);
+  color: var(--mute, #a8adc8);
+  font-size: 12px;
+  line-height: 20px;
+}
+.fm-brand--hero {
+  margin-inline: auto;
+}
+.fm-brand--hero .fm-brand-logo { width: 340px; }
+/* Logo en calques, en deux secondes : les deux pages du livre s'ouvrent depuis la reliure,
+   l'arc-en-ciel se trace de gauche à droite, un trait de lumière dorée écrit le nom, puis l'étoile s'allume. */
+@property --fm-arc { syntax: '<angle>'; inherits: false; initial-value: 368deg; }
+@property --fm-ink { syntax: '<percentage>'; inherits: false; initial-value: 130%; }
+.fm-brand-art { position: relative; display: block; aspect-ratio: 800 / 728; perspective: 700px; perspective-origin: 50% 64%; }
+.fm-brand-art > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* Lueur qui s'échappe du livre au moment où il s'ouvre. */
+.fm-brand-art::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 70%;
+  aspect-ratio: 1.6;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 236 180 / 90%), rgb(240 190 90 / 45%) 45%, transparent);
+  transform: translate(-50%, -50%) scale(.2);
+  opacity: 0;
+  pointer-events: none;
+  animation: fm-book-glow 1s ease-out .2s both;
+}
+.fm-brand-art > .fm-brand-page-left, .fm-brand-art > .fm-brand-page-right {
+  transform-origin: 50% 64%;
+  backface-visibility: hidden;
+}
+.fm-brand-art > .fm-brand-page-left { clip-path: inset(0 50% 0 0); animation: fm-page-left .6s cubic-bezier(.3, .9, .35, 1.15) both; }
+.fm-brand-art > .fm-brand-page-right { clip-path: inset(0 0 0 50%); animation: fm-page-right .6s cubic-bezier(.3, .9, .35, 1.15) both; }
+.fm-brand-art > .fm-brand-rainbow {
+  -webkit-mask: conic-gradient(from 180deg at 50% 34%, #000 calc(var(--fm-arc) - 10deg), transparent var(--fm-arc));
+  mask: conic-gradient(from 180deg at 50% 34%, #000 calc(var(--fm-arc) - 10deg), transparent var(--fm-arc));
+  animation: fm-arc-draw .75s cubic-bezier(.5, .05, .3, 1) .35s both;
+}
+/* Le nom s'écrit de gauche à droite, précédé d'un trait de lumière dorée. */
+.fm-brand-art > .fm-brand-title, .fm-brand-art > .fm-brand-title-shine { clip-path: inset(62% 0 8% 0); }
+.fm-brand-art > .fm-brand-tagline, .fm-brand-art > .fm-brand-tagline-shine { clip-path: inset(91% 0 0 0); }
+.fm-brand-art > .fm-brand-title, .fm-brand-art > .fm-brand-tagline {
+  -webkit-mask: linear-gradient(90deg, #000 calc(var(--fm-ink) - 14%), transparent var(--fm-ink));
+  mask: linear-gradient(90deg, #000 calc(var(--fm-ink) - 14%), transparent var(--fm-ink));
+}
+.fm-brand-art > .fm-brand-title-shine, .fm-brand-art > .fm-brand-tagline-shine {
+  filter: brightness(0) saturate(100%) invert(84%) sepia(52%) saturate(620%) hue-rotate(345deg) brightness(1.08) drop-shadow(0 0 6px rgb(255 205 100 / 95%));
+  -webkit-mask: linear-gradient(90deg, transparent calc(var(--fm-ink) - 18%), #000 calc(var(--fm-ink) - 4%), transparent var(--fm-ink));
+  mask: linear-gradient(90deg, transparent calc(var(--fm-ink) - 18%), #000 calc(var(--fm-ink) - 4%), transparent var(--fm-ink));
+}
+.fm-brand-art > .fm-brand-title, .fm-brand-art > .fm-brand-title-shine { animation: fm-ink .65s cubic-bezier(.45, 0, .35, 1) .8s both; }
+.fm-brand-art > .fm-brand-tagline, .fm-brand-art > .fm-brand-tagline-shine { animation: fm-ink .5s cubic-bezier(.45, 0, .35, 1) 1.25s both; }
+.fm-brand-art > .fm-brand-star {
+  inset: auto;
+  left: 40.625%;
+  top: 22.25%;
+  width: 18.625%;
+  height: auto;
+  animation: fm-star-in .7s cubic-bezier(.2, .9, .25, 1.2) 1.05s both, fm-star-glow 3.2s ease-in-out 1.8s infinite;
+}
+@keyframes fm-page-left {
+  0% { opacity: 0; transform: rotateY(88deg); }
+  15% { opacity: 1; }
+  100% { opacity: 1; transform: rotateY(0); }
+}
+@keyframes fm-page-right {
+  0% { opacity: 0; transform: rotateY(-88deg); }
+  15% { opacity: 1; }
+  100% { opacity: 1; transform: rotateY(0); }
+}
+@keyframes fm-book-glow {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.2); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -60%) scale(1.3); }
+}
+@keyframes fm-arc-draw { from { --fm-arc: 0deg; } to { --fm-arc: 368deg; } }
+@keyframes fm-ink { from { --fm-ink: 0%; } to { --fm-ink: 130%; } }
+@keyframes fm-star-in {
+  0% { opacity: 0; transform: scale(.1) rotate(-160deg); filter: drop-shadow(0 0 0 rgb(255 228 160 / 0%)); }
+  60% { opacity: 1; transform: scale(1.35) rotate(10deg); filter: drop-shadow(0 0 22px rgb(255 228 160 / 95%)); }
+  100% { opacity: 1; transform: scale(1) rotate(0); filter: drop-shadow(0 0 6px rgb(255 228 160 / 45%)); }
+}
+@keyframes fm-star-glow {
+  0%, 100% { filter: drop-shadow(0 0 6px rgb(255 228 160 / 45%)); }
+  50% { filter: drop-shadow(0 0 16px rgb(255 228 160 / 85%)); }
+}
+/* Gerbe d'étincelles dorées qui jaillit du livre quand il s'ouvre. */
+.fm-spark-burst{position:fixed;z-index:50;width:0;height:0;pointer-events:none}
+.fm-spark-burst .flash{position:absolute;left:-160px;top:-160px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgb(255 246 216 / 95%) 0%,rgb(240 207 126 / 60%) 25%,transparent 70%);animation:fm-spark-flash .7s ease-out forwards}
+.fm-spark-burst i{position:absolute;left:calc(var(--s) / -2);top:calc(var(--s) / -2);width:var(--s);height:var(--s);background:#FFE7A8;box-shadow:0 0 8px 2px rgb(255 200 90 / 85%);border-radius:50%;animation:fm-spark-fly var(--d) cubic-bezier(.15,.7,.3,1) forwards}
+.fm-spark-burst i.star{border-radius:0;background:#FFF6D8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes fm-spark-flash{0%{opacity:0;transform:scale(.2)}25%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
+@keyframes fm-spark-fly{0%{opacity:1;transform:translate(0,0) scale(.4) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r))}}
+@media (prefers-reduced-motion: reduce) {
+  .fm-brand-art > img, .fm-brand-art::before { animation: none !important; }
+  .fm-brand-art::before { content: none; }
+}
+@media (max-width: 1100px) {
+  .brand.fm-brand .fm-brand-context { display: none; }
+}
+@media (max-width: 700px) {
+  .brand.fm-brand .fm-brand-logo { width: 56px; }
+}

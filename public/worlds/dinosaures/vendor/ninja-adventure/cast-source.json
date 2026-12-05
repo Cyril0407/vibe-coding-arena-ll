@@ -1,0 +1,185 @@
+{
+  "name": "Ninja Adventure",
+  "author": "Pixel-Boy et AAA",
+  "license": "CC0-1.0",
+  "source": "https://pixel-boy.itch.io/ninja-adventure-asset-pack",
+  "licenseFile": "LICENSE.txt",
+  "files": [
+    {
+      "source": "Actor/Character/Woman/SpriteSheet.png",
+      "sourceSha256": "223c09c46ea77d50c3c2cdaaa1d285836d679f5faedb742b5081a1d2b5f8f4d0",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 16,
+        "height": 16
+      },
+      "output": "player-front.png",
+      "outputSize": [
+        16,
+        24
+      ],
+      "operation": "Extraction sans interpolation, transparence au-dessus des personnages."
+    },
+    {
+      "source": "Actor/Character/Woman/SpriteSheet.png",
+      "sourceSha256": "223c09c46ea77d50c3c2cdaaa1d285836d679f5faedb742b5081a1d2b5f8f4d0",
+      "crop": {
+        "left": 16,
+        "top": 0,
+        "width": 16,
+        "height": 16
+      },
+      "output": "player-back.png",
+      "outputSize": [
+        16,
+        24
+      ],
+      "operation": "Extraction sans interpolation, transparence au-dessus des personnages."
+    },
+    {
+      "source": "Actor/Character/CamouflageGreen/SpriteSheet.png",
+      "sourceSha256": "552e1af74a8d565408519ced8c5bb309d291a9d3002e4e37c881d2181f413e96",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 16,
+        "height": 16
+      },
+      "output": "npc-guide.png",
+      "outputSize": [
+        16,
+        24
+      ],
+      "operation": "Extraction sans interpolation, transparence au-dessus des personnages."
+    },
+    {
+      "source": "Actor/Character/OldMan3/SpriteSheet.png",
+      "sourceSha256": "f228df07deff66e4fcddafee0e09cea5bb84539074901b5f6af55f8acef1b3ef",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 16,
+        "height": 16
+      },
+      "output": "npc-teacher-2.png",
+      "outputSize": [
+        16,
+        24
+      ],
+      "operation": "Extraction sans interpolation, transparence au-dessus des personnages."
+    },
+    {
+      "source": "Actor/Character/Inspector/SpriteSheet.png",
+      "sourceSha256": "b9d23e8f4bc653533ddbaa3a9c68cd9ad0bb9755cba1fa6985aeba7a1d3337e7",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 16,
+        "height": 16
+      },
+      "output": "npc-merchant.png",
+      "outputSize": [
+        16,
+        24
+      ],
+      "operation": "Extraction sans interpolation, transparence au-dessus des personnages."
+    },
+    {
+      "source": "Items/Potion/Medipack.png",
+      "sourceSha256": "fdf80805ab5d0605d3eea167e12077f46dd21fb949e6b6562dff690d7bce7597",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 10,
+        "height": 10
+      },
+      "output": "items/shield.png",
+      "outputSize": [
+        16,
+        16
+      ],
+      "operation": "Extraction sans interpolation, transparence au-dessus des personnages."
+    },
+    {
+      "source": "Items/Object/Book.png",
+      "sourceSha256": "28b0cf86c3281cd7e3efa216c0dd7e342960ee4f1cc1e88e58333686ee68dc35",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 16,
+        "height": 16
+      },
+      "output": "items/hint.png",
+      "outputSize": [
+        16,
+        16
+      ],
+      "operation": "Extraction sans interpolation, transparence au-dessus des personnages."
+    },
+    {
+      "source": "Items/Object/ScrollEmpty.png",
+      "sourceSha256": "84b85fe93fee857c9a638ca6bc3c7768a11cb6ab3315c760ec550bbe7dcdc038",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 16,
+        "height": 16
+      },
+      "output": "items/fifty-fifty.png",
+      "outputSize": [
+        16,
+        16
+      ],
+      "operation": "Extraction sans interpolation, transparence au-dessus des personnages."
+    },
+    {
+      "source": "Items/Resource/Rock.png",
+      "sourceSha256": "c86c7f19f5f6b909337c2ecdd6fe0bbb789266a953dfbc2635b04896936f6ed7",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 16,
+        "height": 16
+      },
+      "output": "items/relic-1.png",
+      "outputSize": [
+        16,
+        16
+      ],
+      "operation": "Extraction sans interpolation, transparence au-dessus des personnages."
+    },
+    {
+      "source": "Items/Resource/GemYellow.png",
+      "sourceSha256": "110f5d9fdf7eb2e2aaa828f5e1ec0846f7c48e39b015bdd4770179df8bbe58ab",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 14,
+        "height": 14
+      },
+      "output": "items/relic-2.png",
+      "outputSize": [
+        16,
+        16
+      ],
+      "operation": "Extraction sans interpolation, transparence au-dessus des personnages."
+    },
+    {
+      "source": "Items/Treasure/GoldCup.png",
+      "sourceSha256": "9ff1f23548d8e1acbf48fb3a8305ffeb990f12d5f48fcee91e6b8889cfcd6e4e",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 9,
+        "height": 11
+      },
+      "output": "items/relic-3.png",
+      "outputSize": [
+        16,
+        16
+      ],
+      "operation": "Extraction sans interpolation, transparence au-dessus des personnages."
+    }
+  ]
+}

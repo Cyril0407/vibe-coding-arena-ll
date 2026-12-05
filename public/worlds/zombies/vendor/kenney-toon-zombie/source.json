@@ -1,0 +1,215 @@
+{
+  "pack": "Toon Characters — Zombie",
+  "author": "Kenney / Kenney Vleugels",
+  "page_url": "https://kenney.nl/assets/toon-characters",
+  "download_url": "https://kenney.nl/download-link/6173736574732f746f6f6e2d63686172616374657273",
+  "download_method": "Endpoint officiel de lien signé, avec cookie de session obtenu sur page_url et en-tête Referer ; réponse JSON.url pointant vers le ZIP gratuit.",
+  "archive_filename": "kenney_toon-characters.zip",
+  "archive_sha256": "d4c0eb31f9d9af074315af251a53e8c74925dec84fbd53703c91c9ed4a4cace9",
+  "archive_bytes": 5474287,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license_file": "License.txt",
+  "license_verified": "Page officielle et fichier de licence fourni dans le ZIP : CC0 et usage commercial explicitement autorisé.",
+  "downloaded_on": "2026-12-05",
+  "retained_content": "Zombie cartoon de face et profil, poses de marche, interaction, surprise et réaction ; atlas natif et version vectorielle.",
+  "usage_notes": "Alternative au zombie vu du dessus : la direction artistique et la caméra sont différentes. Aucune version HD ni corps séparé conservés.",
+  "retained_files": [
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_attack0.png",
+      "bytes": 4098
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_attack1.png",
+      "bytes": 4023
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_attack2.png",
+      "bytes": 4140
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_attackKick.png",
+      "bytes": 3995
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_back.png",
+      "bytes": 3741
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_behindBack.png",
+      "bytes": 3542
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_cheer0.png",
+      "bytes": 3713
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_cheer1.png",
+      "bytes": 3914
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_climb0.png",
+      "bytes": 3384
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_climb1.png",
+      "bytes": 3400
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_down.png",
+      "bytes": 3569
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_drag.png",
+      "bytes": 3571
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_duck.png",
+      "bytes": 3504
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_fall.png",
+      "bytes": 3979
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_fallDown.png",
+      "bytes": 3871
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_hang.png",
+      "bytes": 3881
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_hit.png",
+      "bytes": 4037
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_hold.png",
+      "bytes": 3754
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_hurt.png",
+      "bytes": 3609
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_idle.png",
+      "bytes": 4112
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_interact.png",
+      "bytes": 3967
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_jump.png",
+      "bytes": 4082
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_kick.png",
+      "bytes": 4090
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_rope.png",
+      "bytes": 3777
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_run0.png",
+      "bytes": 3661
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_run1.png",
+      "bytes": 4012
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_run2.png",
+      "bytes": 4136
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_shove.png",
+      "bytes": 3715
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_shoveBack.png",
+      "bytes": 3832
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_show.png",
+      "bytes": 3599
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_side.png",
+      "bytes": 3778
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_slide.png",
+      "bytes": 3739
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_switch0.png",
+      "bytes": 4106
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_switch1.png",
+      "bytes": 4100
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_talk.png",
+      "bytes": 4051
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_think.png",
+      "bytes": 3616
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_walk0.png",
+      "bytes": 4103
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_walk1.png",
+      "bytes": 3854
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_walk2.png",
+      "bytes": 3764
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_walk3.png",
+      "bytes": 3975
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_walk4.png",
+      "bytes": 4085
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_walk5.png",
+      "bytes": 3909
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_walk6.png",
+      "bytes": 3781
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_walk7.png",
+      "bytes": 3977
+    },
+    {
+      "path": "Zombie/PNG/Poses/character_zombie_wide.png",
+      "bytes": 3983
+    },
+    {
+      "path": "Zombie/Tilesheet/character_zombie_sheet.png",
+      "bytes": 104101
+    },
+    {
+      "path": "Zombie/Tilesheet/character_zombie_sheet.xml",
+      "bytes": 3109
+    },
+    {
+      "path": "Zombie/Vector/character_zombie.svg",
+      "bytes": 167811
+    },
+    {
+      "path": "License.txt",
+      "bytes": 603
+    }
+  ]
+}

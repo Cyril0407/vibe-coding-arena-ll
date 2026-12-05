@@ -1,0 +1,550 @@
+{
+  "world": "zombies",
+  "nativeDimensions": {
+    "hub": [
+      390,
+      390
+    ],
+    "zone": [
+      390,
+      320
+    ],
+    "map": [
+      354,
+      470
+    ],
+    "character": [
+      64,
+      64
+    ],
+    "enemy": [
+      128,
+      128
+    ],
+    "boss": [
+      192,
+      192
+    ],
+    "item": [
+      64,
+      64
+    ],
+    "icon": [
+      96,
+      96
+    ]
+  },
+  "sources": {
+    "ruins": {
+      "directory": "viktor-hahn-ruins",
+      "file": "ruins_tileset.png",
+      "author": "Viktor Hahn (Viktor.Hahn@web.de)",
+      "license": "CC-BY-4.0",
+      "source": "https://opengameart.org/content/ruined-modern-city-tileset",
+      "download": "https://opengameart.org/sites/default/files/ruins_tileset.png"
+    },
+    "streets": {
+      "directory": "lpc-modern-streets",
+      "file": "terrains/base_road_tile.png",
+      "author": "Faufilage",
+      "license": "CC0-1.0",
+      "source": "https://opengameart.org/content/lpc-modern-streets",
+      "download": "https://opengameart.org/sites/default/files/lpc_modern_streets.zip"
+    },
+    "hero": {
+      "directory": "demonicated-helix",
+      "file": "helix_full_sheet.png",
+      "author": "DeMoNiCaTeD",
+      "license": "CC-BY-SA-4.0",
+      "source": "https://opengameart.org/content/8-directional-2d-point-and-click-male-character",
+      "download": "https://opengameart.org/sites/default/files/helix_full_sheet.png"
+    },
+    "zombie": {
+      "directory": "bellanger-zombie",
+      "file": "zombie.png",
+      "author": "Clint Bellanger",
+      "license": "CC-BY-3.0",
+      "source": "https://opengameart.org/node/3034",
+      "download": "https://opengameart.org/sites/default/files/zombie_0.png"
+    }
+  },
+  "assets": {
+    "player-front.png": {
+      "pack": "hero",
+      "frame": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "changes": "Variante player : couleurs de veste et accessoires originaux, cadre entier conservé",
+      "license": "CC-BY-SA-4.0"
+    },
+    "player-back.png": {
+      "pack": "hero",
+      "frame": [
+        0,
+        320,
+        64,
+        64
+      ],
+      "changes": "Variante player : couleurs de veste et accessoires originaux, cadre entier conservé",
+      "license": "CC-BY-SA-4.0"
+    },
+    "npc-guide.png": {
+      "pack": "hero",
+      "frame": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "changes": "Variante guide : couleurs de veste et accessoires originaux, cadre entier conservé",
+      "license": "CC-BY-SA-4.0"
+    },
+    "npc-teacher-2.png": {
+      "pack": "hero",
+      "frame": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "changes": "Variante teacher : couleurs de veste et accessoires originaux, cadre entier conservé",
+      "license": "CC-BY-SA-4.0"
+    },
+    "npc-merchant.png": {
+      "pack": "hero",
+      "frame": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "changes": "Variante merchant : couleurs de veste et accessoires originaux, cadre entier conservé",
+      "license": "CC-BY-SA-4.0"
+    },
+    "npc-advisor.png": {
+      "pack": "hero",
+      "frame": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "changes": "Variante advisor : couleurs de veste et accessoires originaux, cadre entier conservé",
+      "license": "CC-BY-SA-4.0"
+    },
+    "enemy-1.png": {
+      "pack": "zombie",
+      "frame": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "alphaBounds": [
+        51,
+        44,
+        34,
+        58
+      ],
+      "resize": [
+        57,
+        98
+      ],
+      "changes": "Désaturation des rougeurs ; serviette de bureau complète ajoutée",
+      "license": "CC-BY-3.0"
+    },
+    "enemy-2.png": {
+      "pack": "zombie",
+      "frame": [
+        1536,
+        256,
+        128,
+        128
+      ],
+      "alphaBounds": [
+        48,
+        43,
+        48,
+        58
+      ],
+      "resize": [
+        81,
+        98
+      ],
+      "changes": "Désaturation des rougeurs ; tablier et sac ajoutés",
+      "license": "CC-BY-3.0"
+    },
+    "enemy-3.png": {
+      "pack": "zombie",
+      "frame": [
+        2304,
+        256,
+        128,
+        128
+      ],
+      "alphaBounds": [
+        53,
+        45,
+        33,
+        59
+      ],
+      "resize": [
+        55,
+        98
+      ],
+      "changes": "Désaturation des rougeurs ; brassard et potence de perfusion complète ajoutés",
+      "license": "CC-BY-3.0"
+    },
+    "enemy-4.png": {
+      "pack": "zombie",
+      "frame": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "alphaBounds": [
+        53,
+        46,
+        31,
+        53
+      ],
+      "resize": [
+        57,
+        98
+      ],
+      "changes": "Désaturation des rougeurs ; casque, masque et bandes de sécurité ajoutés",
+      "license": "CC-BY-3.0"
+    },
+    "boss.png": {
+      "pack": "zombie",
+      "frame": [
+        1664,
+        256,
+        128,
+        128
+      ],
+      "alphaBounds": [
+        47,
+        38,
+        48,
+        65
+      ],
+      "resize": [
+        107,
+        145
+      ],
+      "changes": "Désaturation des rougeurs. Composition originale complète : deux réservoirs dorsaux, antenne, respirateur, casque et harnais de confinement. Le cadre contient tout l’équipement.",
+      "license": "CC-BY-3.0"
+    },
+    "map.png": {
+      "packs": [
+        "ruins",
+        "streets"
+      ],
+      "sourceTiles": {
+        "brick": [
+          288,
+          32,
+          32,
+          32
+        ],
+        "roof": [
+          160,
+          0,
+          32,
+          32
+        ],
+        "concrete": [
+          832,
+          32,
+          32,
+          32
+        ],
+        "window": [
+          672,
+          64,
+          32,
+          64
+        ],
+        "brokenWindow": [
+          768,
+          64,
+          32,
+          64
+        ]
+      },
+      "changes": "Carte composée à la main. Aucun relief ni eau. Itinéraire urbain unique, cinq nœuds, bâtiments complets, chaussée dégagée.",
+      "license": "CC-BY-4.0"
+    },
+    "bg-hub.png": {
+      "packs": [
+        "ruins",
+        "streets"
+      ],
+      "sourceTiles": {
+        "brick": [
+          288,
+          32,
+          32,
+          32
+        ],
+        "roof": [
+          160,
+          0,
+          32,
+          32
+        ],
+        "concrete": [
+          832,
+          32,
+          32,
+          32
+        ],
+        "window": [
+          672,
+          64,
+          32,
+          64
+        ],
+        "brokenWindow": [
+          768,
+          64,
+          32,
+          64
+        ]
+      },
+      "otherSources": [
+        "lpc-modern-streets/terrains/base_road_tile.png",
+        "lpc-modern-streets/terrains/cracks_transparent.png : [0,0,64,64] texture de fissures"
+      ],
+      "changes": "Composition originale à partir de textures d’architecture et de voirie, fenêtres entières 32×64. Mobilier, barricades, pièces techniques et éclairage complétés en pixels originaux. Colorimétrie froide.",
+      "license": "CC-BY-4.0"
+    },
+    "bg-zone-1.png": {
+      "packs": [
+        "ruins",
+        "streets"
+      ],
+      "sourceTiles": {
+        "brick": [
+          288,
+          32,
+          32,
+          32
+        ],
+        "roof": [
+          160,
+          0,
+          32,
+          32
+        ],
+        "concrete": [
+          832,
+          32,
+          32,
+          32
+        ],
+        "window": [
+          672,
+          64,
+          32,
+          64
+        ],
+        "brokenWindow": [
+          768,
+          64,
+          32,
+          64
+        ]
+      },
+      "otherSources": [
+        "lpc-modern-streets/terrains/base_road_tile.png",
+        "lpc-modern-streets/terrains/cracks_transparent.png : [0,0,64,64] texture de fissures"
+      ],
+      "changes": "Composition originale à partir de textures d’architecture et de voirie, fenêtres entières 32×64. Mobilier, barricades, pièces techniques et éclairage complétés en pixels originaux. Colorimétrie froide.",
+      "license": "CC-BY-4.0"
+    },
+    "bg-zone-2.png": {
+      "packs": [
+        "ruins",
+        "streets"
+      ],
+      "sourceTiles": {
+        "brick": [
+          288,
+          32,
+          32,
+          32
+        ],
+        "roof": [
+          160,
+          0,
+          32,
+          32
+        ],
+        "concrete": [
+          832,
+          32,
+          32,
+          32
+        ],
+        "window": [
+          672,
+          64,
+          32,
+          64
+        ],
+        "brokenWindow": [
+          768,
+          64,
+          32,
+          64
+        ]
+      },
+      "otherSources": [
+        "lpc-modern-streets/terrains/base_road_tile.png",
+        "lpc-modern-streets/terrains/cracks_transparent.png : [0,0,64,64] texture de fissures"
+      ],
+      "changes": "Composition originale à partir de textures d’architecture et de voirie, fenêtres entières 32×64. Mobilier, barricades, pièces techniques et éclairage complétés en pixels originaux. Colorimétrie froide.",
+      "license": "CC-BY-4.0"
+    },
+    "bg-zone-3.png": {
+      "packs": [
+        "ruins",
+        "streets"
+      ],
+      "sourceTiles": {
+        "brick": [
+          288,
+          32,
+          32,
+          32
+        ],
+        "roof": [
+          160,
+          0,
+          32,
+          32
+        ],
+        "concrete": [
+          832,
+          32,
+          32,
+          32
+        ],
+        "window": [
+          672,
+          64,
+          32,
+          64
+        ],
+        "brokenWindow": [
+          768,
+          64,
+          32,
+          64
+        ]
+      },
+      "otherSources": [
+        "lpc-modern-streets/terrains/base_road_tile.png",
+        "lpc-modern-streets/terrains/cracks_transparent.png : [0,0,64,64] texture de fissures"
+      ],
+      "changes": "Composition originale à partir de textures d’architecture et de voirie, fenêtres entières 32×64. Mobilier, barricades, pièces techniques et éclairage complétés en pixels originaux. Colorimétrie froide.",
+      "license": "CC-BY-4.0"
+    },
+    "bg-zone-4.png": {
+      "packs": [
+        "ruins",
+        "streets"
+      ],
+      "sourceTiles": {
+        "brick": [
+          288,
+          32,
+          32,
+          32
+        ],
+        "roof": [
+          160,
+          0,
+          32,
+          32
+        ],
+        "concrete": [
+          832,
+          32,
+          32,
+          32
+        ],
+        "window": [
+          672,
+          64,
+          32,
+          64
+        ],
+        "brokenWindow": [
+          768,
+          64,
+          32,
+          64
+        ]
+      },
+      "otherSources": [
+        "lpc-modern-streets/terrains/base_road_tile.png",
+        "lpc-modern-streets/terrains/cracks_transparent.png : [0,0,64,64] texture de fissures"
+      ],
+      "changes": "Composition originale à partir de textures d’architecture et de voirie, fenêtres entières 32×64. Mobilier, barricades, pièces techniques et éclairage complétés en pixels originaux. Colorimétrie froide.",
+      "license": "CC-BY-4.0"
+    },
+    "items/shield.png": {
+      "source": "items/shield.svg",
+      "changes": "Complément original Flamel : dessin vectoriel original rendu sur grille32 puis agrandi2× au plus proche.",
+      "license": "Création originale de l’équipe, aucune licence de diffusion ajoutée"
+    },
+    "items/hint.png": {
+      "source": "items/hint.svg",
+      "changes": "Complément original Flamel : dessin vectoriel original rendu sur grille32 puis agrandi2× au plus proche.",
+      "license": "Création originale de l’équipe, aucune licence de diffusion ajoutée"
+    },
+    "items/fifty-fifty.png": {
+      "source": "items/fifty-fifty.svg",
+      "changes": "Complément original Flamel : dessin vectoriel original rendu sur grille32 puis agrandi2× au plus proche.",
+      "license": "Création originale de l’équipe, aucune licence de diffusion ajoutée"
+    },
+    "items/relic-1.png": {
+      "source": "items/relic-1.svg",
+      "changes": "Complément original Flamel : dessin vectoriel original rendu sur grille32 puis agrandi2× au plus proche.",
+      "license": "Création originale de l’équipe, aucune licence de diffusion ajoutée"
+    },
+    "items/relic-2.png": {
+      "source": "items/relic-2.svg",
+      "changes": "Complément original Flamel : dessin vectoriel original rendu sur grille32 puis agrandi2× au plus proche.",
+      "license": "Création originale de l’équipe, aucune licence de diffusion ajoutée"
+    },
+    "items/relic-3.png": {
+      "source": "items/relic-3.svg",
+      "changes": "Complément original Flamel : dessin vectoriel original rendu sur grille32 puis agrandi2× au plus proche.",
+      "license": "Création originale de l’équipe, aucune licence de diffusion ajoutée"
+    },
+    "icon.png": {
+      "packs": [
+        "ruins",
+        "zombie"
+      ],
+      "source": "enemy-4.png +texture brique",
+      "alphaBounds": [
+        36,
+        5,
+        57,
+        110
+      ],
+      "changes": "Emblème composé à partir de la silhouette entière d’un travailleur contaminé et de la brique.",
+      "license": "CC-BY-4.0 (brique), CC-BY-3.0 (personnage)"
+    }
+  },
+  "rendering": "Textures natives composées sur grille entière ; redimensionnements de personnages au plus proche. Aucun extrait de franchise ni atlas présenté comme objet complet."
+}

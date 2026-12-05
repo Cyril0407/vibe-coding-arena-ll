@@ -1,0 +1,197 @@
+{
+  "id": "espace",
+  "status": "ready",
+  "name": "La Brigade des Étoiles",
+  "style": "toon",
+  "layout": {
+    "hub": [
+      [
+        112,
+        226
+      ],
+      [
+        278,
+        226
+      ],
+      [
+        112,
+        306
+      ],
+      [
+        278,
+        306
+      ]
+    ],
+    "player": [
+      195,
+      335
+    ],
+    "nodes": [
+      [
+        91,
+        411
+      ],
+      [
+        247,
+        337
+      ],
+      [
+        111,
+        260
+      ],
+      [
+        238,
+        175
+      ],
+      [
+        181,
+        80
+      ]
+    ],
+    "mapOffset": 0,
+    "sprite": [
+      64,
+      64
+    ],
+    "scale": 1,
+    "hubSize": [
+      390,
+      390
+    ]
+  },
+  "description": "Un équipage curieux, des cailloux têtus et un croiseur qui a surtout besoin qu’on lui explique calmement.",
+  "palette": {
+    "bg": "#182847",
+    "accent": "#80D9D4",
+    "panel": "#FFF3D6",
+    "ink": "#2E2A3A"
+  },
+  "ui": {
+    "--ui-bg": "#101C32",
+    "--ui-ink": "#EFF8FB",
+    "--ui-accent": "#80D9D4",
+    "--ui-font-display": "'Nunito', 'Trebuchet MS', sans-serif",
+    "--ui-font-body": "'Nunito', 'Trebuchet MS', sans-serif",
+    "--ui-motion": "cubic-bezier(.2,.7,.3,1)",
+    "--ui-border": "2px solid #6096B0",
+    "background": "#101C32",
+    "surface": "#182847",
+    "elevated": "#24395B",
+    "ink": "#EFF8FB",
+    "muted": "#B6CBDD",
+    "accent": "#80D9D4",
+    "accentInk": "#10243D",
+    "border": "#6096B0",
+    "success": "#9EE5BC",
+    "danger": "#FFA4AA",
+    "radius": "10px",
+    "borderWidth": "2px",
+    "fontFamily": "'Nunito', 'Trebuchet MS', sans-serif",
+    "frame": null
+  },
+  "vocab": {
+    "hub": "Le salon du Petit-Orbite",
+    "hp": "Oxygène",
+    "damage": "Impulsion",
+    "currency": "Poussières d’étoile",
+    "boss": "Le croiseur Grand-Bougon",
+    "adventureStart": "Décoller vers les notions"
+  },
+  "hub": "bg-hub.svg",
+  "map": "map.svg",
+  "icon": "icon.svg",
+  "player": {
+    "front": "player-front.svg",
+    "back": "player-back.svg"
+  },
+  "npcs": [
+    {
+      "role": "guide",
+      "name": "Commandant Orbite",
+      "sprite": "npc-guide.svg",
+      "color": "#79AEE3"
+    },
+    {
+      "role": "teacher-2",
+      "name": "Docteure Pousse-Nébuleuse",
+      "sprite": "npc-teacher-2.svg",
+      "color": "#80D9D4"
+    },
+    {
+      "role": "merchant",
+      "name": "Boulon Troc-Éclair",
+      "sprite": "npc-merchant.svg",
+      "color": "#E6A676"
+    }
+  ],
+  "zones": [
+    {
+      "name": "La station des Grandes Questions",
+      "bg": "bg-zone-1.svg",
+      "enemy": "enemy-1.svg",
+      "enemyName": "Bip, drone distrait"
+    },
+    {
+      "name": "La ceinture des Cailloux Rieurs",
+      "bg": "bg-zone-2.svg",
+      "enemy": "enemy-2.svg",
+      "enemyName": "Oups, l’alien curieux"
+    },
+    {
+      "name": "La lune Givrée",
+      "bg": "bg-zone-3.svg",
+      "enemy": "enemy-3.svg",
+      "enemyName": "Capitaine Bric-à-Brac"
+    },
+    {
+      "name": "Le secteur des Longs Détours",
+      "bg": "bg-zone-4.svg",
+      "enemy": "enemy-4.svg",
+      "enemyName": "Météore Ronchon"
+    }
+  ],
+  "boss": {
+    "name": "Le croiseur Grand-Bougon",
+    "sprite": "boss.svg",
+    "bg": "bg-zone-4.svg"
+  },
+  "items": {
+    "shield": {
+      "name": "Bulle de secours",
+      "sprite": "items/shield.svg",
+      "description": "Pour garder son calme même quand ça secoue dans les étoiles."
+    },
+    "hint": {
+      "name": "Radar à idées",
+      "sprite": "items/hint.svg",
+      "description": "Il repère une piste, même derrière un gros nuage de questions."
+    },
+    "fiftyFifty": {
+      "name": "Balise à deux voies",
+      "sprite": "items/fifty-fifty.svg",
+      "description": "Deux signaux bien distincts pour éclaircir le trajet."
+    },
+    "relics": [
+      {
+        "name": "Éclat de Lune",
+        "sprite": "items/relic-1.svg",
+        "description": "Un petit morceau de ciel pour les grandes curiosités."
+      },
+      {
+        "name": "Boussole orbitale",
+        "sprite": "items/relic-2.svg",
+        "description": "Elle indique toujours la direction d’une nouvelle découverte."
+      },
+      {
+        "name": "Flocon de cristal",
+        "sprite": "items/relic-3.svg",
+        "description": "La lune Givrée applaudit à sa façon : avec un peu de fraîcheur."
+      }
+    ]
+  },
+  "music": {
+    "hub": null,
+    "battle": null,
+    "victory": null
+  }
+}

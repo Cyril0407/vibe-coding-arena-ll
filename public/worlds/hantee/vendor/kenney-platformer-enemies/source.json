@@ -1,0 +1,67 @@
+{
+  "pack": "Platformer Art Extended Enemies",
+  "author": "Kenney / Kenney Vleugels",
+  "page_url": "https://kenney.nl/assets/platformer-art-extended-enemies",
+  "download_url": "https://kenney.nl/download-link/6173736574732f706c6174666f726d65722d6172742d657874656e6465642d656e656d696573",
+  "download_method": "Endpoint officiel de lien signé, avec cookie de session obtenu sur page_url et en-tête Referer ; réponse JSON.url pointant vers le ZIP gratuit.",
+  "archive_filename": "kenney_platformer-art-extended-enemies.zip",
+  "archive_sha256": "0f53103b4fabedbaa9ed2a4fcda3a906d5ad555f246e4387bcbb84582c202fba",
+  "archive_bytes": 1059516,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license_file": "license.txt",
+  "license_verified": "Page officielle et fichier de licence fourni dans le ZIP : CC0 et usage commercial explicitement autorisé.",
+  "downloaded_on": "2026-12-05",
+  "retained_content": "Fantôme, chauve-souris et araignée cartoon avec poses de déplacement et réaction.",
+  "usage_notes": "Sous-ensemble de personnages uniquement : aucun décor de manoir ni citrouille dans cette sélection.",
+  "retained_files": [
+    {
+      "path": "license.txt",
+      "bytes": 495
+    },
+    {
+      "path": "Enemy sprites/bat.png",
+      "bytes": 1001
+    },
+    {
+      "path": "Enemy sprites/bat_fly.png",
+      "bytes": 953
+    },
+    {
+      "path": "Enemy sprites/bat_hang.png",
+      "bytes": 832
+    },
+    {
+      "path": "Enemy sprites/bat_hit.png",
+      "bytes": 712
+    },
+    {
+      "path": "Enemy sprites/ghost.png",
+      "bytes": 815
+    },
+    {
+      "path": "Enemy sprites/ghost_hit.png",
+      "bytes": 602
+    },
+    {
+      "path": "Enemy sprites/ghost_normal.png",
+      "bytes": 747
+    },
+    {
+      "path": "Enemy sprites/spider.png",
+      "bytes": 1285
+    },
+    {
+      "path": "Enemy sprites/spider_hit.png",
+      "bytes": 893
+    },
+    {
+      "path": "Enemy sprites/spider_walk1.png",
+      "bytes": 1340
+    },
+    {
+      "path": "Enemy sprites/spider_walk2.png",
+      "bytes": 1433
+    }
+  ]
+}

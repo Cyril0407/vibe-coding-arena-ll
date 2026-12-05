@@ -1,0 +1,28 @@
+{
+  "pack": "Planets",
+  "author": "Kenney",
+  "pageUrl": "https://kenney.nl/assets/planets",
+  "downloadUrl": "https://kenney.nl/download-link/6173736574732f706c616e657473",
+  "downloadMethod": "Lien officiel Continue without donating ; URL ZIP signée obtenue avec la session de la page officielle, non conservée car temporaire.",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "licenseFiles": [
+    "License.txt"
+  ],
+  "downloadedOn": "2026-12-05",
+  "archiveSha256": "289386e1cbc4a9a727654795b857c1f3f3447b170c7ba1ceeb9b007d1b84f683",
+  "retainedFiles": [
+    "License.txt",
+    "Planets/planet00.png",
+    "Planets/planet01.png",
+    "Planets/planet02.png",
+    "Planets/planet03.png",
+    "Planets/planet04.png",
+    "Planets/planet05.png",
+    "Planets/planet06.png",
+    "Planets/planet07.png",
+    "Planets/planet08.png",
+    "Planets/planet09.png"
+  ],
+  "excluded": "Éléments bruts de génération Parts, raccourcis URL et aperçus promotionnels."
+}

@@ -1,0 +1,791 @@
+{
+  "pack": "Toon Characters — Adventurers and People",
+  "author": "Kenney / Kenney Vleugels",
+  "page_url": "https://kenney.nl/assets/toon-characters",
+  "download_url": "https://kenney.nl/download-link/6173736574732f746f6f6e2d63686172616374657273",
+  "download_method": "Endpoint officiel de lien signé, avec cookie de session obtenu sur page_url et en-tête Referer ; réponse JSON.url pointant vers le ZIP gratuit.",
+  "archive_filename": "kenney_toon-characters.zip",
+  "archive_sha256": "d4c0eb31f9d9af074315af251a53e8c74925dec84fbd53703c91c9ed4a4cace9",
+  "archive_bytes": 5474287,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license_file": "License.txt",
+  "license_verified": "Page officielle et fichier de licence fourni dans le ZIP : CC0 et usage commercial explicitement autorisé.",
+  "downloaded_on": "2026-12-05",
+  "retained_content": "Quatre personnages cartoon, aventuriers et habitants, avec poses de marche, interaction, joie et réaction ; atlas natifs et planches vectorielles.",
+  "usage_notes": "Personnages de face et profil. Aucun bestiaire ni décor fantasy dans cette sélection. Versions HD et corps séparés exclus.",
+  "retained_files": [
+    {
+      "path": "License.txt",
+      "bytes": 603
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_attack0.png",
+      "bytes": 3933
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_attack1.png",
+      "bytes": 3917
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_attack2.png",
+      "bytes": 4030
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_attackKick.png",
+      "bytes": 3896
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_back.png",
+      "bytes": 3453
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_behindBack.png",
+      "bytes": 3465
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_cheer0.png",
+      "bytes": 3609
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_cheer1.png",
+      "bytes": 3797
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_climb0.png",
+      "bytes": 3129
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_climb1.png",
+      "bytes": 3094
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_down.png",
+      "bytes": 3567
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_drag.png",
+      "bytes": 3511
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_duck.png",
+      "bytes": 3492
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_fall.png",
+      "bytes": 3894
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_fallDown.png",
+      "bytes": 4047
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_hang.png",
+      "bytes": 3760
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_hit.png",
+      "bytes": 3878
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_hold.png",
+      "bytes": 3648
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_hurt.png",
+      "bytes": 3370
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_idle.png",
+      "bytes": 3919
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_interact.png",
+      "bytes": 3827
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_jump.png",
+      "bytes": 3924
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_kick.png",
+      "bytes": 3988
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_rope.png",
+      "bytes": 3873
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_run0.png",
+      "bytes": 3707
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_run1.png",
+      "bytes": 3904
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_run2.png",
+      "bytes": 4076
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_shove.png",
+      "bytes": 3692
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_shoveBack.png",
+      "bytes": 3718
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_show.png",
+      "bytes": 3393
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_side.png",
+      "bytes": 3694
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_slide.png",
+      "bytes": 3786
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_switch0.png",
+      "bytes": 3880
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_switch1.png",
+      "bytes": 4004
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_talk.png",
+      "bytes": 3880
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_think.png",
+      "bytes": 3599
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_walk0.png",
+      "bytes": 3959
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_walk1.png",
+      "bytes": 3750
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_walk2.png",
+      "bytes": 3667
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_walk3.png",
+      "bytes": 3809
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_walk4.png",
+      "bytes": 3907
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_walk5.png",
+      "bytes": 3781
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_walk6.png",
+      "bytes": 3647
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_walk7.png",
+      "bytes": 3841
+    },
+    {
+      "path": "Female adventurer/PNG/Poses/character_femaleAdventurer_wide.png",
+      "bytes": 3825
+    },
+    {
+      "path": "Female adventurer/Tilesheet/character_femaleAdventurer_sheet.png",
+      "bytes": 101149
+    },
+    {
+      "path": "Female adventurer/Tilesheet/character_femaleAdventurer_sheet.xml",
+      "bytes": 3119
+    },
+    {
+      "path": "Female adventurer/Vector/character_femaleAdventurer.svg",
+      "bytes": 182783
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_attack0.png",
+      "bytes": 3883
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_attack1.png",
+      "bytes": 3893
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_attack2.png",
+      "bytes": 3883
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_attackKick.png",
+      "bytes": 3921
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_back.png",
+      "bytes": 3513
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_behindBack.png",
+      "bytes": 3293
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_cheer0.png",
+      "bytes": 3572
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_cheer1.png",
+      "bytes": 3711
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_climb0.png",
+      "bytes": 3167
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_climb1.png",
+      "bytes": 3182
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_down.png",
+      "bytes": 3531
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_drag.png",
+      "bytes": 3439
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_duck.png",
+      "bytes": 3438
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_fall.png",
+      "bytes": 3816
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_fallDown.png",
+      "bytes": 3776
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_hang.png",
+      "bytes": 3730
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_hit.png",
+      "bytes": 3832
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_hold.png",
+      "bytes": 3506
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_hurt.png",
+      "bytes": 3350
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_idle.png",
+      "bytes": 3902
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_interact.png",
+      "bytes": 3732
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_jump.png",
+      "bytes": 3900
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_kick.png",
+      "bytes": 3954
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_rope.png",
+      "bytes": 3813
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_run0.png",
+      "bytes": 3627
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_run1.png",
+      "bytes": 3823
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_run2.png",
+      "bytes": 3948
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_shove.png",
+      "bytes": 3633
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_shoveBack.png",
+      "bytes": 3674
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_show.png",
+      "bytes": 3391
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_side.png",
+      "bytes": 3615
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_slide.png",
+      "bytes": 3731
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_switch0.png",
+      "bytes": 3863
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_switch1.png",
+      "bytes": 3924
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_talk.png",
+      "bytes": 3918
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_think.png",
+      "bytes": 3476
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_walk0.png",
+      "bytes": 3950
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_walk1.png",
+      "bytes": 3679
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_walk2.png",
+      "bytes": 3580
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_walk3.png",
+      "bytes": 3705
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_walk4.png",
+      "bytes": 3846
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_walk5.png",
+      "bytes": 3733
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_walk6.png",
+      "bytes": 3556
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_walk7.png",
+      "bytes": 3687
+    },
+    {
+      "path": "Female person/PNG/Poses/character_femalePerson_wide.png",
+      "bytes": 3828
+    },
+    {
+      "path": "Female person/Tilesheet/character_femalePerson_sheet.png",
+      "bytes": 99490
+    },
+    {
+      "path": "Female person/Tilesheet/character_femalePerson_sheet.xml",
+      "bytes": 3115
+    },
+    {
+      "path": "Female person/Vector/character_femalePerson.svg",
+      "bytes": 182574
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_attack0.png",
+      "bytes": 4094
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_attack1.png",
+      "bytes": 3975
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_attack2.png",
+      "bytes": 4149
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_attackKick.png",
+      "bytes": 3971
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_back.png",
+      "bytes": 3588
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_behindBack.png",
+      "bytes": 3438
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_cheer0.png",
+      "bytes": 3630
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_cheer1.png",
+      "bytes": 3797
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_climb0.png",
+      "bytes": 3316
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_climb1.png",
+      "bytes": 3271
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_down.png",
+      "bytes": 3607
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_drag.png",
+      "bytes": 3521
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_duck.png",
+      "bytes": 3493
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_fall.png",
+      "bytes": 3903
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_fallDown.png",
+      "bytes": 3945
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_hang.png",
+      "bytes": 3825
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_hit.png",
+      "bytes": 3961
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_hold.png",
+      "bytes": 3604
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_hurt.png",
+      "bytes": 3578
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_idle.png",
+      "bytes": 4057
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_interact.png",
+      "bytes": 3812
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_jump.png",
+      "bytes": 3943
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_kick.png",
+      "bytes": 4028
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_rope.png",
+      "bytes": 3906
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_run0.png",
+      "bytes": 3728
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_run1.png",
+      "bytes": 4009
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_run2.png",
+      "bytes": 4100
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_shove.png",
+      "bytes": 3707
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_shoveBack.png",
+      "bytes": 3823
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_show.png",
+      "bytes": 3432
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_side.png",
+      "bytes": 3731
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_slide.png",
+      "bytes": 3818
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_switch0.png",
+      "bytes": 3954
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_switch1.png",
+      "bytes": 4081
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_talk.png",
+      "bytes": 3962
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_think.png",
+      "bytes": 3603
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_walk0.png",
+      "bytes": 4106
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_walk1.png",
+      "bytes": 3852
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_walk2.png",
+      "bytes": 3760
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_walk3.png",
+      "bytes": 3908
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_walk4.png",
+      "bytes": 4017
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_walk5.png",
+      "bytes": 3914
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_walk6.png",
+      "bytes": 3696
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_walk7.png",
+      "bytes": 3899
+    },
+    {
+      "path": "Male adventurer/PNG/Poses/character_maleAdventurer_wide.png",
+      "bytes": 3847
+    },
+    {
+      "path": "Male adventurer/Tilesheet/character_maleAdventurer_sheet.png",
+      "bytes": 104269
+    },
+    {
+      "path": "Male adventurer/Tilesheet/character_maleAdventurer_sheet.xml",
+      "bytes": 3117
+    },
+    {
+      "path": "Male adventurer/Vector/character_maleAdventurer.svg",
+      "bytes": 152647
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_attack0.png",
+      "bytes": 3734
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_attack1.png",
+      "bytes": 3826
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_attack2.png",
+      "bytes": 3888
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_attackKick.png",
+      "bytes": 3791
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_back.png",
+      "bytes": 3526
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_behindBack.png",
+      "bytes": 3220
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_cheer0.png",
+      "bytes": 3493
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_cheer1.png",
+      "bytes": 3643
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_climb0.png",
+      "bytes": 3157
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_climb1.png",
+      "bytes": 3157
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_down.png",
+      "bytes": 3491
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_drag.png",
+      "bytes": 3311
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_duck.png",
+      "bytes": 3246
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_fall.png",
+      "bytes": 3777
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_fallDown.png",
+      "bytes": 3754
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_hang.png",
+      "bytes": 3705
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_hit.png",
+      "bytes": 3820
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_hold.png",
+      "bytes": 3415
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_hurt.png",
+      "bytes": 3351
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_idle.png",
+      "bytes": 3816
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_interact.png",
+      "bytes": 3679
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_jump.png",
+      "bytes": 3801
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_kick.png",
+      "bytes": 3852
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_rope.png",
+      "bytes": 3654
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_run0.png",
+      "bytes": 3478
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_run1.png",
+      "bytes": 3760
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_run2.png",
+      "bytes": 3930
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_shove.png",
+      "bytes": 3422
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_shoveBack.png",
+      "bytes": 3476
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_show.png",
+      "bytes": 3282
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_side.png",
+      "bytes": 3437
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_slide.png",
+      "bytes": 3672
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_switch0.png",
+      "bytes": 3791
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_switch1.png",
+      "bytes": 3930
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_talk.png",
+      "bytes": 3764
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_think.png",
+      "bytes": 3312
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_walk0.png",
+      "bytes": 3843
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_walk1.png",
+      "bytes": 3542
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_walk2.png",
+      "bytes": 3422
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_walk3.png",
+      "bytes": 3667
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_walk4.png",
+      "bytes": 3704
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_walk5.png",
+      "bytes": 3578
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_walk6.png",
+      "bytes": 3354
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_walk7.png",
+      "bytes": 3664
+    },
+    {
+      "path": "Male person/PNG/Poses/character_malePerson_wide.png",
+      "bytes": 3709
+    },
+    {
+      "path": "Male person/Tilesheet/character_malePerson_sheet.png",
+      "bytes": 96455
+    },
+    {
+      "path": "Male person/Tilesheet/character_malePerson_sheet.xml",
+      "bytes": 3113
+    },
+    {
+      "path": "Male person/Vector/character_malePerson.svg",
+      "bytes": 163323
+    }
+  ]
+}

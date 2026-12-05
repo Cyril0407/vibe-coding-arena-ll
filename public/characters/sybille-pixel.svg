@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="24" viewBox="0 0 16 24" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">Sybille, conseillère d’orientation</title>
+  <path fill="#252744" d="M4 1h7v1h2v2h1v9h-1v2h-2v1H4v-1H2v-3H1V5h1V3h2Z"/>
+  <path fill="#5D4C67" d="M4 2h7v1h2v9h-2v3H3v-3H2V5h2Z"/>
+  <path fill="#8C7186" d="M4 3h7v1H5v2H3V5h1Z"/>
+  <path fill="#DDA583" d="M4 6h2V5h4v1h2v5h-1v2H5v-1H4Z"/>
+  <path fill="#5D4C67" d="M3 5h9v2H9V6H7v1H5v1H3Z"/>
+  <path fill="#252744" d="M5 8h1v2H5Zm5 0h1v2h-1ZM7 12h2v1H7Z"/>
+  <path fill="#F095A0" d="M4 10h2v1H4Zm6 0h2v1h-2Z"/>
+  <path fill="#F6CE68" d="M3 11h1v2H3Zm9 0h1v2h-1Z"/>
+  <path fill="#252744" d="M5 13h6v1h2v2h1v5h-2v2H9v-1H7v1H3v-2H2v-5h1v-2h2Z"/>
+  <path fill="#D47CA1" d="M5 14h6v1h2v5H4v-5h1Z"/>
+  <path fill="#F0A0A3" d="M5 15h2v4H5Z"/>
+  <path fill="#F6CE68" d="M4 20h8v1H4Z"/>
+  <path fill="#765769" d="M4 21h3v1H4Zm5 0h3v1H9Z"/>
+  <path fill="#DDA583" d="M2 16h2v3H2Zm10 0h2v3h-2Z"/>
+  <path fill="#252744" d="M10 15h5v7h-5Z"/>
+  <path fill="#FFF3D6" d="M11 16h3v5h-3Z"/>
+  <path fill="#D1AF70" d="M12 15h1v2h-1Z"/>
+  <path fill="#69B8B8" d="M12 18h1v2h-1Zm-1 1h3v1h-3Z"/>
+</svg>

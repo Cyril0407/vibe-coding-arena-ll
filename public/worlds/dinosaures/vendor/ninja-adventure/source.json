@@ -1,0 +1,16 @@
+{
+  "name": "Ninja Adventure",
+  "author": "Pixel-Boy et AAA",
+  "license": "CC0-1.0",
+  "source": "https://pixel-boy.itch.io/ninja-adventure-asset-pack",
+  "files": [
+    "Backgrounds/Tilesets/tileset_camp.png",
+    "Backgrounds/Tilesets/TilesetNature.png",
+    "Backgrounds/Tilesets/TilesetFloor.png",
+    "Backgrounds/Tilesets/TilesetRelief.png",
+    "Backgrounds/Tilesets/TilesetWater.png",
+    "Backgrounds/Tilesets/TilesetElement.png",
+    "Backgrounds/Tilesets/TilesetTemple.png",
+    "LICENSE.txt"
+  ]
+}

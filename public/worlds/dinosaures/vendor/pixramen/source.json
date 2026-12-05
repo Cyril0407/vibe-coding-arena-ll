@@ -1,0 +1,117 @@
+{
+  "name": "2d Dino Character - Velociraptor",
+  "author": "pixramen",
+  "source": "https://pixramen.itch.io/2d-dino-character-velociraptor",
+  "license": "Author terms: personal/commercial use and editing allowed; do not resell the asset pack.",
+  "noGenerativeAI": true,
+  "noGenerativeAISource": "https://pixramen.itch.io/2d-dino-character-velociraptor",
+  "retrieved": "2026-12-05",
+  "archive": {
+    "originalFile": "velociraptor.7z",
+    "bytes": 784339,
+    "sha256": "1d5bd600ca17679a1c33111bf9c085c25ea01642e86fdf64b6762e54bb9f2bf5",
+    "note": "Archive d'origine et images brutes gardées hors du dépôt public, seules les images prêtes pour le jeu (ready/) sont publiées."
+  },
+  "animations": {
+    "raptor-idle": {
+      "count": 2,
+      "size": [
+        124,
+        64
+      ],
+      "files": [
+        "raptor-idle1.png",
+        "raptor-idle2.png"
+      ]
+    },
+    "raptor-walk": {
+      "count": 6,
+      "size": [
+        128,
+        64
+      ],
+      "files": [
+        "raptor-walk1.png",
+        "raptor-walk2.png",
+        "raptor-walk3.png",
+        "raptor-walk4.png",
+        "raptor-walk5.png",
+        "raptor-walk6.png"
+      ]
+    },
+    "raptor-run": {
+      "count": 6,
+      "size": [
+        128,
+        64
+      ],
+      "files": [
+        "raptor-run1.png",
+        "raptor-run2.png",
+        "raptor-run3.png",
+        "raptor-run4.png",
+        "raptor-run5.png",
+        "raptor-run6.png"
+      ]
+    },
+    "raptor-bite": {
+      "count": 10,
+      "size": [
+        128,
+        64
+      ],
+      "files": [
+        "raptor-bite1.png",
+        "raptor-bite10.png",
+        "raptor-bite2.png",
+        "raptor-bite3.png",
+        "raptor-bite4.png",
+        "raptor-bite5.png",
+        "raptor-bite6.png",
+        "raptor-bite7.png",
+        "raptor-bite8.png",
+        "raptor-bite9.png"
+      ]
+    },
+    "raptor-roar": {
+      "count": 6,
+      "size": [
+        128,
+        64
+      ],
+      "files": [
+        "raptor-roar1.png",
+        "raptor-roar2.png",
+        "raptor-roar3.png",
+        "raptor-roar4.png",
+        "raptor-roar5.png",
+        "raptor-roar6.png"
+      ]
+    },
+    "raptor-on-hit": {
+      "count": 1,
+      "size": [
+        128,
+        64
+      ],
+      "files": [
+        "raptor-on-hit.png"
+      ]
+    },
+    "raptor-dead": {
+      "count": 6,
+      "size": [
+        128,
+        64
+      ],
+      "files": [
+        "raptor-dead1.png",
+        "raptor-dead2.png",
+        "raptor-dead3.png",
+        "raptor-dead4.png",
+        "raptor-dead5.png",
+        "raptor-dead6.png"
+      ]
+    }
+  }
+}

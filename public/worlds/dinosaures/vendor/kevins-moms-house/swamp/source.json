@@ -1,0 +1,98 @@
+{
+  "name": "swamp_ [version 1.0]",
+  "author": "Kevin's Mom's House (formerly analogStudios_)",
+  "source": "https://kevins-moms-house.itch.io/swamp",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "noGenerativeAI": true,
+  "noGenerativeAISource": "https://kevins-moms-house.itch.io/swamp",
+  "downloadPage": "https://kevins-moms-house.itch.io/swamp/purchase",
+  "archive": {
+    "bytes": 68632,
+    "sha256": "97456076336982d5460c48183bf9200d8f529376a9ece8d9f2b67677e2028542"
+  },
+  "retrieved": "2026-12-05",
+  "files": [
+    {
+      "file": "swamp_ [version 1.0]/- READ ME -.txt",
+      "bytes": 895,
+      "sha256": "b487d3e977c3d78040e39cad283798d70bef7c7fe897f079792e15fa49d583e0"
+    },
+    {
+      "file": "swamp_ [version 1.0]/puddleObjects_.png",
+      "bytes": 2142,
+      "sha256": "fe95074f1b499c6173a3afc06e3b7a7309ab7f4447e14b9a6d3bf7b332d8aaae",
+      "width": 112,
+      "height": 128
+    },
+    {
+      "file": "swamp_ [version 1.0]/puddleStructures_ [wall].png",
+      "bytes": 3630,
+      "sha256": "5ae054b88c21871343a7e4f922b43f066ced9cacc34aebb331d8b3e51de03a75",
+      "width": 240,
+      "height": 128
+    },
+    {
+      "file": "swamp_ [version 1.0]/puddle_.png",
+      "bytes": 1041,
+      "sha256": "ced62684a22fac67dbadc7ce24c9cee75f1282f48cea5c6c5967db9131cf4f34",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "file": "swamp_ [version 1.0]/swampObjects_.png",
+      "bytes": 4320,
+      "sha256": "0dbd336ee61c2efd6c2c1cf609eb433de419de3b03653a9d3817087d9d6a94d3",
+      "width": 176,
+      "height": 192
+    },
+    {
+      "file": "swamp_ [version 1.0]/swampStructures_ [bridgeAnimations].png",
+      "bytes": 6363,
+      "sha256": "2c328ee13fc40af2269731c7c6e269891f38c8cc7e566b9b3b8757609c3ae08a",
+      "width": 608,
+      "height": 128
+    },
+    {
+      "file": "swamp_ [version 1.0]/swampStructures_ [fenceGate].png",
+      "bytes": 1722,
+      "sha256": "ea643e5258878d6df40c0448d3c8eb1a98f4d8f3493fa93bcc0681b9c8d2427c",
+      "width": 160,
+      "height": 112
+    },
+    {
+      "file": "swamp_ [version 1.0]/swampStructures_ [fountainPortalBridge].png",
+      "bytes": 11802,
+      "sha256": "ad2180270fa346a8180353770d6e311b416a39d1a9ef24438f4e7c09fd9eb415",
+      "width": 288,
+      "height": 320
+    },
+    {
+      "file": "swamp_ [version 1.0]/swampStructures_ [wallFence].png",
+      "bytes": 6015,
+      "sha256": "33723ab9a5d9727595fe0638a8b77b96a129842522818a00d0f9fc3fa2d919ad",
+      "width": 240,
+      "height": 192
+    },
+    {
+      "file": "swamp_ [version 1.0]/swamp_ [cliff].png",
+      "bytes": 26466,
+      "sha256": "fb6f0cd3cc2bfc343cde94d4adfe4902efb34bc6422fd91d048d39cfea840dcc",
+      "width": 736,
+      "height": 288
+    },
+    {
+      "file": "swamp_ [version 1.0]/swamp_.png",
+      "bytes": 5442,
+      "sha256": "d5350a5775c2615bda877ddcbf2788dfad56a8f725ad3895ff09055e37aefe43",
+      "width": 352,
+      "height": 144
+    }
+  ],
+  "layout": {
+    "tileWidth": 16,
+    "tileHeight": 16,
+    "borderTiles": 1,
+    "animationFrames": 4
+  }
+}

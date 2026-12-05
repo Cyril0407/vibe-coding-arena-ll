@@ -1,0 +1,75 @@
+{
+  "pack": "Top-down Shooter",
+  "author": "Kenney / Kenney Vleugels",
+  "page_url": "https://kenney.nl/assets/top-down-shooter",
+  "download_url": "https://kenney.nl/download-link/6173736574732f746f702d646f776e2d73686f6f746572",
+  "download_method": "Endpoint officiel de lien signé, avec cookie de session obtenu sur page_url et en-tête Referer ; réponse JSON.url pointant vers le ZIP gratuit.",
+  "archive_filename": "kenney_top-down-shooter.zip",
+  "archive_sha256": "433a2aa4fd6b617cd143528bf12622811ebe9c56fe1975bb664461b58cd2f2f5",
+  "archive_bytes": 2626248,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license_file": "License.txt",
+  "license_verified": "Page officielle et fichier de licence fourni dans le ZIP : CC0 et usage commercial explicitement autorisé.",
+  "downloaded_on": "2026-12-05",
+  "retained_content": "Atlas des décors et personnages vus du dessus, plus poses de zombie et de quatre survivants.",
+  "usage_notes": "Vue strictement du dessus. Atlas conservés pour permettre la sélection des décors urbains et intérieurs sans dupliquer les centaines de tuiles.",
+  "retained_files": [
+    {
+      "path": "Spritesheet/spritesheet_characters.png",
+      "bytes": 47885
+    },
+    {
+      "path": "Spritesheet/spritesheet_characters.xml",
+      "bytes": 7505
+    },
+    {
+      "path": "Spritesheet/spritesheet_tiles.png",
+      "bytes": 175708
+    },
+    {
+      "path": "License.txt",
+      "bytes": 494
+    },
+    {
+      "path": "PNG/Man Blue/manBlue_hold.png",
+      "bytes": 1501
+    },
+    {
+      "path": "PNG/Man Blue/manBlue_stand.png",
+      "bytes": 1216
+    },
+    {
+      "path": "PNG/Man Old/manOld_hold.png",
+      "bytes": 1526
+    },
+    {
+      "path": "PNG/Man Old/manOld_stand.png",
+      "bytes": 1276
+    },
+    {
+      "path": "PNG/Survivor 1/survivor1_hold.png",
+      "bytes": 1569
+    },
+    {
+      "path": "PNG/Survivor 1/survivor1_stand.png",
+      "bytes": 1322
+    },
+    {
+      "path": "PNG/Woman Green/womanGreen_hold.png",
+      "bytes": 1552
+    },
+    {
+      "path": "PNG/Woman Green/womanGreen_stand.png",
+      "bytes": 1286
+    },
+    {
+      "path": "PNG/Zombie 1/zoimbie1_hold.png",
+      "bytes": 1623
+    },
+    {
+      "path": "PNG/Zombie 1/zoimbie1_stand.png",
+      "bytes": 1407
+    }
+  ]
+}

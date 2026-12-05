@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="320" viewBox="0 0 390 320">
+<defs>
+  <g id="tree" stroke="#3D304F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="38" rx="29" ry="8" fill="#AE8BAA" opacity=".3" stroke="none"/><rect x="-6" y="-12" width="12" height="50" rx="5" fill="#FFF8E8"/><path d="M-5 20l9-8M-5 33l9-8M-5 7l9-8" stroke="#F49BC0" stroke-width="5"/><path d="M-32-4Q-39-22-21-31Q-25-49-6-51Q8-66 23-45Q43-44 39-23Q50-5 29 8Q18 18 3 11Q-19 21-32-4Z" fill="currentColor"/><path d="M-21-25Q-18-39-6-36" fill="none" stroke="#FFF8E8" stroke-width="5" opacity=".7"/><path d="M-18-10l5 4M4-31l4-5M18-9l7-1" stroke="#FFF8E8" stroke-width="3.5"/></g>
+  <g id="sweet" stroke="#3D304F" stroke-width="2"><path d="M-8-5-16-10-17 8-8 4M8-5 16-10 17 8 8 4" fill="#FFD779"/><rect x="-10" y="-9" width="20" height="18" rx="7" fill="#F49BC0"/><path d="M-2-8 3 8" stroke="#FFF8E8" stroke-width="4"/></g>
+  <g id="lolly" stroke="#3D304F" stroke-width="2.3"><ellipse cy="27" rx="16" ry="4" opacity=".15" stroke="none"/><rect x="-3" y="-3" width="6" height="30" rx="3" fill="#FFF8E8"/><circle cy="-12" r="20" fill="#8DDDC9"/><path d="M-11-7Q-18-20-3-25Q13-30 14-13Q15 0 2 1Q-9 1-7-10Q-5-19 3-15Q9-11 3-6" fill="none" stroke="#FFF8E8" stroke-width="5"/></g>
+</defs>
+<rect width="390" height="320" fill="#F4DFE4"/>
+<g stroke="#3D304F" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M0 66Q69 97 120 58T257 65 390 51" fill="none" stroke="#E8CDD9" stroke-width="50"/>
+  <path d="M186 320Q209 264 195 205Q185 146 213 111Q238 69 217 0" fill="none" stroke="#CEACA4" stroke-width="44"/>
+  <path d="M186 320Q209 264 195 205Q185 146 213 111Q238 69 217 0" fill="none" stroke="#FFF0CF" stroke-width="37"/>
+  <ellipse cx="195" cy="210" rx="117" ry="62" fill="#FBEBDD" stroke="#DFBFC5" stroke-width="2"/>
+  <ellipse cx="195" cy="210" rx="98" ry="47" fill="none" stroke="#E8CCC5" stroke-width="2" stroke-dasharray="2 13"/>
+  <use href="#tree" color="#AA8BE1" transform="translate(64 62) scale(.78)"/>
+  <use href="#tree" color="#F49BC0" transform="translate(132 72) scale(.82)"/>
+  <use href="#tree" color="#8DDDC9" transform="translate(298 60) scale(.85)"/>
+  <use href="#tree" color="#F49BC0" transform="translate(346 117) scale(.82)"/>
+  <use href="#tree" color="#8DDDC9" transform="translate(45 159) scale(.75)"/>
+  <use href="#tree" color="#AA8BE1" transform="translate(332 257) scale(.72)"/>
+  <use href="#tree" color="#F49BC0" transform="translate(69 266) scale(.75)"/>
+  <use href="#lolly" transform="translate(95 126) scale(.7)"/><use href="#lolly" transform="translate(284 126) scale(.65)"/>
+  <use href="#sweet" transform="translate(130 291) rotate(-17) scale(.8)"/>
+  <use href="#sweet" transform="translate(266 287) rotate(19) scale(.8)"/>
+  <use href="#sweet" transform="translate(30 230) rotate(25) scale(.6)"/>
+  <path d="M250 41Q250 21 265 21Q280 22 280 41V68H267V42Q267 36 263 36V68H250Z" fill="#FFF8E8" stroke-width="2.5"/>
+  <path d="M251 49l14-7M251 62l14-7M267 28l9 5" stroke="#F49BC0" stroke-width="5"/>
+  <g fill="#FFF8E8" stroke-width="1.8"><path d="M22 64l4-6 5 7-4 5Z"/><path d="M171 36l4-6 5 7-4 5Z"/><path d="M365 197l4-6 5 7-4 5Z"/></g>
+</g></svg>

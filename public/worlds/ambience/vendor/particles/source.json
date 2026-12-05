@@ -1,0 +1,54 @@
+{
+  "source": "https://kenney.nl/assets/particle-pack",
+  "name": "Particle Pack",
+  "id": "particles",
+  "license": "CC0-1.0",
+  "files": [
+    {
+      "bytes": 58093,
+      "height": 512,
+      "sha256": "c2ef5fe86cd2fd08e5b9768389ab6580b346c391db3c7c09fc9b0a63e00ec4ce",
+      "file": "magic_03.png",
+      "width": 512
+    },
+    {
+      "bytes": 25465,
+      "height": 512,
+      "sha256": "cb4787978122bb863866a1681af22a7dec39a4566f08c400f233740eb1d3730c",
+      "file": "slash_01.png",
+      "width": 512
+    },
+    {
+      "bytes": 97452,
+      "height": 512,
+      "sha256": "e8724c219e8d35859167fc0a7e207e13c72ccf0c29704909b9bb3d3dc71c6cf7",
+      "file": "smoke_01.png",
+      "width": 512
+    },
+    {
+      "bytes": 39737,
+      "height": 512,
+      "sha256": "a71f8abcac64f8d73a94625cc9a10033dbeafa7eaea750560cba0daa73fe8752",
+      "file": "smoke_03.png",
+      "width": 512
+    },
+    {
+      "bytes": 79574,
+      "height": 512,
+      "sha256": "90f322bebe5facea2f60afe88d98dd80a21479ed3212e605d61e88a896f3e1db",
+      "file": "spark_03.png",
+      "width": 512
+    },
+    {
+      "bytes": 30613,
+      "height": 512,
+      "sha256": "6485ac16c773663bd39346f3bedae04465ac14c661eb47cc5cfa935cdbf6c2ec",
+      "file": "star_04.png",
+      "width": 512
+    }
+  ],
+  "selection": "6 original PNG (Transparent) assets. Downloaded through public download-link endpoint.",
+  "downloadedAt": "2026-12-05",
+  "author": "Kenney",
+  "archiveSha256": "b631d4b07f7002549fdcf155f01141ad482f79f3440e4e301eed49ce5f1d8958"
+}

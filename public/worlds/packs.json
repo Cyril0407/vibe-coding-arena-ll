@@ -1,0 +1,178 @@
+[
+  {
+    "world": "fantasy-toon",
+    "theme": "Fantasy toon",
+    "pack": "Toon Characters — Adventurers and People",
+    "author": "Kenney / Kenney Vleugels",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/toon-characters",
+    "manifest": "fantasy-toon/vendor/kenney-toon-characters/source.json",
+    "licenseFile": "fantasy-toon/vendor/kenney-toon-characters/License.txt",
+    "images": 188,
+    "bytes": 1786468,
+    "previews": [
+      "fantasy-toon/vendor/kenney-toon-characters/Female adventurer/PNG/Poses/character_femaleAdventurer_idle.png",
+      "fantasy-toon/vendor/kenney-toon-characters/Female person/PNG/Poses/character_femalePerson_idle.png",
+      "fantasy-toon/vendor/kenney-toon-characters/Male adventurer/PNG/Poses/character_maleAdventurer_idle.png"
+    ],
+    "notes": "Personnages de face et profil. Aucun bestiaire ni décor fantasy dans cette sélection. Versions HD et corps séparés exclus."
+  },
+  {
+    "world": "fantasy-pixel",
+    "theme": "Fantasy rétro",
+    "pack": "Ninja Adventure",
+    "author": "Pixel-Boy et AAA",
+    "license": "CC0-1.0",
+    "source": "https://pixel-boy.itch.io/ninja-adventure-asset-pack",
+    "manifest": "fantasy-pixel/vendor/ninja-adventure/source.json",
+    "licenseFile": "fantasy-pixel/vendor/ninja-adventure/LICENSE.txt",
+    "images": 2253,
+    "bytes": 4704930,
+    "previews": [
+      "fantasy-pixel/vendor/ninja-adventure/Actor/Character/Knight/Faceset.png",
+      "fantasy-pixel/vendor/ninja-adventure/Actor/Character/Master/Faceset.png",
+      "fantasy-pixel/vendor/ninja-adventure/Actor/Monster/Slime/Faceset.png"
+    ]
+  },
+  {
+    "world": "pirate",
+    "theme": "Pirates",
+    "pack": "Pirate Pack",
+    "author": "Kenney Vleugels / Kenney",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/pirate-pack",
+    "manifest": "pirate/vendor/kenney-pirate-pack/source.json",
+    "licenseFile": "pirate/vendor/kenney-pirate-pack/License.txt",
+    "images": 202,
+    "bytes": 1769921,
+    "previews": [
+      "pirate/vendor/kenney-pirate-pack/PNG/Default size/Ships/ship (1).png",
+      "pirate/vendor/kenney-pirate-pack/PNG/Default size/Ships/ship (2).png",
+      "pirate/vendor/kenney-pirate-pack/PNG/Default size/Ships/ship (3).png"
+    ]
+  },
+  {
+    "world": "hantee",
+    "theme": "Manoir hanté",
+    "pack": "Platformer Art Extended Enemies",
+    "author": "Kenney / Kenney Vleugels",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/platformer-art-extended-enemies",
+    "manifest": "hantee/vendor/kenney-platformer-enemies/source.json",
+    "licenseFile": "hantee/vendor/kenney-platformer-enemies/license.txt",
+    "images": 11,
+    "bytes": 13279,
+    "previews": [
+      "hantee/vendor/kenney-platformer-enemies/Enemy sprites/bat_fly.png",
+      "hantee/vendor/kenney-platformer-enemies/Enemy sprites/ghost_normal.png",
+      "hantee/vendor/kenney-platformer-enemies/Enemy sprites/spider.png"
+    ],
+    "notes": "Sous-ensemble de personnages uniquement : aucun décor de manoir ni citrouille dans cette sélection."
+  },
+  {
+    "world": "zombies",
+    "theme": "Zombies",
+    "pack": "Toon Characters — Zombie",
+    "author": "Kenney / Kenney Vleugels",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/toon-characters",
+    "manifest": "zombies/vendor/kenney-toon-zombie/source.json",
+    "licenseFile": "zombies/vendor/kenney-toon-zombie/License.txt",
+    "images": 47,
+    "bytes": 455158,
+    "previews": [
+      "zombies/vendor/kenney-toon-zombie/Zombie/PNG/Poses/character_zombie_cheer0.png",
+      "zombies/vendor/kenney-toon-zombie/Zombie/PNG/Poses/character_zombie_idle.png",
+      "zombies/vendor/kenney-toon-zombie/Zombie/PNG/Poses/character_zombie_walk0.png"
+    ],
+    "notes": "Alternative au zombie vu du dessus : la direction artistique et la caméra sont différentes. Aucune version HD ni corps séparé conservés."
+  },
+  {
+    "world": "zombies",
+    "theme": "Zombies",
+    "pack": "Top-down Shooter",
+    "author": "Kenney / Kenney Vleugels",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/top-down-shooter",
+    "manifest": "zombies/vendor/kenney-top-down-shooter/source.json",
+    "licenseFile": "zombies/vendor/kenney-top-down-shooter/License.txt",
+    "images": 12,
+    "bytes": 248273,
+    "previews": [
+      "zombies/vendor/kenney-top-down-shooter/PNG/Man Blue/manBlue_stand.png",
+      "zombies/vendor/kenney-top-down-shooter/PNG/Survivor 1/survivor1_stand.png",
+      "zombies/vendor/kenney-top-down-shooter/PNG/Zombie 1/zoimbie1_stand.png"
+    ],
+    "notes": "Vue strictement du dessus. Atlas conservés pour permettre la sélection des décors urbains et intérieurs sans dupliquer les centaines de tuiles."
+  },
+  {
+    "world": "licorne",
+    "theme": "Arc-en-ciel & licornes",
+    "pack": "Platformer Art Candy / Candy Caverns",
+    "author": "Kenney / Kenney Vleugels",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/platformer-art-candy",
+    "manifest": "licorne/vendor/kenney-candy-caverns/source.json",
+    "licenseFile": "licorne/vendor/kenney-candy-caverns/license.txt",
+    "images": 97,
+    "bytes": 487708,
+    "previews": [
+      "licorne/vendor/kenney-candy-caverns/Tiles/cake.png",
+      "licorne/vendor/kenney-candy-caverns/Tiles/candyBlue.png",
+      "licorne/vendor/kenney-candy-caverns/Tiles/lollipopGreen.png",
+      "licorne/vendor/kenney-candy-caverns/Tiles/lollipopRed.png"
+    ],
+    "notes": "Décors de plateforme de profil, utilisables comme accessoires. Ne contient pas de licorne animée ni de château vu du dessus."
+  },
+  {
+    "world": "espace",
+    "theme": "Espace",
+    "pack": "Planets",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/planets",
+    "manifest": "espace/vendor/kenney-planets/source.json",
+    "licenseFile": "espace/vendor/kenney-planets/License.txt",
+    "images": 10,
+    "bytes": 2909102,
+    "previews": [
+      "espace/vendor/kenney-planets/Planets/planet00.png",
+      "espace/vendor/kenney-planets/Planets/planet01.png",
+      "espace/vendor/kenney-planets/Planets/planet02.png"
+    ]
+  },
+  {
+    "world": "espace",
+    "theme": "Espace",
+    "pack": "Simple Space",
+    "author": "Kenney Vleugels / Kenney",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/simple-space",
+    "manifest": "espace/vendor/kenney-simple-space/source.json",
+    "licenseFile": "espace/vendor/kenney-simple-space/License.txt",
+    "images": 51,
+    "bytes": 126647,
+    "previews": [
+      "espace/vendor/kenney-simple-space/PNG/Default/satellite_A.png",
+      "espace/vendor/kenney-simple-space/PNG/Default/ship_A.png",
+      "espace/vendor/kenney-simple-space/PNG/Default/station_A.png"
+    ]
+  },
+  {
+    "world": "espace",
+    "theme": "Espace",
+    "pack": "Space Shooter Remastered",
+    "author": "Kenney Vleugels / Kenney",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/space-shooter-remastered",
+    "manifest": "espace/vendor/kenney-space-shooter-remastered/source.json",
+    "licenseFile": "espace/vendor/kenney-space-shooter-remastered/license.txt",
+    "images": 299,
+    "bytes": 844338,
+    "previews": [
+      "espace/vendor/kenney-space-shooter-remastered/PNG/Enemies/enemyRed1.png",
+      "espace/vendor/kenney-space-shooter-remastered/PNG/Meteors/meteorBrown_big1.png",
+      "espace/vendor/kenney-space-shooter-remastered/PNG/playerShip1_blue.png"
+    ]
+  }
+]
