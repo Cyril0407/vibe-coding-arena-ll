@@ -1,4 +1,4 @@
-# Quêtes de Savoir — Spécification
+# Flamel, les quêtes du savoir — Spécification
 
 > **Statut : BROUILLON à valider par l'équipe.**
 > Rédigé à partir du brief de lancement du hackathon. Tout ce qui n'était pas tranché dans le brief
@@ -10,7 +10,7 @@
 
 ## 0. Cadre du projet
 
-- **Nom provisoire** : Quêtes de Savoir.
+- **Nom du projet** : Flamel, « Les quêtes du savoir » (nom retenu par l'équipe dans `AGENTS.md`).
 - **Contexte** : hackathon « Vibe Coding Arena 2 », 32 h, équipe de 3 personnes en vibe coding.
 - **Pitch** : « apprendre, s'orienter, se former ».
 - **Langue des échanges** : français.
@@ -18,7 +18,7 @@
 - **Langue du code** : anglais (noms de code) ; textes affichés en français (règles d'équipe, `AGENTS.md` du dépôt).
 - **Langue des messages de commit** : **[À TRANCHER Q2]** (format conventionnel imposé par les règles d'équipe).
 - **Régime de discipline** : **[À TRANCHER Q3]** Règle d'arrêt uniforme, ou régime proportionné (zone stricte / zone souple) ?
-- **Dérogation au process de dev (Git et arborescence)** : le projet vit dans le dépôt partagé de l'équipe ([Cyril0407/vibe-coding-arena-ll](https://github.com/Cyril0407/vibe-coding-arena-ll)), dont les règles (`AGENTS.md` du dépôt) remplacent le § 8 et l'arborescence du § 1 du process : une branche par personne (`feat/ui-game` pour Fred), pull request vers `main` fusionnée seulement si la CI est verte, commits au format conventionnel, documents dans `docs/`. Justification : dépôt commun à 3 personnes, déployé sur Vercel depuis `main`.
+- **Dérogation au process de dev (Git et arborescence)** : le projet vit dans le dépôt partagé de l'équipe ([Cyril0407/vibe-coding-arena-ll](https://github.com/Cyril0407/vibe-coding-arena-ll)), dont les règles (`AGENTS.md` et `COMMUNICATION.md` du dépôt) remplacent le § 8 et l'arborescence du § 1 du process : une branche par personne (`feat/ui-game` pour Fred), pull request vers `main` fusionnée seulement si la CI est verte, commits au format conventionnel, documents dans `docs/`, zones de fichiers par agent, coordination par issues GitHub et contrats de données dans `src/lib/contracts/`. Justification : dépôt commun à 3 personnes, déployé sur Vercel depuis `main`.
 - **Documents du projet** :
   - spécification : `docs/specification/quetes-de-savoir.md` (le présent document), version HTML générée à côté par `scripts/spec_to_html.py` ;
   - plan stratégique de l'équipe : `docs/plan-strategie.md` ;
