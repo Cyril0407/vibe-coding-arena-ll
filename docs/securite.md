@@ -26,6 +26,13 @@ Le texte du cours est placé dans un bloc à part, annoncé à Claude comme une 
 Claude doit répondre dans la forme exacte du contrat, sinon la réponse est refusée.
 Le pack ne contient que du texte affiché à l'élève, il ne déclenche aucune action sur le serveur.
 
+## Limites connues, à traiter après le concours
+
+Relevées par la relecture de la base (PR #17), elles ne bloquent pas la démo.
+La limite de 10 générations par heure est comptée par compte d'élève, et un compte anonyme se recrée en un clic, seul le plafond de 150 par jour tient donc face à un abus.
+Les comptes anonymes ne sont jamais effacés par Supabase, une purge des comptes inactifs et une suppression à la demande restent à construire.
+Les tests d'intrusion de `supabase/tests/` ont été lancés à la main sur la vraie base, ils ne tournent pas encore dans la CI.
+
 ## Ce qui reste à faire
 
 Les lignes « prévue » passent à « en place » avec la pull request qui les code, et ce document est mis à jour dans la même pull request.
