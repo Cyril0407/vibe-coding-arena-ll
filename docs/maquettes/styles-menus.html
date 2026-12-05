@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flamel, styles de menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&family=Pixelify+Sans:wght@400;700&family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : planche de styles d'un jeu pour enfants et ados, joyeuse mais lisible
+   IDEA la planche d'interface d'un jeu vidéo : chaque univers montre son kit de menus en situation
+   PICTURE trois bandes pleine largeur, une par univers, avec la vraie fenêtre de dialogue, le menu de réponses et la barre d'état
+   COLOUR chaque bande porte la palette de son univers ; l'en-tête reste nuit Flamel #14172E et or #E8B54A
+   TYPE Baloo 2 + Nunito pour la planche ; Pixelify Sans (pixel), Pirata One (pirates), Baloo 2 (arc-en-ciel) dans les kits
+   LAYOUT en-tête court, puis par bande : dialogue et réponses à gauche, barre d'état et menu du QG à droite ; tout s'empile sous 900px */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0F1124);--ink:light-dark(#14172E,#ECEBFF);--soft:light-dark(#4D5280,#A9AFD6)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:#14172E;color:#F3EEDF}
+.top h1{font:800 clamp(32px,5vw,48px)/1.05 "Baloo 2",sans-serif;margin:0 0 10px;color:#E8B54A;letter-spacing:-.02em}
+.top p{margin:0;max-width:68ch;color:#C9CDE8}
+.top nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.top nav a{color:#14172E;background:#E8B54A;border-radius:999px;padding:8px 14px;font-weight:800;text-decoration:none;font-size:14px}
+.kit{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.kit h2{grid-column:1/-1;margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05}
+.kit .lead{grid-column:1/-1;margin:-14px 0 0;max-width:70ch}
+.col{display:flex;flex-direction:column;gap:18px}
+.label{font:700 13px Nunito,sans-serif;opacity:.8;margin:0 0 -10px}
+.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+.hearts{display:flex;gap:4px}
+.hearts svg{width:26px;height:24px}
+.coins{display:flex;align-items:center;gap:8px;font-weight:800;white-space:nowrap}
+.coins i{display:inline-block;width:20px;height:20px;border-radius:50%}
+.slots{display:flex;gap:8px}
+.slots span{display:grid;place-items:center;width:44px;height:44px;font-size:12px;font-weight:800;text-align:center;line-height:1}
+.dlg{position:relative;padding:30px 20px 18px}
+.dlg .who{position:absolute;top:-16px;left:16px;padding:4px 12px;font-weight:800}
+.dlg p{margin:0;font-size:17px;line-height:1.5}
+.q{padding:18px}
+.q h3{margin:0 0 12px;font-size:17px;line-height:1.4}
+.q ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.q .opt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;cursor:pointer}
+.q .opt:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.cur{width:16px;flex:none;visibility:hidden}
+.opt[aria-pressed=true] .cur{visibility:visible}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;cursor:pointer;font-weight:800}
+.btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.fb{min-height:24px;font-weight:800;margin:0}
+.menu{padding:16px}
+.menu ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.menu li a{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;text-decoration:none;font-weight:800}
+.spec{font-size:14px;margin:0}
+.spec code{font:13px ui-monospace,Consolas,monospace;padding:1px 5px;border-radius:4px}
+details{font-size:14px}
+summary{cursor:pointer;font-weight:800;min-height:32px}
+pre{overflow-x:auto;padding:12px;border-radius:8px;font:13px/1.5 ui-monospace,Consolas,monospace;margin:8px 0 0}
+.note{font-size:13px;opacity:.75;margin:0}
+
+/* Fantasy pixel : fenêtre RPG rétro, cadre en pixels crénelés */
+.pixel{background:#0C0E2A;color:#F1EBD3;font-family:"Pixelify Sans",monospace}
+.pixel h2{font-family:"Pixelify Sans",monospace;font-weight:700;color:#FFD866}
+.pixel .lead{color:#C9C6E6}
+.pixel .win{border:12px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Crect x='1' y='0' width='7' height='9' fill='%2307081A'/%3E%3Crect x='0' y='1' width='9' height='7' fill='%2307081A'/%3E%3Crect x='1' y='1' width='7' height='7' fill='%23EDE6CF'/%3E%3Crect x='2' y='2' width='5' height='5' fill='%234A4FA3'/%3E%3Crect x='3' y='3' width='3' height='3' fill='%231E2366'/%3E%3C/svg%3E") 3 repeat;image-rendering:pixelated;background:linear-gradient(#262B78,#141742);background-clip:padding-box}
+.pixel .who{background:#07081A;color:#FFD866;border:3px solid #EDE6CF;font-family:"Pixelify Sans",monospace}
+.pixel .opt{color:#F1EBD3;font-size:18px}
+.pixel .opt[aria-pressed=true]{color:#FFD866;background:rgba(255,216,102,.08)}
+.pixel .cur{color:#FFD866}
+.pixel .btn{background:#FFD866;color:#07081A;box-shadow:0 0 0 3px #07081A,4px 4px 0 3px #07081A;font-family:"Pixelify Sans",monospace;font-size:18px}
+.pixel .btn.alt{background:#4A4FA3;color:#F1EBD3}
+.pixel .slots span{background:#141742;border:3px solid #EDE6CF;box-shadow:0 0 0 3px #07081A;color:#FFD866}
+.pixel .coins i{background:#FFD866;border-radius:0;box-shadow:inset -3px -3px 0 #C99A1E}
+.pixel .menu a{color:#F1EBD3}
+.pixel .menu a:hover,.pixel .menu a:focus-visible{background:rgba(255,216,102,.12);color:#FFD866}
+.pixel .fb{color:#7CF29A}
+.pixel code,.pixel pre{background:#07081A;color:#EDE6CF}
+
+/* Pirates : bois, cordage et parchemin */
+.pirate{background:linear-gradient(#0E4D6B,#0A3550);color:#F6E7C1}
+.pirate h2{font-family:"Pirata One",serif;font-weight:400;color:#F6D27A;font-size:clamp(34px,5vw,48px)}
+.pirate .lead{color:#CFE5EE}
+.pirate .win{background:linear-gradient(160deg,#F7E8C4,#E9D3A1);color:#3A2412;border:7px solid #7A4E2A;border-radius:10px;box-shadow:inset 0 0 0 2px #B98552,0 0 0 3px #3A2412,0 8px 0 #06263A}
+.pirate .who{background:#7A4E2A;color:#F6E7C1;border-radius:6px;border:2px solid #3A2412;font-family:"Pirata One",serif;font-weight:400;font-size:20px}
+.pirate .opt{color:#3A2412;border:2px dashed #B98552;border-radius:8px;font-weight:700}
+.pirate .opt[aria-pressed=true]{background:#F6D27A;border-style:solid;border-color:#7A4E2A}
+.pirate .cur{color:#9C2F2F}
+.pirate .btn{background:#9C2F2F;color:#F6E7C1;border-radius:8px;border:3px solid #3A2412;font-family:"Pirata One",serif;font-weight:400;font-size:21px}
+.pirate .btn.alt{background:#7A4E2A}
+.pirate .slots span{background:#E9D3A1;color:#3A2412;border:3px solid #7A4E2A;border-radius:50%}
+.pirate .coins i{background:radial-gradient(circle at 35% 35%,#FFE39A,#C9952E);border:2px solid #7A5512}
+.pirate .menu a{color:#3A2412;border-bottom:2px dashed #B98552}
+.pirate .menu a:hover,.pirate .menu a:focus-visible{background:#F6D27A}
+.pirate .fb{color:#1E6B3A}
+.pirate code,.pirate pre{background:#06263A;color:#F6E7C1}
+
+/* Arc-en-ciel : nuages ronds, bordure arc-en-ciel */
+.rainbow{background:linear-gradient(180deg,#FFE3F1,#E4E9FF);color:#3B2A5C;font-family:"Baloo 2",sans-serif}
+.rainbow h2{font-family:"Baloo 2",sans-serif;font-weight:800;color:#C2358E}
+.rainbow .lead{color:#5A4A7A;font-family:Nunito,sans-serif}
+.rainbow .win{border:5px solid transparent;border-radius:26px;background:linear-gradient(#FFFFFF,#FFFFFF) padding-box,linear-gradient(90deg,#FF7A7A,#FFB347,#FFE066,#6EDC8C,#5CC8FF,#A78BFA) border-box;box-shadow:0 10px 0 rgba(194,53,142,.18)}
+.rainbow .who{background:#C2358E;color:#FFFFFF;border-radius:999px;font-family:"Baloo 2",sans-serif;font-size:17px}
+.rainbow .dlg p,.rainbow .q h3{font-family:Nunito,sans-serif}
+.rainbow .opt{color:#3B2A5C;background:#F6F1FF;border-radius:999px;font-weight:700;font-family:Nunito,sans-serif}
+.rainbow .opt[aria-pressed=true]{background:#FFE066;box-shadow:inset 0 0 0 3px #C2358E}
+.rainbow .cur{color:#C2358E}
+.rainbow .btn{background:#C2358E;color:#FFFFFF;border-radius:999px;font-family:"Baloo 2",sans-serif;font-size:19px;box-shadow:0 5px 0 #8E1F67}
+.rainbow .btn.alt{background:#A78BFA;box-shadow:0 5px 0 #6E54C4}
+.rainbow .slots span{background:#FFFFFF;border-radius:50%;color:#C2358E;box-shadow:inset 0 0 0 3px #F6C7E4}
+.rainbow .coins i{background:radial-gradient(circle at 35% 35%,#FFF6B0,#FFC93C);box-shadow:0 0 0 2px #F29E2E}
+.rainbow .menu a{color:#3B2A5C;border-radius:999px;background:#F6F1FF;font-family:Nunito,sans-serif}
+.rainbow .menu a:hover,.rainbow .menu a:focus-visible{background:#FFE066}
+.rainbow .fb{color:#1F8A4C}
+.rainbow code,.rainbow pre{background:#FFFFFF;color:#3B2A5C}
+
+@media(max-width:900px){.kit{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.opt{transition:background .15s}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Styles de menu par univers</h1>
+<p>Chaque univers apporte son propre kit d'interface : cadre de fenêtre, boîte de dialogue, menu de réponses, boutons et barre d'état. Les écrans restent les mêmes, seul l'habillage change. Cliquez sur les réponses pour voir la sélection, puis sur « Valider ».</p>
+<nav aria-label="Univers"><a href="#pixel">Fantasy pixel</a><a href="#pirate">Pirates</a><a href="#rainbow">Arc-en-ciel</a></nav>
+</div></header>
+<main id="kits"></main>
+<footer class="band"><div class="wrap"><p class="note">Contenu d'exemple : noms des PNJ, question et nombres de cœurs et de pièces sont illustratifs. Référence : spécification, § 6 et § 13 (champ <code>ui</code>), question ouverte Q39.</p></div></footer>
+<script>
+{
+  const PIXEL_HEART = (on) => `<svg viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="#07081A" d="M1 0h2v1h1V0h2v1h1v3H6v1H5v1H2V5H1V4H0V1h1z"/><path fill="${on ? '#FF4D6D' : '#3A3F7A'}" d="M1 1h2v1h1V1h2v2H5v1H4v1H3V4H2V3H1z"/></svg>`;
+  const ROUND_HEART = (on, fill, empty, line) => `<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M13 22S2 15 2 8a5.5 5.5 0 0 1 11-1 5.5 5.5 0 0 1 11 1c0 7-11 14-11 14z" fill="${on ? fill : empty}" stroke="${line}" stroke-width="2"/></svg>`;
+  const KITS = [
+    { id: 'pixel', name: 'Fantasy pixel', title: 'Fantasy pixel, cadre de RPG rétro',
+      lead: "Fenêtres bleu nuit au cadre crénelé en pixels, police pixel, curseur triangulaire devant le choix actif, boutons à ombre portée pleine.",
+      npc: 'Maître Orin', heart: (on) => PIXEL_HEART(on), cursor: '▶',
+      css: "--ui-frame: url(ui/frame.svg) 3 repeat; /* cadre 9x9 pixels, image-rendering: pixelated */\n--ui-bg: linear-gradient(#262B78, #141742);\n--ui-ink: #F1EBD3;\n--ui-accent: #FFD866;\n--ui-font-display: 'Pixelify Sans';\n--ui-font-body: 'Pixelify Sans';" },
+    { id: 'pirate', name: 'Pirates', title: 'Pirates, bois et parchemin',
+      lead: "Panneaux de parchemin cerclés de bois, cartouche de nom façon planche clouée, choix en pointillés comme une carte au trésor, boutons rouge corsaire.",
+      npc: 'Vieux Loup', heart: (on) => ROUND_HEART(on, '#C8323A', '#E9D3A1', '#3A2412'), cursor: '✕',
+      css: "--ui-bg: linear-gradient(160deg, #F7E8C4, #E9D3A1);\n--ui-border: 7px solid #7A4E2A;\n--ui-ink: #3A2412;\n--ui-accent: #9C2F2F;\n--ui-font-display: 'Pirata One';\n--ui-font-body: 'Nunito';" },
+    { id: 'rainbow', name: 'Arc-en-ciel', title: 'Arc-en-ciel, nuages et bordure arc-en-ciel',
+      lead: "Bulles blanches très arrondies avec une bordure arc-en-ciel, boutons en pastille qui s'enfoncent, couleurs douces et texte bien contrasté pour les plus jeunes.",
+      npc: 'Plume', heart: (on) => ROUND_HEART(on, '#FF5FA2', '#FFFFFF', '#C2358E'), cursor: '★',
+      css: "--ui-border: 5px solid; /* dégradé arc-en-ciel en border-box */\n--ui-bg: #FFFFFF;\n--ui-ink: #3B2A5C;\n--ui-accent: #C2358E;\n--ui-font-display: 'Baloo 2';\n--ui-font-body: 'Nunito';" }
+  ];
+  const Q = { text: 'ABC est rectangle en A, avec AB = 6 cm et AC = 8 cm. Combien mesure BC ?', opts: ['7 cm', '10 cm', '12 cm', '14 cm'], good: 1 };
+  const MENU = ['Leçons', 'Boutique', 'Conseillère', 'Carte'];
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const host = document.getElementById('kits');
+  host.innerHTML = KITS.map((k) => `
+  <section class="band ${k.id}" id="${k.id}"><div class="wrap kit">
+    <h2>${esc(k.title)}</h2>
+    <p class="lead">${esc(k.lead)}</p>
+    <div class="col">
+      <p class="label">Boîte de dialogue d'un PNJ</p>
+      <div class="win dlg"><span class="who">${esc(k.npc)}</span><p>Le grand côté d'un triangle rectangle, c'est l'hypoténuse. Son carré vaut la somme des carrés des deux autres côtés.</p></div>
+      <p class="label">Menu de réponses en combat</p>
+      <div class="win q" data-kit="${k.id}">
+        <h3>${esc(Q.text)}</h3>
+        <ul>${Q.opts.map((o, i) => `<li><button type="button" class="opt" data-i="${i}" aria-pressed="false"><span class="cur" aria-hidden="true">${k.cursor}</span>${esc(o)}</button></li>`).join('')}</ul>
+        <div class="row"><button type="button" class="btn ok">Valider</button><button type="button" class="btn alt hint">Joker indice</button></div>
+        <p class="fb" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="col">
+      <p class="label">Barre d'état</p>
+      <div class="win hud">
+        <div class="hearts" aria-label="3 cœurs sur 5">${[1, 1, 1, 0, 0].map((h) => k.heart(h)).join('')}</div>
+        <div class="coins"><i aria-hidden="true"></i>42 pièces</div>
+        <div class="slots" aria-label="Jokers"><span>Bou&shy;clier</span><span>In&shy;dice</span><span>50/50</span></div>
+      </div>
+      <p class="label">Menu du QG</p>
+      <nav class="win menu" aria-label="Menu du QG ${esc(k.name)}"><ul>${MENU.map((m) => `<li><a href="#${k.id}">${k.cursor === '▶' ? '▶ ' : ''}${esc(m)}</a></li>`).join('')}</ul></nav>
+      <details><summary>Réglages du thème (proposition pour le champ ui)</summary><pre><code>${esc(k.css)}</code></pre></details>
+    </div>
+  </div></section>`).join('');
+
+  for (const box of host.querySelectorAll('.q')) {
+    const opts = [...box.querySelectorAll('.opt')], fb = box.querySelector('.fb');
+    let pick = -1;
+    opts.forEach((b) => b.addEventListener('click', () => {
+      pick = +b.dataset.i;
+      opts.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      fb.textContent = '';
+    }));
+    box.querySelector('.ok').addEventListener('click', () => {
+      fb.textContent = pick < 0 ? 'Choisis une réponse.' : pick === Q.good ? 'Bonne réponse ! L\'ennemi perd 1 PV.' : 'Raté… Utiliser le bouclier ?';
+    });
+    box.querySelector('.hint').addEventListener('click', () => { fb.textContent = 'Indice : 6² + 8² = 36 + 64.'; });
+  }
+}
+</script>
+</body>
+</html>
