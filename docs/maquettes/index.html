@@ -146,11 +146,12 @@ kbd{display:inline-block;min-width:20px;padding:0 4px;border:1px solid var(--lin
 .doc p,.doc li{margin:0 0 12px;color:var(--ink);max-width:68ch}
 .doc .lead{font-size:17px;line-height:26px}
 .doc .note{color:var(--mute)}
-.showcase-worlds{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0}
-.showcase-worlds-label{margin:0 8px 0 0;font:700 24px/1.3 var(--display);letter-spacing:.01em;background:linear-gradient(100deg,#B98A35 0%,#F0CF7E 30%,#FFF6D8 50%,#F0CF7E 70%,#B98A35 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tap-shimmer 3.6s linear infinite}
+.showcase-worlds{display:grid;gap:10px;margin:8px 0 0;min-width:0}
+.world-pills{display:flex;justify-content:space-between;gap:4px;overflow-x:auto;margin:-2px;padding:2px;scrollbar-width:none}
+.showcase-worlds-label{margin:0;font:700 24px/1.3 var(--display);letter-spacing:.01em;background:linear-gradient(100deg,#B98A35 0%,#F0CF7E 30%,#FFF6D8 50%,#F0CF7E 70%,#B98A35 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tap-shimmer 3.6s linear infinite}
 @media (prefers-reduced-motion: reduce){.showcase-worlds-label{animation:none;background:none;color:#F0CF7E}}
-.world-pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px 4px 4px;border:0;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);font:600 14px/20px var(--text);cursor:pointer;transition:background-color .16s,color .16s,box-shadow .16s}
-.world-pill img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.world-pill{display:inline-flex;align-items:center;flex:none;gap:5px;min-height:32px;padding:3px 8px 3px 3px;border:0;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);font:600 12.5px/18px var(--text);white-space:nowrap;cursor:pointer;transition:background-color .16s,color .16s,box-shadow .16s}
+.world-pill img{width:26px;height:26px;border-radius:50%;object-fit:cover}
 .world-pill.is-pixel img{image-rendering:pixelated}
 .world-pill:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-strong)}
 .world-pill[aria-pressed=true]{color:var(--ink);background:var(--gold-soft);box-shadow:inset 0 0 0 2px var(--gold)}
@@ -431,7 +432,7 @@ pre{margin:16px 0 0;padding:16px;overflow-x:auto;border:1px solid var(--line);bo
   <div class="doc-head">
     <div class="doc-title-row"><div><p class="atelier-eyebrow">L’alchimie de l’apprentissage</p><h1 data-spark="Chaque savoir&#10;ouvre un monde.">Chaque savoir<br>ouvre un monde.</h1><p class="doc-tagline">Un cours. Une quête. Mille découvertes.</p></div><div class="doc-brand-art" aria-label="Flamel, les quêtes du savoir"><div data-flamel-brand="hero">Flamel</div></div></div>
     <p class="lead">Un jeu d'aventure où l'élève révise <strong>n'importe quel cours</strong> : il le prend en photo (ou son prof le lui envoie), l'IA le transforme en aventure dans l'univers qu'il préfère, et chaque combat est une question. Le même outil l'aide ensuite à <strong>s'orienter</strong> et à <strong>se former</strong>, selon son âge et son niveau.</p>
-    <div class="showcase-worlds" role="group" aria-label="Univers de l’aperçu"><p class="showcase-worlds-label">Changez d’univers :</p></div>
+    <div class="showcase-worlds" role="group" aria-label="Univers de l’aperçu"><p class="showcase-worlds-label">Changez d’univers :</p><div class="world-pills"></div></div>
     <div class="showcase" aria-label="Aperçu du jeu"></div>
     <p class="note">Nicolas Flamel accueille l'élève et l'accompagne dans ses apprentissages. Depuis le menu général, on peut lui parler ou consulter Sybille pour explorer son orientation. Les maquettes sont vivantes : boutons et liens fonctionnent. Choisissez un univers, puis parcourez les écrans.</p>
     <div class="keypoints">
@@ -926,7 +927,7 @@ function showcaseWorlds(slot) {
     name.textContent = WORLD_LABELS[w.id] || w.name;
     b.append(img, name);
     b.addEventListener('click', () => { select.value = w.id; select.dispatchEvent(new Event('change')); });
-    slot.appendChild(b);
+    slot.querySelector('.world-pills').appendChild(b);
   });
 }
 function overview() {
