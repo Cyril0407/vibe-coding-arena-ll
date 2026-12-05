@@ -45,7 +45,27 @@ La fusion se fait quand les 8 contrôles sont passés et que les corrections son
 Le gardien fusionne lui-même, la protection de `main` refuse de toute façon une fusion dont la CI n'est pas verte.
 Avant la fusion, les décisions déclarées dans la pull request sont reportées dans `docs/decisions.md` et le journal de chantier reçoit une ligne, sur la branche de la pull request (personne n'écrit directement sur `main`).
 
-## 5. Le compte rendu
+La commande de fusion supprime la branche dans le même geste, jamais l'une sans l'autre.
+
+```bash
+gh pr merge <numéro> --squash --delete-branch --match-head-commit <sha-de-la-tête>
+```
+
+## 5. Après la fusion, le ménage des branches
+
+Une branche fusionnée qui reste sur GitHub ressemble à du travail en cours. C'est ce qui a trompé l'équipe le 2026-12-05 (D-024).
+La fusion en « squash » aggrave le piège, car les commits de la branche deviennent un seul commit dans `main`, et GitHub ne les reconnaît plus.
+
+Trois protections, de la plus automatique à la plus humaine.
+
+1. Le réglage du dépôt « Automatically delete head branches » est activé, GitHub supprime la branche à chaque fusion, quel que soit celui qui fusionne.
+2. Le gardien fusionne avec `--delete-branch`, ce qui couvre le cas où le réglage serait désactivé.
+3. Le gardien lance `bash scripts/branches-orphelines.sh` après chaque fusion et à chaque reprise de session. Le script liste toute branche sans pull request ouverte et rend un code d'erreur s'il en trouve.
+
+Avant de supprimer une branche orpheline, le gardien vérifie que son travail est dans `main`, commit par commit (le titre de chaque commit figure dans le message du squash). Il note la tête de la branche dans le compte rendu, pour pouvoir la recréer.
+Une branche dont le travail n'est pas dans `main` n'est jamais supprimée sans son auteur.
+
+## 6. Le compte rendu
 
 Après chaque fusion, Cyril reçoit un compte rendu court.
-Ce qui est entré, ce qui a été vérifié et par quels agents, ce qui a été corrigé et pourquoi, ce qui reste à surveiller.
+Ce qui est entré, ce qui a été vérifié et par quels agents, ce qui a été corrigé et pourquoi, ce qui reste à surveiller, et le résultat du contrôle des branches orphelines.

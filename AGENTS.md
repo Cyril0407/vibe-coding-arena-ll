@@ -30,15 +30,17 @@ Thème du concours, Education of Tomorrow. Plan complet dans `docs/plan-strategi
 
 ## Équipe et branches
 
-| Personne | Rôle | Branche |
-|---|---|---|
-| Cyril | Tech, IA, données, sécurité | `feat/ai-engine`, `feat/data` |
-| Fred | Graphisme, écrans de jeu, assets | `feat/ui-game` |
-| Pierre | Pitch, benchmark, script démo | `docs/pitch` |
+| Personne | Rôle |
+|---|---|
+| Cyril | Tech, IA, données, sécurité |
+| Fred | Graphisme, écrans de jeu, assets |
+| Pierre | Pitch, benchmark, script démo |
 
 `main` est la version en ligne sur Vercel. Personne n'y pousse directement.
-On travaille sur sa branche, on ouvre une pull request vers `main`, elle fusionne seulement si les contrôles sont verts.
-Avant de commencer, `git pull origin main` sur sa branche pour récupérer le travail des autres.
+Une branche par pull request, jamais une branche par personne (décision D-024).
+Chaque sujet part de `main` à jour sur une branche neuve, `git fetch origin && git switch -c <type>/<sujet> origin/main`, par exemple `feat/ecran-combat` ou `docs/pitch-final`.
+La pull request fusionne seulement si les contrôles sont verts, et GitHub supprime sa branche à la fusion.
+Après une fusion, on ne reprend jamais l'ancienne branche, on en ouvre une nouvelle depuis `main`.
 
 ## Pile technique
 
