@@ -1,15 +1,15 @@
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import assert from "node:assert/strict";
 import type { WorldConfig } from "../src/worlds/index";
 import { pngDimensions } from "./world-image.js";
+import { worldConfigFiles } from "./world-configs.js";
 
 const root = process.cwd();
 const output = join(root, "public/worlds");
 const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-const worlds = readdirSync(join(root, "src/worlds")).filter((file) => file.endsWith(".json")).map((file) => JSON.parse(readFileSync(join(root, "src/worlds", file), "utf8")) as WorldConfig).sort((a, b) => b.style.localeCompare(a.style));
-
-writeFileSync(join(output, "worlds.js"), `globalThis.FLAMEL_ASSET_BASE = new URL("./", document.currentScript.src).href;\nglobalThis.FLAMEL_WORLDS = ${JSON.stringify(worlds, null, 2)};\n`);
+// Node reserves the first two arguments for the executable and script paths.
+const worlds = worldConfigFiles(join(root, "src/worlds"), process.argv.slice(2)).map((file) => JSON.parse(readFileSync(join(root, "src/worlds", file), "utf8")) as WorldConfig).sort((a, b) => b.style.localeCompare(a.style));
 
 function svg(world: WorldConfig, file: string): string {
   return readFileSync(join(output, world.id, file), "utf8").replace(/<\?xml[^>]*\?>/g, "");
@@ -59,11 +59,12 @@ function worldSection(world: WorldConfig, index: number): string {
   const items = [world.items.shield, world.items.hint, world.items.fiftyFifty, ...world.items.relics].map((item) => card(world, item.sprite, item.name));
   const extras = [card(world, world.icon, "Vignette de l'univers")];
   if (world.tiles) extras.push(card(world, world.tiles, "Tuiles 16 × 16 · atlas"));
+  if (world.ui.frame !== null) extras.push(card(world, world.ui.frame, "Cadre des fenêtres"));
   const outfit = world.assetPack ? `<p class="small-note">Graphismes : <a href="${escape(world.assetPack.source)}" target="_blank" rel="noopener">${escape(world.assetPack.name)}</a>, ${escape(world.assetPack.author)} · ${escape(world.assetPack.license)}. <a href="${world.id}/${escape(world.assetPack.licenseFile)}">Licence du pack</a>.</p>` : `<label class="color-control">Tenue des PNJ <input type="color" value="${world.palette.accent}" data-outfit><span aria-hidden="true">↗</span></label><p class="small-note">Choisissez une couleur pour essayer les tenues. Le décor et les accessoires gardent leurs couleurs.</p>`;
   return `<section class="world ${world.style}" id="${world.id}" data-world="${world.style}">
     <div class="world-title"><div><p class="eyebrow">MONDE 0${index + 1} / ${pixels ? "JRPG 16 BITS" : "TOON CHUBBY"}</p><h2>${escape(world.name)}</h2><p class="world-description">${escape(world.description)}</p></div><span class="style-badge">${world.assetPack ? "Pack CC0 · zoom ×4" : pixels ? "Palette 24 couleurs · zoom ×4" : "Traits ronds · aplats lumineux"}</span></div>
     <div class="world-intro"><div class="hub-viewport"><div class="hub-scene"><img class="hub-bg" src="${world.id}/${world.hub}" alt="${escape(world.vocab.hub)}">${residents}<span class="resident resident-player" style="${residentStyle(layout.player)}">${world.player.front.endsWith(".svg") ? svg(world, world.player.front) : image(world, world.player.front, "L'aventurière")}</span></div></div>
-      <div class="world-notes"><p class="eyebrow">BIENVENUE AU QG</p><h3>${escape(world.vocab.hub)}</h3><p>Quatre compagnons, une place pour votre aventurière. Les personnages sont posés sur le décor avec leurs propres fichiers.</p><div class="palette" aria-label="Palette de l'univers">${swatches.map((color) => `<span style="background:${color}" title="${color}"></span>`).join("")}</div>${outfit}<a class="text-link" href="#${world.id}-assets">Explorer les ${scenes.length + characters.length + encounters.length + items.length + extras.length} assets <span aria-hidden="true">↓</span></a></div>
+      <div class="world-notes"><p class="eyebrow">BIENVENUE AU QG</p><h3>${escape(world.vocab.hub)}</h3><p>Quatre compagnons, une place pour votre aventurière. Les personnages sont posés sur le décor avec leurs propres fichiers.</p><div class="palette" aria-label="Palette de l'univers">${swatches.map((color) => `<span style="background:${color}" title="${color}"></span>`).join("")}</div>${outfit}<a class="text-link" href="maquette.html?world=${encodeURIComponent(world.id)}#ecran-hub">Jouer dans cet univers ↗</a><a class="text-link" href="#${world.id}-assets">Explorer les ${scenes.length + characters.length + encounters.length + items.length + extras.length} assets <span aria-hidden="true">↓</span></a></div>
     </div>
     <div id="${world.id}-assets">${group("Les lieux de l'aventure", "scenery", scenes)}${group("Les habitants & le joueur", "characters", characters)}${group("Les rencontres", "encounters", encounters)}${group("Jokers & petits trésors", "items", items)}${group("La boîte à outils", "extras", extras)}</div>
   </section>`;
@@ -71,17 +72,19 @@ function worldSection(world: WorldConfig, index: number): string {
 
 const html = `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Flamel · Atelier des mondes</title><link rel="stylesheet" href="preview.css"></head>
-<body data-surface="paper"><header class="topbar"><a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true">✦</span> flamel<span class="wordmark-sub">LES QUÊTES DU SAVOIR</span></a><span class="edition">CARNET D'EXPLORATION <b>01 / 02</b></span></header>
-<main id="top"><div class="hero"><div><p class="eyebrow">L'ATELIER DES MONDES</p><h1>Deux portes vers<br>l'<em>aventure.</em></h1><p class="hero-copy">Un village tout doux ou un royaume de pixels ?<br>Découvrez les deux premiers univers de Flamel.</p></div><div class="hero-art" aria-hidden="true"><div class="hero-orbit"></div><img class="hero-icon toon-icon" src="fantasy-toon/icon.svg" alt=""><span class="hero-star">✦</span><img class="hero-icon pixel-icon" src="fantasy-pixel/icon.svg" alt=""><span class="hero-caption">MÊME QUÊTE, DEUX STYLES.</span></div></div>
-<nav class="toolbar" aria-label="Options de la planche"><div class="filters" aria-label="Style graphique"><button type="button" data-filter="all" aria-pressed="true">Les deux mondes</button><button type="button" data-filter="toon" aria-pressed="false">Toon chubby</button><button type="button" data-filter="pixel" aria-pressed="false">JRPG 16 bits</button></div><div class="toolbar-extras"><a class="mockup-link" href="maquette.html#ecran-hub">Jouer la maquette ↗</a><a class="mockup-link" href="packs.html">Packs gratuits ↗</a><label class="surface-control">Fond des sprites <select id="surface" aria-label="Fond des sprites"><option value="paper">Parchemin</option><option value="checker">Damier</option><option value="night">Nuit</option></select></label></div></nav>
+<body data-surface="paper"><header class="topbar"><a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true">✦</span> flamel<span class="wordmark-sub">LES QUÊTES DU SAVOIR</span></a><span class="edition">CARNET D'EXPLORATION <b>${worlds.length} UNIVERS</b></span></header>
+<main id="top"><div class="hero"><div><p class="eyebrow">L'ATELIER DES MONDES</p><h1>Des portes vers<br>l'<em>aventure.</em></h1><p class="hero-copy">Des personnages, des rencontres et des décors à explorer.<br>Découvrez les ${worlds.length} univers de Flamel.</p></div><div class="hero-art" aria-hidden="true"><div class="hero-orbit"></div><img class="hero-icon toon-icon" src="fantasy-toon/icon.svg" alt=""><span class="hero-star">✦</span><img class="hero-icon pixel-icon" src="fantasy-pixel/pack/icon.png" alt=""><span class="hero-caption">MÊME QUÊTE, DEUX STYLES.</span></div></div>
+<nav class="toolbar" aria-label="Options de la planche"><div class="filters" aria-label="Style graphique"><button type="button" data-filter="all" aria-pressed="true">Tous les mondes</button><button type="button" data-filter="toon" aria-pressed="false">Toon chubby</button><button type="button" data-filter="pixel" aria-pressed="false">JRPG 16 bits</button></div><div class="toolbar-extras"><a class="mockup-link" href="maquette.html#ecran-hub">Jouer la maquette ↗</a><a class="mockup-link" href="packs.html">Packs gratuits ↗</a><label class="surface-control">Fond des sprites <select id="surface" aria-label="Fond des sprites"><option value="paper">Parchemin</option><option value="checker">Damier</option><option value="night">Nuit</option></select></label></div></nav>
 <div class="planche-note"><span aria-hidden="true">✦</span> Cliquez sur un asset pour le voir en grand. Son nom ouvre le fichier original.</div>
 ${worlds.map(worldSection).join("")}
 <footer><a class="wordmark" href="#top">flamel</a><p>Des questions, des rencontres, des mondes à explorer.</p><a href="#top">Retour en haut ↑</a></footer></main>
 <dialog id="inspector" aria-labelledby="inspect-title"><div class="dialog-header"><div><p class="eyebrow">À LA LOUPE</p><h2 id="inspect-title"></h2></div><button type="button" id="close-inspector" aria-label="Fermer">×</button></div><div id="inspect-art"></div><p id="inspect-meta"></p><a id="inspect-source" target="_blank" rel="noopener">Ouvrir le fichier original ↗</a></dialog>
 <script src="preview.js"></script></body></html>`;
-writeFileSync(join(output, "preview.html"), html);
 const mockup = join(root, "docs/maquettes/index.html");
 assert(existsSync(mockup), "La maquette source docs/maquettes/index.html est absente.");
-writeFileSync(join(output, "maquette.html"), readFileSync(mockup, "utf8").replaceAll("../../public/worlds/", "./"));
+const mockupHtml = readFileSync(mockup, "utf8").replaceAll("../../public/worlds/", "./");
+writeFileSync(join(output, "worlds.js"), `globalThis.FLAMEL_ASSET_BASE = new URL("./", document.currentScript.src).href;\nglobalThis.FLAMEL_WORLDS = ${JSON.stringify(worlds, null, 2)};\n`);
+writeFileSync(join(output, "preview.html"), html);
+writeFileSync(join(output, "maquette.html"), mockupHtml);
 process.stdout.write(`Planche générée : ${worlds.length} univers dans public/worlds/preview.html\n`);
 process.stdout.write("Maquette publiée : public/worlds/maquette.html\n");

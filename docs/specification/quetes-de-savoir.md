@@ -159,6 +159,8 @@ Trois jokers :
 
 Un univers est un **fichier JSON sans IA** accompagné de ses assets (sprites SVG, musiques, sons). Ajouter un univers = ajouter un JSON et ses assets, sans code.
 
+**Planche de présentation et de comparaison de tous les univers** : `public/worlds/comparaison.html`. Elle réunit les décors de QG, les cartes, les combats, les personnages, les palettes, les intentions de menu et un tableau des repères de jeu. Des filtres permettent de comparer les styles et les ambiances adultes ; le statut de chaque univers distingue les configurations, les assets, les ressources de référence et les univers à concevoir.
+
 ### 6.1 Système d'assets
 
 L'application fonctionne avec un **système d'assets**. Un univers est **essentiellement un jeu d'assets accompagné de quelques réglages** : l'application peut donc proposer un très grand nombre d'univers différents.
@@ -181,6 +183,8 @@ Univers prévus : fantasy toon mignon, fantasy RPG pixel art old school, pirates
 **Packs externes (arbitrage utilisateur)** : télécharger un pack gratuit pour le jeu rétro et des packs pour les autres ambiances quand ils sont disponibles. Les assets externes gratuits sont autorisés pour ces univers et sont branchés sur la maquette HTML.
 
 **Cohérence des cartes (arbitrage utilisateur)** : les cartes doivent être cohérentes, sans demi-montagne ni montagne au-dessus de l'eau. Cette conversation se concentre sur l'univers pixel.
+
+**Univers adultes Post-apo et Zombies (arbitrage utilisateur)** : ces deux ambiances visent un public adulte, avec des silhouettes moins enfantines, des palettes sobres, des décors crédibles et usés, une atmosphère tendue mais lisible sur mobile, sans nécessité de gore. L'utilisateur demande des packs d'assets plus matures pour ces deux ambiances. Post-apo comporte un abri comme QG, des territoires dévastés, de la récupération et une nature qui reprend ses droits. Zombies comporte un refuge comme QG, une ville, un supermarché, un hôpital et une zone finale. La création des noms, palettes, accessoires et compositions est laissée à l'agent. Chaque lot complet dispose d'une planche autonome dans `public/worlds/<id>/preview.html`, respecte les formats existants et conserve les licences et provenances des ressources externes. La cohérence demandée pour les cartes s'applique aussi aux bâtiments, aux routes, aux raccords de terrain et aux objets entiers ; un fragment arbitraire d'atlas ne constitue pas un objet complet.
 
 L'univers porte : noms, PNJ, sprites, musiques, palette, et **vocabulaire** (ex. les PV s'appellent « coque » chez les pirates). Le schéma est au § 13.
 

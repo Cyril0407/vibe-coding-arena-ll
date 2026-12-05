@@ -1,0 +1,202 @@
+{
+  "id": "pirate",
+  "name": "L’Archipel des Petits Savoirs",
+  "style": "toon",
+  "layout": {
+    "hub": [
+      [
+        113,
+        218
+      ],
+      [
+        277,
+        218
+      ],
+      [
+        114,
+        295
+      ],
+      [
+        276,
+        295
+      ]
+    ],
+    "player": [
+      195,
+      280
+    ],
+    "nodes": [
+      [
+        74,
+        406
+      ],
+      [
+        257,
+        330
+      ],
+      [
+        102,
+        256
+      ],
+      [
+        251,
+        179
+      ],
+      [
+        178,
+        82
+      ]
+    ],
+    "mapOffset": 0,
+    "sprite": [
+      64,
+      64
+    ],
+    "scale": 1,
+    "hubSize": [
+      390,
+      390
+    ]
+  },
+  "description": "Toutes voiles dehors ! Un équipage curieux, des îles à explorer et un kraken qui adore les grandes questions.",
+  "palette": {
+    "bg": "#83CBC7",
+    "accent": "#ED826E",
+    "panel": "#FFF1CF",
+    "ink": "#233C50"
+  },
+  "ui": {
+    "background": "#152D42",
+    "surface": "#203E52",
+    "elevated": "#2B5062",
+    "ink": "#FFF1CF",
+    "muted": "#CED9CF",
+    "accent": "#ED826E",
+    "accentInk": "#172B3B",
+    "border": "#A7855C",
+    "success": "#A5DBBC",
+    "danger": "#FFB0A0",
+    "radius": "10px",
+    "borderWidth": "3px",
+    "fontFamily": "'Nunito', 'Trebuchet MS', sans-serif",
+    "frame": null
+  },
+  "vocab": {
+    "hub": "Le pont de l’Étoile Curieuse",
+    "hp": "Coque",
+    "damage": "Abordage",
+    "currency": "Doublons",
+    "boss": "Krakou, gardien des marées",
+    "adventureStart": "Lever l’ancre"
+  },
+  "hub": "bg-hub.svg",
+  "map": "map.svg",
+  "icon": "icon.svg",
+  "assetPack": {
+    "name": "Pirate Pack · voilier de la carte",
+    "author": "Kenney Vleugels / Kenney",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/pirate-pack",
+    "licenseFile": "vendor/kenney-pirate-pack/License.txt"
+  },
+  "player": {
+    "front": "player-front.svg",
+    "back": "player-back.svg"
+  },
+  "npcs": [
+    {
+      "role": "guide",
+      "name": "Capitaine Barbécume",
+      "sprite": "npc-guide.svg",
+      "color": "#427A9C"
+    },
+    {
+      "role": "teacher-2",
+      "name": "Alma, maîtresse des vents",
+      "sprite": "npc-teacher-2.svg",
+      "color": "#53BDB5"
+    },
+    {
+      "role": "merchant",
+      "name": "Paco, roi du troc",
+      "sprite": "npc-merchant.svg",
+      "color": "#ED826E"
+    },
+    {
+      "role": "advisor",
+      "name": "Naya, traceuse d’horizons",
+      "sprite": "npc-advisor.svg",
+      "color": "#9475BF"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Le port des Alizés",
+      "bg": "bg-zone-1.svg",
+      "enemy": "enemy-1.svg",
+      "enemyName": "Le marchand Vent-en-Poupe"
+    },
+    {
+      "name": "L’île aux Coquillages",
+      "bg": "bg-zone-2.svg",
+      "enemy": "enemy-2.svg",
+      "enemyName": "Le corsaire Corail"
+    },
+    {
+      "name": "La mer des Mille Vagues",
+      "bg": "bg-zone-3.svg",
+      "enemy": "enemy-3.svg",
+      "enemyName": "Le galion Doré"
+    },
+    {
+      "name": "Le repaire des Marées",
+      "bg": "bg-zone-4.svg",
+      "enemy": "enemy-4.svg",
+      "enemyName": "Requin Fripon"
+    }
+  ],
+  "boss": {
+    "name": "Krakou, gardien des marées",
+    "sprite": "boss.svg",
+    "bg": "bg-zone-4.svg"
+  },
+  "items": {
+    "shield": {
+      "name": "Voile de secours",
+      "sprite": "items/shield.svg",
+      "description": "Une voile solide pour protéger la coque après une mauvaise réponse."
+    },
+    "hint": {
+      "name": "Longue-vue",
+      "sprite": "items/hint.svg",
+      "description": "Un coup d’œil au loin pour découvrir l’indice de la question."
+    },
+    "fiftyFifty": {
+      "name": "Carte au trésor",
+      "sprite": "items/fifty-fifty.svg",
+      "description": "Une route plus claire pour écarter la moitié des mauvais choix du QCM."
+    },
+    "relics": [
+      {
+        "name": "Boussole des savoirs",
+        "sprite": "items/relic-1.svg",
+        "description": "La curiosité indique toujours un nouvel horizon."
+      },
+      {
+        "name": "Perle des marées",
+        "sprite": "items/relic-2.svg",
+        "description": "Un petit trésor pour les grandes découvertes."
+      },
+      {
+        "name": "Couronne des Sept Mers",
+        "sprite": "items/relic-3.svg",
+        "description": "Le trésor d’un équipage qui apprend ensemble."
+      }
+    ]
+  },
+  "music": {
+    "hub": "TODO",
+    "battle": "TODO",
+    "victory": "TODO"
+  }
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="320" viewBox="0 0 390 320">
+<defs>
+  <g id="tree" stroke="#3D304F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="35" rx="26" ry="7" fill="#655D8E" opacity=".3" stroke="none"/><path d="M-6 33-4-7H6L7 33Z" fill="#9D7FAC"/><path d="M-30-5Q-39-26-20-35Q-20-52 0-49Q17-59 27-39Q46-35 37-14Q43 6 23 10Q7 19-5 10Q-26 20-30-5Z" fill="#8171B2"/><path d="M-20-23Q-18-35-6-34" fill="none" stroke="#B4A0D9" stroke-width="4"/><path d="M-10-4 0 0 13-7" fill="none" stroke="#5E4E85"/><path d="M4-24Q13-34 20-21Q14-22 9-15Z" fill="#FFD779" stroke-width="1.5"/></g>
+  <g id="moonflower" stroke="#3D304F" stroke-width="1.8"><path d="M0 8V-7M0 3Q-9-4-11 1Q-9 8 0 7" fill="#8DDDC9"/><path d="M8-19Q-8-23-10-10Q-12 1 1 2Q10 1 12-6Q2-2-1-10Q-3-16 8-19Z" fill="#FFD779"/></g>
+  <g id="star" stroke="#3D304F" stroke-width="1.5"><path d="M0-7 2-2 7 0 2 2 0 7-2 2-7 0-2-2Z" fill="#FFF0BC"/></g>
+</defs>
+<rect width="390" height="320" fill="#C6BDDF"/>
+<g stroke="#3D304F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 80Q68 58 117 78M279 80Q331 54 378 78" fill="none" stroke="#AAA0CD" stroke-width="38"/>
+  <path d="M185 320Q213 268 195 214V111" fill="none" stroke="#8A7FA9" stroke-width="46"/>
+  <path d="M185 320Q213 268 195 214V111" fill="none" stroke="#E6DDF1" stroke-width="39"/>
+  <ellipse cx="195" cy="210" rx="116" ry="66" fill="#DAD3ED" stroke="#9386B3"/>
+  <ellipse cx="195" cy="210" rx="96" ry="49" fill="none" stroke="#B1A5CE" stroke-width="2" stroke-dasharray="2 13"/>
+  <ellipse cx="195" cy="112" rx="63" ry="12" fill="#70648F" opacity=".3" stroke="none"/>
+  <path d="M141 75H249V105Q249 119 234 119H156Q141 119 141 105Z" fill="#AA97C5"/>
+  <path d="M136 77Q146 58 165 51Q178 42 195 31Q211 43 224 50Q244 58 255 77Z" fill="#6F5E9B"/>
+  <path d="M152 71Q171 58 185 50" fill="none" stroke="#9E86C0" stroke-width="4"/>
+  <path d="M175 119V96Q175 78 195 78Q215 78 215 96V119" fill="#5D4C85"/>
+  <path d="M187 117V96Q187 87 196 87" fill="none" stroke="#C4AFE1" stroke-width="3"/>
+  <path d="M195 8Q178 9 178 23Q179 36 194 36Q204 36 210 27Q195 32 191 22Q188 14 195 8Z" fill="#FFD779" stroke-width="2"/>
+  <path d="M151 92Q156 85 161 92V103H151ZM229 92Q234 85 239 92V103H229Z" fill="#FFD779" stroke-width="2"/>
+  <path d="M174 121H217L223 129H168Z" fill="#C2AFD6"/>
+  <use href="#tree" transform="translate(61 69) scale(.8)"/><use href="#tree" transform="translate(329 70) scale(.8)"/>
+  <use href="#tree" transform="translate(43 171) scale(.74)"/><use href="#tree" transform="translate(347 175) scale(.73)"/>
+  <use href="#tree" transform="translate(73 273) scale(.7)"/><use href="#tree" transform="translate(321 274) scale(.7)"/>
+  <use href="#moonflower" transform="translate(111 117) scale(.8)"/><use href="#moonflower" transform="translate(283 118) scale(.8)"/>
+  <use href="#moonflower" transform="translate(133 290) scale(.8)"/><use href="#moonflower" transform="translate(262 290) scale(.8)"/>
+  <use href="#star" transform="translate(102 29) scale(.7)"/><use href="#star" transform="translate(282 31) scale(.7)"/>
+  <use href="#star" transform="translate(24 246) scale(.6)"/><use href="#star" transform="translate(366 246) scale(.6)"/>
+  <g stroke-width="2"><path d="M69 127H83V143H69Z" fill="#9380AF"/><ellipse cx="76" cy="124" rx="10" ry="13" fill="#FFF0BC"/><path d="M309 127H323V143H309Z" fill="#9380AF"/><ellipse cx="316" cy="124" rx="10" ry="13" fill="#FFF0BC"/></g>
+</g></svg>

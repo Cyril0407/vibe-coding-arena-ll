@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { pngDimensions } from "./world-image.js";
+import { worldConfigFiles } from "./world-configs.js";
 
 type JsonRecord = Record<string, unknown>;
 type Size = readonly [number, number];
@@ -178,12 +179,8 @@ async function checkSvg(file: string, style: Style, palette: Set<string>, expect
   for (const reference of references) assert(ids.has(reference), `${context} : référence locale #${reference} introuvable.`);
 }
 
-const configFiles = (await readdir(configsRoot)).filter((file) => file.endsWith(".json")).sort();
 // Node reserves the first two arguments for the executable and script paths.
-const requestedWorlds = process.argv.slice(2);
-for (const id of requestedWorlds) assert(configFiles.includes(`${id}.json`), `Univers demandé introuvable : ${id}.`);
-const configs = requestedWorlds.length === 0 ? configFiles : configFiles.filter((file) => requestedWorlds.includes(path.basename(file, ".json")));
-assert(configs.length > 0, "Aucune configuration d'univers trouvée dans src/worlds.");
+const configs = worldConfigFiles(configsRoot, process.argv.slice(2));
 const allAssets = new Set<string>();
 const worldIds = new Set<string>();
 for (const filename of configs) {

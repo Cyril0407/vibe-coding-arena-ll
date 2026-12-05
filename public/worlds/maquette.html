@@ -69,6 +69,21 @@ pre{background:#0B0D1C;border-radius:12px;padding:14px;overflow-x:auto;font-size
 .toc{display:flex;overflow-x:auto}
 .toc a{flex:none;color:var(--gold);font-weight:700;font-size:15px;padding:10px 0;margin-right:18px}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute);font-weight:700}}
+.world-strip{display:flex;flex-direction:column;gap:8px}
+.world-strip-title{margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.world-strip-list{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity}
+.world-card{all:unset;box-sizing:border-box;flex:none;width:148px;display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:12px;background:var(--panel);border:2px solid var(--line);color:var(--ink);cursor:pointer;scroll-snap-align:start;transition:transform .12s,border-color .12s}
+.world-card:hover{transform:translateY(-2px);border-color:#7D83AF}
+.world-card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.world-card[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.world-thumb{position:relative;display:block;height:84px;border-radius:8px;overflow:hidden;background:#0B0D1C}
+.world-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.world-thumb .world-icon{position:absolute;right:6px;bottom:6px;width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 1px 2px #000)}
+.world-card.is-pixel img{image-rendering:pixelated}
+.world-card strong{font-size:14px;line-height:1.2}
+.world-card small{font-size:11px;color:#B9BEDF;text-transform:uppercase;letter-spacing:.05em}
+.fm-global-picker.is-compact>span,.fm-global-picker.is-compact>select{display:none}
+.fm-global-picker.is-compact{padding:8px 14px}
 </style>
 </head>
 <body>
@@ -76,6 +91,7 @@ pre{background:#0B0D1C;border-radius:12px;padding:14px;overflow-x:auto;font-size
   <h1>Flamel · maquettes</h1>
   <p>Flamel, « Les quêtes du savoir » : le jeu d'aventure éducatif où Nicolas Flamel, l'alchimiste, accueille l'élève et lui apprend à jouer. On photographie son cours, l'IA en fait une aventure dans l'univers de son choix. Lisez d'abord le résumé du projet, puis parcourez les écrans : ce sont des maquettes vivantes, les boutons et les liens fonctionnent.</p>
   <nav class="scroll" id="nav" aria-label="Écrans"></nav>
+  <a class="btn ghost" style="align-self:flex-start" href="./comparaison.html">Planche de présentation et de comparaison des univers ↗</a>
 </header>
 <main class="band" id="view"></main>
 <template id="resume"><article class="doc">
@@ -337,6 +353,53 @@ document.addEventListener('flamelworldchange', route);
 window.addEventListener('hashchange', route);
 route();
 }
+</script>
+<script>
+// Bande de vignettes : choisir l'univers d'un clic, au-dessus des onglets d'écrans.
+// Elle pilote le sélecteur créé par public/worlds/mockup.js et suit l'événement flamelworldchange.
+(() => {
+  const worlds = globalThis.FLAMEL_WORLDS;
+  const select = document.getElementById('flamel-world-select');
+  if (!Array.isArray(worlds) || worlds.length === 0 || !select) return;
+  const asset = (w, file) => new URL(`${w.id}/${file}`, globalThis.FLAMEL_ASSET_BASE).href;
+  const strip = document.createElement('div');
+  strip.className = 'world-strip';
+  strip.setAttribute('role', 'group');
+  strip.setAttribute('aria-label', 'Univers des maquettes');
+  strip.innerHTML = '<p class="world-strip-title">Choisissez un univers</p><div class="world-strip-list"></div>';
+  const list = strip.querySelector('.world-strip-list');
+  worlds.forEach((w) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'world-card' + (w.style === 'pixel' ? ' is-pixel' : '');
+    b.dataset.world = w.id;
+    const thumb = document.createElement('span');
+    thumb.className = 'world-thumb';
+    const bg = document.createElement('img');
+    bg.src = asset(w, w.hub); bg.alt = ''; bg.loading = 'lazy';
+    const icon = document.createElement('img');
+    icon.className = 'world-icon'; icon.src = asset(w, w.icon); icon.alt = '';
+    thumb.append(bg, icon);
+    const name = document.createElement('strong');
+    name.textContent = w.name;
+    const kind = document.createElement('small');
+    kind.textContent = w.style === 'pixel' ? 'RPG pixel 16 bits' : 'Toon';
+    b.append(thumb, name, kind);
+    b.addEventListener('click', () => {
+      select.value = w.id;
+      select.dispatchEvent(new Event('change'));
+    });
+    list.appendChild(b);
+  });
+  const sync = () => list.querySelectorAll('.world-card').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.world === select.value)));
+  document.addEventListener('flamelworldchange', sync);
+  sync();
+  const nav = document.getElementById('nav');
+  nav.parentElement.insertBefore(strip, nav);
+  // Le sélecteur reste dans la page (la bande le pilote) mais seul son lien vers la planche des assets reste visible.
+  const picker = select.closest('.fm-global-picker');
+  if (picker) picker.classList.add('is-compact');
+})();
 </script>
 </body>
 </html>
