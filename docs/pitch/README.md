@@ -9,6 +9,14 @@ Ce dossier rassemble le travail de Pierre pour les battles et le jury final : me
 - [Lire le dossier complet en Markdown](dossier-pitch-pierre.md), source modifiable.
 - [Lire le dossier en PDF](dossier-pitch-pierre.pdf), version de lecture.
 
+## Maquette visuelle retenue par Pierre
+
+[Ouvrir la planche « Grimoire-portail » en PNG](images/flamel-grimoire-portail-maquette.png).
+
+![Flamel : un livre ouvert devient un chemin à travers un portail coloré, avec le logo, une icône et une simulation d'écran d'accueil.](images/flamel-grimoire-portail-maquette.png)
+
+Cette planche, créée avec l'outil de génération d'images puis choisie et fournie par Pierre pour livraison, illustre le cours transformé en aventure. Le fichier reçu est conservé à l'identique. Il s'agit d'une maquette de présentation ; l'écran de téléphone est une simulation. L'intégration éventuelle dans l'application relève de Fred et de la validation de l'équipe, en lien avec l'identité décrite dans [D-020](../decisions.md).
+
 ## Formats retenus
 
 - **Battles, dimanche 6 décembre de 13 h à 15 h :** 1 minute pour le problème et la solution, puis 2 minutes de démonstration par équipe. L'équipe adverse intervient entre les deux parties.
