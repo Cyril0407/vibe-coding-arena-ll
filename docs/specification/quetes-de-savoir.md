@@ -423,12 +423,13 @@ Règles proposées :
 - Un **raccourci** permet de passer directement au boss après le premier combat. **[À TRANCHER Q36]** Forme du raccourci (bouton caché, réglage, paramètre d'URL ?).
 
 **Scénario de démo (3 min)** :
-1. Photo en direct d'une page de manuel choisie par le jury.
-2. L'IA trouve les notions ; un PNJ explique une notion.
-3. Un combat : une bonne réponse, puis une mauvaise sauvée par le bouclier.
-4. Le même cours dans un autre univers, pour un enfant de 9 ans.
-5. Le boss, la récompense et la conseillère (élève, puis adulte avec CPF).
-6. Côté prof : générer et envoyer une aventure à une classe.
+1. L'accueil par Nicolas Flamel (§ 3.1).
+2. Photo en direct d'une page de manuel choisie par le jury.
+3. L'IA trouve les notions ; un PNJ explique une notion.
+4. Un combat : une bonne réponse, puis une mauvaise sauvée par le bouclier.
+5. Le même cours dans un autre univers, pour un enfant de 9 ans.
+6. Le boss, la récompense et la conseillère (élève, puis adulte avec CPF).
+7. Côté prof : générer et envoyer une aventure à une classe.
 
 ---
 
