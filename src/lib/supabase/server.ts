@@ -69,23 +69,38 @@ export function createGenerationStore(client: SupabaseClient): GenerationStore {
     },
 
     async recordGeneration(studentId) {
-      orThrow(await client.from("generation_events").insert({ profile_id: studentId }), "compteur de générations");
+      const row = orThrow(
+        await client.from("generation_events").insert({ profile_id: studentId }).select("id").single(),
+        "compteur de générations",
+      );
+      if (!row) throw new Error("Base, compteur de générations : aucune ligne rendue");
+      return String(row.id);
     },
 
+    async cancelGeneration(generationId) {
+      orThrow(await client.from("generation_events").delete().eq("id", generationId), "annulation d'une génération");
+    },
+
+    /** Un double envoi simultané garde le premier pack rangé, le second relit celui-ci au lieu de l'écraser. */
     async savePack(studentId, fingerprint, pack: CoursePack) {
-      const row = orThrow(
+      const inserted = orThrow(
         await client
           .from("course_packs")
           .upsert(
             { owner_id: studentId, fingerprint, schema_version: pack.schemaVersion, title: pack.title, content: pack },
-            { onConflict: "owner_id,fingerprint" },
+            { onConflict: "owner_id,fingerprint", ignoreDuplicates: true },
           )
           .select("id")
-          .single(),
+          .maybeSingle(),
         "archivage du pack",
       );
-      if (!row) throw new Error("Base, archivage du pack : aucune ligne rendue");
-      return row.id as string;
+      if (inserted) return String(inserted.id);
+      const existing = orThrow(
+        await client.from("course_packs").select("id").eq("owner_id", studentId).eq("fingerprint", fingerprint).maybeSingle(),
+        "relecture du pack",
+      );
+      if (!existing) throw new Error("Base, archivage du pack : aucune ligne rendue");
+      return String(existing.id);
     },
   };
 }

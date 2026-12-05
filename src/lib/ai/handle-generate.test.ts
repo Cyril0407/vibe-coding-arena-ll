@@ -15,19 +15,24 @@ type StoreOptions = { generationsLastHour?: number; generationsLastDay?: number;
 function fakeStore(options: StoreOptions = {}) {
   const packs = new Map<string, CoursePack>();
   const events: string[] = [];
+  const profile = { level: options.level ?? "3e" };
   return {
     packs,
     events,
-    findProfile: async (id: string) =>
-      options.profile === false ? null : { id, age: 14, level: options.level ?? "3e" },
+    profile,
+    findProfile: async (id: string) => (options.profile === false ? null : { id, age: 14, level: profile.level }),
     findPack: async (ownerId: string, fingerprint: string) => {
       const pack = packs.get(`${ownerId}:${fingerprint}`);
       return pack ? { id: "pack-1", pack } : null;
     },
     countGenerations: async (ownerId: string | null) =>
-      ownerId === null ? (options.generationsLastDay ?? 0) : (options.generationsLastHour ?? 0),
+      (ownerId === null ? (options.generationsLastDay ?? 0) : (options.generationsLastHour ?? 0)) + events.length,
     recordGeneration: async (ownerId: string) => {
       events.push(ownerId);
+      return `event-${events.length}`;
+    },
+    cancelGeneration: async () => {
+      events.pop();
     },
     savePack: async (ownerId: string, fingerprint: string, pack: CoursePack) => {
       packs.set(`${ownerId}:${fingerprint}`, pack);
@@ -146,11 +151,25 @@ describe("handleGenerate", () => {
   });
 
   it("refuses the eleventh generation of the hour for one student", async () => {
-    const { deps, generated } = setup(fakeStore({ generationsLastHour: 10 }));
+    const { deps, generated, store } = setup(fakeStore({ generationsLastHour: 10 }));
     const response = await call(deps);
     expect(response.status).toBe(429);
     expect(response.body).toMatchObject({ code: "rate_limited", message: expect.stringContaining("cette heure") });
     expect(generated).toHaveLength(0);
+    expect(store.events).toHaveLength(0);
+  });
+
+  it("accepts the tenth generation of the hour, its own reservation included", async () => {
+    const { deps } = setup(fakeStore({ generationsLastHour: 9 }));
+    expect((await call(deps)).status).toBe(200);
+  });
+
+  it("gives a new pack when the student's level changed, the old one was written for another class", async () => {
+    const { deps, store, generated } = setup();
+    await call(deps);
+    store.profile.level = "4e";
+    expect((await call(deps)).body).toMatchObject({ ok: true, cached: false });
+    expect(generated).toHaveLength(2);
   });
 
   it("refuses every generation once the application reached 150 in the day", async () => {
