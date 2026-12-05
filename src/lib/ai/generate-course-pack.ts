@@ -43,8 +43,8 @@ export const MAX_COURSE_INPUT_TOKENS = 50_000;
 const TOTAL_BUDGET_MS = 280_000;
 /** Une seconde tentative ne démarre que si la première a été assez rapide pour qu'elle tienne dans le budget. */
 const RETRY_DEADLINE_MS = 130_000;
-/** Tarif Claude Opus 5.5 en dollars par million de jetons, réflexion comprise dans la sortie. */
-const PRICE_PER_MILLION = { input: 4, output: 20 };
+/** Tarif Claude Sonnet 5.5 en dollars par million de jetons, réflexion comprise dans la sortie. */
+const PRICE_PER_MILLION = { input: 2, output: 10 };
 
 function readPack(text: string, audience: Audience) {
   let raw: unknown;

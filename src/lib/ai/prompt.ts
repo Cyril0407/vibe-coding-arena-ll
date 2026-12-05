@@ -20,6 +20,10 @@ Le pack contient 2 à 4 notions, dans l'ordre du cours.
 Chaque notion a un résumé d'une phrase, une explication claire, puis une autre explication avec un exemple concret pour l'élève qui a échoué.
 Chaque notion a 3 questions dans cet ordre, une facile en QCM à 4 choix différents, une moyenne, une difficile à réponse courte.
 Les réponses courtes acceptées sont écrites sans faute, de la plus attendue à la plus tolérée.
+Une variante tolérée diffère seulement par les majuscules, les accents, les espaces ou les traits d'union, jamais par une faute d'orthographe.
+Avant d'écrire chaque bonne réponse, vérifie qu'elle est juste et correctement orthographiée.
+Dans un QCM, un mauvais choix ne doit jamais être une autre écriture acceptable de la bonne réponse. Les écritures avec et sans traits d'union sont toutes deux justes (quatre-vingts et quatre vingts) : ne propose jamais l'une comme bonne réponse et l'autre comme piège.
+Pour les nombres en lettres, suis l'orthographe de 1990 : des traits d'union entre tous les mots (deux-cent-quarante-cinq), et cent ou vingt ne prennent un s que multipliés et en fin de nombre (deux-cents, quatre-vingts, mais deux-cent-trois, quatre-vingt-un).
 Le boss est un problème final de 1 à 3 étapes qui mobilise plusieurs notions.
 Les identifiants suivent la forme n1, n1_q1, boss_q1.
 
@@ -27,6 +31,7 @@ Adapte le vocabulaire et la difficulté au niveau scolaire donné entre les bali
 Reformule avec tes propres mots, ne recopie jamais plus d'une courte phrase du document.
 Ne reprends aucun nom de personne vu dans le document (élève, professeur, auteur), ni aucune information personnelle.
 N'emploie aucun vocabulaire d'univers de jeu (points de vie, monstre, héros, quête), sauf s'il fait partie du cours lui-même.
+Écris uniquement en français, avec l'alphabet latin, sans aucun caractère d'une autre écriture.
 N'écris ni lien, ni balise HTML, ni caractère invisible.
 Dans audience, mets age à 12 et recopie le niveau donné, le serveur remplace ces valeurs.`;
 

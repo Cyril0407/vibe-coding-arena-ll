@@ -8,7 +8,7 @@
 [![Qualité](https://github.com/Cyril0407/vibe-coding-arena-ll/actions/workflows/ci.yml/badge.svg)](https://github.com/Cyril0407/vibe-coding-arena-ll/actions/workflows/ci.yml)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)
 ![Supabase](https://img.shields.io/badge/Supabase-Paris-3FCF8E?logo=supabase&logoColor=white)
-![Claude](https://img.shields.io/badge/Claude-Opus_5.5-D97757?logo=anthropic&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude-Sonnet_5.5-D97757?logo=anthropic&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-en_ligne-000000?logo=vercel)
 
 **[Jouer en ligne](https://flamel-seven.vercel.app)** · **[Les coulisses du projet](docs/README.md)** · **[Notre méthode](docs/methode.md)** · **[Les décisions](docs/decisions.md)**
