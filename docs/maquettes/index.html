@@ -678,6 +678,7 @@ const byFile = {}; SCREENS.forEach((s, i) => { s.index = i; byFile[s.file] = s; 
 const SCREEN_VARIANTS = {
   hub: { label: 'Version selon l’âge', note: 'L’écran et les textes s’adaptent à l’âge de l’utilisateur.', items: [['hub', 'Version ado'], ['hub-licorne', 'Version 9 ans']] },
   combat: { label: 'Moment du combat', note: 'Le même combat, avant et après une erreur.', items: [['combat', 'Question'], ['combat-pirate', 'Erreur et bouclier']] },
+  orientation: { label: 'Étape de l’entretien', note: 'Trois façons d’échanger avec Sybille, la conseillère d’orientation.', items: [['orientation', 'Conseils'], ['interet', 'Centre d’intérêt'], ['questionnaire', 'QCM']] },
 };
 const ALL_SCREENS = [...SCREENS];
 Object.entries(SCREEN_VARIANTS).forEach(([base, v]) => {
