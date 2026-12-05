@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -21,7 +22,12 @@ export default function Home() {
         Prends ta leçon en photo. Les habitants de la ville te l&apos;apprennent, les gardiens du
         donjon te la font réviser.
       </p>
-      <p className="text-sm text-slate-400">Chantier en cours, la quête commence bientôt.</p>
+      <Link
+        href="/demo"
+        className="rounded-xl bg-[#f2c14e] px-8 py-4 text-lg font-bold text-[#0e1020] transition hover:bg-[#ffd877] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#f2c14e]"
+      >
+        Commencer l&apos;aventure
+      </Link>
     </main>
   );
 }

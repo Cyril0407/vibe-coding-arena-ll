@@ -1,3 +1,5 @@
+/* Avant que le script pose le logo, le mot de remplacement reste invisible. */
+[data-flamel-brand]:not(.fm-brand) { color: transparent; }
 /* Rainbow portal: complete logo in heroes, symbol in compact navigation. */
 .flamel-screen[data-world-style="brand"] {
   --fm-background: #0e1020;
@@ -48,7 +50,7 @@
 /* Logo en calques, en deux secondes : les deux pages du livre s'ouvrent depuis la reliure,
    l'arc-en-ciel se trace de gauche à droite, un trait de lumière dorée écrit le nom, puis l'étoile s'allume. */
 @property --fm-arc { syntax: '<angle>'; inherits: false; initial-value: 368deg; }
-@property --fm-ink { syntax: '<percentage>'; inherits: false; initial-value: 130%; }
+@property --fm-reveal { syntax: '<percentage>'; inherits: false; initial-value: 130%; }
 .fm-brand-art { position: relative; display: block; aspect-ratio: 800 / 728; perspective: 700px; perspective-origin: 50% 64%; }
 .fm-brand-art > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 /* Lueur qui s'échappe du livre au moment où il s'ouvre. */
@@ -81,13 +83,13 @@
 .fm-brand-art > .fm-brand-title, .fm-brand-art > .fm-brand-title-shine { clip-path: inset(62% 0 8% 0); }
 .fm-brand-art > .fm-brand-tagline, .fm-brand-art > .fm-brand-tagline-shine { clip-path: inset(91% 0 0 0); }
 .fm-brand-art > .fm-brand-title, .fm-brand-art > .fm-brand-tagline {
-  -webkit-mask: linear-gradient(90deg, #000 calc(var(--fm-ink) - 14%), transparent var(--fm-ink));
-  mask: linear-gradient(90deg, #000 calc(var(--fm-ink) - 14%), transparent var(--fm-ink));
+  -webkit-mask: linear-gradient(90deg, #000 calc(var(--fm-reveal) - 14%), transparent var(--fm-reveal));
+  mask: linear-gradient(90deg, #000 calc(var(--fm-reveal) - 14%), transparent var(--fm-reveal));
 }
 .fm-brand-art > .fm-brand-title-shine, .fm-brand-art > .fm-brand-tagline-shine {
   filter: brightness(0) saturate(100%) invert(84%) sepia(52%) saturate(620%) hue-rotate(345deg) brightness(1.08) drop-shadow(0 0 6px rgb(255 205 100 / 95%));
-  -webkit-mask: linear-gradient(90deg, transparent calc(var(--fm-ink) - 18%), #000 calc(var(--fm-ink) - 4%), transparent var(--fm-ink));
-  mask: linear-gradient(90deg, transparent calc(var(--fm-ink) - 18%), #000 calc(var(--fm-ink) - 4%), transparent var(--fm-ink));
+  -webkit-mask: linear-gradient(90deg, transparent calc(var(--fm-reveal) - 18%), #000 calc(var(--fm-reveal) - 4%), transparent var(--fm-reveal));
+  mask: linear-gradient(90deg, transparent calc(var(--fm-reveal) - 18%), #000 calc(var(--fm-reveal) - 4%), transparent var(--fm-reveal));
 }
 .fm-brand-art > .fm-brand-title, .fm-brand-art > .fm-brand-title-shine { animation: fm-ink .65s cubic-bezier(.45, 0, .35, 1) .8s both; }
 .fm-brand-art > .fm-brand-tagline, .fm-brand-art > .fm-brand-tagline-shine { animation: fm-ink .5s cubic-bezier(.45, 0, .35, 1) 1.25s both; }
@@ -115,7 +117,7 @@
   100% { opacity: 0; transform: translate(-50%, -60%) scale(1.3); }
 }
 @keyframes fm-arc-draw { from { --fm-arc: 0deg; } to { --fm-arc: 368deg; } }
-@keyframes fm-ink { from { --fm-ink: 0%; } to { --fm-ink: 130%; } }
+@keyframes fm-ink { from { --fm-reveal: 0%; } to { --fm-reveal: 130%; } }
 @keyframes fm-star-in {
   0% { opacity: 0; transform: scale(.1) rotate(-160deg); filter: drop-shadow(0 0 0 rgb(255 228 160 / 0%)); }
   60% { opacity: 1; transform: scale(1.35) rotate(10deg); filter: drop-shadow(0 0 22px rgb(255 228 160 / 95%)); }

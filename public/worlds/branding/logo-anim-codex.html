@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0E1020">
+  <title>Flamel — Proposition d’animation Codex</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="logo-anim-codex.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="logo-anim-codex.js" defer></script>
+</head>
+<body>
+  <main class="study">
+    <header class="study-header">
+      <div class="study-label"><h1>Flamel · Étude de mouvement</h1><span>Proposition Codex · 1,92 s</span></div>
+      <ol class="intent">
+        <li><b>01 · Ouvrir.</b> Deux pages articulées à la reliure, ombre de pli qui s’efface : un livre tangible, sans rebond.</li>
+        <li><b>02 · Révéler.</b> L’arc se trace du pied gauche au pied droit ; le nom se dégage, puis la signature : une lecture nette.</li>
+        <li><b>03 · Illuminer.</b> L’étoile s’allume en dernier, puis respire doucement : un point final vivant, sans surenchère.</li>
+      </ol>
+    </header>
+
+    <div class="toolbar">
+      <div class="modes" role="group" aria-label="Contexte de la proposition">
+        <button type="button" data-mode="logo" aria-pressed="true" aria-controls="preview">Logo seul</button>
+        <button type="button" data-mode="presentation" aria-pressed="false" aria-controls="preview">Présentation</button>
+        <button type="button" data-mode="welcome" aria-pressed="false" aria-controls="preview">Accueil</button>
+      </div>
+      <button class="replay" type="button" id="replay" aria-controls="preview"><span aria-hidden="true">↻</span> Rejouer</button>
+    </div>
+
+    <section class="preview" id="preview" data-mode="logo" data-state="loading" aria-label="Aperçu de l’animation">
+      <div class="presentation-copy" hidden>
+        <p class="eyebrow">L’alchimie de l’apprentissage</p>
+        <h2>Chaque savoir<br>ouvre un monde.</h2>
+        <p>Un cours. Une quête. Mille découvertes.</p>
+      </div>
+
+      <div class="welcome-copy" hidden>
+        <p class="eyebrow">Les quêtes du savoir</p>
+        <h2>Bienvenue<br>dans Flamel.</h2>
+        <p>Chaque savoir est le début<br>d’une nouvelle aventure.</p>
+        <span class="sample-cta">L’aventure commence ici <span aria-hidden="true">↗</span></span>
+      </div>
+
+      <div class="logo-position">
+        <div class="logo" role="img" aria-label="Flamel, les quêtes du savoir">
+          <!-- Le SVG est un masque de révélation : le dessin reste le PNG original. -->
+          <svg class="rainbow" viewBox="0 0 800 728" aria-hidden="true" focusable="false">
+            <defs>
+              <mask id="codex-arc-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="728" style="mask-type: alpha">
+                <path class="arc-trace" d="M 235 380 V 224 A 163 163 0 0 1 561 224 V 380" pathLength="1" fill="none" stroke="white" stroke-width="176"/>
+              </mask>
+            </defs>
+            <image href="flamel-logo-rainbow.png" width="800" height="728" mask="url(#codex-arc-mask)"/>
+          </svg>
+
+          <div class="book-half book-left" aria-hidden="true">
+            <img src="flamel-logo-book.png" width="800" height="728" alt="" decoding="sync">
+          </div>
+          <div class="book-half book-right" aria-hidden="true">
+            <img src="flamel-logo-book.png" width="800" height="728" alt="" decoding="sync">
+          </div>
+          <img class="lettering title" src="flamel-logo-text.png" width="800" height="728" alt="" aria-hidden="true" decoding="sync">
+          <img class="lettering tagline" src="flamel-logo-text.png" width="800" height="728" alt="" aria-hidden="true" decoding="sync">
+          <span class="star-halo" aria-hidden="true"></span>
+          <img class="star" src="flamel-logo-star.png" width="149" height="154" alt="" aria-hidden="true" decoding="sync">
+        </div>
+      </div>
+    </section>
+
+    <footer class="study-footer">
+      <p id="context-note">Le logo en grand, dans son dessin d’origine.</p>
+      <p class="motion-status" role="status" aria-live="polite"></p>
+    </footer>
+    <noscript><p class="fallback-note">Le logo complet est affiché. Activez JavaScript pour rejouer l’animation et changer de contexte.</p></noscript>
+  </main>
+</body>
+</html>

@@ -14,6 +14,26 @@
 .fm-heart-loss { position:absolute; left:18px; top:-18px; color:var(--fm-danger,#e96a79); font:800 22px/1 var(--fm-font,system-ui); text-shadow:0 1px 2px var(--fm-surface,#171a30); animation:fm-heart-loss 1s ease-out both; }
 .fm-heart-burst .fm-impact-particle { width:12px!important; height:12px!important; left:-6px; top:-6px; filter:sepia(1) saturate(3) hue-rotate(300deg) drop-shadow(0 0 2px #e96a79); }
 .fm-demo-hearts .fm-heart.is-lost { opacity:.22; filter:grayscale(1); }
+.flamel-screen[data-world-id=espace] .fm-player-back { left:65%!important; right:auto!important; bottom:14px!important; width:100px!important; height:100px!important; transform-origin:50% 50%; animation:fm-space-drift 4s ease-in-out infinite; filter:drop-shadow(3px 6px 8px #80d9d43d); }
+.flamel-screen[data-world-id=espace] .fm-enemy { left:34%!important; top:48%!important; width:118px!important; height:118px!important; animation:fm-space-patrol 5s ease-in-out infinite; filter:drop-shadow(0 0 10px #79aee32e); }
+.flamel-screen[data-world-id=espace] .fm-enemy.fm-boss { width:152px!important; height:152px!important; top:53%!important; }
+.fm-space-volley { position:absolute; height:0; z-index:18; pointer-events:none; color:#80f4ec; transform-origin:0 0; }
+.fm-space-volley.is-hurt { color:#ffa4aa; }
+.fm-space-volley i { position:absolute; left:0; top:-5px; width:100%; height:3px; border-radius:99px; background:#efffff; box-shadow:0 0 4px 2px currentColor,0 0 12px currentColor; transform-origin:0 50%; animation:fm-space-laser .65s ease-out both; }
+.fm-space-volley i+i { top:5px; animation-delay:.1s; }
+.fm-space-impact { position:absolute; width:0; height:0; z-index:19; pointer-events:none; color:#80f4ec; }
+.fm-space-impact::before,.fm-space-impact::after { content:''; position:absolute; left:-24px; top:-24px; width:48px; height:48px; border:3px solid currentColor; border-radius:50%; box-shadow:0 0 18px currentColor,inset 0 0 18px currentColor; animation:fm-space-impact .85s .16s ease-out both; }
+.fm-space-impact::after { animation-delay:.25s; border-style:dashed; }
+.fm-space-impact.is-hurt { color:#80d9ff; }
+.fm-space-impact.is-hurt::before { width:106px; height:106px; left:-53px; top:-53px; background:#80d9ff20; }
+.fm-space-impact .fm-impact-label { top:-62px; color:#d5fffa; border-color:#80d9d4; background:#10243dec; animation-delay:.15s; }
+.fm-space-impact.is-hurt .fm-impact-label { top:32px; }
+.flamel-screen[data-world-id=espace] .fm-player-back.fm-battle-react { animation:fm-space-recoil .6s ease-out both!important; }
+@keyframes fm-space-drift { 0%,100% { translate:0 0; rotate:-2deg; } 50% { translate:-5px -7px; rotate:2deg; } }
+@keyframes fm-space-patrol { 0%,100% { translate:-4px 2px; rotate:-2deg; } 50% { translate:5px -6px; rotate:2deg; } }
+@keyframes fm-space-laser { 0%,8% { opacity:0; scale:0 1; } 24% { opacity:1; scale:1 1; } 48% { opacity:.9; scale:1 1; } 80%,100% { opacity:0; scale:1 .1; } }
+@keyframes fm-space-impact { 0% { opacity:0; scale:.3; } 20% { opacity:1; } 100% { opacity:0; scale:1.9; } }
+@keyframes fm-space-recoil { 0%,100% { translate:0 0; } 25% { translate:9px 7px; filter:brightness(1.7); } 55% { translate:-3px -3px; } }
 @keyframes fm-enemy-recoil { 0%,100% { translate:0 0; scale:1; filter:none; } 16% { translate:9px -2px; scale:.95 1.03; filter:brightness(1.35) sepia(.25); } 38% { translate:-5px 0; scale:1.04 .98; } 64% { translate:3px 0; } }
 @keyframes fm-impact-slash { 0% { opacity:0; transform:rotate(-30deg) scale(.5); } 18% { opacity:.95; transform:rotate(0) scale(1.08); } 100% { opacity:0; transform:rotate(24deg) scale(1.3); } }
 @keyframes fm-impact-scatter { 0% { opacity:0; transform:translate(0,0) scale(.3); } 15% { opacity:1; } 100% { opacity:0; transform:translate(var(--dx),var(--dy)) rotate(var(--turn)) scale(.15); } }
@@ -26,7 +46,48 @@
 .fm-motion-paused :is(.fm-impact,.fm-heart-burst) *,
 .fm-offscreen :is(.fm-impact,.fm-heart-burst,.fm-impact-glow,.fm-battle-react),
 .fm-offscreen :is(.fm-impact,.fm-heart-burst) * { animation-play-state:paused!important; }
+.flamel-screen:is(.fm-motion-paused,.fm-offscreen) :is(.fm-space-volley i,.fm-space-impact .fm-impact-label),
+.flamel-screen:is(.fm-motion-paused,.fm-offscreen) .fm-space-impact::before,
+.flamel-screen:is(.fm-motion-paused,.fm-offscreen) .fm-space-impact::after,
+.flamel-screen[data-world-id=espace]:is(.fm-motion-paused,.fm-offscreen) :is(.fm-player-back,.fm-enemy) { animation-play-state:paused!important; }
 @media(prefers-reduced-motion:reduce) {
-  .fm-impact,.fm-heart-burst,.fm-impact-glow { display:none!important; }
+  .fm-impact,.fm-heart-burst,.fm-impact-glow,.fm-space-volley,.fm-space-impact { display:none!important; }
   .flamel-screen .fm-enemy.fm-battle-react { animation:none!important; }
+  .flamel-screen[data-world-id=espace] :is(.fm-player-back,.fm-enemy) { animation:none!important; }
+}
+
+/* Les deux bâtiments restent sur l'eau ; les salves traversent la scène. */
+.flamel-screen[data-world-id=pirate] .fm-player-back { left:27%!important; right:auto!important; top:75%!important; bottom:auto!important; width:150px!important; height:150px!important; transform:translate(-50%,-50%)!important; transform-origin:50% 80%; animation:fm-naval-player-roll 5.2s ease-in-out infinite; filter:drop-shadow(0 8px 3px #072f4260); z-index:4; }
+.flamel-screen[data-world-id=pirate] .fm-enemy { left:68%!important; top:51%!important; width:145px!important; height:145px!important; transform:translate(-50%,-50%)!important; transform-origin:50% 80%; animation:fm-naval-enemy-roll 6.1s ease-in-out infinite; filter:drop-shadow(0 6px 3px #072f4255); z-index:3; }
+.flamel-screen[data-world-id=pirate] .fm-enemy.fm-boss { top:49%!important; width:184px!important; height:184px!important; filter:drop-shadow(0 5px 8px #87e9ca5c); }
+.flamel-screen[data-world-id=pirate] :is(.fm-player-back,.fm-enemy).fm-battle-react { animation:fm-naval-recoil .95s ease-out both!important; }
+.fm-naval-volley,.fm-naval-muzzle,.fm-naval-impact { position:absolute; width:0; height:0; z-index:18; pointer-events:none; }
+.fm-naval-volley *,.fm-naval-muzzle *,.fm-naval-impact * { pointer-events:none; }
+.fm-naval-ball { position:absolute; left:-4px; top:-4px; width:8px; height:8px; border:1px solid #ffd78d; border-radius:50%; background:radial-gradient(circle at 30% 25%,#8d9297,#222b35 62%); box-shadow:-5px 1px 5px #ffe0a18a; animation:fm-naval-ball-flight .58s var(--shot-delay,0s) cubic-bezier(.28,.35,.72,.72) both; }
+.fm-naval-muzzle::before { content:''; position:absolute; left:-18px; top:-18px; width:36px; height:36px; background:radial-gradient(circle,#fffbe9 0 15%,#ffe39a 26%,#ec9347 46%,transparent 68%); animation:fm-naval-flash .42s ease-out both; }
+.fm-naval-muzzle i { position:absolute; left:-11px; top:-11px; width:22px; height:22px; border-radius:50%; background:#f7ecd4b8; filter:blur(2px); animation:fm-naval-smoke 1.15s ease-out both; }
+.fm-naval-muzzle i+i { left:-2px; top:-15px; animation-delay:.1s; }
+.fm-naval-muzzle i+i+i { left:-17px; top:-5px; animation-delay:.2s; }
+.fm-naval-impact { z-index:19; }
+.fm-naval-impact::before { content:''; position:absolute; left:-27px; top:-27px; width:54px; height:54px; border:2px solid #ffe6aa; border-radius:50%; background:radial-gradient(circle,#fff8d5 0 12%,#f8cb6a 20%,#dd81463b 50%,transparent 69%); box-shadow:0 0 20px #ffc76980; animation:fm-naval-explosion .7s .46s ease-out both; }
+.fm-naval-impact::after { content:''; position:absolute; left:-35px; top:5px; width:70px; height:15px; border:2px solid #d5f7ef; border-radius:50%; box-shadow:0 0 5px #e0fffa55; animation:fm-naval-water-ring .95s .52s ease-out both; }
+.fm-naval-spray { position:absolute; left:-2px; top:4px; width:4px; height:10px; border-radius:60% 60% 50% 50%; background:#e2fff7; box-shadow:0 0 3px #9ee6e3; animation:fm-naval-splash .8s .5s ease-out both; }
+.fm-naval-impact .fm-impact-label { top:-45px; font-size:12px; color:#fff1cf; border-color:#c5a666; background:#172e36ef; animation-delay:.48s; }
+.fm-naval-impact.is-hurt .fm-impact-label { top:18px; }
+@keyframes fm-naval-player-roll { 0%,100% { translate:0 0; rotate:-1.5deg; } 50% { translate:2px -4px; rotate:1.5deg; } }
+@keyframes fm-naval-enemy-roll { 0%,100% { translate:0 -2px; rotate:1.5deg; } 50% { translate:-2px 3px; rotate:-1.5deg; } }
+@keyframes fm-naval-ball-flight { 0% { opacity:0; transform:translate(0,0) scale(.5); } 9% { opacity:1; } 50% { transform:translate(calc(var(--shot-x) * .5),var(--shot-mid-y)) scale(1); } 95% { opacity:1; } 100% { opacity:0; transform:translate(var(--shot-x),var(--shot-y)) scale(.7); } }
+@keyframes fm-naval-flash { 0% { opacity:0; scale:.3; } 18% { opacity:1; scale:1; } 100% { opacity:0; scale:1.8; } }
+@keyframes fm-naval-smoke { 0% { opacity:0; transform:translate(0,0) scale(.4); } 16% { opacity:.85; } 100% { opacity:0; transform:translate(-6px,-28px) scale(2.4); } }
+@keyframes fm-naval-explosion { 0% { opacity:0; scale:.2; } 14% { opacity:1; scale:1; } 100% { opacity:0; scale:1.6; } }
+@keyframes fm-naval-water-ring { 0% { opacity:0; scale:.3; } 20% { opacity:.9; } 100% { opacity:0; scale:1.8 .7; } }
+@keyframes fm-naval-splash { 0% { opacity:0; transform:translate(0,0) scale(.4); } 15% { opacity:1; } 100% { opacity:0; transform:translate(var(--spray-x),var(--spray-y)) rotate(30deg) scale(.4); } }
+@keyframes fm-naval-recoil { 0%,42%,100% { translate:0 0; rotate:0deg; } 52% { translate:6px -2px; rotate:3deg; filter:brightness(1.45); } 67% { translate:-3px 1px; rotate:-2deg; } 84% { translate:2px 0; rotate:1deg; } }
+.flamel-screen[data-world-id=pirate]:is(.fm-motion-paused,.fm-offscreen) :is(.fm-player-back,.fm-enemy),
+.flamel-screen:is(.fm-motion-paused,.fm-offscreen) :is(.fm-naval-volley,.fm-naval-muzzle,.fm-naval-impact) *,
+.flamel-screen:is(.fm-motion-paused,.fm-offscreen) :is(.fm-naval-muzzle,.fm-naval-impact)::before,
+.flamel-screen:is(.fm-motion-paused,.fm-offscreen) .fm-naval-impact::after { animation-play-state:paused!important; }
+@media(prefers-reduced-motion:reduce) {
+  .fm-naval-volley,.fm-naval-muzzle,.fm-naval-impact { display:none!important; }
+  .flamel-screen[data-world-id=pirate] :is(.fm-player-back,.fm-enemy) { animation:none!important; }
 }

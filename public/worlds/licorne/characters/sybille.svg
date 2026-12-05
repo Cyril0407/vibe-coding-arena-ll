@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="-32 -60 64 64" role="img" aria-label="Sybille, fée des chemins possibles">
+  <g stroke="#3D304F" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="0" cy="1" rx="21" ry="2.8" fill="#3D304F" opacity=".15" stroke="none"/>
+    <path d="M-10-28Q-29-42-28-28Q-27-22-16-20Q-30-21-25-12Q-20-8-9-17M10-28Q29-42 28-28Q27-22 16-20Q30-21 25-12Q20-8 9-17" fill="#C5EEF0" stroke-width="2"/>
+    <path d="m-24-29 12 10m36-10-12 10" fill="none" stroke="#70BAC7" stroke-width="1.5"/>
+    <path d="M-9-10-10-3H-1V-10M3-10V-3H12L10-10" fill="#AA8BE1"/>
+    <path d="M-10-27Q0-31 10-27L16-8Q8-3 0-6Q-8-3-16-8Z" fill="#8DDDC9"/>
+    <path d="M-10-24Q-6-18 0-16Q6-18 10-24L12-15 4-9 0-12-4-9-12-15Z" fill="#F49BC0"/>
+    <path d="M-10-9Q0-5 10-9" fill="none" stroke="#FFF8E8" stroke-width="2"/>
+    <ellipse cx="0" cy="-37" rx="19" ry="19" fill="#5D4C67"/>
+    <ellipse cx="-16" cy="-34" rx="3" ry="4.6" fill="#DDA583"/>
+    <ellipse cx="16" cy="-34" rx="3" ry="4.6" fill="#DDA583"/>
+    <ellipse cx="0" cy="-36" rx="16" ry="16" fill="#DDA583"/>
+    <path d="M-15-41Q-12-52 2-51Q13-51 16-43Q7-41 0-47Q-5-40-15-41Z" fill="#5D4C67"/>
+    <path d="M-15-45Q-8-53 6-50Q-6-49-9-42Z" fill="#8C7186" stroke="none"/>
+    <ellipse cx="-6" cy="-35" rx="2" ry="2.8" fill="#3D304F" stroke="none"/>
+    <ellipse cx="6" cy="-35" rx="2" ry="2.8" fill="#3D304F" stroke="none"/>
+    <path d="M-3-27Q0-24 3-27" fill="none" stroke-width="1.7"/>
+    <ellipse cx="-10" cy="-29" rx="2.5" ry="1.6" fill="#F095A0" stroke="none"/>
+    <ellipse cx="10" cy="-29" rx="2.5" ry="1.6" fill="#F095A0" stroke="none"/>
+    <path d="M-16-30Q-20-20-13-18M16-30Q20-20 13-18" fill="none" stroke="#5D4C67" stroke-width="4"/>
+    <circle cx="-15" cy="-28" r="2" fill="#FFD779" stroke-width="1.5"/>
+    <circle cx="15" cy="-28" r="2" fill="#FFD779" stroke-width="1.5"/>
+    <path d="M-12-50Q0-57 12-50" fill="none" stroke="#8DDDC9" stroke-width="3"/>
+    <path d="m0-58 2.3 4.3 4.7.7-3.5 3.2.8 4.7L0-47.4-4.3-45l.8-4.8-3.5-3.2 4.7-.7Z" fill="#FFD779" stroke-width="1.5"/>
+    <path d="M-21-5-21-21" fill="none" stroke="#AA8BE1" stroke-width="3"/>
+    <path d="m-21-29 2.4 4.5 4.6 2.5-4.6 2.4-2.4 4.6-2.5-4.6-4.5-2.4 4.5-2.5Z" fill="#FFD779" stroke-width="1.8"/>
+    <ellipse cx="-17" cy="-13" rx="3" ry="4" fill="#DDA583" stroke-width="2"/>
+    <circle cx="19" cy="-11" r="7" fill="#FFF8E8" stroke-width="2"/>
+    <path d="M19-17v1m0 10v1m-6-6h1m10 0h1m-10.2-4.2.7.7m7 7 .7.7m-8.4 0 .7-.7m7-7 .7-.7" fill="none" stroke="#AA8BE1" stroke-width=".7"/>
+    <path d="m14-11 5-1.6 5 1.6-5 1.6Z" fill="#F49BC0" stroke-width=".7"/>
+    <path d="m19-16 1.5 5H19Z" fill="#E7BB65" stroke-width=".7"/>
+    <path d="m19-16-1.5 5H19Z" fill="#FFD779" stroke-width=".7"/>
+    <path d="m19-6 1.5-5H19Z" fill="#8DDDC9" stroke-width=".7"/>
+    <path d="m19-6-1.5-5H19Z" fill="#AA8BE1" stroke-width=".7"/>
+    <circle cx="19" cy="-11" r=".8" fill="#FFF8E8" stroke-width=".6"/>
+    <ellipse cx="12" cy="-12" rx="2.5" ry="3.5" fill="#DDA583" stroke-width="2"/>
+  </g>
+</svg>

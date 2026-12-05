@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="390" viewBox="0 0 390 390">
+<defs>
+<g id="cannon-mask">
+<path d="M-11-6H6L10 6H-12Z" fill="#000" stroke="#000" stroke-width=".8"/>
+<circle cx="-7" cy="6" r="3.35" fill="#000"/>
+<circle cx="6" cy="6" r="3.35" fill="#000"/>
+<path d="M-9-5 16-8V0L-9 2Z" fill="#000" stroke="#000" stroke-width="1"/>
+<ellipse cx="16" cy="-4" rx="2.9" ry="4.6" fill="#000"/>
+</g>
+<mask id="waterOnly" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="390" height="390" mask-type="luminance">
+
+<rect width="390" height="390" fill="#fff"/>
+<g>
+<path d="M177 26C122 44 71 87 54 144L39 284C49 325 116 357 201 370C269 379 332 352 348 316L346 179C329 114 254 52 177 26Z" fill="#000" stroke="none" stroke-width="1" />
+<path d="M83 47C134 57 210 66 284 57C260 82 275 107 260 121C218 117 163 134 99 114C114 86 103 65 83 47Z" fill="#000" stroke="none" stroke-width="1" />
+<path d="M72 45Q173 65 291 58" fill="none" stroke="#000" stroke-width="6.5" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M173 0 180 154" fill="none" stroke="#000" stroke-width="7.4" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M74 47Q57 112 50 166M288 60Q343 128 325 232M173 7 55 146M175 11 320 158" fill="none" stroke="#000" stroke-width="2.5" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M173 17q-28 4-43-7l6 19q17 8 38 0Z" fill="#000" stroke="none" stroke-width="1" />
+<use href="#cannon-mask" transform="translate(65 183) rotate(8) scale(-1 1)"/>
+<use href="#cannon-mask" transform="translate(61 248) rotate(6) scale(-1 1)"/>
+<use href="#cannon-mask" transform="translate(306 187) rotate(13)"/>
+<use href="#cannon-mask" transform="translate(307 258) rotate(12)"/>
+<rect x="54.6" y="131.2" width="10.8" height="25.2" fill="#000"/>
+<rect x="309.6" y="141.2" width="10.8" height="25.2" fill="#000"/>
+<rect x="43" y="262" width="12" height="28" fill="#000"/>
+<rect x="317" y="276" width="12" height="28" fill="#000"/>
+</g>
+
+</mask>
+</defs>
+<rect width="390" height="390" fill="#fff" mask="url(#waterOnly)"/>
+</svg>

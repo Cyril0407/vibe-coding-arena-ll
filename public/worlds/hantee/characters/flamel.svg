@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="-32 -60 64 64" role="img" aria-label="Nicolas Flamel, alchimiste du manoir">
+  <g stroke="#2E2A3A" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="0" cy="1" rx="21" ry="2.8" fill="#000000" opacity=".15" stroke="none"/>
+    <path d="M-11-10-12-3H-2V-10M3-10V-3H14L11-10" fill="#66526E"/>
+    <path d="M-12-27Q0-31 12-27L16-6-3-5-5-9-7-5-16-6Z" fill="#735675"/>
+    <path d="M-6-27H6L8-8H-8Z" fill="#D7AB67"/>
+    <path d="M-11-26-5-24-9-19-4-12M11-26 5-24 9-19 4-12" fill="#514259"/>
+    <path d="M-11-24Q-18-26-20-17L-17-10-10-13M11-24Q18-26 20-17L17-10 10-13" fill="#735675"/>
+    <ellipse cx="-17" cy="-13" rx="3" ry="4" fill="#F3C9A0"/>
+    <circle cx="0" cy="-10" r="1.1" fill="#FFF3D6" stroke="none"/>
+    <path d="M-17-39Q-19-52-4-52Q12-55 17-41L16-26H-16Z" fill="#ECE7D8"/>
+    <ellipse cx="0" cy="-35" rx="16" ry="15" fill="#F3C9A0"/>
+    <path d="M-10-36Q-7-40-4-36M4-36Q7-40 10-36" fill="none" stroke-width="2"/>
+    <path d="M-11-41-6-42M6-42 11-41" fill="none" stroke="#FFF8E8" stroke-width="2.8"/>
+    <path d="M-14-29Q-10-27-6-28Q0-24 6-28Q10-27 14-29Q14-16 0-11Q-14-16-14-29Z" fill="#FFF8E8"/>
+    <path d="M-9-28Q-4-33 0-29Q4-33 9-28" fill="#FFF8E8" stroke-width="1.7"/>
+    <ellipse cx="0" cy="-30" rx="3" ry="2.4" fill="#E7AC89" stroke="none"/>
+    <path d="M-13-45-14-55Q0-59 14-55L13-45Z" fill="#514259"/>
+    <path d="M-13-49Q0-51 13-49V-44H-13Z" fill="#A66F83" stroke-width="1.5"/>
+    <path d="M-20-44Q0-48 20-44Q20-39 0-41Q-20-39-20-44Z" fill="#514259"/>
+    <path d="M-9-55-8-51" fill="none" stroke="#9E8FB0" stroke-width="2"/>
+    <path d="M14-15 19-17 22-16" fill="none" stroke="#735675" stroke-width="5"/>
+    <g transform="translate(22 -12)" stroke-width="2">
+      <path d="M-3-10H3V-5Q9-2 8 4Q7 9 0 9Q-7 9-8 4Q-9-2-3-5Z" fill="#C0E5DD"/>
+      <path d="M-6 2Q0-1 6 2V4Q5 7 0 7Q-5 7-6 4Z" fill="#79D5B6" stroke="none"/>
+      <path d="M-5-1-6 1M-3 4H-2" fill="none" stroke="#FFF8E8" stroke-width="1.6"/>
+      <rect x="-4" y="-13" width="8" height="4" rx="1" fill="#A47558" stroke-width="1.5"/>
+      <path d="M-4-7Q-8-9-8-5Q-8-2-3-3H0" fill="#F3C9A0" stroke-width="1.6"/>
+      <path d="M-6-5H-3" fill="none" stroke="#D99575" stroke-width="1"/>
+    </g>
+  </g>
+</svg>

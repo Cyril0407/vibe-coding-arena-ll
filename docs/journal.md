@@ -3,6 +3,25 @@
 Une entrée par session de travail, la plus récente en haut.
 Chaque entrée raconte l'image du moment, ce qui a été fait, pourquoi, et ce qui a été corrigé en route.
 
+## 2026-12-06, nuit, l'écran de jeu branché sur la vraie IA
+
+### L'image
+
+Jusqu'ici, la démo jouait un cours enregistré d'avance, comme une maquette de magasin avec des boîtes vides.
+Avec la PR #19, l'élève photographie son propre cours et joue l'aventure que Claude en tire, de la photo jusqu'au boss.
+
+### Fait
+
+L'écran de jeu de Fred passe en mode réel quand `NEXT_PUBLIC_COURSE_PACK_CLIENT=live` est posé dans Vercel, en production et en prévisualisation.
+Cyril a joué une partie complète en mode réel sur son téléphone, un pack prêt en 25 s pour 0,068 $.
+Le benchmark économique de Fred sort du dépôt public sur décision de Cyril, une copie reste dans son coffre.
+
+### Corrigé en route
+
+Reprendre une aventure après un envoi raté laissait le message d'erreur affiché par-dessus le jeu, il est maintenant effacé.
+Chaque lettre tapée dans une réponse réécrivait toute la sauvegarde dans le navigateur, la sauvegarde se fait désormais à la sortie du champ et à chaque coup de jeu. Essai réel, 11 lettres tapées, aucune écriture, une seule à la sortie du champ, brouillon gardé.
+Un navigateur qui refuse de garder la progression le disait en silence, l'élève voit maintenant « Ta progression ne peut pas être gardée sur cet appareil ».
+
 ## 2026-12-05, fin de soirée, le ménage des branches
 
 ### L'image

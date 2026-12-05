@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="-32 -60 64 64" role="img" aria-label="Nicolas Flamel, alchimiste des corsaires">
+  <g transform="translate(-32 -60)" stroke="#112C38" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="32" cy="61" rx="19" ry="2.3" fill="#082333" opacity=".25" stroke="none"/>
+    <path d="M22 48h9v12H19v-3l3-2zm12 0h9l2 9v3H34Z" fill="#3A2827"/>
+    <path d="M22 53h8m5 0h8M20 58h9m6 0h9" stroke="#A67C49" fill="none"/>
+    <path d="m23 34-7 3-5 12 7 3 6-10m17-8 7 3 5 12-7 3-6-10" fill="#873D4C"/>
+    <path d="m24 33 8 3 8-3 6 23-13 3-15-3Z" fill="#873D4C"/>
+    <path d="m28 35 4 1 4-1-2 18h-6Z" fill="#EEDAB5"/>
+    <path d="m23 35 4-1 4 9-5-2-2 7m17-13-4-1-4 9 5-2 2 7" fill="#D4AE67" stroke="#8D683A"/>
+    <path d="M19 48h25v5H19Z" fill="#50382C"/>
+    <rect x="29" y="48" width="7" height="5" rx=".5" fill="#D8B66B"/>
+    <path d="M31 49h3v3h-3Z" fill="#634B2A"/>
+    <path d="m12 46 7 2m26 0 7-2" stroke="#D4AE67" stroke-width="2"/>
+    <circle cx="14" cy="51" r="3" fill="#F3C9A0"/>
+    <circle cx="50" cy="51" r="3" fill="#F3C9A0"/>
+    <ellipse cx="32" cy="25" rx="11" ry="12" fill="#F3C9A0"/>
+    <path d="M22 25q-5-5-3 2l4 4m19-6q5-5 3 2l-4 4" fill="#F3C9A0"/>
+    <path d="M21 25v6l4-3m18-3v6l-4-3" fill="#F3EEDF"/>
+    <path d="M25 25q2-2 4 0m6 0q2-2 4 0" fill="none" stroke="#3A2A2A" stroke-width="1.4"/>
+    <path d="M25 22h4m6 0h4" stroke="#FFF8E9" stroke-width="1.6"/>
+    <path d="m31 26-1 3h4" fill="none" stroke="#C48669"/>
+    <path d="M21 29q3 2 6 0 5 4 10 0 3 2 6 0-1 11-11 16-10-5-11-16Z" fill="#F3EEDF"/>
+    <path d="m37 33 2-1q-2 8-7 11" fill="none" stroke="#C5C6B9" stroke-width="1.4"/>
+    <path d="m26 31 6-1 6 1-6 2Z" fill="#FFFFFF" stroke="none"/>
+    <path d="M13 18q10-2 15-12 4 3 8 0 5 9 15 12l-4 5-15-5-15 5Z" fill="#253B53"/>
+    <path d="m16 18 13-9q3 2 6 0l13 9-16-3Z" fill="#344D67" stroke="#D9B66D" stroke-width="1.2"/>
+    <path d="m32 10 1.5 2.5 3 .5-2 2 .3 3-2.8-1.5-2.8 1.5.3-3-2-2 3-.5Z" fill="#EBC987" stroke="none"/>
+    <path d="M16 15q-5-6 4-7l6 1-4 4" fill="#B76264"/>
+    <g transform="translate(10 42)">
+      <path d="M2 0h4v4q5 3 4 7-1 5-6 5-5 0-6-5-1-4 4-7Z" fill="#B9D7D5"/>
+      <path d="M-1 10q5-2 10 0 0 5-5 5-5 0-5-5Z" fill="#E6AF5C" stroke="none"/>
+      <path d="M1-1h6v3H1Z" fill="#A67C49"/>
+      <path d="M1 7 0 10m6 2h.1" stroke="#FFF4D5" stroke-width="1.3"/>
+    </g>
+    <path d="M18 45q-1-2-3-2h-3q-1 0-1 1t1 1h2l-1 2q-1 1 0 2 2 2 4 0l2-2Z" fill="#F3C9A0"/>
+    <path d="M12 45h3m-2 2h3" fill="none" stroke="#C48669" stroke-width=".6"/>
+  </g>
+</svg>

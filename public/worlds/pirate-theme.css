@@ -1,0 +1,150 @@
+/* Laiton, cuir et bleu de mer : les fenêtres de navigation de l’Astrée. */
+.flamel-screen[data-world-id=pirate] {
+  --fm-background:#0A1D28!important;
+  --fm-surface:#142E38!important;
+  --fm-elevated:#203E47!important;
+  --fm-ink:#F8EBD1!important;
+  --fm-muted:#BCCBC5!important;
+  --fm-accent:#E4B66B!important;
+  --fm-accent-ink:#20180D!important;
+  --fm-border:#927248!important;
+  --fm-success:#93D6B6!important;
+  --fm-danger:#FFA28E!important;
+  --fm-radius:5px!important;
+  --fm-border-width:1px!important;
+  --fm-font-display:'IM Fell English SC',Georgia,serif;
+  --hp:#DAAE64;
+  color:var(--fm-ink);
+  background-color:var(--fm-background);
+  background-image:radial-gradient(ellipse at 10% 0%,#28717824,transparent 65%);
+}
+.flamel-screen[data-world-id=pirate] :is(.fm-window,.fm-hub-panel,.fm-combat-panel) {
+  border-color:#927248!important;
+  box-shadow:inset 0 0 0 3px #0A1D2880,inset 0 0 0 4px #92724835,0 5px 18px #04121D38!important;
+}
+.flamel-screen[data-world-id=pirate] :is(.fm-window,.fm-hub-panel)::after {
+  content:'';
+  position:absolute;
+  inset:5px;
+  pointer-events:none;
+  border:1px solid #E4B66B25;
+  border-radius:2px;
+}
+.flamel-screen[data-world-id=pirate] .fm-enemy-hud {
+  background:linear-gradient(120deg,#102A35F5,#1D3841F0)!important;
+  border-top:2px solid #D7B277!important;
+}
+.flamel-screen[data-world-id=pirate] .fm-enemy-hud .fm-display {
+  color:#F3D499;
+  font-family:var(--fm-font-display);
+  letter-spacing:.025em;
+}
+.flamel-screen[data-world-id=pirate] .fm-enemy-hud [role=img] svg {
+  width:19px;
+  height:14px;
+  border:1px solid #AE8A50;
+  padding:1px;
+}
+.flamel-screen[data-world-id=pirate] .fm-combat-panel {
+  background:linear-gradient(160deg,#18343E,#0C222E)!important;
+  border-top:2px solid #D7B277!important;
+}
+.flamel-screen[data-world-id=pirate] .fm-combat-panel>p:first-child {
+  color:#D9BD8F!important;
+  font-size:12px!important;
+  line-height:18px!important;
+  padding-bottom:6px;
+}
+.flamel-screen[data-world-id=pirate] .fm-answer {
+  border-color:#547078!important;
+  background-image:linear-gradient(100deg,#FFFFFF04,transparent)!important;
+}
+.flamel-screen[data-world-id=pirate] .fm-answer[aria-disabled=false]:hover {
+  background-color:#294B53!important;
+  border-color:#E4B66B!important;
+}
+.flamel-screen[data-world-id=pirate] .fm-answer>span:first-child {
+  color:#E4B66B;
+  border:1px solid #92724870;
+  border-radius:50%!important;
+}
+.flamel-screen[data-world-id=pirate] .fm-btn-primary {
+  background:linear-gradient(125deg,#F0CF91,#CB984D)!important;
+  color:#241B10!important;
+  text-shadow:0 1px #FFF4D94D;
+  border:1px solid #F3D79F!important;
+}
+.flamel-screen[data-world-id=pirate] .fm-joker {
+  background:linear-gradient(#24434A,#172F39)!important;
+  border-color:#927248!important;
+}
+.flamel-screen[data-world-id=pirate] .fm-resident-name {
+  background:#102A35ED;
+  border:1px solid #AF8951;
+  color:#F8EBD1;
+  padding:3px 6px;
+}
+.flamel-screen[data-world-id=pirate] .fm-map-node>span {
+  border-radius:50%;
+  border:2px solid #F0CC86;
+  outline:3px solid #122C38;
+  background:#153B49;
+  color:#FFF0CD;
+  box-shadow:0 0 0 4px #B49254,0 4px 10px #02151C88;
+}
+.flamel-screen[data-world-id=pirate] .fm-map-node strong { background:#102A35EF; }
+.flamel-screen[data-world-id=pirate] .fm-showcase-frame { border-color:#927248; }
+.flamel-screen[data-world-id=pirate] .fm-demo-hearts { color:#E4B66B; letter-spacing:2px; }
+.flamel-screen[data-world-id=pirate] .fm-showcase-battle-bar { border-color:#92724860; }
+.flamel-screen[data-world-id=pirate] .fm-atmo-water { opacity:.2!important; }
+
+/* Le masque reste fixe sur la coque ; seuls les reflets défilent sur la mer. */
+:is(.flamel-screen[data-world-id=pirate] .fm-hub-stage,.pirate-hub-scene,#pirate .hub-scene) {
+  isolation:isolate;
+}
+:is(.flamel-screen[data-world-id=pirate] .fm-hub-stage,.pirate-hub-scene,#pirate .hub-scene)::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:url('pirate/hub-water-ripples.svg'),url('pirate/hub-water-glints.svg');
+  background-repeat:repeat;
+  background-size:390px 390px;
+  mask-image:url('pirate/hub-water-mask.svg');
+  mask-mode:alpha;
+  mask-repeat:no-repeat;
+  mask-size:100% 100%;
+  opacity:.65;
+  animation:fm-pirate-harbour-water 36s linear infinite;
+}
+.flamel-screen[data-world-id=pirate] .fm-hub-stage .fm-atmo-water {
+  display:none;
+}
+.flamel-screen[data-world-id=pirate] .fm-hub-stage .fm-atmo-light {
+  background:radial-gradient(ellipse at 27% 13%,#FFE5A94D,transparent 58%);
+  animation:none;
+  opacity:.2;
+}
+.flamel-screen[data-world-id=pirate] .fm-hub-stage .fm-atmo-mist { display:none; }
+.flamel-screen[data-world-id=pirate][data-time=dusk] .fm-hub-stage::after { opacity:.45; }
+.flamel-screen[data-world-id=pirate][data-time=night] .fm-hub-stage::after { opacity:.25; }
+.flamel-screen[data-world-id=pirate] .fm-hub-stage .fm-atmo-particles {
+  mask-image:url('pirate/hub-water-mask.svg');
+  mask-mode:alpha;
+  mask-size:100% 100%;
+}
+.fm-motion-paused .fm-hub-stage::after,
+.fm-offscreen .fm-hub-stage::after,
+.pirate-hub-scene:is(.fm-motion-paused,.fm-offscreen)::after {
+  animation-play-state:paused;
+}
+@keyframes fm-pirate-harbour-water {
+  from { background-position:0 0,195px 70px; }
+  to { background-position:0 390px,-195px 460px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(.flamel-screen[data-world-id=pirate] .fm-hub-stage,.pirate-hub-scene,#pirate .hub-scene)::after {
+    animation:none;
+  }
+}
