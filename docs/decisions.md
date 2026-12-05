@@ -153,3 +153,14 @@ L'ordre des questions est imposé, facile en QCM, moyenne, difficile en réponse
 La sortie structurée de l'API Claude impose la forme mais pas les longueurs ni les règles de cohérence, le moteur IA revalide donc chaque pack et renvoie le message d'erreur au modèle pour correction.
 Écarté, le filtre des mots d'univers dans le contrat (« cœur » est légitime en biologie), la règle reste dans la consigne donnée au modèle.
 
+## D-020, une route de génération unique, des photos réduites avant l'envoi
+
+Date, 2026-12-05. Auteur, Cyril. Statut, validée.
+`POST /api/course-packs` reçoit 1 à 10 photos ou 1 PDF, 4 Mo au total. Elle vérifie l'élève, contrôle le fichier, consulte le registre des cours déjà faits, applique les limites, appelle Claude puis archive le pack, en une seule requête de 120 s au plus.
+L'écran bascule sur le cours de démonstration Pythagore au bout de 60 s.
+Les photos sont réduites dans le navigateur avant l'envoi (`shrinkPhotos` dans `src/lib/upload/shrink-photo.ts`), car une fonction Vercel refuse tout envoi au-dessus de 4,5 Mo. Les 10 Mo annoncés dans l'issue #18 sont abandonnés pour cette raison.
+Le pack et le compteur de générations sont rangés en base, ils portent les limites de 10 générations par heure et par élève et 150 par jour. L'âge et le niveau viennent du profil de l'élève, jamais de l'écran.
+Une erreur rend `{ ok: false, code, message }`, le message est en français et prêt à afficher.
+L'élève est reconnu par une connexion anonyme Supabase, un identifiant tiré au hasard, sans e-mail ni nom.
+Claude ne reçoit que le cours et le niveau scolaire, jamais le pseudonyme, l'âge ni l'identifiant, d'après l'analyse juridique du 2026-12-05.
+Écartés, un travail en arrière-plan avec un écran qui revient demander l'état (une table et une route de plus pour un seul cas), le dépôt du fichier dans le stockage Supabase (le cours serait stocké, même quelques secondes), l'offre Vercel payante à 20 Mo (20 $ par mois), un compte de démonstration partagé (le jury partagerait la même limite).

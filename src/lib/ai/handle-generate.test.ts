@@ -1,0 +1,172 @@
+import { describe, expect, it } from "vitest";
+import { pythagorasPack } from "../contracts/course-pack.example";
+import type { CoursePack } from "../contracts/course-pack";
+import { handleGenerate, type GenerateDeps } from "./handle-generate";
+import type { GenerationResult } from "./generate-course-pack";
+
+const MB = 1024 * 1024;
+const STUDENT = "11111111-1111-1111-1111-111111111111";
+const meta = { attempts: 1, inputTokens: 9000, outputTokens: 4000, costUsd: 0.116, durationMs: 1 };
+
+const pdfFile = (body = "%PDF-1.7 un cours de maths") => new File([body], "cours.pdf", { type: "application/pdf" });
+
+type StoreOptions = { generationsLastHour?: number; generationsLastDay?: number; profile?: boolean; level?: string };
+
+function fakeStore(options: StoreOptions = {}) {
+  const packs = new Map<string, CoursePack>();
+  const events: string[] = [];
+  return {
+    packs,
+    events,
+    findProfile: async (id: string) =>
+      options.profile === false ? null : { id, age: 14, level: options.level ?? "3e" },
+    findPack: async (ownerId: string, fingerprint: string) => {
+      const pack = packs.get(`${ownerId}:${fingerprint}`);
+      return pack ? { id: "pack-1", pack } : null;
+    },
+    countGenerations: async (ownerId: string | null) =>
+      ownerId === null ? (options.generationsLastDay ?? 0) : (options.generationsLastHour ?? 0),
+    recordGeneration: async (ownerId: string) => {
+      events.push(ownerId);
+    },
+    savePack: async (ownerId: string, fingerprint: string, pack: CoursePack) => {
+      packs.set(`${ownerId}:${fingerprint}`, pack);
+      return "pack-1";
+    },
+  };
+}
+
+function setup(store = fakeStore(), result: GenerationResult = { ok: true, pack: pythagorasPack, meta }) {
+  const generated: unknown[] = [];
+  const deps: GenerateDeps = {
+    verifyUser: async (token) => (token === "jeton-valide" ? STUDENT : null),
+    store,
+    generate: async (course, audience) => {
+      generated.push({ course, audience });
+      return result;
+    },
+    limits: { perStudentPerHour: 10, perAppPerDay: 150 },
+    now: () => Date.parse("2026-12-06T10:00:00Z"),
+  };
+  return { deps, store, generated };
+}
+
+let fileReads = 0;
+const call = (deps: GenerateDeps, file: File | File[] | null = pdfFile(), token: string | null = "jeton-valide") =>
+  handleGenerate(
+    {
+      accessToken: token,
+      readPages: async () => {
+        fileReads += 1;
+        return file === null ? [] : Array.isArray(file) ? file : [file];
+      },
+    },
+    deps,
+  );
+
+describe("handleGenerate", () => {
+  it("refuses a request without a signed-in student, before reading the upload", async () => {
+    const { deps, generated } = setup();
+    fileReads = 0;
+    expect((await call(deps, pdfFile(), null)).status).toBe(401);
+    expect((await call(deps, pdfFile(), "jeton-forge")).status).toBe(401);
+    expect(generated).toHaveLength(0);
+    expect(fileReads).toBe(0);
+  });
+
+  it("refuses a student who has not created a profile yet", async () => {
+    const { deps } = setup(fakeStore({ profile: false }));
+    expect((await call(deps)).status).toBe(409);
+  });
+
+  it("refuses a profile whose level the contract would reject, before any paid call", async () => {
+    const { deps, generated } = setup(fakeStore({ level: "voir www.triche.test" }));
+    expect((await call(deps)).status).toBe(409);
+    expect(generated).toHaveLength(0);
+  });
+
+  it("answers 413 when the course is too long for one adventure", async () => {
+    const tooLong: GenerationResult = { ok: false, reason: "too_long", meta: { ...meta, attempts: 0 } };
+    const { deps } = setup(fakeStore(), tooLong);
+    expect((await call(deps)).status).toBe(413);
+  });
+
+  it("refuses a request without a file", async () => {
+    const { deps } = setup();
+    expect((await call(deps, null)).status).toBe(400);
+  });
+
+  it("refuses a fake PDF, a script renamed with the PDF type", async () => {
+    const { deps, generated } = setup();
+    const response = await call(deps, new File(["<script>alert(1)</script>"], "cours.pdf", { type: "application/pdf" }));
+    expect(response.status).toBe(415);
+    expect(response.body).toMatchObject({ ok: false, code: "unsupported_type" });
+    expect(generated).toHaveLength(0);
+  });
+
+  it("accepts several photos and sends them in order", async () => {
+    const jpeg = (name: string) => new File([new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2])], name, { type: "image/jpeg" });
+    const { deps, generated } = setup();
+    expect((await call(deps, [jpeg("p1.jpg"), jpeg("p2.jpg")])).status).toBe(200);
+    expect((generated[0] as { course: unknown[] }).course).toHaveLength(2);
+  });
+
+  it("refuses an eleventh photo", async () => {
+    const jpeg = new File([new Uint8Array([0xff, 0xd8, 0xff, 0xe0])], "p.jpg", { type: "image/jpeg" });
+    const { deps } = setup();
+    expect((await call(deps, Array(11).fill(jpeg))).status).toBe(400);
+  });
+
+  it("refuses a file of 11 MB", async () => {
+    const { deps, generated } = setup();
+    const response = await call(deps, new File([new Uint8Array(11 * MB)], "cours.pdf", { type: "application/pdf" }));
+    expect(response.status).toBe(413);
+    expect(generated).toHaveLength(0);
+  });
+
+  it("generates, saves and counts a new course", async () => {
+    const { deps, store, generated } = setup();
+    const response = await call(deps);
+    expect(response.status).toBe(200);
+    expect(response.body).toMatchObject({ ok: true, packId: "pack-1", cached: false });
+    expect(response.body).not.toHaveProperty("meta");
+    expect(response.meta).toEqual(meta);
+    expect(store.events).toEqual([STUDENT]);
+    expect(store.packs.size).toBe(1);
+    expect(generated[0]).toMatchObject({ audience: { age: 14, level: "3e" } });
+  });
+
+  it("gives back a course already transformed without calling Claude and without counting it", async () => {
+    const { deps, store, generated } = setup();
+    await call(deps);
+    const again = await call(deps);
+    expect(again.body).toMatchObject({ ok: true, cached: true });
+    expect(generated).toHaveLength(1);
+    expect(store.events).toHaveLength(1);
+  });
+
+  it("refuses the eleventh generation of the hour for one student", async () => {
+    const { deps, generated } = setup(fakeStore({ generationsLastHour: 10 }));
+    const response = await call(deps);
+    expect(response.status).toBe(429);
+    expect(response.body).toMatchObject({ code: "rate_limited", message: expect.stringContaining("cette heure") });
+    expect(generated).toHaveLength(0);
+  });
+
+  it("refuses every generation once the application reached 150 in the day", async () => {
+    const { deps, generated } = setup(fakeStore({ generationsLastDay: 150 }));
+    const response = await call(deps);
+    expect(response.status).toBe(429);
+    expect(response.body).toMatchObject({ code: "rate_limited", message: expect.stringContaining("du jour") });
+    expect(generated).toHaveLength(0);
+  });
+
+  it("saves nothing when Claude only produced invalid packs, the generation still counts", async () => {
+    const failed: GenerationResult = { ok: false, reason: "invalid_output", meta: { ...meta, attempts: 2 } };
+    const { deps, store } = setup(fakeStore(), failed);
+    const response = await call(deps);
+    expect(response.status).toBe(502);
+    expect(store.packs.size).toBe(0);
+    expect(store.events).toHaveLength(1);
+  });
+});

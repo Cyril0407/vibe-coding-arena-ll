@@ -126,15 +126,18 @@ export const bossSchema = z.object({
     .describe("Une étape par question, chaque étape fait perdre 1 PV au boss."),
 });
 
+/** À qui s'adresse le pack. Le serveur le remplit depuis le profil de l'élève, jamais depuis Claude. */
+export const audienceSchema = z.object({
+  age: z.number().int().min(MIN_AGE).max(MAX_AGE),
+  level: text(TEXT_LIMITS.level).describe("Le niveau scolaire ou la situation, par exemple 4e ou adulte."),
+});
+
 const packShape = z.object({
   schemaVersion: z.literal(COURSE_PACK_SCHEMA_VERSION),
   title: text(TEXT_LIMITS.title),
   subject: text(TEXT_LIMITS.subject).describe("La matière, par exemple Mathématiques."),
   courseDifficulty: difficultySchema,
-  audience: z.object({
-    age: z.number().int().min(MIN_AGE).max(MAX_AGE),
-    level: text(TEXT_LIMITS.level).describe("Le niveau scolaire ou la situation, par exemple 4e ou adulte."),
-  }),
+  audience: audienceSchema,
   notions: z.array(notionSchema).min(MIN_NOTIONS).max(MAX_NOTIONS),
   boss: bossSchema,
 });

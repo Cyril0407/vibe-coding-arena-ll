@@ -1,0 +1,109 @@
+import type Anthropic from "@anthropic-ai/sdk";
+import { parseCoursePack, type CoursePack } from "../contracts/course-pack";
+import { buildCourseMessage, type CourseFile } from "./prompt";
+
+export type ChatMessage = Anthropic.Beta.BetaMessageParam;
+
+/** Ce que rend un appel au modèle, réduit à ce dont la génération a besoin. */
+export type ModelReply = {
+  stopReason: string;
+  /** Le texte du modèle qui a répondu en dernier, sans celui d'un modèle remplacé en cours de route. */
+  text: string;
+  usage: { inputTokens: number; outputTokens: number };
+};
+
+export type CourseModel = {
+  countTokens: (messages: ChatMessage[]) => Promise<number>;
+  send: (messages: ChatMessage[], options: { timeoutMs: number }) => Promise<ModelReply>;
+};
+
+export type GenerationMeta = {
+  attempts: number;
+  inputTokens: number;
+  outputTokens: number;
+  costUsd: number;
+  durationMs: number;
+};
+
+export type GenerationFailure = "invalid_output" | "refused" | "truncated" | "too_long" | "upstream_error";
+
+type GenerationOutcome = { ok: true; pack: CoursePack } | { ok: false; reason: GenerationFailure };
+
+export type GenerationResult = GenerationOutcome & { meta: GenerationMeta };
+
+export type Audience = { age: number; level: string };
+
+const MAX_ATTEMPTS = 2;
+/** Un cours de quelques pages tient largement dessous. Au-delà, le coût et le temps d'attente explosent. */
+export const MAX_COURSE_INPUT_TOKENS = 50_000;
+/** Temps total accordé à Claude, sous les 120 s de la fonction Vercel, pour toujours répondre à l'écran. */
+const TOTAL_BUDGET_MS = 100_000;
+/** Une seconde tentative ne démarre que si la première a été assez rapide pour qu'elle tienne dans le budget. */
+const RETRY_DEADLINE_MS = 45_000;
+/** Tarif Claude Opus 5.5 en dollars par million de jetons, réflexion comprise dans la sortie. */
+const PRICE_PER_MILLION = { input: 4, output: 20 };
+
+function readPack(text: string, audience: Audience) {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return { ok: false as const, message: "La réponse n'est pas un JSON valide. Rends uniquement le pack, dans la forme demandée." };
+  }
+  const withAudience = raw !== null && typeof raw === "object" ? { ...raw, audience } : raw;
+  return parseCoursePack(withAudience);
+}
+
+/** Le pack refusé est rejoué en texte seul, la réflexion des tours passés n'a pas à être renvoyée. */
+function correctionTurns(previousText: string, message: string): ChatMessage[] {
+  return [
+    { role: "assistant", content: previousText.trim() || "{}" },
+    {
+      role: "user",
+      content: `Le pack ne respecte pas le contrat. Corrige seulement ces points et rends le pack complet :\n${message}`,
+    },
+  ];
+}
+
+/**
+ * Un appel à Claude, revalidé par le contrat, avec une seconde tentative qui reçoit la liste des défauts.
+ * Un pack qui échoue deux fois n'atteint jamais l'élève. Une panne de l'API devient un échec, jamais une exception.
+ */
+export async function generateCoursePack(input: {
+  model: CourseModel;
+  pages: CourseFile[];
+  audience: Audience;
+  now?: () => number;
+}): Promise<GenerationResult> {
+  const now = input.now ?? Date.now;
+  const startedAt = now();
+  const messages: ChatMessage[] = [buildCourseMessage(input.pages, input.audience.level)];
+  const meta = { attempts: 0, inputTokens: 0, outputTokens: 0 };
+
+  const finish = (outcome: GenerationOutcome): GenerationResult => {
+    const costUsd = (meta.inputTokens * PRICE_PER_MILLION.input + meta.outputTokens * PRICE_PER_MILLION.output) / 1_000_000;
+    return { ...outcome, meta: { ...meta, costUsd, durationMs: now() - startedAt } };
+  };
+
+  try {
+    if ((await input.model.countTokens(messages)) > MAX_COURSE_INPUT_TOKENS) return finish({ ok: false, reason: "too_long" });
+
+    while (meta.attempts < MAX_ATTEMPTS) {
+      const reply = await input.model.send(messages, { timeoutMs: TOTAL_BUDGET_MS - (now() - startedAt) });
+      meta.attempts += 1;
+      meta.inputTokens += reply.usage.inputTokens;
+      meta.outputTokens += reply.usage.outputTokens;
+
+      if (reply.stopReason === "refusal") return finish({ ok: false, reason: "refused" });
+      if (reply.stopReason === "max_tokens") return finish({ ok: false, reason: "truncated" });
+
+      const parsed = readPack(reply.text, input.audience);
+      if (parsed.ok) return finish({ ok: true, pack: parsed.pack });
+      if (meta.attempts >= MAX_ATTEMPTS || now() - startedAt > RETRY_DEADLINE_MS) break;
+      messages.push(...correctionTurns(reply.text, parsed.message));
+    }
+    return finish({ ok: false, reason: "invalid_output" });
+  } catch {
+    return finish({ ok: false, reason: "upstream_error" });
+  }
+}

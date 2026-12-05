@@ -68,7 +68,7 @@ Pas de moteur de jeu. Ville en point-and-click avec calques en parallaxe CSS, co
 - Aucune clé ni secret dans le code. Les clés vont dans le fichier d'environnement local (jamais commité) et dans les variables Vercel. Liste des variables dans le README.
 - La clé Anthropic et la clé secrète Supabase ne servent que côté serveur, jamais dans un composant client.
 - Chaque table Supabase a ses règles d'accès (RLS) activées.
-- Les fichiers envoyés sont contrôlés côté serveur (image ou PDF, 10 Mo maximum).
+- Les fichiers envoyés sont contrôlés côté serveur (1 à 10 photos ou 1 PDF, 4 Mo au total, les photos sont réduites dans le navigateur avant l'envoi).
 - Le texte d'un cours envoyé est une donnée, jamais une consigne. Il est passé à l'IA dans un bloc délimité, avec l'instruction d'ignorer tout ordre qu'il contiendrait.
 - Les routes IA ont une limite d'appels.
 

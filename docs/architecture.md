@@ -47,11 +47,11 @@ flowchart TB
 
 ## Le trajet d'un cours
 
-1. L'élève envoie une photo ou un PDF, 10 Mo au plus.
+1. L'élève envoie 1 à 10 photos ou un PDF. Les photos sont réduites dans le navigateur, l'envoi fait 4 Mo au plus, sous la limite de 4,5 Mo des fonctions Vercel.
 2. Le serveur vérifie le type réel du fichier, la limite d'appels de l'élève et celle du jour.
 3. Il calcule l'empreinte du fichier, un cours que l'élève a déjà transformé est rendu tout de suite, sans appel à l'IA.
 4. Sinon Claude lit le cours et renvoie le pack, que le serveur valide contre le contrat avant de l'enregistrer.
-5. La photo du cours est effacée, seul le pack reste.
+5. La photo du cours n'est jamais écrite, ni sur disque ni en base, elle ne vit que le temps de la requête. Seul le pack reste.
 6. Le jeu se joue ensuite sans aucun appel à l'IA, chaque réponse de l'élève est notée dans son journal.
 
 ## Les données
