@@ -178,7 +178,7 @@
   }
   /* Texte et versions à gauche, écran à droite sur toute la hauteur de la fenêtre. */
   #view .focus {
-    grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
+    grid-template-columns: minmax(260px, 460px) minmax(0, 1fr);
     gap: clamp(24px, 4vw, 64px);
     max-width: 1400px;
     margin-inline: auto;
