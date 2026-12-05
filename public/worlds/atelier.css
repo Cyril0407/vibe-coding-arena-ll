@@ -178,7 +178,7 @@ body::before {
 /* Titres et surfaces de lecture. */
 #view { padding-block: 44px 72px; }
 .view-head { align-items: end; gap: 12px 32px; margin-bottom: 36px; }
-.view-head h1, .focus .side h1, .doc h1 {
+.view-head h1, .focus .side h1, .doc h1:where(:not(.scr *)) {
   font-family: var(--display);
   color: #f3ead7;
   font-size: clamp(30px, 3vw, 42px);
@@ -223,10 +223,10 @@ section.grp h2::after { content: ""; flex: 1; height: 1px; background: linear-gr
   transition: box-shadow .3s var(--ease), transform .3s var(--ease);
 }
 .card:has(h3 a:hover) .stage { transform: translateY(-3px); box-shadow: 0 0 0 1px #9a8057, 0 22px 40px rgb(0 0 0 / 32%); }
-.card h3 { font-weight: 600; }
-.card h3 a { gap: 10px; }
-.card h3 .n { color: var(--gold); font-size: 11px; font-family: var(--mono); }
-.card p { color: #a4afc8; font-size: 14px; line-height: 1.55; }
+.card h3:where(:not(.scr *)) { font-weight: 600; }
+.card h3:where(:not(.scr *)) a { gap: 10px; }
+.card h3:where(:not(.scr *)) .n { color: var(--gold); font-size: 11px; font-family: var(--mono); }
+.card p:where(:not(.scr *)) { color: #a4afc8; font-size: 14px; line-height: 1.55; }
 
 /* Une fiche éditoriale à côté de la maquette. */
 .focus { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(40px, 7vw, 108px); }
@@ -288,9 +288,9 @@ body[data-view=univers] > #view { padding-block: 30px 32px; }
 .doc { gap: 56px; padding-block: 8px; }
 .doc-head { gap: 24px; }
 .doc .lead { max-width: 58ch; font-size: 19px; line-height: 1.7; color: #d7dce8; }
-.doc h2 { color: #eee2cb; font-size: 25px; line-height: 1.35; }
-.doc h3 { color: #ebebeb; }
-.doc p, .doc li { line-height: 1.65; }
+.doc h2:where(:not(.scr *)) { color: #eee2cb; font-size: 25px; line-height: 1.35; }
+.doc h3:where(:not(.scr *)) { color: #ebebeb; }
+.doc p:where(:not(.scr *)), .doc li:where(:not(.scr *)) { line-height: 1.65; }
 .toc { gap: 0 28px; padding-bottom: 4px; }
 .toc a { font-size: 13px; }
 .toc a:hover { color: var(--gold); }
@@ -300,9 +300,9 @@ body[data-view=univers] > #view { padding-block: 30px 32px; }
 .steps { gap: 0 28px; }
 .steps span { align-items: baseline; padding-block: 16px; line-height: 1.6; }
 .steps span::before { color: var(--gold); font-family: var(--mono); font-size: 12px; }
-.doc th { color: #d1bb94; font-size: 12px; }
-.doc td { font-size: 14px; }
-.doc pre { border-color: #333d52; border-radius: 8px; background: #0a101d; line-height: 1.7; }
+.doc th:where(:not(.scr *)) { color: #d1bb94; font-size: 12px; }
+.doc td:where(:not(.scr *)) { font-size: 14px; }
+.doc pre:where(:not(.scr *)) { border-color: #333d52; border-radius: 8px; background: #0a101d; line-height: 1.7; }
 
 @media (min-width: 1700px) {
   .wrap { max-width: 1560px; }
@@ -340,7 +340,7 @@ body[data-view=univers] > #view { padding-block: 30px 32px; }
   .world-card strong { font-size: 13px; }
   #view { padding-block: 30px 48px; }
   .view-head { gap: 12px; margin-bottom: 28px; }
-  .view-head h1, .doc h1 { font-size: 32px; }
+  .view-head h1, .doc h1:where(:not(.scr *)) { font-size: 32px; }
   .view-head p { font-size: 14px; }
   section.grp h2 { font-size: 19px; }
   .grid { gap: 32px 24px; }
@@ -361,7 +361,7 @@ body[data-view=univers] > #view { padding-block: 30px 32px; }
   .univers-cast { right: 6px; bottom: 6px; padding: 4px; }
   .doc { gap: 40px; }
   .doc .lead { font-size: 17px; }
-  .doc h2 { font-size: 23px; }
+  .doc h2:where(:not(.scr *)) { font-size: 23px; }
 }
 @media (max-width: 380px) {
   :root { --pad: 16px; }

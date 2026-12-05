@@ -174,7 +174,11 @@
         81,
         98
       ],
-      "changes": "Désaturation des rougeurs ; tablier et sac ajoutés",
+      "changes": "Désaturation des rougeurs ; retrait du tablier et du sac rectangulaires par retouche imagegen, puis adaptation au cadre transparent 128×128 au plus proche.",
+      "retouch": {
+        "tool": "imagegen intégré",
+        "prompt": "Use case: precise-object-edit. Edit target: the attached 128 by 128 PNG game sprite. Remove ONLY the two crude rectangular accessories: the opaque beige/gray apron block over the zombie's abdomen around x48-70 y56-81 and the detached green shopping bag/rectangle at bottom right around x96-108 y80-103. Restore the zombie's narrow torso and legs behind the apron using the existing dark gray-green pixel-art style. Keep every other part of the zombie, both raised arms, fingers, head, posture, thin legs, gray muted palette, low-resolution pixel grid, placement and scale unchanged. Exactly the same 128x128 square canvas if possible, with transparent background and existing transparent margins. No shadows, no new objects, no blood, no text, no smoothing, no redesign, no extra detail. Final result: ONLY the original zombie silhouette, no apron, no bags, no rectangular blocks, on actual alpha transparency."
+      },
       "license": "CC-BY-3.0"
     },
     "enemy-3.png": {

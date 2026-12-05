@@ -17,6 +17,8 @@ Les décors modifient la composition et la colorimétrie des sources. Ils utilis
 
 Les sprites de zombie sont extraits de cadres d’animation complets, recadrés sur leur emprise alpha puis redimensionnés au plus proche. Les rougeurs sont désaturées. Chaque rencontre reçoit une pose et du matériel distincts ; le boss ajoute un équipement de confinement complet et deux réservoirs qui modifient sa silhouette. Ces dérivés conservent l’attribution **Clint Bellanger** et la licence **CC BY 3.0**.
 
+Le sprite `enemy-2.png` a été retouché avec l’outil imagegen intégré pour retirer le tablier et le sac rectangulaires qui masquaient sa silhouette. Le résultat conserve un cadre transparent de 128×128, adapté au plus proche. Le prompt de retouche est conservé dans `pack/source.json`.
+
 Les coordonnées des cadres, les recadrages alpha et les transformations réellement utilisés sont disponibles dans [pack/source.json](pack/source.json). Chaque source a également son propre `vendor/<pack>/source.json`. Les fichiers source sont conservés sans modifier leur contenu.
 
 ## Compléments originaux
@@ -31,3 +33,10 @@ Les ressources Kenney locales ont été inspectées. Leurs vues du dessus ou leu
 
 - **Top-down Shooter**, Kenney / Kenney Vleugels, **CC0-1.0** : [page officielle](https://kenney.nl/assets/top-down-shooter), [licence](vendor/kenney-top-down-shooter/License.txt), [provenance](vendor/kenney-top-down-shooter/source.json).
 - **Toon Characters · Zombie**, Kenney, **CC0-1.0** : [licence](vendor/kenney-toon-zombie/License.txt), [provenance](vendor/kenney-toon-zombie/source.json).
+
+
+## Flamel et Sybille · tenues de cet univers
+
+Flamel médecin chimiste tient sa fiole et Sybille éclaireuse du refuge tient son carnet d’orientation, en silhouettes adultes sur grille de pixels. La radio reste un accessoire secondaire de Sybille.
+
+Les deux dessins SVG dans `characters/flamel.svg` et `characters/sybille.svg` sont des créations vectorielles originales réalisées pour l’équipe Flamel avec Codex. Ils conservent l’identité des personnages communs et possèdent leurs propres vêtements et accessoires. Aucun pixel, tracé ni personnage d’un pack tiers ou d’une franchise n’est repris. Aucune licence de diffusion autonome n’est ajoutée à ces créations de l’équipe.

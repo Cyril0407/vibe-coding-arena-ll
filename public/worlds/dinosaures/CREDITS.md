@@ -34,3 +34,10 @@ node scripts/build-world-preview.ts
 ```
 
 Le pack reodesuxz se télécharge auprès de l’artiste ; le script utilise son dossier extrait. Les vignettes du raptor et du tyrannosaure suivent les dimensions du registre ; les combats utilisent directement les cellules originales 128×64 et les animations dessinées par les artistes. Les images sont agrandies au plus proche voisin. Les noms d’espèces suivent les sprites sélectionnés. Les anciennes illustrations SVG sont archivées sous `vendor/legacy-toon/` et ne sont plus affichées.
+
+
+## Flamel et Sybille · tenues de cet univers
+
+Flamel naturaliste de terrain tient sa fiole et Sybille cartographe d’expédition tient son carnet, en pixel art 16 × 24.
+
+Les deux dessins SVG dans `characters/flamel.svg` et `characters/sybille.svg` sont des créations vectorielles originales réalisées pour l’équipe Flamel avec Codex. Ils conservent l’identité des personnages communs et possèdent leurs propres vêtements et accessoires. Aucun pixel, tracé ni personnage d’un pack tiers ou d’une franchise n’est repris. Aucune licence de diffusion autonome n’est ajoutée à ces créations de l’équipe.

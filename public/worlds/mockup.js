@@ -37,7 +37,8 @@
 
   function character(id, current) {
     const config = globalThis.FLAMEL_CHARACTERS?.[id];
-    const variant = config?.sprites[current.style];
+    const variant = config?.worldSprites && Object.hasOwn(config.worldSprites, current.id)
+      ? config.worldSprites[current.id] : config?.sprites[current.style];
     if (!variant) throw new Error(`Personnage transverse absent : ${id} (${current.style})`);
     return { ...config, ...variant, sprite: new URL(`..${variant.sprite}`, globalThis.FLAMEL_ASSET_BASE).href };
   }
@@ -169,13 +170,24 @@
       nodes: [...current.zones.map((zone) => zone.name), current.boss.name].map((name, index) => ({
         name, num: index === current.zones.length ? '★' : String(index + 1),
         pos: `left:${layout.nodes[index][0] * layout.scale - layout.mapOffset}px;top:${layout.nodes[index][1] * layout.scale - layout.mapOffset}px`,
-        pick: () => { state.encounter = index; location.hash = 'ecran-combat'; },
+        pick: () => {
+          state.encounter = index;
+          screenStates.delete('combat');
+          screenStates.delete('combat-pirate');
+          location.hash = 'ecran-combat';
+        },
       })),
       enemyName,
       battleBg: asset(current, isBoss ? current.boss.bg : encounter.bg),
       enemyUrl: asset(current, isBoss ? current.boss.sprite : encounter.enemy),
       enemyClass: isBoss ? 'fm-enemy fm-boss' : 'fm-enemy',
       playerBackUrl: asset(current, current.player.back),
+      playerBattleAlt: current.id === 'espace' ? 'Le Petit-Orbite, votre vaisseau' : current.id === 'pirate' ? 'L’Astrée, votre brick aux voiles ivoire' : 'Lina face à la rencontre',
+      battleTaunt: current.id === 'pirate' ? 'À vos postes ! Une bonne réponse, et nos canons font feu.' : 'Personne ne passe sans répondre !',
+      battleSuccess: current.id === 'pirate' ? 'Touché ! Belle salve.' : 'Juste',
+      battleFailure: current.id === 'pirate' ? 'La coque est touchée !' : 'Pas tout à fait',
+      battleProtection: current.id === 'pirate' ? 'Renforcer la coque' : 'Utiliser le bouclier',
+      hpIconPath: current.id === 'pirate' ? 'M2 5h20v14H2z' : 'M12 21C5 16 2 12 2 7a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 5-3 9-10 14Z',
       bossName: current.boss.name,
       relicUrl: asset(current, current.items.relics[0].sprite),
       relicName: current.items.relics[0].name,
@@ -184,12 +196,20 @@
       hintUrl: asset(current, current.items.hint.sprite), hintName: current.items.hint.name,
       fiftyUrl: asset(current, current.items.fiftyFifty.sprite), fiftyName: current.items.fiftyFifty.name,
     };
+    if (current.id === 'espace' && ['combat', 'combat-pirate'].includes(screen.id)) {
+      extra.trollHp = base.trollHp?.replace('PV', 'points de coque');
+      extra.heartsLabel = base.heartsLabel?.replace('Tes cœurs', 'Ton bouclier');
+    }
+    if (current.id === 'pirate' && ['combat', 'combat-pirate'].includes(screen.id)) {
+      extra.trollHp = base.trollHp?.replace('PV', 'points de coque');
+      extra.heartsLabel = base.heartsLabel?.replace('Tes cœurs', 'Ta coque');
+    }
     if (screen.id === 'main') {
       extra.current = current.name;
       extra.worlds = readyWorlds.map((entry) => ({
         id: entry.id, name: entry.name, icon: asset(entry, entry.icon), thumb: asset(entry, entry.hub),
         pressed: String(entry.id === current.id),
-        kind: entry.style === 'pixel' ? 'RPG 16 bits' : 'Toon chubby',
+        kind: entry.id === 'pirate' ? 'Aventure maritime' : entry.style === 'pixel' ? 'RPG 16 bits' : 'Toon chubby',
         pick: () => selectWorld(entry.id),
         style: `min-height:120px;border-radius:var(--fm-radius);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 8px;font-family:inherit;color:var(--fm-ink);background:var(--fm-${entry.id === current.id ? 'elevated' : 'surface'});border:var(--fm-border-width) solid var(--fm-${entry.id === current.id ? 'accent' : 'border'})`,
       }));
@@ -228,7 +248,7 @@
       }));
       extra.succes = base.succes.map((entry) => ({...entry, desc: entry.desc.replaceAll('PV', current.vocab.hp)}));
     }
-    if (Array.isArray(base.hearts)) extra.hearts = base.hearts.map((color) => /^#[\da-f]{3,8}$/i.test(color) ? (color === '#E3D6B5' ? current.ui.elevated : current.ui.danger) : color);
+    if (Array.isArray(base.hearts)) extra.hearts = base.hearts.map((color) => /^#[\da-f]{3,8}$/i.test(color) ? (color === '#E3D6B5' ? current.ui.elevated : current.id === 'pirate' ? current.ui.accent : current.ui.danger) : color);
     return extra;
   }
 
@@ -275,7 +295,7 @@
   </div>`;
   const mapArt = `<img class="fm-map-bg" src="{{mapUrl}}" alt="Carte de {{worldName}}">
     <sc-for list="{{nodes}}" as="n"><a class="fm-map-node" style="{{n.pos}}" href="Combat.dc.html" onClick="{{n.pick}}" aria-label="Rencontre : {{n.name}}"><span>{{n.num}}</span><strong>{{n.name}}</strong></a></sc-for>`;
-  const battleArt = `<div class="fm-battle-stage"><img class="fm-battle-bg" src="{{battleBg}}" alt="Décor de la rencontre"><img class="{{enemyClass}}" src="{{enemyUrl}}" alt="{{enemyName}}"><img class="fm-player-back" src="{{playerBackUrl}}" alt="Lina face à la rencontre"></div>`;
+  const battleArt = `<div class="fm-battle-stage"><img class="fm-battle-bg" src="{{battleBg}}" alt="Décor de la rencontre"><img class="{{enemyClass}}" src="{{enemyUrl}}" alt="{{enemyName}}"><img class="fm-player-back" src="{{playerBackUrl}}" alt="{{playerBattleAlt}}"></div>`;
 
   globalThis.prepareFlamelMockup = (screens) => {
     const byId = new Map(screens.map((screen) => [screen.id, screen]));
@@ -337,6 +357,9 @@
       insertMarkup(required(body, 'svg[width="390"][height="320"]'), battleArt);
       const root = body.firstElementChild;
       root.firstElementChild.children[1].classList.add('fm-enemy-hud');
+      const hpIcon = root.firstElementChild.children[1].querySelector('[role="img"] svg');
+      hpIcon.setAttribute('viewBox', '0 0 24 24');
+      hpIcon.innerHTML = '<path d="{{hpIconPath}}" fill="{{h}}"></path>';
       root.lastElementChild.classList.add('fm-combat-panel');
       const buttons = root.lastElementChild.lastElementChild.querySelectorAll('button');
       const art = [
@@ -346,7 +369,10 @@
       ];
       buttons.forEach((button, index) => { button.classList.add('fm-joker'); button.innerHTML = art[index]; });
     });
-    get('combat').tpl = get('combat').tpl.replaceAll('Bougrol, troll du pont', '{{enemyName}}').replaceAll('Bougrol', '{{enemyName}}').replaceAll('un coup de massue', 'sa riposte');
+    get('combat').tpl = get('combat').tpl.replaceAll('Bougrol, troll du pont', '{{enemyName}}').replaceAll('Bougrol', '{{enemyName}}').replaceAll('un coup de massue', 'sa riposte')
+      .replace(/Personne ne passe sans répondre(?:&nbsp;|\s)*!/, '{{battleTaunt}}')
+      .replace('>Juste<', '>{{battleSuccess}}<').replace('Juste</strong>', '{{battleSuccess}}</strong>')
+      .replace('Pas tout à fait', '{{battleFailure}}').replace('Utiliser le bouclier', '{{battleProtection}}');
 
     get('combat-pirate').tpl = get('combat').tpl;
     get('combat-pirate').code = get('combat').code;

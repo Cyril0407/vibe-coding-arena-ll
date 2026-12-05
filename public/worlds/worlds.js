@@ -1,5 +1,5 @@
 // Fichier généré, ne pas modifier.
-// Sources : src/worlds/*.json, src/characters/index.ts ; node scripts/build-world-preview.ts
+// Sources : src/worlds/*.json, src/worlds/characters.ts ; node scripts/build-world-preview.ts
 (() => {
   globalThis.FLAMEL_ASSET_BASE = new URL("./", document.currentScript.src).href;
   globalThis.FLAMEL_CHARACTERS = {
@@ -18,6 +18,53 @@
         "width": 16,
         "height": 24
       }
+    },
+    "worldSprites": {
+      "dinosaures": {
+        "sprite": "/worlds/dinosaures/characters/flamel.svg",
+        "width": 16,
+        "height": 24
+      },
+      "espace": {
+        "sprite": "/worlds/espace/characters/flamel.svg",
+        "width": 64,
+        "height": 64
+      },
+      "fantasy-pixel": {
+        "sprite": "/worlds/fantasy-pixel/characters/flamel.svg",
+        "width": 16,
+        "height": 24
+      },
+      "fantasy-toon": {
+        "sprite": "/worlds/fantasy-toon/characters/flamel.svg",
+        "width": 64,
+        "height": 64
+      },
+      "hantee": {
+        "sprite": "/worlds/hantee/characters/flamel.svg",
+        "width": 64,
+        "height": 64
+      },
+      "licorne": {
+        "sprite": "/worlds/licorne/characters/flamel.svg",
+        "width": 64,
+        "height": 64
+      },
+      "pirate": {
+        "sprite": "/worlds/pirate/characters/flamel.svg",
+        "width": 64,
+        "height": 64
+      },
+      "post-apo": {
+        "sprite": "/worlds/post-apo/characters/flamel.svg",
+        "width": 64,
+        "height": 64
+      },
+      "zombies": {
+        "sprite": "/worlds/zombies/characters/flamel.svg",
+        "width": 64,
+        "height": 64
+      }
     }
   },
   "sybille": {
@@ -34,6 +81,53 @@
         "sprite": "/characters/sybille-pixel.svg",
         "width": 16,
         "height": 24
+      }
+    },
+    "worldSprites": {
+      "dinosaures": {
+        "sprite": "/worlds/dinosaures/characters/sybille.svg",
+        "width": 16,
+        "height": 24
+      },
+      "espace": {
+        "sprite": "/worlds/espace/characters/sybille.svg",
+        "width": 64,
+        "height": 64
+      },
+      "fantasy-pixel": {
+        "sprite": "/worlds/fantasy-pixel/characters/sybille.svg",
+        "width": 16,
+        "height": 24
+      },
+      "fantasy-toon": {
+        "sprite": "/worlds/fantasy-toon/characters/sybille.svg",
+        "width": 64,
+        "height": 64
+      },
+      "hantee": {
+        "sprite": "/worlds/hantee/characters/sybille.svg",
+        "width": 64,
+        "height": 64
+      },
+      "licorne": {
+        "sprite": "/worlds/licorne/characters/sybille.svg",
+        "width": 64,
+        "height": 64
+      },
+      "pirate": {
+        "sprite": "/worlds/pirate/characters/sybille.svg",
+        "width": 64,
+        "height": 64
+      },
+      "post-apo": {
+        "sprite": "/worlds/post-apo/characters/sybille.svg",
+        "width": 64,
+        "height": 64
+      },
+      "zombies": {
+        "sprite": "/worlds/zombies/characters/sybille.svg",
+        "width": 64,
+        "height": 64
       }
     }
   }
@@ -332,7 +426,7 @@
         390
       ]
     },
-    "description": "Un équipage curieux, des cailloux têtus et un croiseur qui a surtout besoin qu’on lui explique calmement.",
+    "description": "Aux commandes du Petit-Orbite, révise tes notions pour tirer au laser, protéger ton bouclier et défier les vaisseaux de la galaxie.",
     "palette": {
       "bg": "#182847",
       "accent": "#80D9D4",
@@ -364,8 +458,8 @@
     },
     "vocab": {
       "hub": "Le salon du Petit-Orbite",
-      "hp": "Oxygène",
-      "damage": "Impulsion",
+      "hp": "Bouclier",
+      "damage": "Tir laser",
       "currency": "Poussières d’étoile",
       "boss": "Le croiseur Grand-Bougon",
       "adventureStart": "Décoller vers les notions"
@@ -399,28 +493,28 @@
     ],
     "zones": [
       {
-        "name": "La station des Grandes Questions",
+        "name": "L’orbite des Grandes Questions",
         "bg": "bg-zone-1.svg",
         "enemy": "enemy-1.svg",
-        "enemyName": "Bip, drone distrait"
+        "enemyName": "Bip, l’intercepteur distrait"
       },
       {
         "name": "La ceinture des Cailloux Rieurs",
         "bg": "bg-zone-2.svg",
         "enemy": "enemy-2.svg",
-        "enemyName": "Oups, l’alien curieux"
+        "enemyName": "Oups, la soucoupe curieuse"
       },
       {
-        "name": "La lune Givrée",
+        "name": "L’orbite de la lune Givrée",
         "bg": "bg-zone-3.svg",
         "enemy": "enemy-3.svg",
-        "enemyName": "Capitaine Bric-à-Brac"
+        "enemyName": "La frégate Bric-à-Brac"
       },
       {
         "name": "Le secteur des Longs Détours",
         "bg": "bg-zone-4.svg",
         "enemy": "enemy-4.svg",
-        "enemyName": "Météore Ronchon"
+        "enemyName": "Le chasseur Ronchon"
       }
     ],
     "boss": {
@@ -1300,7 +1394,7 @@
   {
     "id": "pirate",
     "status": "ready",
-    "name": "L’Archipel des Petits Savoirs",
+    "name": "Les Corsaires du Savoir",
     "style": "toon",
     "layout": {
       "hub": [
@@ -1358,54 +1452,47 @@
         390
       ]
     },
-    "description": "Toutes voiles dehors ! Un équipage curieux, des îles à explorer et un kraken qui adore les grandes questions.",
+    "description": "Embarque sur l’Astrée, explore les îles des Alizés et affronte une flotte de corsaires. Chaque bonne réponse fait tonner les canons !",
     "palette": {
-      "bg": "#83CBC7",
-      "accent": "#ED826E",
-      "panel": "#FFF1CF",
-      "ink": "#233C50"
+      "bg": "#0C3D4B",
+      "accent": "#E4B66B",
+      "panel": "#142E38",
+      "ink": "#F8EBD1"
     },
     "ui": {
-      "--ui-bg": "linear-gradient(160deg, #F7E8C4, #E9D3A1)",
-      "--ui-ink": "#3A2412",
-      "--ui-accent": "#9C2F2F",
-      "--ui-font-display": "'Pirata One'",
-      "--ui-font-body": "'Nunito'",
+      "--ui-bg": "linear-gradient(160deg, #142E38, #0A1D28)",
+      "--ui-ink": "#F8EBD1",
+      "--ui-accent": "#E4B66B",
+      "--ui-font-display": "'IM Fell English SC'",
+      "--ui-font-body": "'Atkinson Hyperlegible Next'",
       "--ui-motion": "cubic-bezier(.2,.7,.3,1)",
-      "--ui-border": "7px solid #7A4E2A",
-      "background": "#E9D3A1",
-      "surface": "#F7E8C4",
-      "elevated": "#FFF1CF",
-      "ink": "#3A2412",
-      "muted": "#6E5031",
-      "accent": "#9C2F2F",
-      "accentInk": "#FFFFFF",
-      "border": "#7A4E2A",
-      "success": "#A5DBBC",
-      "danger": "#FFB0A0",
-      "radius": "10px",
-      "borderWidth": "7px",
-      "fontFamily": "'Nunito', 'Trebuchet MS', sans-serif",
+      "--ui-border": "1px solid #927248",
+      "background": "#0A1D28",
+      "surface": "#142E38",
+      "elevated": "#203E47",
+      "ink": "#F8EBD1",
+      "muted": "#BCCBC5",
+      "accent": "#E4B66B",
+      "accentInk": "#20180D",
+      "border": "#927248",
+      "success": "#93D6B6",
+      "danger": "#FFA28E",
+      "radius": "5px",
+      "borderWidth": "1px",
+      "fontFamily": "'Atkinson Hyperlegible Next', 'Trebuchet MS', sans-serif",
       "frame": null
     },
     "vocab": {
-      "hub": "Le pont de l’Étoile Curieuse",
+      "hub": "Le pont de l’Astrée",
       "hp": "Coque",
-      "damage": "Abordage",
+      "damage": "Salve de canons",
       "currency": "Doublons",
-      "boss": "Krakou, gardien des marées",
-      "adventureStart": "Lever l’ancre"
+      "boss": "Le Souverain des Brumes",
+      "adventureStart": "Mettre les voiles"
     },
     "hub": "bg-hub.svg",
     "map": "map.svg",
     "icon": "icon.svg",
-    "assetPack": {
-      "name": "Pirate Pack · voilier de la carte",
-      "author": "Kenney Vleugels / Kenney",
-      "license": "CC0-1.0",
-      "source": "https://kenney.nl/assets/pirate-pack",
-      "licenseFile": "vendor/kenney-pirate-pack/License.txt"
-    },
     "player": {
       "front": "player-front.svg",
       "back": "player-back.svg"
@@ -1413,59 +1500,59 @@
     "npcs": [
       {
         "role": "guide",
-        "name": "Capitaine Barbécume",
+        "name": "Capitaine Éloi, maître à bord",
         "sprite": "npc-guide.svg",
-        "color": "#427A9C"
+        "color": "#245568"
       },
       {
         "role": "teacher-2",
         "name": "Alma, maîtresse des vents",
         "sprite": "npc-teacher-2.svg",
-        "color": "#53BDB5"
+        "color": "#278B88"
       },
       {
         "role": "merchant",
-        "name": "Paco, roi du troc",
+        "name": "Paco, maître des provisions",
         "sprite": "npc-merchant.svg",
-        "color": "#ED826E"
+        "color": "#A34D49"
       }
     ],
     "zones": [
       {
-        "name": "Le port des Alizés",
+        "name": "La rade des Alizés",
         "bg": "bg-zone-1.svg",
         "enemy": "enemy-1.svg",
-        "enemyName": "Le marchand Vent-en-Poupe"
+        "enemyName": "Le Brise-Lame"
       },
       {
-        "name": "L’île aux Coquillages",
+        "name": "Le lagon de Corail",
         "bg": "bg-zone-2.svg",
         "enemy": "enemy-2.svg",
-        "enemyName": "Le corsaire Corail"
+        "enemyName": "La Rapière Écarlate"
       },
       {
-        "name": "La mer des Mille Vagues",
+        "name": "La mer d’Ambre",
         "bg": "bg-zone-3.svg",
         "enemy": "enemy-3.svg",
-        "enemyName": "Le galion Doré"
+        "enemyName": "Le Galion du Soleil"
       },
       {
-        "name": "Le repaire des Marées",
+        "name": "Le détroit des Naufragés",
         "bg": "bg-zone-4.svg",
         "enemy": "enemy-4.svg",
-        "enemyName": "Requin Fripon"
+        "enemyName": "L’Orage de Minuit"
       }
     ],
     "boss": {
-      "name": "Krakou, gardien des marées",
+      "name": "Le Souverain des Brumes",
       "sprite": "boss.svg",
       "bg": "bg-zone-4.svg"
     },
     "items": {
       "shield": {
-        "name": "Voile de secours",
+        "name": "Coque renforcée",
         "sprite": "items/shield.svg",
-        "description": "Une voile solide pour protéger la coque après une mauvaise réponse."
+        "description": "Des renforts de chêne absorbent une riposte après une mauvaise réponse."
       },
       "hint": {
         "name": "Longue-vue",
@@ -1473,7 +1560,7 @@
         "description": "Un coup d’œil au loin pour découvrir l’indice de la question."
       },
       "fiftyFifty": {
-        "name": "Carte au trésor",
+        "name": "Carte des courants",
         "sprite": "items/fifty-fifty.svg",
         "description": "Une route plus claire pour écarter la moitié des mauvais choix du QCM."
       },
