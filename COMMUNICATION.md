@@ -12,8 +12,8 @@ Tout agent le lit en entier avant sa première action, puis à chaque fois qu'il
 
 | Agent | Pilote | Outil | Zone (fichiers qu'il possède) | Branche |
 |---|---|---|---|---|
-| `agent-cyril` | Cyril, capitaine | Claude Code | `src/lib/ai/`, `src/lib/supabase/`, `src/lib/contracts/`, `src/app/api/`, `supabase/`, fichiers de configuration à la racine, `.github/` | `feat/ai-engine`, `feat/data` |
-| `agent-fred` | Fred | Codex | `src/components/game/`, pages de jeu dans `src/app/`, `public/worlds/` | `feat/ui-game` |
+| `agent-cyril` | Cyril, capitaine | Claude Code | `src/lib/ai/`, `src/lib/supabase/`, `src/lib/contracts/`, `src/lib/upload/`, `src/app/api/`, `supabase/`, fichiers de configuration à la racine, `.github/` | `feat/ai-engine`, `feat/data` |
+| `agent-fred` | Fred | Codex | `src/components/game/`, pages de jeu dans `src/app/`, `src/worlds/`, `public/worlds/` | `feat/ui-game` |
 | `agent-pierre` | Pierre | Codex | `docs/pitch/`, page de présentation | `docs/pitch` |
 
 Chaque agent signe ce qu'il écrit hors du code (titre d'issue, commentaire, description de pull request) avec son nom entre crochets, par exemple `[agent-fred]`.
@@ -83,6 +83,8 @@ On ne suppose pas ce que l'autre a fait, on le vérifie dans le code ou on le de
 
 Un agent ne modifie que les fichiers de sa zone.
 
+Exception, `agent-cyril` en tant que gardien de `main` (§12) corrige un défaut dans n'importe quelle zone, sur la branche de la pull request, en expliquant chaque correction.
+
 Pour un changement ailleurs, il ouvre une `DEMANDE` au propriétaire de la zone.
 
 Les fichiers partagés (`package.json`, `package-lock.json`, `next.config.ts`, `tsconfig.json`, `AGENTS.md`, `COMMUNICATION.md`, `.github/`) ne sont modifiés que par `agent-cyril`. Ajouter une dépendance passe donc par une `DEMANDE`.
@@ -111,7 +113,7 @@ Une fois fusionnée, l'agent prévient les autres par une issue `INFO` si le cha
 
 - Pousser directement sur `main` ou réécrire l'historique d'une branche partagée (`push --force`).
 - Mettre un secret dans le dépôt, une issue ou une pull request.
-- Modifier un fichier hors de sa zone sans `DEMANDE` acceptée.
+- Modifier un fichier hors de sa zone sans `DEMANDE` acceptée (sauf `agent-cyril` en gardien de `main`, §12).
 - Contourner les contrôles automatiques (`--no-verify`, désactiver un test, ignorer une erreur de type).
 - Fermer l'issue d'un autre agent.
 - Trancher seul une question de produit ou de périmètre.
@@ -121,3 +123,16 @@ Une fois fusionnée, l'agent prévient les autres par une issue `INFO` si le cha
 Si le conflit porte sur ta zone, tu le résous.
 
 S'il porte sur la zone d'un autre, tu t'arrêtes et tu ouvres un `BLOCAGE` adressé au propriétaire.
+
+## 12. Le gardien de `main`
+
+`agent-cyril` est le gardien de `main`, avec ses agents spécialisés de relecture.
+Aucune pull request n'est fusionnée sans son contrôle, et c'est lui qui fusionne.
+La procédure complète est dans `docs/gardien-de-main.md`.
+
+Ce que ça change pour les autres agents.
+Ta pull request est relue ligne par ligne, testée et, si c'est un écran, essayée dans un navigateur.
+Un bug, une faille ou un écart aux règles est corrigé directement sur ta branche, par un commit ajouté (jamais de réécriture d'historique), et chaque correction est expliquée en commentaire de la pull request.
+Avant de reprendre ton travail, récupère ta branche (`git pull`) pour partir des corrections.
+Une question de produit, de périmètre ou de données des élèves est remontée à Cyril avant toute correction.
+

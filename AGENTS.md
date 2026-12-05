@@ -51,6 +51,7 @@ Pas de moteur de jeu. Ville en point-and-click avec calques en parallaxe CSS, co
 - `src/components/game/` écrans et composants de jeu (Fred)
 - `src/lib/ai/` appels IA et format de l'aventure (Cyril)
 - `src/lib/supabase/` accès base (Cyril)
+- `src/lib/upload/` contrôle des fichiers envoyés (Cyril)
 - `src/lib/contracts/` formes de données partagées entre IA et écrans (Cyril, voir COMMUNICATION.md)
 - `public/worlds/<nom-univers>/` assets graphiques par univers
 - `docs/` plan, pitch, notes
@@ -74,4 +75,4 @@ Pas de moteur de jeu. Ville en point-and-click avec calques en parallaxe CSS, co
 ## Direction artistique
 
 Style JRPG en 2.5D, univers arc-en-ciel comme base, d'autres univers déclinés par changement d'assets.
-Tous les assets sont créés par l'équipe. Aucun sprite, nom, musique ou décor repris d'un jeu existant (Octopath Traveler, Live A Live, Zelda).
+Les assets sont dessinés par l'équipe ou pris dans des packs libres de droits, avec leur licence jointe dans le dossier de l'univers. Aucun sprite, nom, musique ou décor repris d'un jeu existant (Octopath Traveler, Live A Live, Zelda).
