@@ -18,7 +18,7 @@ flowchart TB
         AI["Moteur IA<br/>src/lib/ai"]
     end
     C["📖 Contrat du pack<br/>src/lib/contracts"]
-    CL["Claude Opus 5.5"]
+    CL["Claude Sonnet 5.5"]
     DB[("Supabase, Paris<br/>profils, packs, réponses")]
 
     UI -- "photo ou PDF" --> API

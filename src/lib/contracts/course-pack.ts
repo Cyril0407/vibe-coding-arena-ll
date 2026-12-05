@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { correctlySpelledNumber, misspelledNumber } from "./french-numbers";
 
 /**
  * Contrat du pack de cours, la seule source de vérité entre le moteur IA et les écrans.
@@ -52,6 +53,8 @@ const INVISIBLE_OR_CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F​-�
 const LINK = /(https?:\/\/|www\.|javascript:|data:|\]\()/iu;
 const HTML_TAG = /<\/?(script|iframe|img|svg|style|object|embed|link|meta|form|input|a)\b[^<>]*>/iu;
 const ID_FORMAT = /^[a-z0-9_-]+$/u;
+/** Le pack est en français : alphabet latin, chiffres, ponctuation et symboles, plus le grec des maths (π, Δ). */
+const FOREIGN_SCRIPT = /[^\p{Script=Latin}\p{Script=Greek}\p{Script=Common}\p{Script=Inherited}]/u;
 
 /** Texte affiché à l'élève : non vide, borné, sans lien, sans balise, sans caractère invisible. */
 const text = (max: number) =>
@@ -61,6 +64,7 @@ const text = (max: number) =>
     .min(1, "Texte vide")
     .max(max, `Texte trop long, ${max} caractères au plus`)
     .refine((value) => !INVISIBLE_OR_CONTROL.test(value), "Caractère invisible ou de contrôle interdit")
+    .refine((value) => !FOREIGN_SCRIPT.test(value), "Caractère d'une autre écriture que le français interdit")
     .refine((value) => !LINK.test(value), "Lien interdit")
     .refine((value) => !HTML_TAG.test(value), "Balise HTML interdite");
 
@@ -165,12 +169,45 @@ function checkNotionQuestions(pack: PackShape, ctx: z.RefinementCtx): void {
   });
 }
 
+/**
+ * Les bonnes réponses sont ce que l'élève apprend : un nombre écrit en lettres doit l'être sans faute.
+ * Sonnet a accepté « deux-cents-quarante-cinq » et « trois-cent-quatre-vingt » lors des essais du 2026-12-05.
+ */
+function checkAnswerSpelling(question: PackShape["boss"]["steps"][number], path: Path, ctx: z.RefinementCtx): void {
+  const answers = question.type === "mcq" ? [question.choices[question.answerIndex] ?? ""] : question.acceptedAnswers;
+  answers.forEach((answer) => {
+    const expected = misspelledNumber(answer);
+    if (expected) {
+      ctx.addIssue({
+        code: "custom",
+        message: `Faute dans une bonne réponse, « ${answer} » s'écrit « ${expected} »`,
+        path,
+      });
+    }
+  });
+}
+
 function checkMcqChoices(question: PackShape["boss"]["steps"][number], path: Path, ctx: z.RefinementCtx): void {
   if (question.type !== "mcq") return;
   const normalized = question.choices.map((choice) => choice.toLocaleLowerCase("fr"));
   if (new Set(normalized).size !== normalized.length) {
     ctx.addIssue({ code: "custom", message: "Deux choix identiques dans le QCM", path: [...path, "choices"] });
   }
+  const firstChoiceOfValue = new Map<number, string>();
+  question.choices.forEach((choice) => {
+    const value = correctlySpelledNumber(choice);
+    if (value === null) return;
+    const twin = firstChoiceOfValue.get(value);
+    if (twin === undefined) {
+      firstChoiceOfValue.set(value, choice);
+      return;
+    }
+    ctx.addIssue({
+      code: "custom",
+      message: `Les choix « ${twin} » et « ${choice} » sont deux écritures justes du même nombre, l'élève qui prend l'autre serait compté faux. Garde la bonne réponse et remplace l'autre choix par une écriture vraiment fausse (faute d'accord ou de trait d'union, par exemple).`,
+      path: [...path, "choices"],
+    });
+  });
 }
 
 /** Vérifie ce que la forme seule ne peut pas garantir : identifiants uniques, renvois valides, ordre des difficultés. */
@@ -190,11 +227,13 @@ function checkIntegrity(pack: PackShape, ctx: z.RefinementCtx): void {
       const path = ["notions", n, "questions", q];
       claim(question.id, [...path, "id"]);
       checkMcqChoices(question, path, ctx);
+      checkAnswerSpelling(question, path, ctx);
     });
   });
   pack.boss.steps.forEach((step, s) => {
     claim(step.id, ["boss", "steps", s, "id"]);
     checkMcqChoices(step, ["boss", "steps", s], ctx);
+    checkAnswerSpelling(step, ["boss", "steps", s], ctx);
   });
 
   const bossNotions = new Set<string>();

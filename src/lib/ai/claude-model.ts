@@ -6,7 +6,7 @@ import type { CourseModel } from "./generate-course-pack";
 import { SYSTEM_PROMPT } from "./prompt";
 
 /** Décision D-011, un seul modèle pour lire le cours et écrire le pack. */
-export const COURSE_MODEL = "claude-opus-5-5";
+export const COURSE_MODEL = "claude-sonnet-5-5";
 /** Le comptage d'un gros PDF a pris 32 s en essai, au-delà le cours est trop lourd de toute façon. */
 const COUNT_TIMEOUT_MS = 45_000;
 
