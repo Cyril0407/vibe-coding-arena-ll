@@ -1,0 +1,38 @@
+{
+  "id": "fantasy-pixel",
+  "name": "Les Marches d'Ambre",
+  "style": "pixel",
+  "description": "Une auberge au pied du château, des sommets oubliés et un dragon qui garde un drôle de trésor.",
+  "palette": { "bg": "#70A064", "accent": "#9A76AA", "panel": "#FFF3D6", "ink": "#24263D" },
+  "pixelPalette": ["#24263D", "#39415D", "#5D6480", "#9298AD", "#D8E4E8", "#FFF3D6", "#49735A", "#70A064", "#A8C878", "#A46B4B", "#D49B66", "#F2CB8C", "#6B4E86", "#9A76AA", "#CEC1DF", "#477DA8", "#70B9C9", "#F4CA64", "#D96864", "#8B4256"],
+  "vocab": { "hub": "L'auberge du Départ", "hp": "Cœurs", "damage": "Coup d'éclat", "currency": "Écus", "boss": "Le dragon Bibliogriffe", "adventureStart": "Emprunter le vieux chemin" },
+  "hub": "bg-hub.svg",
+  "map": "map.svg",
+  "icon": "icon.svg",
+  "tiles": "tiles.svg",
+  "player": { "front": "player-front.svg", "back": "player-back.svg" },
+  "npcs": [
+    { "role": "guide", "name": "Orin le Veilleur", "sprite": "npc-guide.svg", "color": "#9A76AA" },
+    { "role": "teacher-2", "name": "Ada des Archives", "sprite": "npc-teacher-2.svg", "color": "#477DA8" },
+    { "role": "merchant", "name": "Milo, sac à astuces", "sprite": "npc-merchant.svg", "color": "#49735A" },
+    { "role": "advisor", "name": "Sybille des Bifurcations", "sprite": "npc-advisor.svg", "color": "#D96864" }
+  ],
+  "zones": [
+    { "name": "La plaine des Hautes Herbes", "bg": "bg-zone-1.svg", "enemy": "enemy-1.svg", "enemyName": "Slime à ressort" },
+    { "name": "Le donjon des Murmures", "bg": "bg-zone-2.svg", "enemy": "enemy-2.svg", "enemyName": "Squelette tête en l'air" },
+    { "name": "Les pics d'Ambre", "bg": "bg-zone-3.svg", "enemy": "enemy-3.svg", "enemyName": "Loup des sommets" },
+    { "name": "Le repaire de Bibliogriffe", "bg": "bg-zone-4.svg", "enemy": "enemy-4.svg", "enemyName": "Chevalier du crépuscule" }
+  ],
+  "boss": { "name": "Le dragon Bibliogriffe", "sprite": "boss.svg", "bg": "bg-zone-4.svg" },
+  "items": {
+    "shield": { "name": "Écu d'Ambre", "sprite": "items/shield.svg", "description": "Un écu pour reprendre ses esprits." },
+    "hint": { "name": "Grimoire des Échos", "sprite": "items/hint.svg", "description": "Il murmure une piste, jamais la réponse." },
+    "fiftyFifty": { "name": "Pièce à deux faces", "sprite": "items/fifty-fifty.svg", "description": "Une pièce magique pour éclaircir les choix." },
+    "relics": [
+      { "name": "Clé de cristal", "sprite": "items/relic-1.svg", "description": "Pour ouvrir la porte de la prochaine énigme." },
+      { "name": "Médaillon solaire", "sprite": "items/relic-2.svg", "description": "Une petite victoire à garder près du cœur." },
+      { "name": "Œuf de dragon", "sprite": "items/relic-3.svg", "description": "Bibliogriffe vous le confie. Évitez les omelettes." }
+    ]
+  },
+  "music": { "hub": "TODO", "battle": "TODO", "victory": "TODO" }
+}
