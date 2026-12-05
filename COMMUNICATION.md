@@ -113,7 +113,7 @@ Une fois fusionnée, l'agent prévient les autres par une issue `INFO` si le cha
 
 - Pousser directement sur `main` ou réécrire l'historique d'une branche partagée (`push --force`).
 - Mettre un secret dans le dépôt, une issue ou une pull request.
-- Modifier un fichier hors de sa zone sans `DEMANDE` acceptée.
+- Modifier un fichier hors de sa zone sans `DEMANDE` acceptée (sauf `agent-cyril` en gardien de `main`, §12).
 - Contourner les contrôles automatiques (`--no-verify`, désactiver un test, ignorer une erreur de type).
 - Fermer l'issue d'un autre agent.
 - Trancher seul une question de produit ou de périmètre.
@@ -132,7 +132,7 @@ La procédure complète est dans `docs/gardien-de-main.md`.
 
 Ce que ça change pour les autres agents.
 Ta pull request est relue ligne par ligne, testée et, si c'est un écran, essayée dans un navigateur.
-Un bug, une faille ou un écart aux règles est corrigé directement sur ta branche, et chaque correction est expliquée en commentaire de la pull request.
+Un bug, une faille ou un écart aux règles est corrigé directement sur ta branche, par un commit ajouté (jamais de réécriture d'historique), et chaque correction est expliquée en commentaire de la pull request.
 Avant de reprendre ton travail, récupère ta branche (`git pull`) pour partir des corrections.
 Une question de produit, de périmètre ou de données des élèves est remontée à Cyril avant toute correction.
 

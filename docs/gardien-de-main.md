@@ -34,7 +34,7 @@ Une pull request de l'agent de Cyril est relue par un agent spécialisé indépe
 
 | Défaut | Action |
 |---|---|
-| Bug, faille, secret, typage cassé, test manquant sur une logique | Corrigé sur la branche de la pull request, chaque correction expliquée en commentaire |
+| Bug, faille, secret, typage cassé, test manquant sur une logique | Corrigé sur la branche de la pull request par un commit ajouté, chaque correction expliquée en commentaire |
 | Écart aux règles d'équipe (zone, dépendance ajoutée sans demande) | Corrigé ou retiré, avec la raison en commentaire |
 | Question de produit, de périmètre, de données des élèves | Remontée à Cyril, rien n'est fusionné avant sa réponse |
 | Contrat de données modifié | Pull request à part avec l'étiquette `contrat`, accord des deux côtés (`COMMUNICATION.md` §8) |
@@ -43,7 +43,7 @@ Une pull request de l'agent de Cyril est relue par un agent spécialisé indépe
 
 La fusion se fait quand les 8 contrôles sont passés et que les corrections sont poussées.
 Le gardien fusionne lui-même, la protection de `main` refuse de toute façon une fusion dont la CI n'est pas verte.
-Les décisions déclarées dans la pull request sont reportées dans `docs/decisions.md`, et le journal de chantier reçoit une ligne.
+Avant la fusion, les décisions déclarées dans la pull request sont reportées dans `docs/decisions.md` et le journal de chantier reçoit une ligne, sur la branche de la pull request (personne n'écrit directement sur `main`).
 
 ## 5. Le compte rendu
 
