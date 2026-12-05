@@ -122,12 +122,6 @@
       "name": "Boulon Troc-Éclair",
       "sprite": "npc-merchant.svg",
       "color": "#E6A676"
-    },
-    {
-      "role": "advisor",
-      "name": "Naya des Horizons",
-      "sprite": "npc-advisor.svg",
-      "color": "#A994D8"
     }
   ],
   "zones": [

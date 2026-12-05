@@ -1,0 +1,184 @@
+/* Décors vivants. Les couches sont décoratives et ne capturent aucun geste. */
+.fm-atmosphere {
+  --atmo-light: #ffe6a3;
+  --atmo-particle: #fff3bb;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: paint;
+}
+.fm-atmosphere *, .fm-atmosphere::before, .fm-atmosphere::after { pointer-events: none; }
+.fm-atmo-sky, .fm-atmo-water, .fm-atmo-mist, .fm-atmo-particles,
+.fm-atmo-light, .fm-atmo-vignette { position: absolute; inset: 0; }
+.fm-atmo-sky { background: linear-gradient(145deg, #ffecbb12, transparent 55%, #1b323b14); }
+.fm-atmo-cloud {
+  position: absolute;
+  top: 4%;
+  left: -45%;
+  width: 43%;
+  height: 19%;
+  border-radius: 50%;
+  opacity: .2;
+  background: url('./ambience/vendor/clouds/cloud1.png') center / contain no-repeat;
+  filter: blur(1px);
+  animation: fm-cloud-cross 42s linear infinite;
+}
+.fm-atmo-cloud:nth-of-type(3) { top: 22%; width: 35%; opacity: .2; background-image:url('./ambience/vendor/clouds/cloud2.png'); animation-duration: 61s; animation-delay: -24s; }
+.fm-atmo-cloud:nth-of-type(4) { top: 9%; width: 26%; opacity: .24; background-image:url('./ambience/vendor/clouds/cloud3.png'); animation-duration: 76s; animation-delay: -53s; }
+.fm-hub-stage .fm-atmo-cloud { filter: blur(1px); opacity: .26; mix-blend-mode: soft-light; }
+.fm-map-stage .fm-atmo-cloud { filter: blur(2px); opacity: .14; }
+.fm-atmo-water { display: none; }
+.flamel-screen[data-time=dusk] .fm-atmosphere .fm-atmo-sky { background: linear-gradient(160deg,#e794704a,#774d892b 60%,#31264850); }
+.flamel-screen[data-time=dusk] .fm-atmosphere .fm-atmo-light { --atmo-light:#ffbb74; opacity:.42; }
+.flamel-screen[data-time=night] .fm-atmosphere .fm-atmo-sky { background: linear-gradient(160deg,#15225566,#10183982); }
+.flamel-screen[data-time=night] .fm-atmosphere .fm-atmo-light { --atmo-light:#a6caff; opacity:.13; }
+.flamel-screen[data-time=night] .fm-atmosphere .fm-atmo-vignette { box-shadow:inset 0 0 70px #080f3555; }
+.fm-offscreen .fm-atmosphere *, .fm-offscreen .fm-atmosphere *::after { animation-play-state:paused!important; }
+.flamel-screen[data-world-id=pirate] .fm-battle-stage:has(.fm-battle-bg[src$="bg-zone-3.svg"]) .fm-atmo-water { bottom:27px; }
+.fm-atmo-mist {
+  top: 48%; left: -25%; right: -25%; bottom: -5%;
+  opacity: .14;
+  background: radial-gradient(ellipse at 18% 76%, #d9e8d2 0, transparent 48%), radial-gradient(ellipse at 78% 88%, #dfefdc 0, transparent 46%);
+  animation: fm-mist-breathe 19s ease-in-out infinite alternate;
+}
+.fm-atmo-light {
+  opacity: .23;
+  background: conic-gradient(from 147deg at 13% -12%, transparent 0deg 7deg, var(--atmo-light) 8deg 12deg, transparent 14deg 24deg, var(--atmo-light) 25deg 29deg, transparent 31deg 360deg);
+  mix-blend-mode: soft-light;
+  animation: fm-light-breathe 11s ease-in-out infinite alternate;
+}
+.fm-atmo-vignette { box-shadow: inset 0 0 44px 8px #1121222b; }
+.fm-atmo-particles i {
+  position: absolute;
+  left: 12%; top: 84%;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: var(--atmo-particle);
+  box-shadow: 0 0 7px 1px color-mix(in srgb, var(--atmo-particle) 60%, transparent);
+  opacity: 0;
+  animation: fm-pollen-rise 13s ease-in-out infinite;
+}
+.fm-atmo-particles i:nth-child(2) { left: 30%; top: 73%; animation-delay: -4s; animation-duration: 17s; }
+.fm-atmo-particles i:nth-child(3) { left: 52%; top: 92%; animation-delay: -8s; animation-duration: 15s; }
+.fm-atmo-particles i:nth-child(4) { left: 73%; top: 68%; animation-delay: -2s; animation-duration: 19s; }
+.fm-atmo-particles i:nth-child(5) { left: 91%; top: 82%; animation-delay: -11s; animation-duration: 16s; }
+.fm-atmo-particles i:nth-child(6) { left: 43%; top: 56%; animation-delay: -6s; animation-duration: 21s; }
+.fm-atmo-particles i:nth-child(7) { left: 20%; top: 42%; animation-delay: -15s; animation-duration: 18s; }
+.fm-atmo-particles i:nth-child(8) { left: 82%; top: 37%; animation-delay: -10s; animation-duration: 22s; }
+
+/* Les Hautes Terres : soleil filtré par la canopée et humidité au sol. */
+.fm-atmosphere[data-biome=dinosaures] { --atmo-light: #ecdda0; --atmo-particle: #ddd695; }
+.fm-atmosphere[data-biome=dinosaures] .fm-atmo-sky { background: linear-gradient(153deg, #f3d09a22, transparent 45%, #073f3026); }
+.fm-atmosphere[data-biome=dinosaures] .fm-atmo-light { opacity: .32; }
+.fm-atmosphere[data-biome=dinosaures] .fm-atmo-mist { opacity: .13; }
+.fm-atmosphere[data-biome=dinosaures] .fm-atmo-vignette { box-shadow: inset 0 -18px 48px #123e3038; }
+.fm-atmosphere[data-biome=dinosaures] .fm-atmo-particles i { width: 2px; height: 4px; border-radius: 70% 20%; box-shadow: none; }
+
+/* Fantasy : poussière d'or, ombres de nuages et lumière de fin d'après-midi. */
+.fm-atmosphere[data-biome=fantasy-toon] { --atmo-particle: #ffe8a3; }
+.fm-atmosphere[data-biome=fantasy-toon] .fm-atmo-sky { background: linear-gradient(145deg, #ffd48424, transparent 65%); }
+.fm-atmosphere[data-biome=fantasy-pixel] { --atmo-particle: #ffe499; }
+.fm-atmosphere[data-biome=fantasy-pixel] .fm-atmo-particles i { border-radius: 0; box-shadow: none; width: 2px; height: 2px; }
+.fm-atmosphere[data-biome=fantasy-pixel] .fm-atmo-cloud { filter: none; }
+.fm-atmosphere[data-biome=fantasy-pixel] .fm-atmo-vignette { box-shadow: inset 0 -18px 25px #18284523; }
+
+/* Arc-en-ciel : reflets nacrés et pétales qui traversent la clairière. */
+.fm-atmosphere[data-biome=licorne] { --atmo-light: #fff1d2; --atmo-particle: #ffe1ef; }
+.fm-atmosphere[data-biome=licorne] .fm-atmo-sky { background: linear-gradient(120deg, #ffb6d521, #feeba011 30%, #99e4eb1a 65%, #cdb3ff1f); }
+.fm-atmosphere[data-biome=licorne] .fm-atmo-particles i { width: 5px; height: 3px; border-radius: 0 80% 0 80%; animation-name: fm-petal-fall; }
+.fm-atmosphere[data-biome=licorne] .fm-atmo-cloud { opacity: .26; }
+.fm-atmosphere[data-biome=licorne] .fm-atmo-vignette { box-shadow: inset 0 0 34px #c784c923; }
+
+/* Pirate : le pont reste sec ; l'eau est uniquement visible autour du bateau. */
+.fm-atmosphere[data-biome=pirate] { --atmo-light: #fff3c0; --atmo-particle: #e4ffff; }
+.fm-atmosphere[data-biome=pirate] .fm-atmo-water {
+  display: block;
+  top: 76%;
+  opacity: .43;
+  background: repeating-radial-gradient(ellipse at 50% 160%, transparent 0 16px, #d6fff5 17px 18px, transparent 20px 34px);
+  background-size: 138px 46px;
+  animation: fm-water-roll 6s linear infinite;
+}
+.fm-hub-stage .fm-atmosphere[data-biome=pirate] .fm-atmo-water {
+  top: 0;
+  mask-image: linear-gradient(to right, #000 0 8%, transparent 13% 87%, #000 92% 100%);
+  background-size: 80px 38px;
+}
+.fm-atmosphere[data-biome=pirate] .fm-atmo-mist { opacity: .08; }
+.fm-atmosphere[data-biome=pirate] .fm-atmo-particles i { width: 2px; height: 2px; animation-name: fm-sea-sparkle; }
+.fm-atmosphere[data-biome=pirate] .fm-atmo-vignette { box-shadow: inset 0 0 42px #16445d20; }
+
+/* Maison hantée : brume froide, lucioles spectrales et lueur des bougies. */
+.fm-atmosphere[data-biome=hantee] { --atmo-light: #ab9ce4; --atmo-particle: #b6f3dd; }
+.fm-atmosphere[data-biome=hantee] .fm-atmo-sky { background: linear-gradient(135deg, #17162f24, #1d153632 65%, #493b661a); }
+.fm-atmosphere[data-biome=hantee] .fm-atmo-cloud { display: none; }
+.fm-atmosphere[data-biome=hantee] .fm-atmo-mist { top: 56%; opacity: .38; background: radial-gradient(ellipse at 18% 76%, #a5b4cb 0, transparent 48%), radial-gradient(ellipse at 78% 88%, #b7c9c5 0, transparent 46%); }
+.fm-atmosphere[data-biome=hantee] .fm-atmo-light { background: radial-gradient(ellipse at 11% 70%, #ffc55b66, transparent 16%), radial-gradient(ellipse at 90% 70%, #ffc55b55, transparent 16%); opacity: .44; mix-blend-mode: screen; animation-duration: 4s; }
+.fm-atmosphere[data-biome=hantee] .fm-atmo-particles i { animation-name: fm-ghost-glow; animation-duration: 8s; }
+.fm-atmosphere[data-biome=hantee] .fm-atmo-vignette { box-shadow: inset 0 0 56px 10px #19112f66; }
+
+/* Espace : poussière stellaire et nébuleuse, sans phénomènes terrestres. */
+.fm-atmosphere[data-biome=espace] { --atmo-particle: #b8edff; }
+.fm-atmosphere[data-biome=espace] .fm-atmo-sky {
+  background: radial-gradient(ellipse at 15% 13%, #6bd3ef21, transparent 42%), radial-gradient(ellipse at 88% 30%, #ab7af527, transparent 40%);
+}
+.fm-atmosphere[data-biome=espace] .fm-atmo-cloud,
+.fm-atmosphere[data-biome=espace] .fm-atmo-mist { display: none; }
+.fm-atmosphere[data-biome=espace] .fm-atmo-light { background: radial-gradient(ellipse at 65% -10%, #75bfff, transparent 52%); opacity: .15; }
+.fm-atmosphere[data-biome=espace] .fm-atmo-particles i { top: 12%; width: 2px; height: 2px; animation-name: fm-star-twinkle; animation-duration: 5s; }
+.fm-atmosphere[data-biome=espace] .fm-atmo-particles i:nth-child(even) { top: 27%; }
+.fm-atmosphere[data-biome=espace] .fm-atmo-particles i:nth-child(3n) { top: 44%; }
+.fm-atmosphere[data-biome=espace] .fm-atmo-sky::after {
+  content: ""; position: absolute; top: 5%; left: 68%; width: 80px; height: 1px;
+  background: linear-gradient(90deg, transparent, #d8f6ff);
+  opacity: 0; transform: rotate(-35deg); animation: fm-shooting-star 17s linear infinite;
+}
+.fm-atmosphere[data-biome=espace] .fm-atmo-vignette { box-shadow: inset 0 0 52px #10162b50; }
+
+/* Après la catastrophe : poussière, fumée lente et soleil cuivré. */
+.fm-atmosphere[data-biome=post-apo] { --atmo-light: #e8ab65; --atmo-particle: #d3b88a; }
+.fm-atmosphere[data-biome=post-apo] .fm-atmo-sky { background: linear-gradient(155deg, #f4ba6829, transparent 48%, #473a2820); }
+.fm-atmosphere[data-biome=post-apo] .fm-atmo-cloud { background: radial-gradient(ellipse, #9d8b7180, transparent 65%); top: 2%; height: 32%; opacity: .25; filter: blur(5px); }
+.fm-atmosphere[data-biome=post-apo] .fm-atmo-mist { opacity: .24; background: radial-gradient(ellipse at 20% 85%, #cfb995, transparent 47%), radial-gradient(ellipse at 80% 95%, #bdaa91, transparent 52%); }
+.fm-atmosphere[data-biome=post-apo] .fm-atmo-particles i { border-radius: 0; box-shadow: none; animation-name: fm-ash-drift; }
+.fm-atmosphere[data-biome=post-apo] .fm-atmo-vignette { box-shadow: inset 0 0 45px #3a2a263c; }
+
+/* Zombies : bruine oblique et halo froid, assez léger pour garder le jeu lisible. */
+.fm-atmosphere[data-biome=zombies] { --atmo-light: #a4d5ba; --atmo-particle: #c4decb; }
+.fm-atmosphere[data-biome=zombies] .fm-atmo-sky {
+  background: repeating-linear-gradient(105deg, transparent 0 28px, #c0dcda35 29px, transparent 30px 65px);
+  opacity: .3;
+  animation: fm-rain-drift 1.4s linear infinite;
+}
+.fm-atmosphere[data-biome=zombies] .fm-atmo-cloud { background: radial-gradient(ellipse, #b6c4b740, transparent 66%); opacity: .24; }
+.fm-atmosphere[data-biome=zombies] .fm-atmo-mist { opacity: .3; background: radial-gradient(ellipse at 18% 76%, #a7c3af, transparent 48%), radial-gradient(ellipse at 78% 88%, #96aeb0, transparent 46%); }
+.fm-atmosphere[data-biome=zombies] .fm-atmo-particles i { width: 1px; height: 7px; border-radius: 0; box-shadow: none; animation: fm-rain-drop 3s linear infinite; }
+.fm-atmosphere[data-biome=zombies] .fm-atmo-vignette { box-shadow: inset 0 0 50px #122c2a50; }
+
+@keyframes fm-cloud-cross { from { transform: translateX(0); } to { transform: translateX(360%); } }
+@keyframes fm-mist-breathe { from { transform: translateX(-6%) scale(1); } to { transform: translateX(6%) scale(1.09); } }
+@keyframes fm-light-breathe { from { opacity: .13; transform: rotate(-1deg); } to { opacity: .29; transform: rotate(1deg); } }
+@keyframes fm-pollen-rise { 0%, 100% { opacity: 0; transform: translate(0, 0); } 25%, 65% { opacity: .75; } 95% { opacity: 0; transform: translate(22px, -95px); } }
+@keyframes fm-petal-fall { 0% { opacity: 0; transform: translate(-15px, -180px) rotate(0); } 15%, 70% { opacity: .75; } 100% { opacity: 0; transform: translate(36px, 30px) rotate(210deg); } }
+@keyframes fm-water-roll { from { background-position: 0 0; } to { background-position: 138px 46px; } }
+@keyframes fm-sea-sparkle { 0%, 100% { opacity: 0; transform: translateY(0) scale(.5); } 45% { opacity: .85; transform: translateY(-9px) scale(1.4); } }
+@keyframes fm-ghost-glow { 0%, 100% { opacity: .1; transform: translate(0, 0) scale(.6); } 50% { opacity: .7; transform: translate(9px, -15px) scale(1.2); } }
+@keyframes fm-star-twinkle { 0%, 100% { opacity: .2; transform: scale(.8); } 55% { opacity: .9; transform: scale(1.25); } }
+@keyframes fm-shooting-star { 0%, 88%, 100% { opacity: 0; transform: translate(0, 0) rotate(-35deg); } 89% { opacity: .85; } 94% { opacity: 0; transform: translate(-130px, 90px) rotate(-35deg); } }
+@keyframes fm-ash-drift { 0% { opacity: 0; transform: translate(-30px, -110px) rotate(0); } 20%, 70% { opacity: .55; } 100% { opacity: 0; transform: translate(35px, 35px) rotate(120deg); } }
+@keyframes fm-rain-drift { from { background-position: 0 0; } to { background-position: -12px 70px; } }
+@keyframes fm-rain-drop { 0% { opacity: 0; transform: translate(20px, -130px); } 20%, 75% { opacity: .45; } 100% { opacity: 0; transform: translate(-12px, 40px); } }
+
+.fm-motion-paused .fm-atmosphere *, .fm-motion-paused .fm-atmosphere *::after,
+.fm-atmosphere.fm-motion-paused *, .fm-atmosphere.fm-motion-paused *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .fm-atmosphere *, .fm-atmosphere *::after { animation: none !important; }
+  .fm-atmo-cloud { left: 15%; opacity: .12; }
+  .fm-atmo-cloud:nth-of-type(3) { left: 70%; }
+  .fm-atmo-cloud:nth-of-type(4) { left: 45%; }
+  .fm-atmo-particles i { opacity: .25; }
+  .fm-atmo-mist { opacity: .15; }
+}

@@ -40,8 +40,7 @@
   "npcs": [
     { "role": "guide", "name": "Orin le Veilleur", "sprite": "pack/npc-guide.png", "color": "#7757A6" },
     { "role": "teacher-2", "name": "Ada des Archives", "sprite": "pack/npc-teacher-2.png", "color": "#3E7FA6" },
-    { "role": "merchant", "name": "Milo, sac à astuces", "sprite": "pack/npc-merchant.png", "color": "#3A7050" },
-    { "role": "advisor", "name": "Sybille des Bifurcations", "sprite": "pack/npc-advisor.png", "color": "#CE5B60" }
+    { "role": "merchant", "name": "Milo, sac à astuces", "sprite": "pack/npc-merchant.png", "color": "#3A7050" }
   ],
   "zones": [
     { "name": "La plaine des Hautes Herbes", "bg": "pack/bg-zone-1.png", "enemy": "pack/enemy-1.png", "enemyName": "Slime à ressort" },

@@ -122,12 +122,6 @@
       "name": "Mirette, chineuse de bougies",
       "sprite": "npc-merchant.svg",
       "color": "#BE8F6F"
-    },
-    {
-      "role": "advisor",
-      "name": "Isaline, éclaireuse de chemins",
-      "sprite": "npc-advisor.svg",
-      "color": "#B586B7"
     }
   ],
   "zones": [

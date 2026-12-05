@@ -1,0 +1,201 @@
+/* Les décors gardent leur place, même sur un petit écran ou en paysage. */
+@media (max-width: 700px), (max-height: 700px) {
+  body[data-view="univers"] {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  body[data-view="univers"] > #view {
+    flex: 1 0 auto;
+  }
+
+  .univers-board {
+    height: auto;
+  }
+
+  .univers-grid {
+    flex: none;
+    grid-template-rows: none;
+    grid-auto-rows: minmax(200px, auto);
+  }
+
+  .univers-choice {
+    min-height: 200px;
+  }
+
+  .univers-art {
+    flex: 1 0 148px;
+    min-height: 148px;
+  }
+
+  .univers-backdrop {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .univers-grid {
+    gap: 12px;
+    grid-auto-rows: minmax(176px, auto);
+  }
+
+  .univers-choice {
+    min-height: 176px;
+  }
+
+  .univers-art {
+    flex-basis: 124px;
+    min-height: 124px;
+  }
+
+  .univers-caption {
+    padding-inline: 8px;
+  }
+
+  .univers-caption strong {
+    font-size: 14px;
+  }
+
+  .univers-cast {
+    gap: 0;
+  }
+
+  .focus .row > .btn {
+    flex: 1;
+    padding-inline: 12px;
+  }
+
+  .keypoints {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Les aperçus réduits restent au format bureau. Seule la vue ouverte s'adapte. */
+.focus.fluid .stage {
+  container: fm-prof / inline-size;
+}
+
+.focus.fluid .flamel-screen[data-screen-id="prof"] :is(input, select) {
+  max-width: 100%;
+}
+
+@container fm-prof (max-width: 980px) {
+  .flamel-screen[data-screen-id="prof"] {
+    min-height: 0 !important;
+    flex-direction: column;
+  }
+
+  .flamel-screen[data-screen-id="prof"] > nav {
+    flex: none !important;
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 20px 16px 16px !important;
+    gap: 8px !important;
+  }
+
+  .flamel-screen[data-screen-id="prof"] > nav > div:first-child {
+    grid-column: 1 / -1;
+    flex-direction: row !important;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 12px 12px !important;
+  }
+
+  .flamel-screen[data-screen-id="prof"] > nav > div:not(:first-child) {
+    display: none;
+  }
+
+  .flamel-screen[data-screen-id="prof"] > nav > a {
+    padding-inline: 12px !important;
+    gap: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .flamel-screen[data-screen-id="prof"] > main {
+    flex: none !important;
+    width: 100%;
+    padding: 24px !important;
+  }
+}
+
+@container fm-prof (max-width: 640px) {
+  .flamel-screen[data-screen-id="prof"] > nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 16px 12px !important;
+  }
+
+  .flamel-screen[data-screen-id="prof"] > nav > a {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .flamel-screen[data-screen-id="prof"] > main {
+    padding: 20px 16px !important;
+    gap: 20px !important;
+  }
+
+  .flamel-screen[data-screen-id="prof"] > main > header {
+    align-items: stretch !important;
+  }
+
+  .flamel-screen[data-screen-id="prof"] > main > header > button {
+    width: 100%;
+    height: auto !important;
+    min-height: 48px;
+    padding: 12px 16px !important;
+  }
+
+  .flamel-screen[data-screen-id="prof"] > main > div {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 20px !important;
+  }
+
+  .flamel-screen[data-screen-id="prof"] > main > div > :is(div, section) {
+    flex: none !important;
+    width: 100%;
+  }
+
+  .flamel-screen[data-screen-id="prof"] section {
+    padding: 20px 16px !important;
+  }
+
+  .flamel-screen[data-screen-id="prof"] [role="tablist"] {
+    gap: 16px !important;
+  }
+
+  .flamel-screen[data-screen-id="prof"] [role="tab"] {
+    font-size: 14px !important;
+  }
+
+  .flamel-screen[data-screen-id="prof"] [role="listitem"] > div:last-child {
+    flex-wrap: wrap;
+    gap: 4px 20px !important;
+  }
+}
+
+@container fm-prof (max-width: 520px) {
+  .flamel-screen[data-screen-id="prof"] section[aria-labelledby="prof-source"] > div > div[style*="grid-template-columns"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .flamel-screen[data-screen-id="prof"] section[aria-labelledby="prof-source"] > div > div[style*="align-items: center"] {
+    flex-wrap: wrap;
+  }
+
+  .flamel-screen[data-screen-id="prof"] section[aria-labelledby="prof-follow"] dl {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .flamel-screen[data-screen-id="prof"] section[aria-labelledby="prof-follow"] dl > div {
+    padding: 12px 0 !important;
+    box-shadow: none !important;
+    border-bottom: 1px solid var(--fm-border);
+  }
+
+  .flamel-screen[data-screen-id="prof"] section[aria-labelledby="prof-follow"] dl > div:last-child {
+    border-bottom: 0;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "T-Rex Animation Pack",
+  "author": "Patrick_Winter",
+  "source": "https://patrick-winter.itch.io/t-rex-animation-pack",
+  "license": "Author terms: personal and commercial games and modifications allowed; no standalone asset redistribution.",
+  "licenseFile": "License.txt",
+  "originalNotice": "t_rex_pack/readme.rtf",
+  "noGenerativeAI": true,
+  "noGenerativeAISource": "https://patrick-winter.itch.io/t-rex-animation-pack",
+  "retrieved": "2026-12-05",
+  "archive": {
+    "bytes": 148062,
+    "sha256": "9dd6b5d29607b5fac3c516fdcc87170f83c6c884678c98059b3ccbb3d18187d6",
+    "originalFile": "t_rex_pack.zip",
+    "note": "Original download archive kept outside the public game assets; not distributed as a standalone pack."
+  },
+  "prepared": "ready/animations.json"
+}

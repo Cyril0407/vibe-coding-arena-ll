@@ -169,12 +169,12 @@ export interface WorldReport {
   id: string;
   status: "draft" | "ready";
   assetsPresent: number;
-  assetsTotal: 23;
+  assetsTotal: 22;
   missingAssets: string[];
   issues: string[];
 }
 
-const roles = ["guide", "teacher-2", "merchant", "advisor"];
+const roles = ["guide", "teacher-2", "merchant"];
 
 function object(value: unknown): JsonRecord {
   return value !== null && typeof value === "object" && !Array.isArray(value) ? value as JsonRecord : {};
@@ -184,7 +184,7 @@ function entries(value: unknown): unknown[] {
   return Array.isArray(value) ? value : [];
 }
 
-/** Les 23 emplacements de jeu ; icône, atlas et cadre sont contrôlés en supplément. */
+/** Les 22 emplacements propres à l'univers ; icône, atlas et cadre sont contrôlés en supplément. */
 export function collectWorldAssets(value: unknown): WorldAsset[] {
   const world = object(value);
   const assets: WorldAsset[] = [];
@@ -194,7 +194,7 @@ export function collectWorldAssets(value: unknown): WorldAsset[] {
   add("hub", world.hub, "bg-hub.svg", "hub");
   add("map", world.map, "map.svg", "map");
   const npcs = entries(world.npcs);
-  for (let index = 0; index < 4; index++) add(`npcs[${index}].sprite`, object(npcs[index]).sprite, `npc-${roles[index]}.svg`, "character");
+  for (let index = 0; index < roles.length; index++) add(`npcs[${index}].sprite`, object(npcs[index]).sprite, `npc-${roles[index]}.svg`, "character");
   const player = object(world.player);
   for (const direction of ["front", "back"]) add(`player.${direction}`, player[direction], `player-${direction}.svg`, "character");
   const zones = entries(world.zones);
@@ -224,7 +224,7 @@ export async function inspectWorld(root: string, filename: string): Promise<Worl
   const world = record(JSON.parse(await readFile(path.join(root, "src/worlds", filename), "utf8")) as unknown, filename);
   const id = world.id;
   assert(typeof id === "string" && /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id) && filename === `${id}.json`, `${filename} : identifiant kebab-case incohérent.`);
-  const report: WorldReport = { id, status: world.status === "ready" ? "ready" : "draft", assetsPresent: 0, assetsTotal: 23, missingAssets: [], issues: [] };
+  const report: WorldReport = { id, status: world.status === "ready" ? "ready" : "draft", assetsPresent: 0, assetsTotal: 22, missingAssets: [], issues: [] };
   const check = (operation: () => void) => {
     try { operation(); } catch (error) { report.issues.push(error instanceof Error ? error.message : String(error)); }
   };
@@ -259,9 +259,10 @@ export async function inspectWorld(root: string, filename: string): Promise<Worl
   check(() => { assert(typeof layout.scale === "number" && Number.isFinite(layout.scale) && layout.scale > 0, "layout.scale : nombre positif attendu."); });
   check(() => { assert(typeof layout.mapOffset === "number" && Number.isFinite(layout.mapOffset), "layout.mapOffset : nombre attendu."); });
   const npcs = entries(world.npcs);
-  check(() => { assert(npcs.length === 4, "npcs : quatre PNJ attendus."); });
+  check(() => { assert(!npcs.some((npc) => object(npc).role === "advisor"), "npcs : Sybille est un personnage transverse ; une conseillère propre à l'univers est interdite."); });
+  check(() => { assert(npcs.length === 3, "npcs : trois PNJ propres à l'univers attendus."); });
   npcs.forEach((npc, index) => fields(npc, ["role", "name", "sprite", "color"], `npcs[${index}]`));
-  check(() => { assert(roles.every((role) => npcs.filter((npc) => object(npc).role === role).length === 1), "npcs : un guide, teacher-2, merchant et advisor attendus."); });
+  check(() => { assert(roles.every((role) => npcs.filter((npc) => object(npc).role === role).length === 1), "npcs : un guide, teacher-2 et merchant attendus, chacun une seule fois."); });
   const zones = entries(world.zones);
   check(() => { assert(zones.length === 4, "zones : quatre zones attendues."); });
   zones.forEach((zone, index) => fields(zone, ["name", "bg", "enemy", "enemyName"], `zones[${index}]`));

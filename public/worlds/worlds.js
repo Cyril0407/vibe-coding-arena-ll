@@ -1,9 +1,276 @@
 // Fichier généré, ne pas modifier.
-// Source : src/worlds/*.json ; node scripts/build-world-preview.ts
+// Sources : src/worlds/*.json, src/characters/index.ts ; node scripts/build-world-preview.ts
 (() => {
   globalThis.FLAMEL_ASSET_BASE = new URL("./", document.currentScript.src).href;
+  globalThis.FLAMEL_CHARACTERS = {
+  "flamel": {
+    "id": "flamel",
+    "name": "Nicolas Flamel",
+    "role": "Alchimiste · tutoriel",
+    "sprites": {
+      "toon": {
+        "sprite": "/characters/flamel.svg",
+        "width": 190,
+        "height": 190
+      },
+      "pixel": {
+        "sprite": "/characters/flamel-pixel.svg",
+        "width": 16,
+        "height": 24
+      }
+    }
+  },
+  "sybille": {
+    "id": "sybille",
+    "name": "Sybille",
+    "role": "Conseillère d’orientation",
+    "sprites": {
+      "toon": {
+        "sprite": "/characters/sybille.svg",
+        "width": 64,
+        "height": 64
+      },
+      "pixel": {
+        "sprite": "/characters/sybille-pixel.svg",
+        "width": 16,
+        "height": 24
+      }
+    }
+  }
+};
   const includeDrafts = new URLSearchParams(location.search).get("drafts") === "1";
   globalThis.FLAMEL_WORLDS = [
+  {
+    "id": "dinosaures",
+    "status": "ready",
+    "name": "Dinosaures · Les Hautes Terres",
+    "style": "pixel",
+    "layout": {
+      "hub": [
+        [
+          27,
+          48
+        ],
+        [
+          72,
+          48
+        ],
+        [
+          25,
+          74
+        ],
+        [
+          74,
+          74
+        ]
+      ],
+      "player": [
+        49,
+        87
+      ],
+      "nodes": [
+        [
+          21,
+          103
+        ],
+        [
+          65,
+          82
+        ],
+        [
+          26,
+          61
+        ],
+        [
+          64,
+          43
+        ],
+        [
+          44,
+          18
+        ]
+      ],
+      "mapOffset": 1,
+      "sprite": [
+        16,
+        24
+      ],
+      "scale": 4,
+      "hubSize": [
+        98,
+        98
+      ]
+    },
+    "description": "Un camp d’expédition au cœur des fougères et des marais, peuplé de dinosaures en pixel art. Chaque piste est une nouvelle occasion d’observer et de comprendre.",
+    "palette": {
+      "bg": "#111E20",
+      "accent": "#F0C477",
+      "panel": "#182C30",
+      "ink": "#F4E9C3"
+    },
+    "ui": {
+      "--ui-bg": "#182C30",
+      "--ui-ink": "#F4E9C3",
+      "--ui-accent": "#F0C477",
+      "--ui-font-display": "'Pixelify Sans', monospace",
+      "--ui-font-body": "'Atkinson Hyperlegible Next', system-ui, sans-serif",
+      "--ui-motion": "steps(6)",
+      "--ui-frame": "url(ui/frame.svg) 3 repeat",
+      "background": "#111E20",
+      "surface": "#182C30",
+      "elevated": "#233E41",
+      "ink": "#F4E9C3",
+      "muted": "#A9BDAC",
+      "accent": "#F0C477",
+      "accentInk": "#1D271F",
+      "border": "#9AAB79",
+      "success": "#8FC58C",
+      "danger": "#DF8F6E",
+      "radius": "0px",
+      "borderWidth": "3px",
+      "fontFamily": "'Atkinson Hyperlegible Next', system-ui, sans-serif",
+      "frame": "ui/frame.svg"
+    },
+    "vocab": {
+      "hub": "Le camp des Hautes Terres",
+      "hp": "Endurance",
+      "damage": "Élan",
+      "currency": "Crédits d’expédition",
+      "boss": "Le grand prédateur",
+      "adventureStart": "Ouvrir la piste"
+    },
+    "hub": "bg-hub.png",
+    "map": "map.png",
+    "icon": "icon.png",
+    "player": {
+      "front": "player-front.png",
+      "back": "player-back.png"
+    },
+    "npcs": [
+      {
+        "role": "guide",
+        "name": "Dr Aïcha Sorel, cheffe d’expédition",
+        "sprite": "npc-guide.png",
+        "color": "#668979"
+      },
+      {
+        "role": "teacher-2",
+        "name": "Malik Varenne, chercheur de terrain",
+        "sprite": "npc-teacher-2.png",
+        "color": "#A99D70"
+      },
+      {
+        "role": "merchant",
+        "name": "Jeanne Roussel, intendante",
+        "sprite": "npc-merchant.png",
+        "color": "#B87955"
+      }
+    ],
+    "zones": [
+      {
+        "name": "La forêt primitive",
+        "bg": "bg-zone-1.png",
+        "enemy": "enemy-1.png",
+        "enemyName": "Raptor des sous-bois"
+      },
+      {
+        "name": "Les marais de brume",
+        "bg": "bg-zone-2.png",
+        "enemy": "enemy-2.png",
+        "enemyName": "Parasaurolophus des berges"
+      },
+      {
+        "name": "Le canyon des strates",
+        "bg": "bg-zone-3.png",
+        "enemy": "enemy-3.png",
+        "enemyName": "Triceratops du canyon"
+      },
+      {
+        "name": "Le territoire du grand prédateur",
+        "bg": "bg-zone-4.png",
+        "enemy": "enemy-4.png",
+        "enemyName": "Ankylosaurus du plateau"
+      }
+    ],
+    "boss": {
+      "name": "Tyrannosaurus, le grand prédateur",
+      "sprite": "boss.png",
+      "bg": "bg-zone-4.png"
+    },
+    "items": {
+      "shield": {
+        "name": "Trousse de terrain",
+        "sprite": "items/shield.png",
+        "description": "Après une mauvaise réponse, préserve votre endurance. Une erreur fait aussi partie du chemin."
+      },
+      "hint": {
+        "name": "Carnet d’observation",
+        "sprite": "items/hint.png",
+        "description": "Révèle l’indice de la question pour vous aider à reprendre le fil."
+      },
+      "fiftyFifty": {
+        "name": "Carte de repérage",
+        "sprite": "items/fifty-fifty.png",
+        "description": "Écarte la moitié des mauvais choix d’un QCM pour clarifier la piste."
+      },
+      "relics": [
+        {
+          "name": "Échantillon de strate",
+          "sprite": "items/relic-1.png",
+          "description": "Une trace ancienne, souvenir de votre persévérance."
+        },
+        {
+          "name": "Ambre des fougères",
+          "sprite": "items/relic-2.png",
+          "description": "Un fragment de lumière qui célèbre votre curiosité."
+        },
+        {
+          "name": "Trophée des horizons",
+          "sprite": "items/relic-3.png",
+          "description": "L’emblème d’une expédition qui avance en reliant ses découvertes."
+        }
+      ]
+    },
+    "music": {
+      "hub": null,
+      "battle": null,
+      "victory": null
+    },
+    "pixelPalette": [
+      "#111E20",
+      "#182C30",
+      "#233E41",
+      "#F4E9C3",
+      "#A9BDAC",
+      "#F0C477",
+      "#1D271F",
+      "#9AAB79",
+      "#8FC58C",
+      "#DF8F6E",
+      "#285246",
+      "#45704B",
+      "#6B914E",
+      "#9FAD68",
+      "#4C493A",
+      "#805D40",
+      "#B47B4B",
+      "#D49A60",
+      "#E9BE77",
+      "#F6DDA0",
+      "#375F6B",
+      "#57858A",
+      "#263A35",
+      "#5D4538"
+    ],
+    "assetPack": {
+      "name": "Ninja Adventure · décors et habitants",
+      "author": "Pixel-Boy et AAA",
+      "license": "CC0-1.0",
+      "source": "https://pixel-boy.itch.io/ninja-adventure-asset-pack",
+      "licenseFile": "vendor/ninja-adventure/LICENSE.txt"
+    },
+    "tiles": "tiles.png"
+  },
   {
     "id": "espace",
     "status": "ready",
@@ -128,12 +395,6 @@
         "name": "Boulon Troc-Éclair",
         "sprite": "npc-merchant.svg",
         "color": "#E6A676"
-      },
-      {
-        "role": "advisor",
-        "name": "Naya des Horizons",
-        "sprite": "npc-advisor.svg",
-        "color": "#A994D8"
       }
     ],
     "zones": [
@@ -365,12 +626,6 @@
         "name": "Milo, sac à astuces",
         "sprite": "pack/npc-merchant.png",
         "color": "#3A7050"
-      },
-      {
-        "role": "advisor",
-        "name": "Sybille des Bifurcations",
-        "sprite": "pack/npc-advisor.png",
-        "color": "#CE5B60"
       }
     ],
     "zones": [
@@ -568,12 +823,6 @@
         "name": "Basile Troc-et-Tout",
         "sprite": "npc-merchant.svg",
         "color": "#E69B61"
-      },
-      {
-        "role": "advisor",
-        "name": "Sybille, chercheuse de chemins",
-        "sprite": "npc-advisor.svg",
-        "color": "#D47CA1"
       }
     ],
     "zones": [
@@ -771,12 +1020,6 @@
         "name": "Mirette, chineuse de bougies",
         "sprite": "npc-merchant.svg",
         "color": "#BE8F6F"
-      },
-      {
-        "role": "advisor",
-        "name": "Isaline, éclaireuse de chemins",
-        "sprite": "npc-advisor.svg",
-        "color": "#B586B7"
       }
     ],
     "zones": [
@@ -981,12 +1224,6 @@
         "name": "Pralin, ourson confiseur",
         "sprite": "npc-merchant.svg",
         "color": "#8DDDC9"
-      },
-      {
-        "role": "advisor",
-        "name": "Nova, éclaireuse des possibles",
-        "sprite": "npc-advisor.svg",
-        "color": "#9EDCF0"
       }
     ],
     "zones": [
@@ -1191,12 +1428,6 @@
         "name": "Paco, roi du troc",
         "sprite": "npc-merchant.svg",
         "color": "#ED826E"
-      },
-      {
-        "role": "advisor",
-        "name": "Naya, traceuse d’horizons",
-        "sprite": "npc-advisor.svg",
-        "color": "#9475BF"
       }
     ],
     "zones": [
@@ -1272,7 +1503,7 @@
   },
   {
     "id": "post-apo",
-    "status": "draft",
+    "status": "ready",
     "name": "Les Terres du Renouveau",
     "style": "toon",
     "layout": {
@@ -1394,12 +1625,6 @@
         "name": "Samir, récupérateur",
         "sprite": "pack/npc-merchant.png",
         "color": "#9A7951"
-      },
-      {
-        "role": "advisor",
-        "name": "Jeanne, traceuse de voies",
-        "sprite": "pack/npc-advisor.png",
-        "color": "#8A8B67"
       }
     ],
     "zones": [
@@ -1604,12 +1829,6 @@
         "name": "Idriss, responsable des réserves",
         "sprite": "npc-merchant.png",
         "color": "#B3A177"
-      },
-      {
-        "role": "advisor",
-        "name": "Alexis, passeur de relais",
-        "sprite": "npc-advisor.png",
-        "color": "#8EAA9A"
       }
     ],
     "zones": [

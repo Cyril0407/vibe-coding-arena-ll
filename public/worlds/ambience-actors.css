@@ -1,0 +1,55 @@
+.flamel-screen .fm-actor-walk{animation:fm-resident-stroll 19s ease-in-out infinite;animation-delay:var(--fm-actor-delay,0s)}
+.flamel-screen .fm-actor-walk>img{animation:fm-resident-step 1.15s ease-in-out infinite;transform-origin:50% 92%;animation-delay:var(--fm-actor-delay,0s)}
+.flamel-screen .fm-actor-idle>img,.flamel-screen .fm-hub-player{animation:fm-actor-breathe 4.8s ease-in-out infinite;transform-origin:50% 95%}
+.flamel-screen .fm-actor-lean>.fm-actor-body{clip-path:inset(0 0 23%);rotate:-5deg;transform-origin:50% 78%;animation:fm-lean-breathe 5.6s ease-in-out infinite}
+.flamel-screen .fm-actor-lean>.fm-actor-feet{position:absolute;inset:0;clip-path:inset(77% 0 0);transform-origin:53% 79%;animation:fm-foot-tap 3.8s ease-in-out infinite;animation-delay:var(--fm-actor-delay,0s);pointer-events:none}
+.flamel-screen .fm-resident:is(:hover,:focus-visible),.flamel-screen .fm-resident:is(:hover,:focus-visible)>img{animation-play-state:paused}
+.flamel-screen .fm-enemy{transform-origin:50% 86%;animation:fm-enemy-breathe 4s ease-in-out infinite;will-change:translate,scale}
+.flamel-screen[data-world-id=fantasy-pixel] .fm-enemy{animation:fm-slime-hop 2.4s cubic-bezier(.36,.07,.29,1) infinite}
+.flamel-screen[data-world-id=fantasy-pixel] .fm-enemy.fm-boss{animation:fm-heavy-breathe 4.6s ease-in-out infinite}
+.flamel-screen[data-world-id=fantasy-toon] .fm-enemy{animation:fm-heavy-breathe 3.6s ease-in-out infinite}
+.flamel-screen[data-world-id=hantee] .fm-enemy{animation:fm-ghost-hover 5.2s ease-in-out infinite;filter:drop-shadow(0 0 9px #b4e8d440)}
+.flamel-screen[data-world-id=espace] .fm-enemy{animation:fm-robot-hover 4.1s ease-in-out infinite;filter:drop-shadow(0 6px 6px #6dd6ec30)}
+.flamel-screen[data-world-id=licorne] .fm-enemy{animation:fm-slime-hop 3.4s cubic-bezier(.36,.07,.29,1) infinite}
+.flamel-screen[data-world-id=pirate] .fm-enemy{animation:fm-pirate-sway 4.8s ease-in-out infinite}
+.flamel-screen[data-world-id=dinosaures] .fm-enemy{animation:fm-dino-breathe 4.6s ease-in-out infinite}
+.flamel-screen[data-world-id=post-apo] .fm-enemy{animation:fm-heavy-breathe 5.8s ease-in-out infinite}
+.flamel-screen[data-world-id=zombies] .fm-enemy{animation:fm-zombie-lurch 4.8s ease-in-out infinite}
+.flamel-screen .fm-enemy[data-enemy-motion=breathe]{animation:fm-enemy-breathe 4s ease-in-out infinite}
+.flamel-screen .fm-enemy[data-enemy-motion=slime]{animation:fm-slime-hop 2.4s cubic-bezier(.36,.07,.29,1) infinite}
+.flamel-screen .fm-enemy[data-enemy-motion=heavy]{animation:fm-heavy-breathe 4.6s ease-in-out infinite}
+.flamel-screen .fm-enemy[data-enemy-motion=stiff]{animation:fm-pirate-sway 5.2s ease-in-out infinite}
+.flamel-screen .fm-enemy[data-enemy-motion=ghost]{animation:fm-ghost-hover 5.2s ease-in-out infinite}
+.flamel-screen .fm-enemy[data-enemy-motion=robot]{animation:fm-robot-hover 4.1s ease-in-out infinite}
+.flamel-screen .fm-enemy[data-enemy-motion=zombie]{animation:fm-zombie-lurch 4.8s ease-in-out infinite}
+.flamel-screen .fm-enemy[data-enemy-motion=dino]{animation:fm-dino-breathe 4.6s ease-in-out infinite}
+.flamel-screen .fm-enemy[data-enemy-motion=sway]{animation:fm-pirate-sway 4.8s ease-in-out infinite}
+.flamel-screen .fm-player-back{animation:fm-player-ready 3.6s ease-in-out infinite;transform-origin:50% 94%}
+.flamel-screen .fm-dino-walker{position:absolute;left:8%;top:80%;width:64px;height:64px;z-index:1;pointer-events:none;animation:fm-dino-patrol 34s linear infinite}
+.flamel-screen .fm-dino-frames{display:block;position:relative;width:100%;height:100%;animation:fm-dino-body-step .9s ease-in-out infinite}
+.flamel-screen .fm-dino-frames img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;animation:fm-dino-frame .8s steps(1,end) infinite;animation-delay:calc(var(--fm-frame-index)*.1s)}
+.flamel-screen .fm-citizen-walker{position:absolute;left:12%;top:75%;width:43px;height:60px;z-index:1;pointer-events:none;animation:fm-citizen-patrol 38s linear infinite}
+.flamel-screen .fm-citizen-walker img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;animation:fm-citizen-frame .8s steps(1,end) infinite;animation-delay:calc(var(--fm-frame-index)*.1s)}
+@keyframes fm-resident-stroll{0%,8%,100%{translate:-10px 0}42%,56%{translate:12px 2px}}
+@keyframes fm-resident-step{0%,100%{rotate:-1.6deg;translate:0 0}50%{rotate:1.6deg;translate:0 -1.5px}}
+@keyframes fm-actor-breathe{0%,100%{scale:1 1}50%{scale:1.015 1.025}}
+@keyframes fm-lean-breathe{0%,100%{rotate:-5deg}50%{rotate:-3.5deg}}
+@keyframes fm-foot-tap{0%,52%,68%,80%,100%{rotate:-4deg;translate:0 0}60%,74%{rotate:4deg;translate:1px -2px}}
+@keyframes fm-enemy-breathe{0%,100%{scale:1 1;translate:0 0}50%{scale:1.025 1.04;translate:0 -2px}}
+@keyframes fm-slime-hop{0%,18%,100%{scale:1.1 .9;translate:0 4px}30%{scale:.91 1.1;translate:0 -7px}46%{scale:.95 1.04;translate:0 -23px}64%{scale:1 1;translate:0 -13px}78%{scale:1.14 .85;translate:0 5px}88%{scale:.98 1.02;translate:0 0}}
+@keyframes fm-heavy-breathe{0%,100%{scale:1 1;rotate:-.6deg}50%{scale:1.035 1.025;rotate:.6deg}}
+@keyframes fm-ghost-hover{0%,100%{translate:-3px 4px;rotate:-2deg;scale:1 1}50%{translate:4px -11px;rotate:2deg;scale:1.025 1.035}}
+@keyframes fm-robot-hover{0%,100%{translate:0 3px;rotate:-1deg}50%{translate:0 -10px;rotate:1deg}}
+@keyframes fm-pirate-sway{0%,100%{rotate:-1.8deg;translate:-2px 0}50%{rotate:1.8deg;translate:2px -2px}}
+@keyframes fm-dino-breathe{0%,100%{scale:1 1;rotate:-.5deg}40%{scale:1.025 1.035;rotate:.7deg}58%{scale:1.03 1.015;rotate:.3deg}}
+@keyframes fm-zombie-lurch{0%,100%{rotate:-3deg;translate:-2px 0}40%{rotate:2deg;translate:2px -2px}65%{rotate:1deg;translate:3px 0}}
+@keyframes fm-player-ready{0%,100%{scale:1 1;rotate:-.5deg}50%{scale:1.01 1.025;rotate:.5deg}}
+@keyframes fm-dino-patrol{0%,3%{translate:0 0;scale:1 1}46%,49%{translate:240px -6px;scale:1 1}50%,53%{translate:240px -6px;scale:-1 1}96%,99%{translate:0 0;scale:-1 1}100%{translate:0 0;scale:1 1}}
+@keyframes fm-dino-body-step{0%,100%{translate:0 0}50%{translate:0 -2px}}
+@keyframes fm-dino-frame{0%,12.49%{opacity:1}12.5%,100%{opacity:0}}
+@keyframes fm-citizen-frame{0%,12.49%{opacity:1}12.5%,100%{opacity:0}}
+@keyframes fm-citizen-patrol{0%,4%{translate:0 0;scale:1 1}46%,49%{translate:210px 8px;scale:1 1}50%,53%{translate:210px 8px;scale:-1 1}96%,99%{translate:0 0;scale:-1 1}100%{translate:0 0;scale:1 1}}
+.flamel-screen:is(.fm-motion-paused,.fm-offscreen) :is(.fm-citizen-walker,.fm-citizen-walker img){animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.flamel-screen :is(.fm-citizen-walker,.fm-citizen-walker img){animation:none!important}.flamel-screen .fm-citizen-walker img:first-child{opacity:1}}
+.flamel-screen:is(.fm-motion-paused,.fm-offscreen) :is(.fm-resident,.fm-resident>img,.fm-hub-player,.fm-enemy,.fm-player-back,.fm-dino-walker,.fm-dino-frames,.fm-dino-frames img){animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.flamel-screen :is(.fm-resident,.fm-resident>img,.fm-hub-player,.fm-enemy,.fm-player-back,.fm-dino-walker,.fm-dino-frames,.fm-dino-frames img){animation:none!important}.flamel-screen .fm-dino-frames img:first-child{opacity:1}.flamel-screen .fm-actor-lean>.fm-actor-body,.flamel-screen .fm-actor-lean>.fm-actor-feet{rotate:0deg}}

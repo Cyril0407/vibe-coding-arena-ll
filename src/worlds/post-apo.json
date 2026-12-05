@@ -1,6 +1,6 @@
 {
   "id": "post-apo",
-  "status": "draft",
+  "status": "ready",
   "name": "Les Terres du Renouveau",
   "style": "toon",
   "layout": {
@@ -122,12 +122,6 @@
       "name": "Samir, récupérateur",
       "sprite": "pack/npc-merchant.png",
       "color": "#9A7951"
-    },
-    {
-      "role": "advisor",
-      "name": "Jeanne, traceuse de voies",
-      "sprite": "pack/npc-advisor.png",
-      "color": "#8A8B67"
     }
   ],
   "zones": [

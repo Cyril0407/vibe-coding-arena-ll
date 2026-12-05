@@ -2,7 +2,27 @@
   const worlds = globalThis.FLAMEL_WORLDS;
   if (!Array.isArray(worlds) || worlds.length === 0) throw new Error('Les configurations des univers sont absentes.');
   const requestedWorld = new URLSearchParams(location.search).get('world');
-  const state = { worldId: requestedWorld === null ? 'fantasy-pixel' : requestedWorld, encounter: 0 };
+  const readyWorlds = worlds.filter((entry) => entry.status === 'ready');
+  if (readyWorlds.length === 0) throw new Error('Aucun univers prêt à jouer.');
+  function readStored(key) {
+    try { return JSON.parse(globalThis.localStorage?.getItem(key) || 'null'); }
+    catch { return null; }
+  }
+  function storeValue(key, value) {
+    try { globalThis.localStorage?.setItem(key, JSON.stringify(value)); }
+    catch { /* La maquette reste utilisable quand le stockage est indisponible. */ }
+  }
+  const savedWorld = readStored('flamel.mockup.world');
+  const savedProfile = readStored('flamel.mockup.profile');
+  const rememberedWorld = readyWorlds.find((entry) => entry.id === savedWorld);
+  const previewWorld = worlds.find((entry) => entry.id === requestedWorld);
+  const state = {
+    worldId: (previewWorld || rememberedWorld || readyWorlds[0]).id,
+    hasWorldChoice: !!rememberedWorld,
+    profile: savedProfile && typeof savedProfile.nickname === 'string' && savedProfile.nickname.trim() ? savedProfile : null,
+    encounter: 0,
+  };
+  const screenStates = new Map();
 
   function world(id = state.worldId) {
     const selected = worlds.find((entry) => entry.id === id);
@@ -15,10 +35,20 @@
     return new URL(`${current.id}/${filename}`, globalThis.FLAMEL_ASSET_BASE).href;
   }
 
+  function character(id, current) {
+    const config = globalThis.FLAMEL_CHARACTERS?.[id];
+    const variant = config?.sprites[current.style];
+    if (!variant) throw new Error(`Personnage transverse absent : ${id} (${current.style})`);
+    return { ...config, ...variant, sprite: new URL(`..${variant.sprite}`, globalThis.FLAMEL_ASSET_BASE).href };
+  }
+
   function selectWorld(id) {
     if (!worlds.some((entry) => entry.id === id)) throw new Error(`Univers inconnu : ${id}`);
     state.worldId = id;
-    state.encounter = 0;
+    if (world(id).status === 'ready') {
+      state.hasWorldChoice = true;
+      storeValue('flamel.mockup.world', id);
+    }
     document.getElementById('flamel-world-select').value = id;
     document.dispatchEvent(new Event('flamelworldchange'));
   }
@@ -31,9 +61,9 @@
 
   const accentColors = new Set(['#E8B54A', '#FFC94A', '#5B3FA8', '#7B5BD6', '#A1306E']);
   const mutedColors = new Set(['#A9AFD6', '#C9CDE8', '#6B5A3A', '#5E5446', '#5E5A72', '#6B4A78', '#6B6B6B']);
-  const elevatedColors = new Set(['#14172E', '#2C3366', '#0B0D1C', '#F4E9D3', '#F5F4FA', '#F0EEF6', '#EFEAFB']);
-  const correctColors = new Set(['#8EE0A6', '#CFF2D8', '#5FC48A', '#3E8E5E', '#BDEBC8']);
-  const incorrectColors = new Set(['#FF9AA8', '#FFD9DE', '#F2546A']);
+  const elevatedColors = new Set(['#14172E', '#2C3366', '#0B0D1C', '#F4E9D3', '#F5F4FA', '#F0EEF6', '#EFEAFB', '#3A4176', '#E3D6B5']);
+  const correctColors = new Set(['#8EE0A6', '#CFF2D8', '#3E8E5E', '#BDEBC8']);
+  const incorrectColors = new Set(['#FF9AA8', '#FFD9DE']);
 
   function themeStyle(source) {
     let accentBackground = false;
@@ -46,10 +76,10 @@
         let token = 'surface';
         if (accentColors.has(color)) { token = 'accent'; accentBackground = true; }
         else if (elevatedColors.has(color)) token = 'elevated';
-        else if (['#8EE0A6', '#CFF2D8'].includes(color)) return `${separator}${property}:color-mix(in srgb,var(--fm-success) 18%,var(--fm-surface))`;
-        else if (['#FF9AA8', '#FFD9DE'].includes(color)) return `${separator}${property}:color-mix(in srgb,var(--fm-danger) 18%,var(--fm-surface))`;
-        else if (correctColors.has(color)) token = 'success';
-        else if (incorrectColors.has(color)) token = 'danger';
+        else if (correctColors.has(color)) return `${separator}${property}:color-mix(in srgb,var(--fm-success) 18%,var(--fm-surface))`;
+        else if (incorrectColors.has(color)) return `${separator}${property}:color-mix(in srgb,var(--fm-danger) 18%,var(--fm-surface))`;
+        else if (color === '#5FC48A') token = 'success';
+        else if (['#F2546A', '#E05A6B'].includes(color)) token = 'danger';
         return `${separator}${property}:var(--fm-${token})`;
       }
       if (property === 'color') return `${separator}color:${mutedColors.has(color) ? 'var(--fm-muted)' : 'inherit'}`;
@@ -89,7 +119,10 @@
     const isBoss = encounterIndex === current.zones.length;
     const encounter = isBoss ? current.boss : current.zones[encounterIndex];
     const items = [current.items.shield, current.items.hint, current.items.fiftyFifty, ...current.items.relics];
-    const roles = ['Mentor · les notions', 'Professeure · les exemples', 'Marchand · les jokers', 'Conseillère · les chemins'];
+    const advisor = character('sybille', current);
+    const flamel = character('flamel', current);
+    const companions = [...current.npcs.map((npc) => ({ ...npc, sprite: asset(current, npc.sprite) })), advisor];
+    const roles = ['Mentor · les notions', 'Professeure · les exemples', 'Marchand · les jokers', advisor.role];
     const routes = ['Lecon.dc.html', 'Lecon.dc.html', 'Profil.dc.html', 'Orientation.dc.html'];
     const enemyName = isBoss ? current.boss.name : encounter.enemyName;
     const extra = {
@@ -109,13 +142,27 @@
       playerUrl: asset(current, current.player.front),
       guideUrl: asset(current, current.npcs[0].sprite),
       guideName: current.npcs[0].name,
-      advisorUrl: asset(current, current.npcs[3].sprite),
-      advisorName: current.npcs[3].name,
+      advisorUrl: advisor.sprite,
+      advisorName: advisor.name,
+      flamelUrl: flamel.sprite,
+      flamelName: flamel.name,
+      hasWorldChoice: state.hasWorldChoice,
+      noWorldChoice: !state.hasWorldChoice,
+      hasProfile: !!state.profile,
+      noProfile: !state.profile,
+      displayName: state.profile?.nickname || 'Lina',
+      worldNext: state.profile ? 'Menu.dc.html' : 'Accueil.dc.html',
+      tutorialNext: state.profile ? 'Menu.dc.html' : 'CreationProfil.dc.html',
+      confirmWorld: () => {
+        if (world().status !== 'ready') return;
+        selectWorld(state.worldId);
+        location.hash = state.profile ? 'ecran-menu' : 'ecran-accueil';
+      },
       hubStageStyle: `width:${layout.hubSize[0] * layout.scale}px;height:${layout.hubSize[1] * layout.scale}px`,
       hubPlayerStyle: placedSprite(layout.player, layout),
-      residents: current.npcs.map((npc, index) => ({
+      residents: companions.map((npc, index) => ({
         name: npc.name, shortName: npc.name.split(',')[0],
-        sprite: asset(current, npc.sprite), href: routes[index],
+        sprite: npc.sprite, href: routes[index],
         pos: placedSprite(layout.hub[index], layout),
       })),
       mapUrl: asset(current, current.map),
@@ -139,16 +186,41 @@
     };
     if (screen.id === 'main') {
       extra.current = current.name;
-      extra.worlds = worlds.map((entry) => ({
-        name: entry.name, icon: asset(entry, entry.icon),
+      extra.worlds = readyWorlds.map((entry) => ({
+        id: entry.id, name: entry.name, icon: asset(entry, entry.icon), thumb: asset(entry, entry.hub),
+        pressed: String(entry.id === current.id),
         kind: entry.style === 'pixel' ? 'RPG 16 bits' : 'Toon chubby',
         pick: () => selectWorld(entry.id),
         style: `min-height:120px;border-radius:var(--fm-radius);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 8px;font-family:inherit;color:var(--fm-ink);background:var(--fm-${entry.id === current.id ? 'elevated' : 'surface'});border:var(--fm-border-width) solid var(--fm-${entry.id === current.id ? 'accent' : 'border'})`,
       }));
     }
-    if (screen.id === 'hub' || screen.id === 'hub-licorne') extra.pnj = current.npcs.map((npc, index) => ({
+    if (screen.id === 'bienvenue' && !state.hasWorldChoice) {
+      extra.assetStyle = 'brand';
+      extra.worldId = 'flamel';
+      extra.worldThemeStyle = '';
+    }
+    if (screen.id === 'creation-profil') {
+      extra.nickname = state.profile?.nickname || '';
+      extra.ages = Array.from({ length: 11 }, (_, index) => {
+        const value = String(index + 8);
+        return { value, label: index === 10 ? '18 ans et plus' : value + ' ans', selected: value === (state.profile?.age || '14') };
+      });
+      extra.levels = ['Primaire', '6e', '5e', '4e', '3e', '2nde', '1re', 'Terminale', 'Études supérieures', 'Adulte'].map((value) => ({ value, selected: value === (state.profile?.level || '3e') }));
+      extra.hasAvatar = state.profile?.avatar === 'explorer';
+      extra.noAvatar = !extra.hasAvatar;
+      extra.saveProfile = (event) => {
+        const form = event.currentTarget.closest('form');
+        const nickname = form.elements.namedItem('nickname');
+        nickname.value = nickname.value.trim();
+        if (!form.reportValidity()) return;
+        state.profile = Object.fromEntries(new FormData(form));
+        storeValue('flamel.mockup.profile', state.profile);
+        location.hash = 'ecran-menu';
+      };
+    }
+    if (screen.id === 'hub' || screen.id === 'hub-licorne') extra.pnj = companions.map((npc, index) => ({
       ...base.pnj[index], name: npc.name, role: roles[index],
-      sprite: asset(current, npc.sprite), href: routes[index],
+      sprite: npc.sprite, href: routes[index],
     }));
     if (screen.id === 'profil') {
       extra.items = items.map((item, index) => ({
@@ -156,14 +228,19 @@
       }));
       extra.succes = base.succes.map((entry) => ({...entry, desc: entry.desc.replaceAll('PV', current.vocab.hp)}));
     }
-    if (screen.id === 'orientation') extra.pistes = base.pistes.map((entry) => ({
-      ...entry, desc: entry.desc.replaceAll('Sybille', current.npcs[3].name),
-    }));
     if (Array.isArray(base.hearts)) extra.hearts = base.hearts.map((color) => /^#[\da-f]{3,8}$/i.test(color) ? (color === '#E3D6B5' ? current.ui.elevated : current.ui.danger) : color);
     return extra;
   }
 
   globalThis.mountFlamelMockup = (screen, instance) => {
+    if (typeof instance.setState === 'function') {
+      if (screenStates.has(screen.id)) instance.state = { ...screenStates.get(screen.id) };
+      const originalSetState = instance.setState.bind(instance);
+      instance.setState = (patch) => {
+        originalSetState(patch);
+        screenStates.set(screen.id, { ...instance.state });
+      };
+    }
     const original = instance.renderVals.bind(instance);
     instance.renderVals = () => {
       const base = themeValues(original());
@@ -216,6 +293,8 @@
     get('main').tpl = get('main').tpl.replaceAll('Quêtes de Savoir', 'Flamel');
 
     editTemplate(get('accueil'), (body) => {
+      insertMarkup(required(body, 'svg[aria-label="Nicolas Flamel, l\'alchimiste"]'), '<img class="fm-flamel-portrait" src="{{flamelUrl}}" alt="{{flamelName}}" width="190" height="190">');
+      required(body, 'sc-if[value="{{s1}}"]').innerHTML = '<p class="fm-small">Ton pseudo, ton âge et ton niveau seront renseignés à l’étape suivante. Tu peux aussi choisir un avatar.</p>';
       required(body, 'sc-if[value="{{s4}}"]').innerHTML = '<div class="fm-universe-banner"><img src="{{worldIcon}}" alt=""><span>{{worldName}}<br>{{worldDescription}}</span></div>';
     });
     editTemplate(get('scan'), (body) => {
@@ -231,7 +310,7 @@
       body.firstElementChild.lastElementChild.classList.add('fm-hub-panel');
     });
     get('hub').title = 'QG : habitants & mentor';
-    get('hub').desc = 'Le décor et les cinq personnages utilisent les assets du monde choisi. Cliquez sur un compagnon pour continuer.';
+    get('hub').desc = 'Trois habitants du monde, Sybille et votre aventurière se retrouvent au QG. Cliquez sur un compagnon pour continuer.';
     get('hub').tpl = get('hub').tpl.replace('>120</div>', '>120 {{currencyName}}</div>');
 
     editTemplate(get('lecon'), (body) => {

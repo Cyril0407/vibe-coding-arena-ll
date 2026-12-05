@@ -122,12 +122,6 @@
       "name": "Idriss, responsable des réserves",
       "sprite": "npc-merchant.png",
       "color": "#B3A177"
-    },
-    {
-      "role": "advisor",
-      "name": "Alexis, passeur de relais",
-      "sprite": "npc-advisor.png",
-      "color": "#8EAA9A"
     }
   ],
   "zones": [

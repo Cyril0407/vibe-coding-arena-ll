@@ -8,6 +8,7 @@ import { worldConfigFiles } from "./world-configs.js";
 import { inspectWorld } from "./world-validation.ts";
 import type { WorldReport } from "./world-validation.ts";
 import { parseAvailableWorlds } from "../src/worlds/config.ts";
+import { getCharacter, sharedCharacters } from "../src/characters/index.ts";
 
 /** Regenerate every file derived from src/worlds/*.json, including the app registry. */
 export async function buildWorlds(root = resolve(fileURLToPath(new URL("..", import.meta.url)))): Promise<void> {
@@ -74,6 +75,17 @@ function group(title: string, kind: string, cards: string[]): string {
   return `<div class="asset-group"><div class="group-heading"><h3>${title}</h3><span>${cards.length} fichiers</span></div><div class="asset-grid ${kind}">${cards.join("")}</div></div>`;
 }
 
+function sharedCharacterImage(world: WorldConfig, id: "sybille" | "flamel"): string {
+  const character = getCharacter(id, world);
+  return `<img src="..${character.sprite}" alt="${escape(character.name)}" width="${character.width}" height="${character.height}" style="--native-width:${character.width}px;--native-height:${character.height}px" loading="lazy">`;
+}
+
+function sharedCharacterCard(world: WorldConfig, id: "sybille" | "flamel"): string {
+  const character = getCharacter(id, world);
+  assert(existsSync(join(root, "public", character.sprite)), `${character.sprite} : personnage transverse absent.`);
+  return `<article class="asset-card" data-file="${character.sprite}"><button class="asset-art" type="button" data-inspect aria-label="Agrandir : ${escape(character.name)}">${sharedCharacterImage(world, id)}</button><div class="asset-caption"><strong>${escape(character.name)}</strong><a href="..${character.sprite}" target="_blank" rel="noopener">${character.sprite} <span aria-hidden="true">↗</span></a></div></article>`;
+}
+
 function worldLinks(report: WorldReport): string {
   const query = `world=${encodeURIComponent(report.id)}${report.status === "draft" ? "&amp;drafts=1" : ""}`;
   return `<div class="world-links"><a href="../../docs/maquettes/index.html?${query}">Voir dans les maquettes ↗</a><a href="../../docs/maquettes/styles-menus.html?${query}">Styles de menu ↗</a><a href="maquette.html?${query}#ecran-hub">Ouvrir la maquette publiée ↗</a></div>`;
@@ -86,7 +98,7 @@ function worldHealth(report: WorldReport): string {
   const issues = report.issues.length > 0
     ? `<details><summary>${report.issues.length} point${report.issues.length > 1 ? "s" : ""} à corriger</summary><ul>${report.issues.map((issue) => `<li>${escape(issue)}</li>`).join("")}</ul></details>`
     : "<p>Contrôles de publication validés.</p>";
-  return `<div class="world-health"><span class="status-badge ${report.status}">${report.status === "ready" ? "Prêt" : "Brouillon"}</span><strong>${report.assetsPresent} / ${report.assetsTotal} assets de jeu présents</strong>${missing}${issues}<p class="small-note">L’icône, le cadre pixel, les tuiles et les licences sont contrôlés en complément des 23 assets de jeu.</p>${worldLinks(report)}</div>`;
+  return `<div class="world-health"><span class="status-badge ${report.status}">${report.status === "ready" ? "Prêt" : "Brouillon"}</span><strong>${report.assetsPresent} / ${report.assetsTotal} assets de jeu présents</strong>${missing}${issues}<p class="small-note">L’icône, le cadre pixel, les tuiles et les licences sont contrôlés en complément des ${report.assetsTotal} assets de jeu propres à l’univers.</p>${worldLinks(report)}</div>`;
 }
 
 function dashboardCard(raw: Record<string, unknown>, report: WorldReport): string {
@@ -100,11 +112,12 @@ function worldSection(world: WorldConfig, index: number): string {
   const pixels = world.style === "pixel";
   const layout = world.layout;
   const residentStyle = (point: number[]) => `left:${point[0] / layout.hubSize[0] * 100}%;top:${point[1] / layout.hubSize[1] * 100}%;width:${layout.sprite[0] / layout.hubSize[0] * 100}%;height:${layout.sprite[1] / layout.hubSize[1] * 100}%`;
-  const residents = world.npcs.map((npc, index) => `<span class="resident resident-${npc.role}" style="color:${npc.color};${residentStyle(layout.hub[index])}" data-npc>${npc.sprite.endsWith(".svg") ? svg(world, npc.sprite) : image(world, npc.sprite, npc.name)}</span>`).join("");
+  const residents = world.npcs.map((npc, index) => `<span class="resident resident-${npc.role}" style="color:${npc.color};${residentStyle(layout.hub[index])}" data-npc>${npc.sprite.endsWith(".svg") ? svg(world, npc.sprite) : image(world, npc.sprite, npc.name)}</span>`).join("") + `<span class="resident resident-advisor" style="${residentStyle(layout.hub[3])}">${sharedCharacterImage(world, "sybille")}</span>`;
   const pixelPalette = world.pixelPalette;
   const swatches = world.assetPack ? [] : pixels ? pixelPalette ?? [] : Object.values(world.palette);
   const scenes = [card(world, world.hub, world.vocab.hub), card(world, world.map, "La route de l'aventure"), ...world.zones.map((zone) => card(world, zone.bg, zone.name))];
   const characters = [...world.npcs.map((npc) => card(world, npc.sprite, npc.name, npc.color)), card(world, world.player.front, "L'aventurière · face"), card(world, world.player.back, "L'aventurière · dos")];
+  const shared = [sharedCharacterCard(world, "sybille"), sharedCharacterCard(world, "flamel")];
   const encounters = [...world.zones.map((zone) => card(world, zone.enemy, zone.enemyName)), card(world, world.boss.sprite, world.boss.name)];
   const items = [world.items.shield, world.items.hint, world.items.fiftyFifty, ...world.items.relics].map((item) => card(world, item.sprite, item.name));
   const extras = [card(world, world.icon, "Vignette de l'univers")];
@@ -115,9 +128,9 @@ function worldSection(world: WorldConfig, index: number): string {
     <div class="world-title"><div><p class="eyebrow">MONDE 0${index + 1} / ${pixels ? "JRPG 16 BITS" : "TOON CHUBBY"}</p><h2>${escape(world.name)}</h2><p class="world-description">${escape(world.description)}</p></div><span class="style-badge">${world.assetPack ? "Pack CC0 · zoom ×4" : pixels ? "Palette 24 couleurs · zoom ×4" : "Traits ronds · aplats lumineux"}</span></div>
     ${worldHealth(reports.find((report) => report.id === world.id)!)}
     <div class="world-intro"><div class="hub-viewport"><div class="hub-scene">${image(world, world.hub, world.vocab.hub).replace("<img ", '<img class="hub-bg" ')}${residents}<span class="resident resident-player" style="${residentStyle(layout.player)}">${world.player.front.endsWith(".svg") ? svg(world, world.player.front) : image(world, world.player.front, "L'aventurière")}</span></div></div>
-      <div class="world-notes"><p class="eyebrow">BIENVENUE AU QG</p><h3>${escape(world.vocab.hub)}</h3><p>Quatre compagnons, une place pour votre aventurière. Les personnages sont posés sur le décor avec leurs propres fichiers.</p><div class="palette" aria-label="Palette de l'univers">${swatches.map((color) => `<span style="background:${color}" title="${color}"></span>`).join("")}</div>${outfit}<a class="text-link" href="maquette.html?world=${encodeURIComponent(world.id)}${world.status === "draft" ? "&amp;drafts=1" : ""}#ecran-hub">Jouer dans cet univers ↗</a><a class="text-link" href="#${world.id}-assets">Explorer les ${scenes.length + characters.length + encounters.length + items.length + extras.length} assets <span aria-hidden="true">↓</span></a></div>
+      <div class="world-notes"><p class="eyebrow">BIENVENUE AU QG</p><h3>${escape(world.vocab.hub)}</h3><p>Trois habitants de cet univers, Sybille et votre aventurière. Nicolas Flamel et Sybille vous accompagnent dans tous les mondes : leurs visages restent reconnaissables, leur style graphique s’adapte.</p><div class="palette" aria-label="Palette de l'univers">${swatches.map((color) => `<span style="background:${color}" title="${color}"></span>`).join("")}</div>${outfit}<a class="text-link" href="maquette.html?world=${encodeURIComponent(world.id)}${world.status === "draft" ? "&amp;drafts=1" : ""}#ecran-hub">Jouer dans cet univers ↗</a><a class="text-link" href="#${world.id}-assets">Explorer les ${scenes.length + characters.length + shared.length + encounters.length + items.length + extras.length} assets <span aria-hidden="true">↓</span></a></div>
     </div>
-    <div id="${world.id}-assets">${group("Les lieux de l'aventure", "scenery", scenes)}${group("Les habitants & le joueur", "characters", characters)}${group("Les rencontres", "encounters", encounters)}${group("Jokers & petits trésors", "items", items)}${group("La boîte à outils", "extras", extras)}</div>
+    <div id="${world.id}-assets">${group("Les lieux de l'aventure", "scenery", scenes)}${group("Les habitants & le joueur", "characters", characters)}${group("Les personnages communs à tous les univers", "characters", shared)}${group("Les rencontres", "encounters", encounters)}${group("Jokers & petits trésors", "items", items)}${group("La boîte à outils", "extras", extras)}</div>
   </section>`;
 }
 
@@ -142,7 +155,8 @@ const mockupHtml = readFileSync(mockup, "utf8").replaceAll("../../public/worlds/
 const registry = `// Fichier généré, ne pas modifier.\n// Source : src/worlds/*.json ; node scripts/build-world-preview.ts\nimport { parseAvailableWorlds } from "./config";\n${files.map((file, index) => `import world${index} from ${JSON.stringify(`./${file}`)};`).join("\n")}\n\nexport const allWorlds = parseAvailableWorlds([${files.map((_, index) => `world${index}`).join(", ")}]);\n`;
 writeFileSync(join(root, "src/worlds/registry.generated.ts"), registry);
 const worldData = JSON.stringify(worlds, null, 2).replaceAll("<", "\\u003c");
-writeFileSync(join(output, "worlds.js"), `// Fichier généré, ne pas modifier.\n// Source : src/worlds/*.json ; node scripts/build-world-preview.ts\n(() => {\n  globalThis.FLAMEL_ASSET_BASE = new URL("./", document.currentScript.src).href;\n  const includeDrafts = new URLSearchParams(location.search).get("drafts") === "1";\n  globalThis.FLAMEL_WORLDS = ${worldData}.filter((world) => world.status === "ready" || includeDrafts);\n})();\n`);
+const characterData = JSON.stringify(sharedCharacters, null, 2).replaceAll("<", "\\u003c");
+writeFileSync(join(output, "worlds.js"), `// Fichier généré, ne pas modifier.\n// Sources : src/worlds/*.json, src/characters/index.ts ; node scripts/build-world-preview.ts\n(() => {\n  globalThis.FLAMEL_ASSET_BASE = new URL("./", document.currentScript.src).href;\n  globalThis.FLAMEL_CHARACTERS = ${characterData};\n  const includeDrafts = new URLSearchParams(location.search).get("drafts") === "1";\n  globalThis.FLAMEL_WORLDS = ${worldData}.filter((world) => world.status === "ready" || includeDrafts);\n})();\n`);
 writeFileSync(join(output, "preview.html"), html);
 writeFileSync(join(output, "maquette.html"), mockupHtml);
 process.stdout.write(`Registre et planche générés : ${reports.length} univers dans public/worlds/preview.html\n`);

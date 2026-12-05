@@ -24,14 +24,14 @@
   - plan stratégique de l'équipe : `docs/plan-strategie.md` ;
   - roadmap : **à écrire par l'équipe** ;
   - état applicatif : **emplacement à définir** ;
-  - maquettes : `docs/maquettes/index.html` (12 écrans interactifs) ; le prompt d'assets Codex `prompt-codex-assets.md` reste **à rapatrier**.
+  - maquettes : `docs/maquettes/index.html` (écrans interactifs, dont l'accueil, le menu général et les entretiens avec Flamel et Sybille) ; le prompt d'assets Codex `prompt-codex-assets.md` reste **à rapatrier**.
 - **Liens externes** : page d'équipe avec les maquettes (artifact « Quêtes de Savoir – maquettes ») et canevas modifiable (artifact « Maquettes – Jeu d'aventure éducatif IA »).
 
 ---
 
 ## 1. Vision
 
-Jeu d'aventure éducatif basé sur l'IA. L'élève révise **n'importe quel cours** : l'IA lit le cours et le transforme en aventure, jouable dans l'univers de son choix et adaptée à son âge et à son niveau. Une conseillère d'orientation (PNJ) propose ensuite des pistes de formation à partir des réussites, des goûts et du niveau du joueur.
+Jeu d'aventure éducatif basé sur l'IA. L'élève révise **n'importe quel cours** : l'IA lit le cours et le transforme en aventure, jouable dans l'univers de son choix et adaptée à son âge et à son niveau. Depuis le menu général, Nicolas Flamel l'accompagne dans ses apprentissages et Sybille, la conseillère d'orientation, l'aide à explorer des pistes d'études et de métiers à partir de son profil, de ses centres d'intérêt et, s'il le souhaite, d'un questionnaire.
 
 
 > **Point clé : un apprentissage illimité et extrêmement adaptatif.** Les domaines, les **compétences** et les **succès** sont **générés par l'IA** à partir de chaque cours scanné et de ce que chaque joueur a réellement appris. Rien n'est figé dans une liste : l'application s'adapte à chaque matière et à chaque apprenant, sans limite de contenu.
@@ -81,9 +81,9 @@ Nicolas Flamel explique, dans l'ordre :
 3. pour un élève invité par un professeur, comment **se brancher sur le compte du professeur** (rejoindre sa classe) ;
 4. comment **partir à l'aventure** et **changer d'univers** (à chaque connexion ou depuis le menu général).
 
-Nicolas Flamel garde **la même apparence dans tous les univers** : il incarne l'application, pas un univers.
+Nicolas Flamel garde **le même nom et un visage reconnaissable dans tous les univers**, avec un style graphique adapté à chacun : il incarne l'application, pas un univers.
 
-**Personnages transverses (arbitrage utilisateur, fait immuable du projet)** : **Nicolas Flamel** et **Sybille**, la conseillère d'orientation (§ 10), sont communs à tous les univers. Ils gardent le même nom et la même apparence partout ; un univers ne les renomme pas et ne les redessine pas. Leurs assets vivent hors des dossiers d'univers. Le tutoriel s'affiche **au premier lancement** ; il peut être **passé** et **rejoué** depuis le menu.
+**Personnages transverses (décision de Fred, précisée le 5 décembre 2026)** : **Nicolas Flamel** et **Sybille**, la conseillère d'orientation (§ 10), sont communs à tous les univers. Ils gardent le même nom et des visages reconnaissables ; leur style graphique s'adapte à chaque univers. Un univers ne les renomme pas et ne les remplace pas par d'autres personnages. Leurs assets vivent hors des dossiers d'univers. Le tutoriel s'affiche **au premier lancement** ; il peut être **passé** et **rejoué** depuis le menu.
 
 ### 3.2 Déroulé d'une aventure
 
@@ -101,6 +101,33 @@ Nicolas Flamel garde **la même apparence dans tous les univers** : il incarne l
 Après une défaite, les **cœurs sont restaurés** au retour au QG, et le joueur **reprend à la rencontre perdue** : les ennemis déjà battus restent vaincus.
 
 Le QG compte **3 PNJ enseignants fixes**, qui se partagent les notions du cours (chacun en enseigne plusieurs si le cours a plus de 3 notions).
+
+### 3.3 Menu général et entretiens avec Flamel et Sybille
+
+**Accès (demande utilisateur du 5 décembre 2026)** : l'écran d'accueil présente l'application avec Nicolas Flamel et donne accès au **menu général**. Le tutoriel reste proposé au premier lancement, peut être passé et peut être rejoué depuis le menu (§ 3.1).
+
+Le menu général propose deux accès directs : **« Parler à Flamel »** et **« Consulter Sybille »**. L'utilisateur peut mener ces entretiens sans devoir entrer dans le QG ni commencer une aventure. Chaque entretien permet de revenir au menu général. Les personnages restent transverses aux univers (§ 3.1). Le menu général affiche aussi l'**univers en cours** avec un bouton **« Changer d'univers »** (§ 3.1).
+
+**Entretien avec Nicolas Flamel — apprendre et progresser** :
+
+- Flamel s'appuie sur le profil, les réussites et difficultés observées dans les aventures, ainsi que sur les réponses de l'utilisateur pendant l'échange, pour l'aider à identifier ses **compétences**, ses **atouts** et les **points à travailler**.
+- Il demande si l'utilisateur souhaite **réviser un cours particulier** ou recevoir un **conseil général** pour progresser. L'utilisateur peut préciser son besoin librement.
+- Il propose des conseils expliqués et des révisions ciblées, adaptés à l'âge, au niveau et au besoin exprimé. L'utilisateur peut choisir un cours à réviser ou transmettre un nouveau cours pour poursuivre en aventure.
+- Quand le profil ou l'historique ne suffit pas, Flamel pose des questions pour préciser le besoin avant de formuler ses conseils.
+
+**Entretien avec Sybille — explorer son orientation** : accès aux conseils fondés sur le profil, à l'exploration d'un centre d'intérêt exprimé librement et au QCM facultatif détaillés au § 10.
+
+**Maquettes HTML** : `docs/maquettes/index.html` doit présenter l'écran d'accueil, le menu général avec les deux accès directs, l'entretien avec Flamel et les parcours de Sybille (conseils à partir du profil, échange sur un centre d'intérêt, QCM et pistes affinées). Les actions et les retours au menu sont navigables dans la maquette.
+
+| Écran de la maquette | Accès dans le HTML |
+|---|---|
+| Accueil de l'application | `#ecran-bienvenue` |
+| Tutoriel avec Nicolas Flamel | `#ecran-accueil` |
+| Menu général | `#ecran-menu` |
+| Entretien avec Flamel | `#ecran-flamel` |
+| Sybille : conseils à partir du profil | `#ecran-orientation` |
+| Sybille : explorer un centre d'intérêt | `#ecran-interet` |
+| Sybille : QCM et synthèse des pistes affinées | `#ecran-questionnaire` |
 
 ---
 
@@ -205,6 +232,8 @@ Univers prévus : fantasy toon mignon, fantasy RPG pixel art old school, pirates
 
 **Cohérence des cartes (arbitrage utilisateur)** : les cartes doivent être cohérentes, sans demi-montagne ni montagne au-dessus de l'eau. Cette conversation se concentre sur l'univers pixel.
 
+**Univers Dinosaures (arbitrage utilisateur)** : univers de dinosaures adapté à un public adolescent ou adulte.
+
 **Univers adultes Post-apo et Zombies (arbitrage utilisateur)** : ces deux ambiances visent un public adulte, avec des silhouettes moins enfantines, des palettes sobres, des décors crédibles et usés, une atmosphère tendue mais lisible sur mobile, sans nécessité de gore. L'utilisateur demande des packs d'assets plus matures pour ces deux ambiances. Post-apo comporte un abri comme QG, des territoires dévastés, de la récupération et une nature qui reprend ses droits. Zombies comporte un refuge comme QG, une ville, un supermarché, un hôpital et une zone finale. La création des noms, palettes, accessoires et compositions est laissée à l'agent. Chaque lot complet dispose d'une planche autonome dans `public/worlds/<id>/preview.html`, respecte les formats existants et conserve les licences et provenances des ressources externes. La cohérence demandée pour les cartes s'applique aussi aux bâtiments, aux routes, aux raccords de terrain et aux objets entiers ; un fragment arbitraire d'atlas ne constitue pas un objet complet.
 
 L'univers porte : noms, PNJ, sprites, musiques, palette, et **vocabulaire** (ex. les PV s'appellent « coque » chez les pirates). Le schéma est au § 13.
@@ -296,7 +325,7 @@ L'âge et le niveau sont ajoutés aux prompts et règlent : le **ton**, le **voc
 
 ## 10. Conseillère d'orientation
 
-Elle s'appelle **Sybille** dans tous les univers : c'est un personnage transverse, comme Nicolas Flamel (§ 3.1). PNJ du QG. Propose des pistes selon les **réussites**, les **goûts** et le **niveau actuel** :
+Elle s'appelle **Sybille** dans tous les univers : c'est un personnage transverse, comme Nicolas Flamel (§ 3.1). Elle est consultable depuis le **menu général** (§ 3.3), ainsi que depuis le QG. Elle propose des pistes selon les **réussites**, les **goûts**, les **centres d'intérêt exprimés** et le **niveau actuel** :
 
 | Situation | Pistes |
 |---|---|
@@ -304,14 +333,33 @@ Elle s'appelle **Sybille** dans tous les univers : c'est un personnage transvers
 | Après le bac | Licence, BTS, BUT |
 | Adulte diplômé | Formations en ligne, titres professionnels, formations CPF |
 
-Règles :
+### 10.1 Conseils spontanés à partir du profil
+
+Dès l'ouverture de l'entretien, Sybille peut proposer de premières pistes à partir des informations disponibles dans le profil et des réussites du joueur, sans lui imposer un questionnaire préalable. Elle explique ce qui relie chaque proposition à son profil. Si ces informations sont insuffisantes, elle lui demande de préciser ses envies et son niveau.
+
+### 10.2 Explorer un centre d'intérêt
+
+L'utilisateur peut exprimer librement un sujet qui l'intéresse et demander : **« Ce sujet m'intéresse, quelles pistes d'études ou de métiers pourrais-je explorer ? »** Sybille pose les questions utiles pour préciser cet intérêt, le type d'activités apprécié et le niveau actuel, puis propose plusieurs pistes expliquées et adaptées à sa situation.
+
+Ce parcours permet d'obtenir de premières idées directement à partir d'une envie exprimée. L'utilisateur peut ensuite poursuivre l'échange ou choisir le QCM pour approfondir.
+
+### 10.3 QCM d'orientation facultatif
+
+À la demande de l'utilisateur, Sybille propose un **QCM structuré** pour mieux cerner ses intérêts, ses préférences et ses aspirations. Elle croise les réponses avec les informations disponibles sur le profil pour produire des pistes d'orientation ou d'études **plus précises**, en expliquant les éléments qui les motivent.
+
+Le questionnaire est **facultatif** : les conseils à partir du profil et l'échange libre restent accessibles sans le passer. Les trois parcours peuvent se compléter ; l'utilisateur peut commencer par un centre d'intérêt, consulter les premières pistes, puis affiner sa recherche avec le QCM.
+
+### 10.4 Règles des propositions et version de démonstration
+
+Règles communes aux trois parcours :
 - toujours **plusieurs pistes** ;
+- propositions **expliquées**, adaptées à l'âge et au niveau actuel, que l'utilisateur peut explorer et comparer ;
 - uniquement de **vraies formations**, issues de sources publiques (ONISEP, Parcoursup, Mon Compte Formation) ;
 - renvoie toujours vers le **professeur principal** ou le **psy-EN**.
 
 **Démo** : version légère, **3 pistes**, à partir d'un petit extrait de données préparé à l'avance.
 
-**Goûts et choix des pistes (arbitrage utilisateur)** : la conseillère demande au joueur **3 goûts au maximum**, choisis dans une liste fixe (sciences, art, nature, sport, technique, social…). L'IA choisit **3 pistes** dans l'extrait de données, en croisant ces goûts avec les notions réussies et le niveau actuel. Les goûts sont gardés dans le profil, rien d'autre.
+**Goûts et choix des pistes dans la démo (arbitrage utilisateur)** : la conseillère demande au joueur **3 goûts au maximum**, choisis dans une liste fixe (sciences, art, nature, sport, technique, social…). L'IA choisit **3 pistes** dans l'extrait de données, en croisant ces goûts avec les notions réussies et le niveau actuel. Dans cette version légère, seuls les goûts sont gardés dans le profil. Le QCM structuré du produit (§ 10.3) est distinct de cette sélection simplifiée de goûts.
 
 ---
 

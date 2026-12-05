@@ -21,6 +21,7 @@ export interface NewWorldResult {
 
 const idPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const generatedExtensions = new Set([".html", ".js", ".mjs", ".cjs", ".ts", ".py"]);
+const sourceExtensions = new Set([".zip", ".7z", ".rar", ".tar", ".gz", ".psd", ".psb", ".aseprite", ".ase", ".kra", ".blend"]);
 
 function record(value: unknown, context: string): JsonRecord {
   assert(value !== null && typeof value === "object" && !Array.isArray(value), `${context} : objet attendu.`);
@@ -57,6 +58,7 @@ function makeDraft(template: JsonRecord, id: string, style: WorldStyle): JsonRec
   config.id = id;
   config.style = style;
   config.status = "draft";
+  if (Array.isArray(config.npcs)) config.npcs = config.npcs.filter((npc) => record(npc, "Modèle, PNJ").role !== "advisor");
   const vocabulary = record(config.vocab, "Modèle, vocab");
   config.vocab = Object.fromEntries(Object.entries(vocabulary).map(([key, value]) => [key, renamed(value)]));
   // Attribution metadata belongs to the copied assets and must remain exact.
@@ -82,7 +84,12 @@ export function createWorld({ root, id, style, from }: NewWorldOptions): NewWorl
   const template = record(JSON.parse(readFileSync(templateFile, "utf8")) as unknown, templateFile);
   assert(template.id === from, `L’identifiant du modèle ne correspond pas à ${from}.`);
   assert(template.style === style, `Le modèle ${from} est de style ${String(template.style)} ; choisissez un modèle ${style} pour conserver les bonnes dimensions.`);
-  const replacementFiles = [...new Set(assetReferences(template))].sort();
+  const advisorFiles = new Set((Array.isArray(template.npcs) ? template.npcs : [])
+    .filter((npc) => record(npc, "Modèle, PNJ").role === "advisor")
+    .flatMap(assetReferences)
+    .map((reference) => childPath(templateDirectory, reference)));
+  const config = makeDraft(template, id, style);
+  const replacementFiles = [...new Set(assetReferences(config))].sort();
   for (const reference of replacementFiles) childPath(templateDirectory, reference);
   const pack = template.assetPack;
   if (pack !== undefined) {
@@ -90,8 +97,7 @@ export function createWorld({ root, id, style, from }: NewWorldOptions): NewWorl
     assert(typeof metadata.licenseFile === "string", "Modèle, assetPack.licenseFile : chemin attendu.");
     childPath(templateDirectory, metadata.licenseFile);
   }
-  const config = makeDraft(template, id, style);
-  const todo = `# Univers ${id} — brouillon\n\nCréé depuis \`${from}\` (style ${style}). Les fichiers copiés servent de bouchons.\n\n## Assets à remplacer\n\n${replacementFiles.map((file) => `- [ ] \`${file}\``).join("\n")}\n\n## Avant publication\n\n- [ ] Remplacer les bouchons en gardant leurs noms et les dimensions du style.\n- [ ] Remplacer tous les textes « À RENOMMER » dans \`src/worlds/${id}.json\`.\n- [ ] Renseigner le thème \`ui\` (et garder un cadre pixel de 9 × 9 pixels).\n- [ ] Conserver les licences et attributions des assets externes dans \`CREDITS.md\` et les fichiers de licence ; mettre à jour \`assetPack\` si les ressources changent.\n- [ ] Contrôler avec \`node scripts/check-worlds.ts ${id}\` ; les problèmes du brouillon sont signalés sans faire échouer la commande.\n- [ ] Passer \`status\` à \`ready\` puis relancer le contrôle strict.\n- [ ] Régénérer le registre, les données et les pages avec \`node scripts/build-world-preview.ts\`.\n\nL’Atelier montre les brouillons. Les autres pages les masquent, sauf avec \`?drafts=1\`.\n`;
+  const todo = `# Univers ${id} — brouillon\n\nCréé depuis \`${from}\` (style ${style}). Les fichiers copiés servent de bouchons.\n\nLes archives et scripts de génération vont dans \`sources/worlds/${id}/\`, jamais dans \`public/\`. Flamel et Sybille sont des personnages transverses : ne pas les déclarer dans \`npcs\`.\n\n## Assets à remplacer\n\n${replacementFiles.map((file) => `- [ ] \`${file}\``).join("\n")}\n\n## Avant publication\n\n- [ ] Remplacer les bouchons en gardant leurs noms et les dimensions du style.\n- [ ] Remplacer tous les textes « À RENOMMER » dans \`src/worlds/${id}.json\`.\n- [ ] Renseigner le thème \`ui\` (et garder un cadre pixel de 9 × 9 pixels).\n- [ ] Conserver les licences et attributions des assets externes dans \`CREDITS.md\` et les fichiers de licence ; mettre à jour \`assetPack\` si les ressources changent.\n- [ ] Contrôler avec \`node scripts/check-worlds.ts ${id}\` ; les problèmes du brouillon sont signalés sans faire échouer la commande.\n- [ ] Passer \`status\` à \`ready\` puis relancer le contrôle strict.\n- [ ] Régénérer le registre, les données et les pages avec \`node scripts/build-world-preview.ts\`.\n\nL’Atelier montre les brouillons. Les autres pages les masquent, sauf avec \`?drafts=1\`.\n`;
 
   mkdirSync(worldsDirectory, { recursive: true });
   mkdirSync(assetsDirectory);
@@ -104,7 +110,10 @@ export function createWorld({ root, id, style, from }: NewWorldOptions): NewWorl
         const relative = path.relative(templateDirectory, source);
         assert(!lstatSync(source).isSymbolicLink(), `Lien symbolique interdit dans le modèle : ${relative || from}.`);
         const basename = path.basename(source);
-        return !basename.startsWith(".") && basename !== "TODO.md" && !generatedExtensions.has(path.extname(source).toLowerCase());
+        const extension = path.extname(source).toLowerCase();
+        return !basename.startsWith(".") && basename !== "TODO.md"
+          && !generatedExtensions.has(extension) && !sourceExtensions.has(extension)
+          && !advisorFiles.has(path.resolve(source)) && !/^npc-advisor\./i.test(basename);
       },
     });
     writeFileSync(path.join(assetsDirectory, "TODO.md"), todo, { flag: "wx" });

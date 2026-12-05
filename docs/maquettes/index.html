@@ -8,7 +8,6 @@
 <link rel="stylesheet" href="../../public/worlds/ambience-atmosphere.css">
 <link rel="stylesheet" href="../../public/worlds/ambience-actors.css">
 <link rel="stylesheet" href="../../public/worlds/ambience-battle.css">
-<link rel="stylesheet" href="../../public/worlds/ambience-showcase.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Alegreya+SC:wght@700&family=Pixelify+Sans:wght@600&family=IM+Fell+English+SC&family=Oxanium:wght@600&family=Barlow+Condensed:wght@600&family=Fredoka:wght@600&display=swap">
@@ -77,7 +76,13 @@ a{color:inherit}
 
 /* Vues */
 #view{padding-block:32px 48px}
-body:not([data-view=maquettes]) .world-strip,body:not([data-view=maquettes]) #nav-bar,body[data-section=parcours] #nav-bar{display:none}
+body[data-section=presentation] .world-strip,body[data-section=presentation] #nav-bar,body:not([data-section=presentation]) #nav-toc{display:none}
+.side-label{margin:0 0 6px;color:var(--mute);font-size:13px;font-weight:600;line-height:18px}
+.side-toc{display:flex;flex-direction:column;padding-block:16px}
+.side-toc a{display:flex;align-items:center;min-height:36px;padding:0 10px;border-radius:6px;color:var(--mute);font-size:14px;text-decoration:none}
+.side-toc a:hover{color:var(--ink);background:var(--elevated)}
+.side-toc a[aria-current=true]{color:var(--ink);background:var(--elevated);box-shadow:inset 2px 0 0 var(--gold)}
+.side-toc a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .view-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:32px}
 .view-head h1{font-size:28px;line-height:36px}
 .view-head p{margin:0;max-width:60ch;color:var(--mute);font-size:15px;line-height:20px}
@@ -102,12 +107,12 @@ section.grp{display:flex;flex-direction:column;gap:24px;margin-bottom:48px}
 section.grp h2{padding-bottom:12px;font-size:20px;line-height:28px;box-shadow:inset 0 -1px 0 var(--line)}
 .grid{display:flex;flex-wrap:wrap;gap:32px}
 .card{display:flex;flex-direction:column;gap:4px;width:min(100%,var(--cw))}
-.card .stage{margin-bottom:8px;border-radius:20px;box-shadow:0 0 0 1px var(--line),0 12px 32px rgba(0,0,0,.40)}
+.card .stage{margin-top:12px;border-radius:20px;box-shadow:0 0 0 1px var(--line),0 12px 32px rgba(0,0,0,.40)}
 .card h3{font:600 16px/24px var(--text);letter-spacing:0}
 .card h3 a{display:flex;align-items:center;gap:8px;min-height:44px;text-decoration:none}
 .card h3 a:hover{text-decoration:underline;text-underline-offset:4px}
 .card h3 .n{font-size:13px;color:var(--faint)}
-.card p{display:-webkit-box;margin:0;overflow:hidden;color:var(--mute);font-size:15px;line-height:20px;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.card p{display:-webkit-box;margin:0;overflow:hidden;color:var(--mute);font-size:15px;line-height:20px;-webkit-line-clamp:3;-webkit-box-orient:vertical;min-height:3lh}
 
 /* Écran en grand */
 .focus{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:48px;align-items:start}
@@ -157,14 +162,8 @@ pre{margin:16px 0 0;padding:16px;overflow-x:auto;border:1px solid var(--line);bo
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;box-shadow:inset 0 -1px 0 var(--line)}.stack td{display:flow-root;padding:4px 0 4px 96px;box-shadow:none}.stack td::before{content:attr(data-l);float:left;width:88px;margin-left:-96px;color:var(--mute);font-size:13px;font-weight:600}}
 
 /* Écran Univers : tout tient dans la hauteur de la fenêtre */
-body[data-view=univers]{height:100svh;display:flex;flex-direction:column}
-body[data-view=univers]>.top{flex:none}
-body[data-view=univers]>#view{flex:1;min-height:0;padding-block:24px}
-.univers-board{height:100%;min-height:0;display:flex;flex-direction:column;gap:16px}
-.univers-heading{flex:none;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px}
-.univers-heading h1{font-size:28px;line-height:36px}
-.univers-heading p{margin:0;color:var(--mute);font-size:15px;line-height:20px}
-.univers-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--univers-cols,4),minmax(0,1fr));grid-template-rows:repeat(var(--univers-rows,2),minmax(0,1fr));gap:16px}
+.univers-board{display:flex;flex-direction:column;gap:16px}
+.univers-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:220px;gap:16px}
 .univers-choice{appearance:none;display:flex;flex-direction:column;min-height:0;padding:0;overflow:hidden;border:0;border-radius:6px;background:var(--surface);box-shadow:0 0 0 1px var(--line);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:box-shadow .16s var(--ease),background-color .16s var(--ease)}
 .univers-choice:hover{background:var(--elevated);box-shadow:0 0 0 1px var(--line-strong)}
 .univers-choice[aria-pressed=true]{box-shadow:0 0 0 2px var(--gold)}
@@ -187,11 +186,9 @@ body[data-view=univers]>#view{flex:1;min-height:0;padding-block:24px}
   .top-bar .tabs{order:3;width:100%;overflow-x:auto;box-shadow:inset 0 1px 0 var(--line)}
   .top-bar .chip{min-height:44px}
   #view{padding-block:24px 32px}
-  .view-head h1,.focus .side h1,.doc h1,.univers-heading h1{font-size:22px;line-height:28px}
-  body[data-view=univers]>#view{padding-block:16px}
+  .view-head h1,.focus .side h1,.doc h1{font-size:22px;line-height:28px}
   .univers-board{gap:12px}
-  .univers-heading p{display:none}
-  .univers-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--univers-mobile-rows,4),minmax(0,1fr));gap:8px}
+  .univers-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px}
   .univers-caption{min-height:44px;padding:4px 12px}
   .univers-caption small{display:none}
   .univers-cast{right:4px;bottom:4px;padding:4px}
@@ -199,7 +196,6 @@ body[data-view=univers]>#view{flex:1;min-height:0;padding-block:24px}
 }
 @media(max-height:620px) and (min-width:701px){
   .top-bar,.top-bar .chip{min-height:56px}
-  body[data-view=univers]>#view{padding-block:16px}
   .univers-board,.univers-grid{gap:12px}
   .univers-caption{min-height:44px;padding-block:4px}
 }
@@ -303,7 +299,7 @@ body[data-view=univers]>#view{flex:1;min-height:0;padding-block:24px}
 .flamel-screen[data-world-id=espace]{--fm-background:#0A1222!important;--fm-surface:#111C33!important;--fm-elevated:#1A2946!important;--fm-ink:#EAF4F8!important;--fm-muted:#A9BED0!important;--fm-accent:#7FD6D0!important;--fm-accent-ink:#08202A!important;--fm-border:#2D4566!important;--fm-success:#9EE5BC!important;--fm-danger:#FFA4AA!important;--fm-radius:4px!important;--fm-border-width:1px!important;--fm-font-display:'Oxanium',sans-serif}
 .flamel-screen[data-world-id=post-apo]{--fm-background:#161D18!important;--fm-surface:#1F2A22!important;--fm-elevated:#2A372D!important;--fm-ink:#E4DFC8!important;--fm-muted:#B6BCA6!important;--fm-accent:#D2B06A!important;--fm-accent-ink:#1C2119!important;--fm-border:#475444!important;--fm-success:#AED092!important;--fm-danger:#E3A28E!important;--fm-radius:2px!important;--fm-border-width:1px!important;--fm-font-display:'Barlow Condensed',sans-serif}
 .flamel-screen[data-world-id=zombies]{--fm-background:#131D20!important;--fm-surface:#1B2A2E!important;--fm-elevated:#25383C!important;--fm-ink:#E2E4D0!important;--fm-muted:#AFBCB4!important;--fm-accent:#B8D07A!important;--fm-accent-ink:#142018!important;--fm-border:#3E5459!important;--fm-success:#A5C997!important;--fm-danger:#E8907E!important;--fm-radius:2px!important;--fm-border-width:1px!important;--fm-font-display:'Barlow Condensed',sans-serif}
-.flamel-screen[data-world-id=dinosaures]{--fm-background:#E8DFC6!important;--fm-surface:#EDE4CC!important;--fm-elevated:#F8F3E6!important;--fm-ink:#1E2A24!important;--fm-muted:#556458!important;--fm-accent:#A4542E!important;--fm-accent-ink:#FFFFFF!important;--fm-border:#8A7A58!important;--fm-success:#2F6B45!important;--fm-danger:#9D4335!important;--fm-radius:6px!important;--fm-border-width:1px!important;--hp:#B0452E}
+.flamel-screen[data-world-id=dinosaures]{--fm-background:#111E20!important;--fm-surface:#182C30!important;--fm-elevated:#233E41!important;--fm-ink:#F4E9C3!important;--fm-muted:#A9BDAC!important;--fm-accent:#F0C477!important;--fm-accent-ink:#1D271F!important;--fm-border:#9AAB79!important;--fm-success:#8FC58C!important;--fm-danger:#DF8F6E!important;--fm-radius:0px!important;--fm-border-width:3px!important;--fm-font-display:'Pixelify Sans',monospace;--hp:#DF8F6E}
 .flamel-screen [style*="top: -12px"][style*="nowrap"]{display:block!important;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis;line-height:24px!important}
 
 /* refine:start */
@@ -382,14 +378,23 @@ body[data-view=univers]>#view{flex:1;min-height:0;padding-block:24px}
   *,*::before,*::after{animation:none!important;transition-duration:.12s!important;transition-property:opacity!important;scroll-behavior:auto!important}
 }
 </style>
+<link rel="stylesheet" href="../../public/worlds/atelier.css">
+<link rel="stylesheet" href="../../public/worlds/flamel-brand.css">
+<link rel="stylesheet" href="../../public/worlds/flamel-screens.css">
+<link rel="stylesheet" href="../../public/worlds/atelier-responsive.css">
+<link rel="stylesheet" href="../../public/worlds/atelier-layout.css">
+<script src="../../public/worlds/flamel-brand.js" defer></script>
+<script src="../../public/worlds/atelier-layout.js" defer></script>
 </head>
 <body>
 <header class="top">
   <div class="wrap top-bar">
     <a class="brand" href="#presentation"><b>Flamel</b></a>
     <nav class="tabs" id="nav-main" aria-label="Sections"></nav>
+    <button class="atelier-menu-toggle" type="button" aria-expanded="false" aria-controls="atelier-navigation">Menu <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
   </div>
-  <div class="wrap top-sub">
+  <div class="wrap top-sub" id="atelier-navigation">
+    <nav class="side-toc" id="nav-toc" aria-label="Sommaire de la présentation"></nav>
     <div class="screens-bar" id="nav-bar">
       <button type="button" class="nav-arrow" data-dir="-1" aria-label="Onglets précédents"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
       <nav class="screens" id="nav" aria-label="Écrans"></nav>
@@ -400,7 +405,7 @@ body[data-view=univers]>#view{flex:1;min-height:0;padding-block:24px}
 <main class="wrap" id="view"></main>
 <template id="resume"><article class="doc">
   <div class="doc-head">
-    <h1>Présentation</h1>
+    <div class="doc-title-row"><div><p class="atelier-eyebrow">L’alchimie de l’apprentissage</p><h1>Chaque savoir<br>ouvre un monde.</h1><p class="doc-tagline">Un cours. Une quête. Mille découvertes.</p></div><div class="doc-brand-art" aria-label="Flamel, les quêtes du savoir"><div data-flamel-brand="hero">Flamel</div></div></div>
     <p class="lead">Un jeu d'aventure où l'élève révise <strong>n'importe quel cours</strong> : il le prend en photo (ou son prof le lui envoie), l'IA le transforme en aventure dans l'univers qu'il préfère, et chaque combat est une question. Le même outil l'aide ensuite à <strong>s'orienter</strong> et à <strong>se former</strong>, selon son âge et son niveau.</p>
     <p class="note">Nicolas Flamel accueille l'élève et l'accompagne dans ses apprentissages. Depuis le menu général, on peut lui parler ou consulter Sybille pour explorer son orientation. Les maquettes sont vivantes : boutons et liens fonctionnent. Choisissez un univers, puis parcourez les écrans.</p>
     <div class="keypoints">
@@ -408,7 +413,7 @@ body[data-view=univers]>#view{flex:1;min-height:0;padding-block:24px}
       <p><strong>Compétences et succès générés par l’IA.</strong> L’IA tire des mots-clés de chaque cours et de ce que le joueur a vraiment appris : ses compétences et ses succès s’adaptent à chaque matière et à chaque apprenant, sans liste fermée.</p>
     </div>
     <nav class="toc" aria-label="Sections de la présentation">
-      <a href="#r-concept">Concept</a><a href="#r-boucle">Boucle de jeu</a><a href="#r-archi">Architecture</a><a href="#r-ia">IA</a><a href="#r-mvp">Périmètre</a><a href="#r-stack">Stack</a><a href="#r-equipe">Répartition</a><a href="#r-planning">Planning</a><a href="#r-risques">Risques</a><a href="#r-demo">Démo</a>
+      <a href="#r-concept">Concept</a><a href="#r-boucle">Boucle de jeu</a><a href="#r-archi">Architecture</a><a href="#r-ia">IA</a><a href="#r-mvp">Périmètre</a><a href="#r-stack">Stack</a><a href="#r-equipe">Répartition</a><a href="#r-planning">Planning</a><a href="#r-risques">Risques</a><a href="#r-demo">Démo</a><a href="#r-univers">Univers</a>
     </nav>
   </div>
 
@@ -535,11 +540,21 @@ body[data-view=univers]>#view{flex:1;min-height:0;padding-block:24px}
     </ol>
     <p>Prévoir un pack déjà généré en secours si le réseau lâche.</p>
   </section>
+
+  <section id="r-univers">
+    <h2>Univers</h2>
+    <p>Le même cours se joue dans l'univers de son choix. Choisissez-en un pour parcourir les écrans dans son décor.</p>
+    <div class="univers-slot"></div>
+  </section>
 </article>
 </template>
 <script src="../../public/worlds/worlds.js"></script>
 <script src="../../public/worlds/mockup.js"></script>
 <script src="../../public/worlds/interviews.js"></script>
+<script src="../../public/worlds/ambience-dialogue.js"></script>
+<script src="../../public/worlds/ambience-actors.js"></script>
+<script src="../../public/worlds/ambience-battle.js"></script>
+<script src="../../public/worlds/ambience.js"></script>
 <script>
 const WORLD_LABELS = { 'fantasy-toon': 'Fantasy', 'fantasy-pixel': 'Fantasy rétro', pirate: 'Pirates', hantee: 'Maison hantée', zombies: 'Zombies', licorne: 'Arc-en-ciel', espace: 'Espace', 'post-apo': 'Post-apo', dinosaures: 'Dinosaures' };
 const ICONS = {
@@ -565,7 +580,7 @@ function editScreen(screen, edit) {
 function refineFlamelScreens(screens) {
   const get = (id) => screens.find((s) => s.id === id);
   const titles = {
-    main: 'Profil et univers', scan: 'Envoi du cours', hub: 'Le QG', lecon: 'Leçon', carte: 'Carte',
+    main: 'Choix de l’univers', scan: 'Envoi du cours', hub: 'Le QG', lecon: 'Leçon', carte: 'Carte',
     combat: 'Combat', victoire: 'Victoire', 'combat-pirate': 'Combat, erreur et bouclier',
     'hub-licorne': 'QG, version 9 ans', profil: 'Profil', orientation: 'Orientation', prof: 'Espace prof',
     interet: 'Centre d’intérêt', questionnaire: 'QCM d’orientation',
@@ -601,7 +616,18 @@ function refineFlamelScreens(screens) {
   get('accueil').tpl = get('accueil').tpl.replace('Passer le tutoriel · Menu général', 'Passer le tutoriel');
   for (const id of ['hub', 'combat']) get(id).tpl = get(id).tpl.replaceAll('fill="{{h}}"', 'style="fill: {{h}}"');
   const welcome = screens.find((s) => s.id === 'bienvenue');
-  if (welcome) welcome.tpl = welcome.tpl.replace('<span class="fm-small">Les quêtes du savoir</span>', '').replace('Apprendre · S’orienter · Se former', 'Apprendre, s’orienter, se former');
+  if (welcome) {
+    welcome.tpl = welcome.tpl.replace('<span class="fm-small">Les quêtes du savoir</span>', '').replace('Apprendre · S’orienter · Se former', 'Apprendre, s’orienter, se former');
+    editScreen(welcome, (root) => {
+      root.querySelector('.fm-page-header').innerHTML = '<div data-flamel-brand="compact">Flamel</div><span class="fm-welcome-edition">L’aventure commence ici</span>';
+      const portrait = root.querySelector('.fm-welcome-portrait');
+      const art = document.createElement('div');
+      art.className = 'fm-welcome-art';
+      portrait.replaceWith(art);
+      art.appendChild(portrait);
+      root.querySelector('.fm-welcome > .fm-small').classList.add('fm-welcome-kicker');
+    });
+  }
   const pirate = get('combat-pirate');
   pirate.tpl = combat.tpl.replace('data-screen-id="combat"', 'data-screen-id="combat-pirate"');
   pirate.code = combat.code.replace('this.state = { picked: null }', "this.state = { picked: '14 cm' }");
@@ -724,15 +750,46 @@ function mount(s, host) {
   mountFlamelMockup(s, inst);
   const themed = inst.renderVals;
   inst.renderVals = () => refineFlamelVals(s, themed());
-  inst._rerender = () => { host.replaceChildren(); let vals = {}; try { vals = inst.renderVals() || {}; } catch (e) { console.error(e); } tpl.childNodes.forEach((n) => build(n, vals, host)); };
+  inst._rerender = () => {
+    const pathOf = (element) => {
+      const path = [];
+      while (element && element !== host) {
+        path.unshift([...element.parentElement.children].indexOf(element));
+        element = element.parentElement;
+      }
+      return path;
+    };
+    const atPath = (path) => path.reduce((element, index) => element?.children[index], host);
+    const active = host.contains(document.activeElement) ? document.activeElement : null;
+    const activePath = active ? pathOf(active) : null;
+    const scrolls = [...host.querySelectorAll('*')].filter((element) => element.scrollTop || element.scrollLeft)
+      .map((element) => ({ path: pathOf(element), top: element.scrollTop, left: element.scrollLeft }));
+    const previous = host.querySelector('.flamel-screen');
+    const vals = inst.renderVals() || {};
+    const battleResult = previous && s.id.startsWith('combat') && inst.state.picked !== null ? (vals.showGood ? 'hit' : 'hurt') : null;
+    globalThis.FLAMEL_AMBIENCE?.destroy(previous);
+    host.replaceChildren();
+    tpl.childNodes.forEach((n) => build(n, vals, host));
+    const root = host.querySelector('.flamel-screen');
+    globalThis.FLAMEL_AMBIENCE?.mount(root);
+    if (battleResult) globalThis.FLAMEL_BATTLE?.play(root, battleResult);
+    scrolls.forEach(({ path, top, left }) => { const element = atPath(path); if (element) { element.scrollTop = top; element.scrollLeft = left; } });
+    if (activePath) {
+      const target = atPath(activePath);
+      if (target?.tagName === active.tagName && !target.disabled) target.focus({ preventScroll: true });
+    }
+  };
   inst._rerender();
 }
 
 const nav = document.getElementById('nav'), navMain = document.getElementById('nav-main'), view = document.getElementById('view');
-navMain.innerHTML = '<a class="chip" href="#presentation">Présentation</a><a class="chip" href="#univers">Univers</a><a class="chip" href="#parcours">Parcours</a><a class="chip" href="#ecrans">Écrans</a>';
-nav.innerHTML = SCREENS.map((s) => `<a class="chip" href="#ecran-${s.id}"><span class="n">${s.index + 1}</span>${s.title}</a>`).join('');
+navMain.innerHTML = '<a class="chip" href="#presentation">Présentation</a><a class="chip" href="#parcours">Parcours</a><a class="chip" href="#ecrans">Écrans</a>';
+// Sommaire de la présentation, repris dans la colonne de gauche.
+const toc = document.getElementById('nav-toc');
+toc.innerHTML = '<p class="side-label">Sommaire</p>' + [...document.getElementById('resume').content.querySelectorAll('.toc a')].map((a) => a.outerHTML).join('');
+nav.innerHTML = SCREENS.map((s) => `<a class="chip" href="#ecran-${s.id}" title="${s.title}"><span class="n">${s.index + 1}</span><span class="t">${s.title}</span></a>`).join('');
 
-function univers() {
+function univers(slot) {
   const worlds = globalThis.FLAMEL_WORLDS;
   const select = document.getElementById('flamel-world-select');
   const labels = WORLD_LABELS;
@@ -742,13 +799,8 @@ function univers() {
   const asset = (w, file) => new URL(`${w.id}/${file}`, globalThis.FLAMEL_ASSET_BASE).href;
   const board = document.createElement('section');
   board.className = 'univers-board';
-  board.setAttribute('aria-labelledby', 'univers-title');
-  board.innerHTML = '<div class="univers-heading"><h1 id="univers-title">Univers</h1><p>Choisissez un univers pour voir les maquettes dans son décor.</p></div><div class="univers-grid"></div>';
+  board.innerHTML = '<div class="univers-grid"></div>';
   const grid = board.querySelector('.univers-grid');
-  const rows = Math.ceil(entries.length / 4);
-  grid.style.setProperty('--univers-rows', rows);
-  grid.style.setProperty('--univers-cols', Math.ceil(entries.length / rows));
-  grid.style.setProperty('--univers-mobile-rows', Math.ceil(entries.length / 2));
   entries.forEach((w) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -790,17 +842,26 @@ function univers() {
     });
     grid.appendChild(button);
   });
-  view.appendChild(board);
+  slot.appendChild(board);
 }
 
 function card(s) {
   const sc = s.fluid ? 0.36 : 0.62, w = s.fluid ? 1280 : 390, h = s.fluid ? 1000 : 844;
   const d = document.createElement('article');
   d.className = 'card'; d.style.setProperty('--cw', Math.round(w * sc) + 'px'); d.style.setProperty('--ch', Math.round(h * sc) + 'px');
-  d.innerHTML = `<div class="stage"><div class="scr" style="width:${w}px;transform:scale(${sc})"></div></div><h3><a href="#ecran-${s.id}"><span class="n">${s.index + 1}</span><span class="t"></span></a></h3><p></p>`;
+  d.innerHTML = `<h3><a href="#ecran-${s.id}"><span class="n">${s.index + 1}</span><span class="t"></span></a></h3><p></p><a class="stage" href="#ecran-${s.id}"><div class="scr" inert aria-hidden="true" style="width:${w}px;transform:scale(${sc})"></div></a>`;
+  d.querySelector('.stage').setAttribute('aria-label', `Ouvrir l’écran : ${s.title}`);
   d.querySelector('h3 .t').textContent = s.title;
   d.querySelector('p').textContent = s.desc;
   mount(s, d.querySelector('.scr'));
+  const prefix = `preview-${s.id}-`;
+  d.querySelectorAll('.scr [id]').forEach((element) => { element.id = prefix + element.id; });
+  d.querySelectorAll('.scr *').forEach((element) => {
+    for (const attr of [...element.attributes]) {
+      if (['for', 'aria-labelledby', 'aria-describedby', 'aria-controls'].includes(attr.name)) element.setAttribute(attr.name, attr.value.split(' ').map((id) => prefix + id).join(' '));
+      else if (attr.value.includes('url(#')) element.setAttribute(attr.name, attr.value.replace(/url\(#([^)]+)\)/g, `url(#${prefix}$1)`));
+    }
+  });
   return d;
 }
 function overview() {
@@ -837,35 +898,44 @@ function focus(s) {
   mount(s, scr);
   if (!s.fluid) {
     let ro = null;
-    const fit = () => { const box = view.querySelector('.main'); if (!box) { if (ro) ro.disconnect(); return; } const avail = Math.min(390, box.clientWidth); const sc = avail / 390; scr.style.width = '390px'; scr.style.transform = `scale(${sc})`; stage.style.width = Math.round(390 * sc) + 'px'; stage.style.height = Math.round(844 * sc) + 'px'; };
-    fit(); ro = new ResizeObserver(fit); ro.observe(view.querySelector('.main'));
+    const box = view.querySelector('.main');
+    const fit = () => {
+      if (!box.isConnected) { if (ro) ro.disconnect(); return; }
+      const height = matchMedia('(min-width: 1000px)').matches ? Math.max(0, box.clientHeight - 32) : 844;
+      const avail = Math.min(390, box.clientWidth, height * 390 / 844);
+      const scale = avail / 390;
+      scr.style.width = '390px'; scr.style.transform = `scale(${scale})`;
+      stage.style.width = Math.round(390 * scale) + 'px'; stage.style.height = Math.round(844 * scale) + 'px';
+    };
+    fit(); ro = new ResizeObserver(fit); ro.observe(box);
   }
 }
 let current = null;
 function labelCells() { view.querySelectorAll('table.stack').forEach((t) => { const hs = [...t.querySelectorAll('thead th')].map((h) => h.textContent); t.querySelectorAll('tbody tr').forEach((r) => [...r.cells].forEach((c, i) => { c.dataset.l = hs[i] || ''; })); }); }
 function route() {
-  const alias = { '': 'presentation', resume: 'presentation', apercu: 'parcours' };
+  const alias = { '': 'presentation', resume: 'presentation', apercu: 'parcours', univers: 'r-univers', ambiances: 'ecran-hub' };
   let id = (location.hash || '').replace(/^#/, '');
   if (id in alias) id = alias[id];
   if (id === 'ecrans') { location.replace('#ecran-' + (current || SCREENS[0]).id); return; }
   const s = ALL_SCREENS.find((x) => 'ecran-' + x.id === id);
   current = s || null;
   const isDoc = id === 'presentation' || id.startsWith('r-');
-  document.body.dataset.view = id === 'univers' ? 'univers' : isDoc ? 'resume' : 'maquettes';
+  document.body.dataset.view = isDoc ? 'resume' : 'maquettes';
   document.body.dataset.section = s ? 'ecrans' : isDoc ? 'presentation' : id;
   if (isDoc && view.querySelector('.doc')) { const t = document.getElementById(id); if (t && id !== 'presentation') t.scrollIntoView(); else window.scrollTo(0, 0); return; }
   view.replaceChildren();
-  if (s) focus(s); else if (id === 'univers') univers(); else if (isDoc) { view.appendChild(document.getElementById('resume').content.cloneNode(true)); labelCells(); const t = id !== 'presentation' && document.getElementById(id); requestAnimationFrame(() => { if (t) t.scrollIntoView(); else window.scrollTo(0, 0); }); } else overview();
-  const key = s ? 'ecran-' + (s.variantOf || s.id) : (isDoc ? 'presentation' : id === 'univers' ? 'univers' : 'parcours');
+  if (s) focus(s); else if (isDoc) { view.appendChild(document.getElementById('resume').content.cloneNode(true)); labelCells(); univers(view.querySelector('.univers-slot')); const t = id !== 'presentation' && document.getElementById(id); requestAnimationFrame(() => { if (t) t.scrollIntoView(); else window.scrollTo(0, 0); }); } else overview();
+  const key = s ? 'ecran-' + (s.variantOf || s.id) : (isDoc ? 'presentation' : 'parcours');
   const section = s ? 'ecrans' : key;
   nav.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-current', c.getAttribute('href') === '#' + key ? 'page' : 'false'));
   navMain.querySelectorAll('.chip').forEach((c) => { const h = c.getAttribute('href'); c.setAttribute('aria-current', h === '#' + key ? 'page' : h === '#' + section ? 'true' : 'false'); });
   const on = nav.querySelector('[aria-current=page]'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  toc.querySelectorAll('a').forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + id)));
   requestAnimationFrame(syncArrows);
-  if (s || id === 'univers') window.scrollTo(0, 0);
+  if (s) window.scrollTo(0, 0);
 }
 document.addEventListener('keydown', (e) => {
-  if (!current || /input|select|textarea/i.test((e.target.tagName || ''))) return;
+  if (!current || e.defaultPrevented || e.target.closest('input,select,textarea,button,[role=radio],[role=radiogroup],[contenteditable=true]')) return;
   if (e.key === 'ArrowRight') location.hash = 'ecran-' + SCREENS[(current.index + 1) % SCREENS.length].id;
   if (e.key === 'ArrowLeft') location.hash = 'ecran-' + SCREENS[(current.index - 1 + SCREENS.length) % SCREENS.length].id;
 });
@@ -912,7 +982,7 @@ route();
     thumb.append(bg);
     const name = document.createElement('strong');
     name.textContent = WORLD_LABELS[w.id] || w.name;
-    b.title = w.name;
+    b.title = `${WORLD_LABELS[w.id] || w.name} · ${w.name}`;
     b.append(thumb, name);
     b.addEventListener('click', () => {
       select.value = w.id;
@@ -920,7 +990,12 @@ route();
     });
     list.appendChild(b);
   });
-  const sync = () => list.querySelectorAll('.world-card').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.world === select.value)));
+  const title = strip.querySelector('.world-strip-title');
+  const sync = () => {
+    list.querySelectorAll('.world-card').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.world === select.value)));
+    const active = worlds.find((w) => w.id === select.value);
+    title.textContent = active ? `Univers : ${WORLD_LABELS[active.id] || active.name}` : 'Univers';
+  };
   document.addEventListener('flamelworldchange', sync);
   sync();
   const bar = document.getElementById('nav-bar');

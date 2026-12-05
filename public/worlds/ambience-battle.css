@@ -1,0 +1,32 @@
+/* Impacts brefs et lisibles, au-dessus du décor mais sans capturer les gestes. */
+.fm-battle-status { position:absolute!important; width:1px!important; height:1px!important; margin:-1px!important; overflow:hidden!important; clip-path:inset(50%); white-space:nowrap; }
+.fm-impact, .fm-heart-burst { position:absolute; width:0; height:0; z-index:20; pointer-events:none; color:var(--fm-danger,#e96a79); }
+.fm-impact *, .fm-heart-burst *, .fm-impact-glow { pointer-events:none; }
+.fm-impact-slash { position:absolute; width:145px!important; height:145px!important; max-width:none!important; left:-72px; top:-72px; object-fit:contain; filter:drop-shadow(0 0 6px #ffe4a0); animation:fm-impact-slash .5s ease-out both; }
+.fm-impact-particle { position:absolute; width:20px!important; height:20px!important; max-width:none!important; left:-10px; top:-10px; object-fit:contain; filter:drop-shadow(0 0 3px #ffd879); animation:fm-impact-scatter .72s cubic-bezier(.15,.7,.2,1) both; }
+.fm-impact-label { position:absolute; left:0; top:-80px; white-space:nowrap; padding:3px 9px; border:1px solid #f9db91; border-radius:4px; color:#fff0c8; background:#28221ee8; font:700 15px/1.5 var(--fm-font,system-ui); text-shadow:0 1px 2px #1c1824; animation:fm-impact-label 1.15s ease-out both; }
+.fm-impact-glow { position:absolute; inset:0; z-index:5; background:radial-gradient(ellipse at 54% 46%,#ffdb7b55,transparent 58%); animation:fm-impact-glow .48s ease-out both; }
+.flamel-screen .fm-enemy.fm-battle-react { animation:fm-enemy-recoil .48s ease-out both!important; }
+.fm-heart-half { position:absolute; left:-15px; top:-14px; width:30px; height:28px; filter:drop-shadow(0 2px 2px #2b182933); }
+.fm-heart-half svg { width:100%; height:100%; }
+.fm-heart-left { clip-path:polygon(0 0,58% 0,44% 34%,58% 57%,44% 79%,50% 100%,0 100%); animation:fm-heart-break-left .85s cubic-bezier(.2,.6,.4,1) both; }
+.fm-heart-right { clip-path:polygon(58% 0,100% 0,100% 100%,50% 100%,44% 79%,58% 57%,44% 34%); animation:fm-heart-break-right .85s cubic-bezier(.2,.6,.4,1) both; }
+.fm-heart-loss { position:absolute; left:18px; top:-18px; color:var(--fm-danger,#e96a79); font:800 22px/1 var(--fm-font,system-ui); text-shadow:0 1px 2px var(--fm-surface,#171a30); animation:fm-heart-loss 1s ease-out both; }
+.fm-heart-burst .fm-impact-particle { width:12px!important; height:12px!important; left:-6px; top:-6px; filter:sepia(1) saturate(3) hue-rotate(300deg) drop-shadow(0 0 2px #e96a79); }
+.fm-demo-hearts .fm-heart.is-lost { opacity:.22; filter:grayscale(1); }
+@keyframes fm-enemy-recoil { 0%,100% { translate:0 0; scale:1; filter:none; } 16% { translate:9px -2px; scale:.95 1.03; filter:brightness(1.35) sepia(.25); } 38% { translate:-5px 0; scale:1.04 .98; } 64% { translate:3px 0; } }
+@keyframes fm-impact-slash { 0% { opacity:0; transform:rotate(-30deg) scale(.5); } 18% { opacity:.95; transform:rotate(0) scale(1.08); } 100% { opacity:0; transform:rotate(24deg) scale(1.3); } }
+@keyframes fm-impact-scatter { 0% { opacity:0; transform:translate(0,0) scale(.3); } 15% { opacity:1; } 100% { opacity:0; transform:translate(var(--dx),var(--dy)) rotate(var(--turn)) scale(.15); } }
+@keyframes fm-impact-label { 0% { opacity:0; transform:translate(-50%,8px) scale(.94); } 18%,60% { opacity:1; } 100% { opacity:0; transform:translate(-50%,-20px) scale(1); } }
+@keyframes fm-impact-glow { from { opacity:.7; } to { opacity:0; } }
+@keyframes fm-heart-break-left { 0% { opacity:1; transform:translate(0,0) rotate(0) scale(1.15); } 35% { opacity:1; transform:translate(-12px,-12px) rotate(-23deg); } 100% { opacity:0; transform:translate(-25px,22px) rotate(-48deg) scale(.5); } }
+@keyframes fm-heart-break-right { 0% { opacity:1; transform:translate(0,0) rotate(0) scale(1.15); } 35% { opacity:1; transform:translate(12px,-10px) rotate(22deg); } 100% { opacity:0; transform:translate(25px,25px) rotate(44deg) scale(.5); } }
+@keyframes fm-heart-loss { 0% { opacity:0; transform:translateY(4px); } 20%,65% { opacity:1; } 100% { opacity:0; transform:translateY(-28px); } }
+.fm-motion-paused :is(.fm-impact,.fm-heart-burst,.fm-impact-glow,.fm-battle-react),
+.fm-motion-paused :is(.fm-impact,.fm-heart-burst) *,
+.fm-offscreen :is(.fm-impact,.fm-heart-burst,.fm-impact-glow,.fm-battle-react),
+.fm-offscreen :is(.fm-impact,.fm-heart-burst) * { animation-play-state:paused!important; }
+@media(prefers-reduced-motion:reduce) {
+  .fm-impact,.fm-heart-burst,.fm-impact-glow { display:none!important; }
+  .flamel-screen .fm-enemy.fm-battle-react { animation:none!important; }
+}

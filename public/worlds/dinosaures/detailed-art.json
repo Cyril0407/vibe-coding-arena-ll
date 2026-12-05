@@ -1,0 +1,24 @@
+{
+  "purpose": "Les vignettes du catalogue respectent les tailles du registre. Les rencontres utilisent les sprites animés originaux 128×64 via bestiary.js.",
+  "artwork": [
+    {
+      "source": "vendor/pixramen/ready/idle-01.png",
+      "thumbnail": "enemy-1.png",
+      "thumbnailSize": [
+        32,
+        32
+      ],
+      "artist": "pixramen"
+    },
+    {
+      "source": "vendor/patrick-winter/ready/idle-01.png",
+      "thumbnail": "boss.png",
+      "thumbnailSize": [
+        64,
+        64
+      ],
+      "artist": "Patrick_Winter"
+    }
+  ],
+  "animation": "Aucun dessin ni interpolation générative : images dessinées par les artistes, assemblées en bandes."
+}

@@ -16,6 +16,17 @@ describe("le contrat d'univers chargé par l'app", () => {
     expect(() => parseWorldConfig({ ...fantasyToon, hub: "../other/bg-hub.svg" })).toThrow("chemin local");
   });
 
+  it("refuse une conseillère locale même en remplacement du troisième PNJ", () => {
+    const advisor = { ...fantasyToon.npcs[2], role: "advisor", name: "Conseillère locale" };
+    expect(() => parseWorldConfig({ ...fantasyToon, npcs: [...fantasyToon.npcs.slice(0, 2), advisor] })).toThrow("une conseillère propre à l'univers est interdite");
+    expect(() => parseWorldConfig({ ...fantasyToon, npcs: [...fantasyToon.npcs, advisor] })).toThrow("une conseillère propre à l'univers est interdite");
+  });
+
+  it("exige exactement les trois rôles locaux sans doublon", () => {
+    expect(() => parseWorldConfig({ ...fantasyToon, npcs: fantasyToon.npcs.slice(0, 2) })).toThrow("3 entrées attendues");
+    expect(() => parseWorldConfig({ ...fantasyToon, npcs: [fantasyToon.npcs[0], fantasyToon.npcs[1], fantasyToon.npcs[0]] })).toThrow("chacun une seule fois");
+  });
+
   it("isole un brouillon incomplet sans masquer les erreurs d'un univers prêt", () => {
     const draft = { id: "brouillon", status: "draft" };
     expect(parseAvailableWorlds([draft, fantasyToon])).toEqual([fantasyToon]);

@@ -1,0 +1,53 @@
+/* Rainbow portal: complete logo in heroes, symbol in compact navigation. */
+.flamel-screen[data-world-style="brand"] {
+  --fm-background: #0e1020;
+  --fm-surface: #171a30;
+  --fm-elevated: #20243f;
+  --fm-ink: #ede8da;
+  --fm-muted: #b6a387;
+  --fm-accent: #e4bb73;
+  --fm-accent-ink: #17120a;
+  --fm-border: #4a5080;
+  --fm-success: #7fcb97;
+  --fm-danger: #ee8290;
+  --fm-radius: 6px;
+  --fm-border-width: 1px;
+  --fm-frame: none;
+  --fm-font: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+}
+.fm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: 100%;
+  text-decoration: none;
+}
+.brand.fm-brand { align-items: center; padding-block: 8px; }
+.fm-brand .fm-brand-logo {
+  display: block;
+  flex: none;
+  width: 64px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.brand.fm-brand .fm-brand-context {
+  align-self: center;
+  margin-left: 8px;
+  padding: 4px 0 4px 18px;
+  border-left: 1px solid rgb(228 187 115 / 18%);
+  color: var(--mute, #a8adc8);
+  font-size: 12px;
+  line-height: 20px;
+}
+.fm-brand--hero {
+  margin-inline: auto;
+}
+.fm-brand--hero .fm-brand-logo { width: 340px; }
+@media (max-width: 1100px) {
+  .brand.fm-brand .fm-brand-context { display: none; }
+}
+@media (max-width: 700px) {
+  .brand.fm-brand .fm-brand-logo { width: 56px; }
+}

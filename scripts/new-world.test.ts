@@ -105,6 +105,32 @@ describe("createWorld", () => {
     expect(result.replacementFiles).toContain("ui/frame.svg");
     expect(readFileSync(path.join(result.assetsDirectory, "ui/frame.svg"), "utf8")).toContain('width="9"');
   });
+
+  it("does not inherit a local advisor or its sprites from a legacy template", () => {
+    const { root, template, directory } = fixture();
+    template.npcs.push({ role: "advisor", name: "Ancienne conseillère", sprite: "portrait.svg" });
+    writeFileSync(path.join(directory, "portrait.svg"), "ancien portrait");
+    writeFileSync(path.join(directory, "npc-advisor.svg"), "ancienne conseillère");
+    mkdirSync(path.join(directory, "pack"));
+    writeFileSync(path.join(directory, "pack/npc-advisor.png"), "ancien sprite");
+    writeFileSync(path.join(root, "src/worlds/model.json"), JSON.stringify(template));
+    const result = createWorld({ root, id: "foret", style: "toon", from: "model" });
+    const created = JSON.parse(readFileSync(result.configFile, "utf8")) as typeof template;
+    expect(created.npcs.map((npc) => npc.role)).toEqual(["guide"]);
+    expect(result.replacementFiles).not.toContain("portrait.svg");
+    for (const reference of ["portrait.svg", "npc-advisor.svg", "pack/npc-advisor.png"]) {
+      expect(() => readFileSync(path.join(result.assetsDirectory, reference))).toThrow();
+    }
+  });
+
+  it("keeps archives and editable source files out of the public clone", () => {
+    const { root, directory } = fixture();
+    const sourceFiles = ["archive.zip", "art.psd", "sprite.aseprite", "sprite.ase", "archive.tar.gz", "art.kra"];
+    for (const reference of sourceFiles) writeFileSync(path.join(directory, reference), "source");
+    const result = createWorld({ root, id: "foret", style: "toon", from: "model" });
+    for (const reference of sourceFiles) expect(() => readFileSync(path.join(result.assetsDirectory, reference))).toThrow();
+    expect(readFileSync(path.join(result.assetsDirectory, "TODO.md"), "utf8")).toContain("sources/worlds/foret/");
+  });
 });
 
 describe("parseNewWorldArgs", () => {

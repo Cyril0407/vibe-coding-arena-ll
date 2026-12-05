@@ -1,0 +1,153 @@
+{
+  "source": "https://opengameart.org/content/free-dino-sprites",
+  "name": "Free Dino Sprites",
+  "id": "dino",
+  "download": "https://opengameart.org/sites/default/files/FreeDinoSprite.zip",
+  "license": "CC0-1.0",
+  "files": [
+    {
+      "bytes": 115108,
+      "height": 472,
+      "sha256": "ef9859e7abb5acf53aaadcf1c62f6ab1d88e877b1de86df00f1c733af0f899a7",
+      "file": "idle-01.png",
+      "width": 680
+    },
+    {
+      "bytes": 116022,
+      "height": 472,
+      "sha256": "4f9c316a211ff12fb772cb65ff89ef15ef8575579f113bc408ffab109f0a63b8",
+      "file": "idle-02.png",
+      "width": 680
+    },
+    {
+      "bytes": 116032,
+      "height": 472,
+      "sha256": "abc0d873c2bf79b3f4d78bdcd18bb2d6aff344d710607da1ac2fec14d598355a",
+      "file": "idle-03.png",
+      "width": 680
+    },
+    {
+      "bytes": 115398,
+      "height": 472,
+      "sha256": "672dcf2280cb3f9aa8d09779d2bf5ebc10e94072d5eae7c920cde4504ce4fccc",
+      "file": "idle-04.png",
+      "width": 680
+    },
+    {
+      "bytes": 116151,
+      "height": 472,
+      "sha256": "20f6cedc6f2287691b23a520ffa2ec508c23dcd66a64a3838ffe967757037309",
+      "file": "idle-05.png",
+      "width": 680
+    },
+    {
+      "bytes": 116227,
+      "height": 472,
+      "sha256": "0a0f3c364b4837fe71d1afebe8d128995801216ebb363ce124a9737ce172f5bd",
+      "file": "idle-06.png",
+      "width": 680
+    },
+    {
+      "bytes": 116307,
+      "height": 472,
+      "sha256": "e506693eede2b1626a720ac110a2e3b57220dd6d6bc787142c4a295a09a32587",
+      "file": "idle-07.png",
+      "width": 680
+    },
+    {
+      "bytes": 116735,
+      "height": 472,
+      "sha256": "79351f438ed523bbd8c0cf7de1a407d0e26af523bd402ef452068baeb63500f0",
+      "file": "idle-08.png",
+      "width": 680
+    },
+    {
+      "bytes": 117088,
+      "height": 472,
+      "sha256": "30f823a76d21156d78a72aca8d2035accbc649ad8355618c7f32282419b09153",
+      "file": "idle-09.png",
+      "width": 680
+    },
+    {
+      "bytes": 116539,
+      "height": 472,
+      "sha256": "8ed3074505cc9720a42a5ae2dc7723eb7563083b653669d9cb75d220c07792de",
+      "file": "idle-10.png",
+      "width": 680
+    },
+    {
+      "bytes": 113796,
+      "height": 472,
+      "sha256": "0d17590d3eaf2d796053e1dbb01ebbf5cea77ad5232ee09b6e66ae4e417811e1",
+      "file": "walk-01.png",
+      "width": 680
+    },
+    {
+      "bytes": 129032,
+      "height": 472,
+      "sha256": "69b35526a9053702306a28341593165c2e638fcb357fae87a12cc61a895b0d4b",
+      "file": "walk-02.png",
+      "width": 680
+    },
+    {
+      "bytes": 135670,
+      "height": 472,
+      "sha256": "773a2a978c3c753ae4460c98404caa801d52bed7f89e3994e2d97af34ee0619e",
+      "file": "walk-03.png",
+      "width": 680
+    },
+    {
+      "bytes": 138084,
+      "height": 472,
+      "sha256": "e872632426f20feef633e420eb11db3c24c840fbe676a1b377696404dab381d8",
+      "file": "walk-04.png",
+      "width": 680
+    },
+    {
+      "bytes": 131386,
+      "height": 472,
+      "sha256": "7537a44761b5208ab4054ab98a092235bbb560645f5e3f3b505b8460b0b99c28",
+      "file": "walk-05.png",
+      "width": 680
+    },
+    {
+      "bytes": 118667,
+      "height": 472,
+      "sha256": "5494265174db01bfdb187a912d75f07dc77ef665367051188a2d7c5b7a328d46",
+      "file": "walk-06.png",
+      "width": 680
+    },
+    {
+      "bytes": 123487,
+      "height": 472,
+      "sha256": "4f815392396b69a424afea29d5bdbdef4e7cf066684ba2152037d3a9b79ae6e2",
+      "file": "walk-07.png",
+      "width": 680
+    },
+    {
+      "bytes": 136524,
+      "height": 472,
+      "sha256": "d4c015d6505b67424785a43c6aecba94dc8791a0bbd8ae80dabde5772311de1f",
+      "file": "walk-08.png",
+      "width": 680
+    },
+    {
+      "bytes": 137762,
+      "height": 472,
+      "sha256": "40222615bbacfe9339316f7950d1671712ca3ce87891b5d936cf44ade03226a9",
+      "file": "walk-09.png",
+      "width": 680
+    },
+    {
+      "bytes": 126463,
+      "height": 472,
+      "sha256": "43df38f00fd7fc2e41837ee855a47e32c5e903afbc7bbd2b75bd701c3debdf18",
+      "file": "walk-10.png",
+      "width": 680
+    }
+  ],
+  "selection": "20 original PNG frames: Walk and Idle, frames 1–10. Filenames normalized only.",
+  "downloadedAt": "2026-12-05",
+  "author": "pzUH",
+  "archiveSha256": "a0b84c84bb0ab08d2f8d6eab7e998efa10a54c5866fc782865c442bb46073173"
+}

@@ -38,8 +38,7 @@
   "npcs": [
     { "role": "guide", "name": "Céleste, licorne des idées", "sprite": "npc-guide.svg", "color": "#AA8BE1" },
     { "role": "teacher-2", "name": "Flora, fée des découvertes", "sprite": "npc-teacher-2.svg", "color": "#F49BC0" },
-    { "role": "merchant", "name": "Pralin, ourson confiseur", "sprite": "npc-merchant.svg", "color": "#8DDDC9" },
-    { "role": "advisor", "name": "Nova, éclaireuse des possibles", "sprite": "npc-advisor.svg", "color": "#9EDCF0" }
+    { "role": "merchant", "name": "Pralin, ourson confiseur", "sprite": "npc-merchant.svg", "color": "#8DDDC9" }
   ],
   "zones": [
     { "name": "Les champs de fleurs", "bg": "bg-zone-1.svg", "enemy": "enemy-1.svg", "enemyName": "Le nuage grognon" },

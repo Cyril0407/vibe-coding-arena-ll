@@ -37,8 +37,7 @@
   "npcs": [
     { "role": "guide", "name": "Maître Brindille", "sprite": "npc-guide.svg", "color": "#8170BD" },
     { "role": "teacher-2", "name": "Professeure Pimprenelle", "sprite": "npc-teacher-2.svg", "color": "#68B8A0" },
-    { "role": "merchant", "name": "Basile Troc-et-Tout", "sprite": "npc-merchant.svg", "color": "#E69B61" },
-    { "role": "advisor", "name": "Sybille, chercheuse de chemins", "sprite": "npc-advisor.svg", "color": "#D47CA1" }
+    { "role": "merchant", "name": "Basile Troc-et-Tout", "sprite": "npc-merchant.svg", "color": "#E69B61" }
   ],
   "zones": [
     { "name": "Le bois Chuchoteur", "bg": "bg-zone-1.svg", "enemy": "enemy-1.svg", "enemyName": "Le gobelin Gribouille" },

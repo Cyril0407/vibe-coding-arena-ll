@@ -85,10 +85,19 @@ function assertWorldConfig(value: unknown): asserts value is WorldConfig {
   strings(object(config.vocab, `${id}.vocab`), ["hub", "hp", "damage", "currency", "boss", "adventureStart"], `${id}.vocab`);
   const player = object(config.player, `${id}.player`);
   for (const direction of ["front", "back"]) asset(player[direction], `${id}.player.${direction}`);
-  for (const [index, raw] of list(config.npcs, 4, `${id}.npcs`).entries()) {
+  if (Array.isArray(config.npcs) && config.npcs.some((npc) => isRecord(npc) && npc.role === "advisor")) {
+    throw new Error(`${id}.npcs : Sybille est un personnage transverse ; une conseillère propre à l'univers est interdite.`);
+  }
+  const npcs = list(config.npcs, 3, `${id}.npcs`);
+  for (const [index, raw] of npcs.entries()) {
     const npc = object(raw, `${id}.npcs.${index}`);
     strings(npc, ["role", "name", "color"], `${id}.npcs.${index}`);
     asset(npc.sprite, `${id}.npcs.${index}.sprite`);
+  }
+  for (const role of ["guide", "teacher-2", "merchant"]) {
+    if (npcs.filter((npc) => isRecord(npc) && npc.role === role).length !== 1) {
+      throw new Error(`${id}.npcs : un guide, teacher-2 et merchant attendus, chacun une seule fois.`);
+    }
   }
   for (const [index, raw] of list(config.zones, 4, `${id}.zones`).entries()) {
     const zone = object(raw, `${id}.zones.${index}`);

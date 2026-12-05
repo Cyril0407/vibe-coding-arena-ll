@@ -1,5 +1,6 @@
 export type WorldStyle = "toon" | "pixel";
 export type WorldStatus = "draft" | "ready";
+export type WorldNpcRole = "guide" | "teacher-2" | "merchant";
 
 export interface WorldItem {
   name: string;
@@ -49,7 +50,7 @@ export interface WorldConfig {
   pixelPalette?: string[];
   assetPack?: { name: string; author: string; license: string; source: string; licenseFile: string };
   player: { front: string; back: string };
-  npcs: { role: string; name: string; sprite: string; color: string }[];
+  npcs: { role: WorldNpcRole; name: string; sprite: string; color: string }[];
   zones: { name: string; bg: string; enemy: string; enemyName: string }[];
   boss: { name: string; sprite: string; bg: string };
   items: { shield: WorldItem; hint: WorldItem; fiftyFifty: WorldItem; relics: WorldItem[] };

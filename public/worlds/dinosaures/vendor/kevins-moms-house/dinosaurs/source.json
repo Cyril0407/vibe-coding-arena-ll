@@ -1,0 +1,216 @@
+{
+  "name": "dinosaurs_ [Version 1.1]",
+  "author": "Kevin's Mom's House (formerly analogStudios_)",
+  "source": "https://kevins-moms-house.itch.io/dinosaurs",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "noGenerativeAI": true,
+  "noGenerativeAISource": "https://kevins-moms-house.itch.io/dinosaurs",
+  "downloadPage": "https://kevins-moms-house.itch.io/dinosaurs/purchase",
+  "archive": {
+    "bytes": 135773,
+    "sha256": "b5b64ba7b9beccba9e9fdfc7856e4bfb9a0fc3f4765a316d04955ea6480ea80c"
+  },
+  "retrieved": "2026-12-05",
+  "files": [
+    {
+      "file": "dinosaurs_ [Version 1.1]/itch.io/dinosaurs_ [Background].gif",
+      "bytes": 42846,
+      "sha256": "58e244968b58babc0f9c40e321a81adbd803a322448f08eea1f72b62c5442cf1"
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/itch.io/dinosaurs_ [Cover].gif",
+      "bytes": 21330,
+      "sha256": "573ee9eb38ac0efd919305a589b17d3c9ac65f624f7aff497dbf85785845d716"
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/itch.io/dinosaurs_ [Screenshot 0].gif",
+      "bytes": 199449,
+      "sha256": "f9ef5f794228b15edb609c2ad4dd5771dc674f3fbf524d2d82c0392d2ce9571b"
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/itch.io/dinosaurs_ [Screenshot 1].png",
+      "bytes": 4056,
+      "sha256": "1cf628774553ede657d12fa68b5b25dc18f6bc60d82be16307a5645ca096f3e3",
+      "width": 468,
+      "height": 192
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/Read Me.txt",
+      "bytes": 643,
+      "sha256": "b14c94441b00dffa35147469c5837ba9c84dd90b7981123b239ee5aa4f2015e1"
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/Sprite-Sheets/Characters/Platformer/Parasaurolophus.png",
+      "bytes": 4323,
+      "sha256": "58ac1f48600f5f7148e4a9df4e9347e6652194b362754eedd652538d0640135e",
+      "width": 192,
+      "height": 312
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/Sprite-Sheets/Characters/Platformer/Stegasaurus.png",
+      "bytes": 4224,
+      "sha256": "31145a66a76c7d8f302b8bebcbd4113b1b962b8fe04b23d53c6c0d5babbaca63",
+      "width": 192,
+      "height": 312
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/Sprite-Sheets/Characters/Platformer/Tyrannosaurus Rex.png",
+      "bytes": 4206,
+      "sha256": "02b26c2bd6c62dfe5f1d36124c06888e4366e82db471948e154e20e7a55b88aa",
+      "width": 192,
+      "height": 312
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/Sprite-Sheets/Characters/Platformer/Utahraptor.png",
+      "bytes": 4557,
+      "sha256": "6ec21874cf6c5fc2544890ced82151b009ed4def341ee5d1de0733a639e3f549",
+      "width": 192,
+      "height": 312
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/Sprite-Sheets/Characters/Top-Down/Parasaurolophus [Down].png",
+      "bytes": 3348,
+      "sha256": "900ada27ab0b3687466498262506fdc643e86d347b5db1b0d0fb6a65d854a544",
+      "width": 192,
+      "height": 216
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/Sprite-Sheets/Characters/Top-Down/Parasaurolophus [Up].png",
+      "bytes": 3186,
+      "sha256": "dda5024f1c5ee2a8ba0cf81f9100337a52c4610207147eec199abbcba8fdb001",
+      "width": 192,
+      "height": 216
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/Sprite-Sheets/Characters/Top-Down/Stegasaurus [Down].png",
+      "bytes": 3270,
+      "sha256": "c0251ca187190238322a4b0ada501c938ee169c7592fd771bc8a319c6c46c6f1",
+      "width": 192,
+      "height": 216
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/Sprite-Sheets/Characters/Top-Down/Stegasaurus [Up].png",
+      "bytes": 3255,
+      "sha256": "620a53b89f455195a962add100308990eb12b63c46f75405b345027e4ebb4d7a",
+      "width": 192,
+      "height": 216
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/Sprite-Sheets/Characters/Top-Down/Tyrannosaurus Rex [Down].png",
+      "bytes": 3297,
+      "sha256": "f02e476cb9345b9591ed1bf215990711c5b44a8c0a3d6848d07ae233fabc719a",
+      "width": 192,
+      "height": 216
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/Sprite-Sheets/Characters/Top-Down/Tyrannosaurus Rex [Up].png",
+      "bytes": 3132,
+      "sha256": "599b7403d97bfd0db62bcfd5cd9be78575e1ab51b669f3719e7502e4afa2c824",
+      "width": 192,
+      "height": 216
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/Sprite-Sheets/Characters/Top-Down/Utahraptor [Down].png",
+      "bytes": 3609,
+      "sha256": "5920574fc7f4e4ce0043315dcdddbe4a0d8596ca6f3106f07c555615aec2bd08",
+      "width": 192,
+      "height": 216
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/Sprite-Sheets/Characters/Top-Down/Utahraptor [Up].png",
+      "bytes": 3480,
+      "sha256": "0c8f8b9a51a85823704d8646f08e85950dc1755fcfcaa415a5442711028d802c",
+      "width": 192,
+      "height": 216
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/Sprite-Sheets/Items/Fossil.png",
+      "bytes": 132,
+      "sha256": "3094d31e6ed371cbe5ecc2dc98534c33681f3490d1110fe98257ffa6e9132109",
+      "width": 8,
+      "height": 8
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/Sprite-Sheets/Items/Leaf.png",
+      "bytes": 171,
+      "sha256": "f5aa2d34c47fff60bced902c9a0f762968a8177569df7bf8a21fa17f142369b7",
+      "width": 8,
+      "height": 8
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/Sprite-Sheets/Items/Meat.png",
+      "bytes": 168,
+      "sha256": "d74382c16433777f39518f0a9cdeb940a958267193074a8687fe504710cc42f9",
+      "width": 8,
+      "height": 8
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/UI/Character Profiles.png",
+      "bytes": 408,
+      "sha256": "1938c6ddf29f52d4c77b8da9955df818543882ca185ec26c869fe0dd66b79435",
+      "width": 64,
+      "height": 16
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/UI/Hunger [Carnivore].png",
+      "bytes": 222,
+      "sha256": "ca9b3487c75bb4e4431cded525e779b3140bf1e354db7a4a520b33c6a679cef4",
+      "width": 24,
+      "height": 8
+    },
+    {
+      "file": "dinosaurs_ [Version 1.1]/UI/Hunger [Herbivore].png",
+      "bytes": 234,
+      "sha256": "7f790a42e2391ca377bf7b8ce4162f8a6d447c4c79647aba3e06270e29fe3246",
+      "width": 24,
+      "height": 8
+    },
+    {
+      "file": "idle-contact.png",
+      "bytes": 3276,
+      "sha256": "9633ed39d2a7f06b33ae6f4f9a86e28e37fbb32595a6a1c58e162f2895b4518d",
+      "width": 640,
+      "height": 160
+    },
+    {
+      "file": "inspection.png",
+      "bytes": 11601,
+      "sha256": "b5b100f37afae8ba955cc48a90a429caa1616d3811b23a45e8a845feeba52440",
+      "width": 896,
+      "height": 1008
+    }
+  ],
+  "layout": {
+    "frameWidth": 24,
+    "frameHeight": 24,
+    "topDown": {
+      "width": 192,
+      "height": 216,
+      "idle": {
+        "row": 0,
+        "frames": 4
+      },
+      "run": {
+        "row": 1,
+        "frames": 8
+      },
+      "roll": {
+        "row": 2,
+        "frames": 6
+      }
+    },
+    "platformer": {
+      "width": 192,
+      "height": 312,
+      "idle": {
+        "row": 0,
+        "frames": 4
+      },
+      "run": {
+        "row": 1,
+        "frames": 8
+      }
+    }
+  }
+}

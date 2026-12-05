@@ -129,12 +129,6 @@
       "name": "Paco, roi du troc",
       "sprite": "npc-merchant.svg",
       "color": "#ED826E"
-    },
-    {
-      "role": "advisor",
-      "name": "Naya, traceuse d’horizons",
-      "sprite": "npc-advisor.svg",
-      "color": "#9475BF"
     }
   ],
   "zones": [

@@ -47,9 +47,26 @@ afterEach(async () => {
 });
 
 describe("contrôle des univers", () => {
-  it("accepte un univers prêt complet et compte les 23 assets de jeu", async () => {
+  it("accepte un univers prêt complet et compte les 22 assets propres à l'univers", async () => {
     const { root } = await fixture();
-    expect(await inspectWorld(root, "test-world.json")).toMatchObject({ status: "ready", assetsPresent: 23, assetsTotal: 23, missingAssets: [], issues: [] });
+    expect(await inspectWorld(root, "test-world.json")).toMatchObject({ status: "ready", assetsPresent: 22, assetsTotal: 22, missingAssets: [], issues: [] });
+  });
+
+  it("refuse une conseillère déclarée dans un univers même avec trois PNJ", async () => {
+    const { root, world, save } = await fixture();
+    Reflect.set(world.npcs[2], "role", "advisor");
+    world.npcs[2].name = "Conseillère locale";
+    await save();
+    const report = await inspectWorld(root, "test-world.json");
+    expect(report.issues.join("\n")).toContain("une conseillère propre à l'univers est interdite");
+    expect(collectWorldAssets(world).some((asset) => asset.file === "npc-advisor.svg")).toBe(false);
+  });
+
+  it("refuse les rôles locaux dupliqués", async () => {
+    const { root, world, save } = await fixture();
+    world.npcs[2].role = "guide";
+    await save();
+    expect((await inspectWorld(root, "test-world.json")).issues.join("\n")).toContain("chacun une seule fois");
   });
 
   it("liste tous les problèmes d'un brouillon sans lancer d'exception", async () => {
@@ -63,7 +80,7 @@ describe("contrôle des univers", () => {
     await save();
     const report = await inspectWorld(root, "test-world.json");
     expect(report.status).toBe("draft");
-    expect(report.assetsPresent).toBe(21);
+    expect(report.assetsPresent).toBe(20);
     expect(report.missingAssets).toEqual(expect.arrayContaining(["enemy-1.svg", "items/hint.svg"]));
     expect(report.issues.join("\n")).toMatch(/texte provisoire/);
     expect(report.issues.join("\n")).toContain("npcs[0].name");
@@ -77,7 +94,7 @@ describe("contrôle des univers", () => {
     await writeFile(path.join(directory, "enemy-2.svg"), svg(128, 128, '<script>alert(1)</script>'));
     await writeFile(path.join(directory, "enemy-3.svg"), svg(128, 128, '<rect width="1" height="1" onload="alert(1)"/>'));
     const report = await inspectWorld(root, "test-world.json");
-    expect(report.assetsPresent).toBe(23);
+    expect(report.assetsPresent).toBe(22);
     expect(report.issues.join("\n")).toContain("taille attendue 128×128");
     expect(report.issues.join("\n")).toContain("élément interdit <script>");
     expect(report.issues.join("\n")).toContain("gestionnaire d'événement interdit");
