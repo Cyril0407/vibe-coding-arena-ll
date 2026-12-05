@@ -107,7 +107,7 @@ Règles d'accès Supabase (RLS) sur chaque table, un élève ne voit que ses ave
 
 Limite d'appels sur la route IA, sinon 200 participants avec l'URL publique vident le crédit.
 
-Contrôle des fichiers envoyés (type image ou PDF, 10 Mo maximum).
+Contrôle des fichiers envoyés (1 à 10 photos ou 1 PDF, 4 Mo au total).
 
 Le texte du cours est traité comme une donnée, jamais comme une consigne pour l'IA (protection contre l'injection de prompt).
 

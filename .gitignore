@@ -42,3 +42,6 @@ next-env.d.ts
 
 # env : seul le modèle est versionné
 !.env.example
+
+# cache de vitest
+/.vitest/

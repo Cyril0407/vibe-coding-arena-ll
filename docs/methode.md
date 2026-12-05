@@ -99,12 +99,12 @@ Chacun de ces tests a d'abord été lancé contre l'ancienne version du contrat,
 | Contrôle | Ce qu'il vérifie | Statut |
 |---|---|---|
 | Aucun secret dans le dépôt | Les clés vivent dans Vercel, des vérifications automatiques sur le poste de Cyril bloquent toute commande qui afficherait un fichier de secrets | En place (`.gitignore`, poste de Cyril) |
-| Clé IA côté serveur | Aucun composant du navigateur ne voit la clé | Prévu |
+| Clé IA côté serveur | Aucun composant du navigateur ne voit la clé | En place, `server-only` dans `src/lib/ai/` et `src/lib/supabase/server.ts` (PR #21) |
 | Plafond de dépenses | L'espace Anthropic du projet a un plafond, même une fuite ne coûterait pas plus | En place (console Anthropic) |
-| Limite d'appels | Un test envoie 11 générations en une heure, la onzième doit être refusée | Prévu |
+| Limite d'appels | Un test envoie 11 générations en une heure, la onzième doit être refusée | En place, `src/lib/ai/handle-generate.test.ts` (PR #21) |
 | Cours piégé | Un test envoie un cours qui ordonne à l'IA d'ignorer ses règles, le pack rendu doit rester un cours normal | Prévu |
-| Fichier piégé | Un test envoie un faux PDF et un fichier de 11 Mo, les deux doivent être refusés | Taille testée, type réel prévu |
-| Revue sécurité | L'ingénieur sécurité relit la route IA et l'envoi de fichiers avant la démo | Prévu |
+| Fichier piégé | Un test envoie un faux PDF et un fichier de 11 Mo, les deux doivent être refusés | En place, type réel lu dans les octets et 4 Mo au total (PR #21) |
+| Revue sécurité | L'ingénieur sécurité relit la route IA et l'envoi de fichiers avant la démo | Faite sur la PR #21, avec la relecture TypeScript, corrections intégrées avant fusion |
 
 Le détail des risques et de leurs parades est dans [securite.md](securite.md), le traitement des données des élèves dans [rgpd.md](rgpd.md).
 
