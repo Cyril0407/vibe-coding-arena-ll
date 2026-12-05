@@ -146,6 +146,14 @@ kbd{display:inline-block;min-width:20px;padding:0 4px;border:1px solid var(--lin
 .doc p,.doc li{margin:0 0 12px;color:var(--ink);max-width:68ch}
 .doc .lead{font-size:17px;line-height:26px}
 .doc .note{color:var(--mute)}
+.showcase-worlds{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0}
+.showcase-worlds-label{margin:0 6px 0 0;color:var(--mute);font-size:14px;font-weight:600}
+.world-pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px 4px 4px;border:0;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);font:600 14px/20px var(--text);cursor:pointer;transition:background-color .16s,color .16s,box-shadow .16s}
+.world-pill img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.world-pill.is-pixel img{image-rendering:pixelated}
+.world-pill:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.world-pill[aria-pressed=true]{color:var(--ink);background:var(--gold-soft);box-shadow:inset 0 0 0 2px var(--gold)}
+.world-pill:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .showcase{display:flex;justify-content:space-between;gap:20px;margin:8px 0 4px;overflow-x:auto;scrollbar-width:thin;padding-bottom:8px}
 .showcase .shot{flex:none;gap:0}
 .showcase .shot .stage{margin-top:0}
@@ -422,6 +430,7 @@ pre{margin:16px 0 0;padding:16px;overflow-x:auto;border:1px solid var(--line);bo
   <div class="doc-head">
     <div class="doc-title-row"><div><p class="atelier-eyebrow">L’alchimie de l’apprentissage</p><h1 data-spark="Chaque savoir&#10;ouvre un monde.">Chaque savoir<br>ouvre un monde.</h1><p class="doc-tagline">Un cours. Une quête. Mille découvertes.</p></div><div class="doc-brand-art" aria-label="Flamel, les quêtes du savoir"><div data-flamel-brand="hero">Flamel</div></div></div>
     <p class="lead">Un jeu d'aventure où l'élève révise <strong>n'importe quel cours</strong> : il le prend en photo (ou son prof le lui envoie), l'IA le transforme en aventure dans l'univers qu'il préfère, et chaque combat est une question. Le même outil l'aide ensuite à <strong>s'orienter</strong> et à <strong>se former</strong>, selon son âge et son niveau.</p>
+    <div class="showcase-worlds" role="group" aria-label="Univers de l’aperçu"><p class="showcase-worlds-label">Changez d’univers :</p></div>
     <div class="showcase" aria-label="Aperçu du jeu"></div>
     <p class="note">Nicolas Flamel accueille l'élève et l'accompagne dans ses apprentissages. Depuis le menu général, on peut lui parler ou consulter Sybille pour explorer son orientation. Les maquettes sont vivantes : boutons et liens fonctionnent. Choisissez un univers, puis parcourez les écrans.</p>
     <div class="keypoints">
@@ -821,6 +830,7 @@ function univers(slot) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'univers-choice' + (w.style === 'pixel' ? ' is-pixel' : '');
+    button.dataset.world = w.id;
     button.style.setProperty('--univers-bg', w.palette.bg);
     button.setAttribute('aria-label', `${labels[w.id] || w.name} : découvrir ${w.name}`);
     button.setAttribute('aria-pressed', String(select.value === w.id));
@@ -895,6 +905,29 @@ function showcase(slot) {
     slot.appendChild(shot);
   });
 }
+// Boutons d'univers au-dessus de l'aperçu : on change de monde et les écrans se redessinent sur place.
+function showcaseWorlds(slot) {
+  const worlds = globalThis.FLAMEL_WORLDS;
+  const select = document.getElementById('flamel-world-select');
+  if (!Array.isArray(worlds) || !select) { slot.remove(); return; }
+  const order = Object.keys(WORLD_LABELS);
+  const rank = (w) => { const i = order.indexOf(w.id); return i < 0 ? order.length : i; };
+  [...worlds].sort((a, b) => rank(a) - rank(b)).forEach((w) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'world-pill' + (w.style === 'pixel' ? ' is-pixel' : '');
+    b.dataset.world = w.id;
+    b.setAttribute('aria-pressed', String(select.value === w.id));
+    const img = document.createElement('img');
+    img.src = new URL(`${w.id}/${w.hub}`, globalThis.FLAMEL_ASSET_BASE).href;
+    img.alt = '';
+    const name = document.createElement('span');
+    name.textContent = WORLD_LABELS[w.id] || w.name;
+    b.append(img, name);
+    b.addEventListener('click', () => { select.value = w.id; select.dispatchEvent(new Event('change')); });
+    slot.appendChild(b);
+  });
+}
 function overview() {
   view.innerHTML = `<div class="view-head"><h1>Parcours</h1><p>Les ${SCREENS.length} écrans d’un coup d’œil, de l’accueil à l’espace prof.<br>Ouvrez un écran pour le parcourir en grand.</p></div>`;
   [...new Set(SCREENS.map((s) => s.group))].forEach((g) => {
@@ -960,7 +993,7 @@ function route() {
   document.body.dataset.section = s ? 'ecrans' : isDoc ? 'presentation' : id;
   if (isDoc && view.querySelector('.doc')) { const t = document.getElementById(id); if (t && id !== 'presentation') t.scrollIntoView(); else window.scrollTo(0, 0); return; }
   view.replaceChildren();
-  if (s) focus(s); else if (isDoc) { view.appendChild(document.getElementById('resume').content.cloneNode(true)); labelCells(); univers(view.querySelector('.univers-slot')); showcase(view.querySelector('.showcase')); const t = id !== 'presentation' && document.getElementById(id); requestAnimationFrame(() => { if (t) t.scrollIntoView(); else window.scrollTo(0, 0); }); } else overview();
+  if (s) focus(s); else if (isDoc) { view.appendChild(document.getElementById('resume').content.cloneNode(true)); labelCells(); univers(view.querySelector('.univers-slot')); showcaseWorlds(view.querySelector('.showcase-worlds')); showcase(view.querySelector('.showcase')); const t = id !== 'presentation' && document.getElementById(id); requestAnimationFrame(() => { if (t) t.scrollIntoView(); else window.scrollTo(0, 0); }); } else overview();
   const key = s ? 'ecran-' + (s.variantOf || s.id) : (isDoc ? 'presentation' : 'parcours');
   const section = s ? 'ecrans' : key;
   nav.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-current', c.getAttribute('href') === '#' + key ? 'page' : 'false'));
@@ -985,7 +1018,15 @@ function syncArrows() {
 arrows.forEach((b) => b.addEventListener('click', () => nav.scrollBy({ left: Number(b.dataset.dir) * nav.clientWidth * 0.8 })));
 nav.addEventListener('scroll', syncArrows, { passive: true });
 window.addEventListener('resize', syncArrows);
-document.addEventListener('flamelworldchange', route);
+// Sur la présentation, un changement d'univers redessine l'aperçu sans quitter l'endroit où l'on lit.
+document.addEventListener('flamelworldchange', () => {
+  const slot = document.body.dataset.view === 'resume' && view.querySelector('.showcase');
+  if (!slot) { route(); return; }
+  const value = document.getElementById('flamel-world-select').value;
+  view.querySelectorAll('.world-pill, .univers-choice').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.world === value)));
+  slot.replaceChildren();
+  showcase(slot);
+});
 window.addEventListener('hashchange', route);
 route();
 }
