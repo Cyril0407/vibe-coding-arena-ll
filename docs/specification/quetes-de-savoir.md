@@ -33,6 +33,9 @@
 
 Jeu d'aventure éducatif basé sur l'IA. L'élève révise **n'importe quel cours** : l'IA lit le cours et le transforme en aventure, jouable dans l'univers de son choix et adaptée à son âge et à son niveau. Une conseillère d'orientation (PNJ) propose ensuite des pistes de formation à partir des réussites, des goûts et du niveau du joueur.
 
+
+**Tous les domaines d'apprentissage (arbitrage utilisateur, point clé du projet)** : l'application gère **absolument n'importe quelle matière**. Cela vaut pour les matières scolaires (mathématiques, SVT, histoire…) comme pour tout le reste : couture, cuisine, pêche, astronomie, aéronautique… Comme le cours est **scanné ou envoyé**, rien n'est codé matière par matière, et les **domaines d'apprentissage sont illimités**. Les compétences du joueur sont attribuées automatiquement à partir de **mots-clés** renseignés par l'IA (§ 7.1). C'est un argument central des présentations.
+
 ---
 
 ## 2. Profils et rôles
@@ -210,6 +213,12 @@ Il contient :
 - des **questions par notion et par difficulté** ;
 - le **problème du boss**.
 
+**Mots-clés et compétences (arbitrage utilisateur)** :
+- en générant le pack, l'IA renseigne des **mots-clés** pour le cours et pour chaque notion : le domaine et ce qui est enseigné, par exemple « photosynthèse », « botanique » ou « point de croix » ;
+- ce qui a été **enseigné** (notion expliquée) et **appris** (notion réussie en combat) est enregistré en base avec ces mots-clés ;
+- pour attribuer les compétences, l'application regarde dans la base ce que l'utilisateur a appris et lui **associe automatiquement les mots-clés correspondants** ;
+- il n'existe **aucune liste fermée de matières** : un nouveau domaine apparaît dès qu'un cours de ce domaine est scanné.
+
 Aucun texte du pack ne contient de vocabulaire d'univers (pas de « coque », « navire »…) : l'habillage est appliqué à l'affichage.
 
 ### 7.2 Âge et pack
@@ -307,6 +316,7 @@ Règles :
 | `adventures` | progression, erreurs par notion |
 | `inventory` | jokers, reliques |
 | `achievements` | succès débloqués |
+| `skills` | compétences de l'utilisateur : mots-clés appris, avec la notion et le pack d'origine |
 
 L'élève peut **jouer sans compte (mode invité)** ; c'est le mode de la démo. Le compte reste proposé pour sauvegarder sa progression et rejoindre une classe ; dans le tutoriel, Nicolas Flamel explique la création de compte et propose aussi « Jouer sans compte ».
 
@@ -334,6 +344,7 @@ Un pack déjà généré est embarqué pour jouer **hors ligne** si le réseau l
   "id": "pack_photosynthese_6e",
   "title": "La photosynthèse",
   "subject": "SVT",
+  "keywords": ["biologie végétale", "photosynthèse"],
   "course_difficulty": "…",
   "audience": { "age": 11, "level": "6e" },
   "source": { "kind": "photo", "author_role": "student" },
@@ -341,6 +352,7 @@ Un pack déjà généré est embarqué pour jouer **hors ligne** si le réseau l
     {
       "id": "n1",
       "title": "Ce dont la plante a besoin",
+      "keywords": ["photosynthèse", "besoins des plantes"],
       "summary": "Lumière, eau, dioxyde de carbone.",
       "explanation": "Texte d'explication principal.",
       "alt_explanation": "Autre façon d'expliquer, avec un exemple concret.",
