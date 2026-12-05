@@ -53,6 +53,17 @@ describe("generateCoursePack", () => {
     expect(JSON.stringify(model.calls[1])).toContain("Lien interdit");
   });
 
+  it("sends a misspelled number back with its right spelling, so the student never learns the mistake", async () => {
+    const misspelled = structuredClone(pythagorasPack);
+    const question = misspelled.notions[0].questions[2];
+    if (question.type !== "short") throw new Error("Le pack d'exemple doit finir sa notion par une réponse courte");
+    question.acceptedAnswers = ["trois-cent-quatre-vingt"];
+    const model = scriptedModel([reply(misspelled), reply(pythagorasPack)]);
+    const result = await generateCoursePack({ model, pages, audience });
+    expect(result.ok).toBe(true);
+    expect(JSON.stringify(model.calls[1])).toContain("trois-cent-quatre-vingts");
+  });
+
   it("gives up after a second invalid pack, a trapped course never reaches the student", async () => {
     const model = scriptedModel([reply(trapped()), reply(trapped())]);
     const result = await generateCoursePack({ model, pages, audience });

@@ -191,11 +191,14 @@ L'élève est reconnu par une connexion anonyme Supabase, un identifiant tiré a
 Claude ne reçoit que le cours et le niveau scolaire, jamais le pseudonyme, l'âge ni l'identifiant, d'après l'analyse juridique du 2026-12-05.
 Écartés, un travail en arrière-plan avec un écran qui revient demander l'état (une table et une route de plus pour un seul cas), le dépôt du fichier dans le stockage Supabase (le cours serait stocké, même quelques secondes), l'offre Vercel payante à 20 Mo (20 $ par mois), un compte de démonstration partagé (le jury partagerait la même limite).
 
-## D-024, Claude Sonnet 5.5 écrit les packs à la place d'Opus 5.5
+## D-024, Claude Sonnet 5.5 écrit les packs à la place d'Opus 5.5, sous contrôle du contrat
 
-Date, 2026-12-05. Auteur, Cyril. Statut, validée.
+Date, 2026-12-05. Auteur, Cyril. Statut, en attente de la décision finale de Cyril après le renfort.
 L'essentiel du coût d'un pack vient de ce que Claude écrit (explications, questions, boss), pas de la lecture des photos.
 Sonnet 5.5 coûte deux fois moins cher par jeton qu'Opus 5.5 (2 $ et 10 $ par million de jetons en entrée et en sortie, contre 4 $ et 20 $).
-Essais réels du 2026-12-05, 4 cours envoyés 2 fois chacun (photos de téléphone, image piégée, 3 photos, PDF de 2 pages). Les 8 packs sont sortis du premier coup, avec les mêmes notions qu'Opus, aucune trace du piège, et 42 questions relues dont toutes les bonnes réponses sont justes.
-Coût mesuré, 0,06 à 0,10 $ par pack au lieu de 0,12 à 0,20 $. Temps, 38 à 78 s, comparable à Opus.
-Écartés, des photos encore plus réduites (moins d'un centime gagné, risque de mal lire un texte dense) et une réflexion plus courte (10 % gagnés).
+Essais réels, 16 packs Sonnet au modèle prouvé contre 18 packs Opus, détail dans `docs/essais-modeles-ia.md`.
+Sonnet répond en 20 à 29 s pour 0,04 à 0,07 $ le pack, Opus en 42 à 118 s pour 0,12 à 0,20 $.
+Sonnet a produit 3 packs fautifs sur 16 (deux nombres en lettres mal orthographiés acceptés comme bonnes réponses, un caractère chinois), Opus aucun.
+Le contrat relit désormais chaque bonne réponse écrite en lettres et refuse toute autre écriture que le français, un pack fautif est renvoyé à Claude pour correction et n'atteint jamais l'élève.
+Sur les 36 packs réels de la journée, le contrat renforcé refuse exactement les 3 packs fautifs et accepte tous les autres.
+Écartés, rester sur Opus sans renfort (deux à trois fois plus cher et plus lent pour une qualité que le contrat rattrape) et Sonnet sans contrôle (une faute enseignée à un élève).

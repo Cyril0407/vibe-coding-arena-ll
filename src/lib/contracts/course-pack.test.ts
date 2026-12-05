@@ -192,3 +192,58 @@ describe("Claude structured output", () => {
     expect(() => format.parse(JSON.stringify(pack))).toThrow();
   });
 });
+
+describe("coursePackSchema, the French answer keys", () => {
+  const shortAt = (pack: CoursePack) => {
+    const question = pack.notions[0]?.questions[2];
+    if (question?.type !== "short") throw new Error("Le pack d'exemple doit finir sa notion par une réponse courte");
+    return question;
+  };
+  const mcqAt = (pack: CoursePack) => {
+    const question = pack.notions[0]?.questions[0];
+    if (question?.type !== "mcq") throw new Error("Le pack d'exemple doit ouvrir sa notion par un QCM");
+    return question;
+  };
+
+  it("refuses a character from another script, as Sonnet once wrote in a question", () => {
+    const pack = clone();
+    mcqAt(pack).prompt = "Quelle est la bonne décomposition de 离 387 ?";
+    expect(coursePackSchema.safeParse(pack).success).toBe(false);
+  });
+
+  it("keeps Greek letters, which math courses use", () => {
+    const pack = clone();
+    mcqAt(pack).prompt = "Combien vaut π arrondi au centième ?";
+    expect(coursePackSchema.safeParse(pack).success).toBe(true);
+  });
+
+  it("refuses a misspelled number among the accepted answers", () => {
+    const pack = clone();
+    shortAt(pack).acceptedAnswers = ["deux-cent-quarante-cinq", "deux-cents-quarante-cinq"];
+    const result = coursePackSchema.safeParse(pack);
+    expect(result.success).toBe(false);
+    expect(JSON.stringify(result.error?.issues)).toContain("deux-cents-quarante-cinq");
+  });
+
+  it("refuses a misspelled number as the right choice of a QCM", () => {
+    const pack = clone();
+    const question = mcqAt(pack);
+    question.choices = ["quatre-vingts-un", "quatre-vingt-deux", "quatre-vingt-trois", "quatre-vingt-quatre"];
+    question.answerIndex = 0;
+    expect(coursePackSchema.safeParse(pack).success).toBe(false);
+  });
+
+  it("keeps a misspelled number offered as a wrong choice, it is a deliberate trap", () => {
+    const pack = clone();
+    const question = mcqAt(pack);
+    question.choices = ["deux-cent-cinq", "deux-cents-cinq", "deux-cent-cinquante", "deux-cents"];
+    question.answerIndex = 0;
+    expect(coursePackSchema.safeParse(pack).success).toBe(true);
+  });
+
+  it.each(["deux-cents", "quatre-vingts", "deux-cent-trois", "quatre-vingt-un", "deux cents millions"])("accepts the correct spelling %s", (answer) => {
+    const pack = clone();
+    shortAt(pack).acceptedAnswers = [answer];
+    expect(coursePackSchema.safeParse(pack).success).toBe(true);
+  });
+});
