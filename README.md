@@ -99,6 +99,8 @@ Créer un fichier `.env.local` à la racine (jamais commité), demander les vale
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Navigateur et serveur |
 | `SUPABASE_SECRET_KEY` | Serveur uniquement |
 | `ANTHROPIC_API_KEY` | Serveur uniquement |
+| `FLAMEL_GENERATIONS_PER_HOUR` | Serveur, facultative, générations par heure et par élève (10 par défaut) |
+| `FLAMEL_GENERATIONS_PER_DAY` | Serveur, facultative, générations par jour pour toute l'application (150 par défaut) |
 
 Puis ouvrir http://localhost:3210 (port fixé dans `package.json`).
 

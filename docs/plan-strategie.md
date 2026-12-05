@@ -75,9 +75,9 @@ Dépôt public sur le compte Cyril0407, nécessaire pour le bonus Ship Clean et 
 
 `main` égale la production Vercel, protégée, on n'y pousse jamais en direct.
 
-Une branche par chantier, fusion par demande de fusion (pull request) uniquement :
+Une branche par pull request, supprimée à la fusion (D-024, qui remplace le découpage d'origine ci-dessous). Les chantiers restent répartis ainsi.
 
-| Branche | Responsable | Contenu |
+| Chantier d'origine | Responsable | Contenu |
 |---|---|---|
 | `feat/ui-game` | Fred | Écrans, ville, combat, effets, assets par univers |
 | `feat/ai-engine` | Cyril | Lecture du cours, génération d'aventure, routes serveur |
@@ -107,7 +107,7 @@ Règles d'accès Supabase (RLS) sur chaque table, un élève ne voit que ses ave
 
 Limite d'appels sur la route IA, sinon 200 participants avec l'URL publique vident le crédit.
 
-Contrôle des fichiers envoyés (type image ou PDF, 10 Mo maximum).
+Contrôle des fichiers envoyés (1 à 10 photos ou 1 PDF, 4 Mo au total).
 
 Le texte du cours est traité comme une donnée, jamais comme une consigne pour l'IA (protection contre l'injection de prompt).
 

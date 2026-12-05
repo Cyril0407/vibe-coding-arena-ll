@@ -3,6 +3,43 @@
 Une entrée par session de travail, la plus récente en haut.
 Chaque entrée raconte l'image du moment, ce qui a été fait, pourquoi, et ce qui a été corrigé en route.
 
+## 2026-12-05, fin de soirée, le ménage des branches
+
+### L'image
+
+Une branche, c'est un brouillon qu'on recopie au propre dans `main`. Ce soir, trois brouillons déjà recopiés traînaient encore sur la table, et Fred ne savait plus lesquels étaient en cours.
+
+### Fait
+
+Les trois branches déjà fusionnées (`docs/coulisses`, `feat/data`, `docs/schemas`) sont supprimées, après vérification commit par commit que leur travail est dans `main`.
+GitHub supprime désormais chaque branche à sa fusion, et le gardien fusionne avec `--delete-branch`.
+Le script `scripts/branches-orphelines.sh` liste toute branche sans pull request ouverte, il a été essayé sur une branche de test.
+La règle devient une branche par pull request (D-024), écrite dans `AGENTS.md`, `COMMUNICATION.md` et la procédure du gardien.
+
+### Pourquoi
+
+Le gardien fusionnait sans supprimer la branche, et le dépôt ne le faisait pas non plus. La fusion en « squash » cachait le problème, une branche fusionnée affichait encore des dizaines de commits « absents de main ».
+
+## 2026-12-05, nuit, la base des élèves et la route de l'IA entrent dans main
+
+### L'image
+
+La bibliothèque a reçu ses étagères (la base des élèves, PR #17), puis son bibliothécaire (la route qui transforme une photo de cours en pack, PR #21).
+L'ordre comptait, la route range ses packs sur des étagères qui devaient exister avant elle.
+
+### Fait
+
+Les schémas du projet sont entrés avec leur copie dans le coffre de notes (PR #16).
+La base des élèves est entrée telle qu'elle tourne déjà sur le vrai Supabase, les deux migrations portent les mêmes numéros.
+La route `POST /api/course-packs` est entrée après deux relectures, sécurité et TypeScript, et un essai réel avec trois photos de téléphone (118 s, 0,20 $, le même cours rendu ensuite en 0,3 s depuis le registre).
+
+### Corrigé en route
+
+Le délai donné à Claude ne bornait rien, le minuteur de la bibliothèque d'Anthropic s'arrête dès que la réponse commence. Un signal d'arrêt borne maintenant toute la réponse, et un test le prouve, il échoue sans lui.
+Une panne de la base pendant le comptage aurait coûté un appel à l'élève, et une panne à l'archivage aurait jeté un pack déjà payé. Les deux cas sont rattrapés et testés.
+Les photos sont réduites une par une dans le navigateur, dix photos en même temps pouvaient faire planter un téléphone modeste.
+La doc annonçait 11 tentatives d'intrusion, les tests en comptent 14. Trois limites connues de la base sont écrites dans `docs/securite.md`.
+
 ## 2026-12-05, soir, la première pull request de Fred passe le contrôle technique
 
 ### L'image
