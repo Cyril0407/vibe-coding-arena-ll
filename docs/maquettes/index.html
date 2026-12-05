@@ -428,16 +428,10 @@ pre{margin:16px 0 0;padding:16px;overflow-x:auto;border:1px solid var(--line);bo
 .phone-dots i{width:7px;height:7px;border-radius:50%;background:rgb(255 255 255 / 45%)}
 .phone-dots i:first-child{background:#fff}
 @media (prefers-reduced-motion: reduce){.phone-flamel .phone-icon::after{animation:none;opacity:.8}}
-/* Lancement de l'appli : le téléphone s'efface en fondu, l'accueil de Flamel jaillit dans une gerbe d'étincelles. */
+/* Lancement de l'appli : le téléphone s'efface en fondu, l'accueil de Flamel apparaît en fondu lumineux. */
 .stage.app-launch-out>.scr{opacity:0;filter:brightness(1.6);transition:opacity .45s ease-in,filter .45s ease-in}
 .stage.app-launch-in>.scr{animation:app-launch-in .8s ease-out both}
 @keyframes app-launch-in{from{opacity:0;filter:brightness(2.2) saturate(.6)}to{opacity:1;filter:none}}
-.spark-burst{position:fixed;z-index:50;width:0;height:0;pointer-events:none}
-.spark-burst .flash{position:absolute;left:-160px;top:-160px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgb(255 246 216 / 95%) 0%,rgb(240 207 126 / 60%) 25%,transparent 70%);animation:spark-flash .7s ease-out forwards}
-.spark-burst i{position:absolute;left:calc(var(--s) / -2);top:calc(var(--s) / -2);width:var(--s);height:var(--s);background:#FFE7A8;box-shadow:0 0 8px 2px rgb(255 200 90 / 85%);border-radius:50%;animation:spark-fly var(--d) cubic-bezier(.15,.7,.3,1) forwards}
-.spark-burst i.star{border-radius:0;background:#FFF6D8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-@keyframes spark-flash{0%{opacity:0;transform:scale(.2)}25%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
-@keyframes spark-fly{0%{opacity:1;transform:translate(0,0) scale(.4) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r))}}
 /* Accueil de Flamel : d'abord le logo seul, qui s'anime, puis l'écran apparaît. */
 .scr>.fm-splash{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#0E1020;animation:fm-splash-out .5s ease-in 2.3s forwards}
 .fm-splash .fm-brand--hero .fm-brand-logo{width:300px}
@@ -445,6 +439,7 @@ pre{margin:16px 0 0;padding:16px;overflow-x:auto;border:1px solid var(--line);bo
 </style>
 <link rel="stylesheet" href="../../public/worlds/atelier.css">
 <link rel="stylesheet" href="../../public/worlds/flamel-brand.css">
+<link rel="stylesheet" href="../../public/worlds/pirate-theme.css">
 <link rel="stylesheet" href="../../public/worlds/flamel-screens.css">
 <link rel="stylesheet" href="../../public/worlds/atelier-responsive.css">
 <link rel="stylesheet" href="../../public/worlds/atelier-layout.css">
@@ -1021,31 +1016,8 @@ function overview() {
     view.appendChild(sec);
   });
 }
-// Lancement de l'appli depuis le téléphone : le premier écran de Flamel apparaît dans une gerbe d'étincelles dorées.
+// Lancement de l'appli depuis le téléphone : le premier écran de Flamel apparaît en fondu, le logo y fait jaillir ses étincelles.
 let appLaunch = false;
-function sparkBurst(stage) {
-  stage.classList.add('app-launch-in');
-  const box = stage.getBoundingClientRect();
-  const burst = document.createElement('div');
-  burst.className = 'spark-burst';
-  burst.setAttribute('aria-hidden', 'true');
-  burst.style.left = box.left + box.width / 2 + 'px';
-  burst.style.top = box.top + box.height * 0.4 + 'px';
-  burst.innerHTML = '<span class="flash"></span>';
-  for (let i = 0; i < 44; i++) {
-    const spark = document.createElement('i');
-    const angle = Math.random() * Math.PI * 2, reach = 90 + Math.random() * 230;
-    if (i % 3 === 0) spark.className = 'star';
-    spark.style.setProperty('--x', Math.cos(angle) * reach + 'px');
-    spark.style.setProperty('--y', Math.sin(angle) * reach + 'px');
-    spark.style.setProperty('--s', (i % 3 === 0 ? 12 + Math.random() * 10 : 3 + Math.random() * 5) + 'px');
-    spark.style.setProperty('--d', 700 + Math.random() * 700 + 'ms');
-    spark.style.setProperty('--r', (Math.random() * 360 - 180) + 'deg');
-    burst.appendChild(spark);
-  }
-  document.body.appendChild(burst);
-  setTimeout(() => burst.remove(), 1600);
-}
 function focus(s) {
   view.innerHTML = `<div class="focus${s.fluid ? ' fluid' : ''}"><div class="side">
       <p class="count">Écran ${s.index + 1} sur ${SCREENS.length} · ${s.group}</p><h1></h1><p class="desc"></p>
@@ -1096,7 +1068,7 @@ function focus(s) {
     };
     fit(); ro = new ResizeObserver(fit); ro.observe(box);
   }
-  if (launched) requestAnimationFrame(() => sparkBurst(stage));
+  if (launched) stage.classList.add('app-launch-in');
 }
 let current = null;
 function labelCells() { view.querySelectorAll('table.stack').forEach((t) => { const hs = [...t.querySelectorAll('thead th')].map((h) => h.textContent); t.querySelectorAll('tbody tr').forEach((r) => [...r.cells].forEach((c, i) => { c.dataset.l = hs[i] || ''; })); }); }

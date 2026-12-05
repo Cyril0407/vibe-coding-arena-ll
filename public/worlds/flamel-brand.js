@@ -1,5 +1,29 @@
 (() => {
   const assetBase = new URL('./branding/', document.currentScript?.src || document.baseURI);
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Gerbe d'étincelles dorées autour d'un point de l'écran : un éclair, des points et des étoiles qui s'envolent.
+  function sparkBurst(x, y) {
+    const burst = document.createElement('div');
+    burst.className = 'fm-spark-burst';
+    burst.setAttribute('aria-hidden', 'true');
+    burst.style.left = x + 'px';
+    burst.style.top = y + 'px';
+    burst.innerHTML = '<span class="flash"></span>';
+    for (let i = 0; i < 44; i++) {
+      const spark = document.createElement('i');
+      const angle = Math.random() * Math.PI * 2, reach = 90 + Math.random() * 230;
+      if (i % 3 === 0) spark.className = 'star';
+      spark.style.setProperty('--x', Math.cos(angle) * reach + 'px');
+      spark.style.setProperty('--y', Math.sin(angle) * reach + 'px');
+      spark.style.setProperty('--s', (i % 3 === 0 ? 12 + Math.random() * 10 : 3 + Math.random() * 5) + 'px');
+      spark.style.setProperty('--d', 700 + Math.random() * 700 + 'ms');
+      spark.style.setProperty('--r', (Math.random() * 360 - 180) + 'deg');
+      burst.appendChild(spark);
+    }
+    document.body.appendChild(burst);
+    setTimeout(() => burst.remove(), 1600);
+  }
 
   function enhance(element) {
     if (element.dataset.fmBrandReady === 'true') return;
@@ -37,6 +61,13 @@
         art.append(layer);
       }
       element.append(art);
+      // Les étincelles jaillissent de la reliure au moment où les pages s'ouvrent.
+      if (!calm()) {
+        setTimeout(() => {
+          const box = art.getBoundingClientRect();
+          if (art.isConnected && box.width) sparkBurst(box.left + box.width / 2, box.top + box.height * 0.64);
+        }, 250);
+      }
     } else {
       element.append(logo);
     }

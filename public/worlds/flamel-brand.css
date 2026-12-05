@@ -125,6 +125,13 @@
   0%, 100% { filter: drop-shadow(0 0 6px rgb(255 228 160 / 45%)); }
   50% { filter: drop-shadow(0 0 16px rgb(255 228 160 / 85%)); }
 }
+/* Gerbe d'étincelles dorées qui jaillit du livre quand il s'ouvre. */
+.fm-spark-burst{position:fixed;z-index:50;width:0;height:0;pointer-events:none}
+.fm-spark-burst .flash{position:absolute;left:-160px;top:-160px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgb(255 246 216 / 95%) 0%,rgb(240 207 126 / 60%) 25%,transparent 70%);animation:fm-spark-flash .7s ease-out forwards}
+.fm-spark-burst i{position:absolute;left:calc(var(--s) / -2);top:calc(var(--s) / -2);width:var(--s);height:var(--s);background:#FFE7A8;box-shadow:0 0 8px 2px rgb(255 200 90 / 85%);border-radius:50%;animation:fm-spark-fly var(--d) cubic-bezier(.15,.7,.3,1) forwards}
+.fm-spark-burst i.star{border-radius:0;background:#FFF6D8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes fm-spark-flash{0%{opacity:0;transform:scale(.2)}25%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
+@keyframes fm-spark-fly{0%{opacity:1;transform:translate(0,0) scale(.4) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r))}}
 @media (prefers-reduced-motion: reduce) {
   .fm-brand-art > img, .fm-brand-art::before { animation: none !important; }
   .fm-brand-art::before { content: none; }
