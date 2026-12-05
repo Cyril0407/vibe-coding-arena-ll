@@ -45,15 +45,50 @@
   margin-inline: auto;
 }
 .fm-brand--hero .fm-brand-logo { width: 340px; }
-/* L'étoile du portail apparaît à l'ouverture de la présentation, puis luit doucement. */
-.fm-brand-art { position: relative; }
-.fm-brand-art > img { display: block; width: 100%; height: auto; }
+/* Logo en calques : le livre s'ouvre, l'arc-en-ciel se trace de gauche à droite, le nom se révèle, puis l'étoile s'allume. */
+@property --fm-arc { syntax: '<angle>'; inherits: false; initial-value: 360deg; }
+.fm-brand-art { position: relative; display: block; aspect-ratio: 800 / 728; }
+.fm-brand-art > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.fm-brand-art > .fm-brand-book {
+  transform-origin: 50% 64%;
+  animation: fm-book-open .9s cubic-bezier(.2, .8, .3, 1.1) .1s both;
+}
+.fm-brand-art > .fm-brand-rainbow {
+  -webkit-mask: conic-gradient(from 180deg at 50% 34%, #000 calc(var(--fm-arc) - 8deg), transparent var(--fm-arc));
+  mask: conic-gradient(from 180deg at 50% 34%, #000 calc(var(--fm-arc) - 8deg), transparent var(--fm-arc));
+  animation: fm-arc-draw 1.3s cubic-bezier(.45, .05, .35, 1) .8s both;
+}
+.fm-brand-art > .fm-brand-title {
+  clip-path: inset(62% 0 8% 0);
+  animation: fm-title-in 1.1s cubic-bezier(.2, .8, .3, 1) 1.7s both;
+}
+.fm-brand-art > .fm-brand-tagline {
+  clip-path: inset(91% 0 0 0);
+  transform-origin: 50% 95%;
+  animation: fm-tagline-in .9s ease-out 2.4s both;
+}
 .fm-brand-art > .fm-brand-star {
-  position: absolute;
+  inset: auto;
   left: 40.625%;
   top: 22.25%;
   width: 18.625%;
-  animation: fm-star-in 1.4s cubic-bezier(.2, .9, .25, 1.15) .4s both, fm-star-glow 3.2s ease-in-out 1.8s infinite;
+  height: auto;
+  animation: fm-star-in 1.4s cubic-bezier(.2, .9, .25, 1.15) 2.1s both, fm-star-glow 3.2s ease-in-out 3.5s infinite;
+}
+@keyframes fm-book-open {
+  0% { opacity: 0; transform: scale(.15, .6); }
+  35% { opacity: 1; transform: scale(.2, .9); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes fm-arc-draw { from { --fm-arc: 0deg; } to { --fm-arc: 368deg; } }
+@keyframes fm-title-in {
+  0% { opacity: 0; transform: translateY(6%) scale(.92); filter: blur(10px) drop-shadow(0 0 0 rgb(255 214 120 / 0%)); }
+  55% { opacity: 1; filter: blur(0) drop-shadow(0 0 18px rgb(255 214 120 / 90%)); }
+  100% { opacity: 1; transform: none; filter: drop-shadow(0 0 0 rgb(255 214 120 / 0%)); }
+}
+@keyframes fm-tagline-in {
+  0% { opacity: 0; transform: scaleX(1.25); filter: blur(6px); }
+  100% { opacity: 1; transform: none; filter: none; }
 }
 @keyframes fm-star-in {
   0% { opacity: 0; transform: scale(.1) rotate(-200deg); filter: drop-shadow(0 0 0 rgb(255 228 160 / 0%)); }
@@ -65,7 +100,7 @@
   50% { filter: drop-shadow(0 0 16px rgb(255 228 160 / 85%)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fm-brand-art > .fm-brand-star { animation: none; }
+  .fm-brand-art > img { animation: none !important; }
 }
 @media (max-width: 1100px) {
   .brand.fm-brand .fm-brand-context { display: none; }
