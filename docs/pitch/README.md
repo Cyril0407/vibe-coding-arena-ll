@@ -8,6 +8,7 @@ Ce dossier rassemble le travail de Pierre pour les battles et le jury final : me
 
 - [Lire le dossier complet en Markdown](dossier-pitch-pierre.md), source modifiable.
 - [Lire le dossier en PDF](dossier-pitch-pierre.pdf), version de lecture.
+- [Lire la stratégie de marché, de communication et de partenariats](strategie-marche-acquisition.md), mise au propre de la nouvelle note de Pierre et annexe pour les questions du jury.
 
 ## Maquette visuelle retenue par Pierre
 
@@ -37,6 +38,7 @@ Les sources, règles détaillées et divergences entre documents figurent dans l
 | Première minute et démo | [4. Première battle](dossier-pitch-pierre.md#4-première-battle--faire-comprendre-et-montrer) |
 | Adapter les passages suivants | [5. Même jury](dossier-pitch-pierre.md#5-les-battles-suivantes-devant-le-même-jury) |
 | Préparer la finale | [6. Huit parties en cinq minutes](dossier-pitch-pierre.md#6-finale--huit-parties-en-cinq-minutes) |
+| Présenter la cible, la différence et les premiers canaux | [Textes oraux des parties 4, 5 et 6](dossier-pitch-pierre.md#parties-4-5-et-6--marché-positionnement-et-acquisition) |
 | Présenter l'équipe et son lien au thème, partie 7 du pitch | [Parcours, rôles, texte oral et diapositive](dossier-pitch-pierre.md#partie-7-du-pitch--léquipe-et-le-lien-avec-education-of-tomorrow) |
 | Sources, chiffres et hypothèses économiques | [7. Recherche business](dossier-pitch-pierre.md#7-la-recherche-business-corrigée) |
 | Répondre aux jurés | [8. Questions du jury](dossier-pitch-pierre.md#8-réponses-courtes-aux-questions-du-jury) |
@@ -45,17 +47,19 @@ Les sources, règles détaillées et divergences entre documents figurent dans l
 
 ## État de préparation
 
-Le récit et les formats ont été relus. La première minute explicite le rôle de l'IA et compte 101 mots ; elle reste à chronométrer à voix haute. Le déroulé de finale totalise 300 secondes, marge comprise.
+Le récit et les formats ont été relus. La première minute explicite le rôle de l'IA et compte environ 100 mots ; elle reste à chronométrer à voix haute. Le déroulé de finale totalise 300 secondes, marge comprise.
 
 Avant le passage, vérifier sur la version exacte du MVP l'import du cours, les contenus générés, la correction, la progression et le parcours de secours. Nommer clairement ce qui est fonctionnel, préchargé, maquetté ou envisagé. L'audit produit du dossier est daté et conserve ses références de commits ; il ne constitue pas une attestation de l'état actuel du déploiement.
 
 Le cadrage sur les familles, le prix de 6,99 euros par mois et par enfant et le pilote de dix familles restent des **propositions à confirmer avec l'équipe**. Les coûts sont une simulation ; aucun résultat pédagogique ou commercial n'est présenté comme acquis.
+
+La note de marché précise les premiers canaux envisagés : vidéos courtes montrant le vrai parcours, réseau de l'équipe et relais enseignants, puis expérimentations avec des établissements. La finale en reprend l'essentiel dans ses parties 4, 5 et 6 ; les battles gardent leur format problème, solution et démonstration. Les pistes de partenariats, de salons et de publicité restent des actions à explorer.
 
 ## Liens d'équipe
 
 La partie 7 du pitch relie les contributions aux parcours des trois membres : **Pierre**, formé à l'insertion professionnelle, avec deux ans en mission locale avant l'entrepreneuriat ; **Fred**, auteur d'une dizaine de jeux de société publiés et game designer ; **Cyril**, consultant en IA auprès des entreprises et capitaine technique. Le dossier contient les biographies détaillées, les responsabilités dans Flamel et une version orale d'environ 20 secondes pour Education of Tomorrow.
 
 - [Issue #11 : apports de Fred pour Pierre](https://github.com/Cyril0407/vibe-coding-arena-ll/issues/11). Ses informations ont été reprises et recoupées ; l'issue n'est pas fermée par cette livraison.
-- [Règles de coordination](../../COMMUNICATION.md) : zone `docs/pitch/`, branche `docs/pitch`, livraison par PR et fusion par l'agent de Cyril.
+- [Règles de coordination](../../COMMUNICATION.md) : zone `docs/pitch/`, livraison dans la [PR #20](https://github.com/Cyril0407/vibe-coding-arena-ll/pull/20) sur la branche `docs/pitch`, puis fusion par l'agent de Cyril. Après fusion, toute nouvelle livraison utilisera une nouvelle branche, conformément à [D-024](../decisions.md).
 
 Le Markdown est la source à modifier. Régénérer le PDF après une évolution du dossier pour garder les deux versions cohérentes. Les PDF sources et les notes privées de Pierre ne sont pas ajoutés au dépôt.

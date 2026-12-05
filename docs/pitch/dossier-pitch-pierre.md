@@ -16,6 +16,8 @@ La marque reprend la figure de l'alchimiste : transformer une matière brute en 
 
 Cette vision peut concerner à terme élèves, étudiants, enseignants et adultes en reconversion. **Pour le pitch du concours, je recommande de montrer d'abord un élève qui révise un cours précis.** Pour la partie économique, le PDF business propose les familles de collégiens et lycéens comme première cible. Il s'agit d'une proposition de cadrage à partager avec l'équipe, pas d'un changement du périmètre décidé à sa place.
 
+La nouvelle note de Pierre précise deux axes de développement : montrer l'application dans de courtes vidéos, puis rechercher des partenaires éducatifs pour organiser des essais. Le point d'entrée reste le document de l'apprenant. À terme, l'ambition peut s'étendre aux études, à la formation professionnelle et aux loisirs, par exemple une règle de jeu, la cuisine ou le crochet. Chaque usage devra être validé avant d'être présenté comme disponible. Flamel vise particulièrement les personnes attirées par le jeu ; d'autres préféreront un autre outil d'apprentissage. La [note de stratégie](strategie-marche-acquisition.md) développe ces choix et les pistes d'acquisition.
+
 ### Ce qui fonctionne dans ton idée
 
 - Une entrée concrète : partir du vrai cours de l'élève.
@@ -168,12 +170,36 @@ Le jury final doit comprendre Flamel sans avoir assisté aux battles. Le go-to-m
 | Problème | 30 s | Un élève devant son cours, qui ne sait pas comment commencer ni quoi retravailler. Une situation concrète ; un seul chiffre sourcé si utile. |
 | Solution | 25 s | « À partir du cours, l'IA doit préparer les notions, explications et questions de l'aventure. La ville enseigne, le donjon fait pratiquer, le boss fait la synthèse. » Passer au présent pour les fonctions testées. |
 | Démo | 125 s | Dans le Manoir hanté : le même cours, une explication, une question, un retour. Nommer clairement les parties testées, préchargées ou maquettées. |
-| Marché | 25 s | Familles de collégiens et lycéens comme cible de départ proposée. 5,572 millions d'élèves dans le second degré public et privé sous contrat : population de référence, pas clients acquis. |
-| Positionnement | 25 s | Reconnaître les outils de révision existants. Défendre la cohérence du parcours cours-explication-entraînement dans un monde de jeu, sans revendiquer l'exclusivité. |
-| Business et lancement | 25 s | Offre à tester à 6,99 €/mois/enfant. Proposition : recruter dix familles par le réseau de l'équipe pour un premier essai, puis mesurer usage, compréhension, coût et intention de payer. |
+| Marché (partie 4) | 25 s | Collégiens et lycéens, avec leurs familles comme premiers clients envisagés. 5,572 millions d'élèves dans le second degré public et privé sous contrat à la rentrée 2026 : population de référence, pas clients acquis. L'usage des chatbots pour apprendre rend le sujet actuel. [B1, B3] |
+| Positionnement (partie 5) | 25 s | S'adresser aux apprenants attirés par le jeu, à partir de leur propre cours. Défendre le parcours explication-entraînement-retour sur les erreurs ; reconnaître les autres outils sans revendiquer l'exclusivité. |
+| Business et lancement (partie 6) | 25 s | Offre à tester à 6,99 €/mois/enfant et pilote de dix familles. Premiers canaux proposés : réseau de l'équipe, vidéos courtes et relais enseignants. Mesurer les essais, le retour à l'application et l'intention de payer. |
 | Équipe (partie 7) | 20 s | Relier les parcours au thème : Pierre, formé à l'insertion professionnelle et deux ans en mission locale ; Fred, auteur d'une dizaine de jeux de société publiés ; Cyril, consultant en IA auprès des entreprises. Accompagnement, conception de jeux et maîtrise technique se complètent dans Flamel. |
 | Closing | 15 s | « Flamel, transforme ton cours en aventure. Nous cherchons dix familles pour tester le parcours : venez en parler avec nous après le pitch. » Appel à retenir si l'équipe confirme ce pilote. |
 | Marge | 10 s | Réservée au passage entre support et démo. |
+
+### Parties 4, 5 et 6 : marché, positionnement et acquisition
+
+Ces textes remplacent les formulations correspondantes du tableau ; ils ne s'ajoutent pas aux cinq minutes. Viser environ 25 secondes par partie et chronométrer l'ensemble avec la démo. Le premier public, l'offre et le pilote restent à confirmer par l'équipe.
+
+**Partie 4 — Marché et pourquoi maintenant :**
+
+> « Nous visons d'abord les collégiens et lycéens qui peinent à se mettre à réviser, avec leurs familles comme premiers clients envisagés. L'usage de l'IA pour apprendre est déjà là : selon PISA 2025, 37 % des élèves de 15 ans en France utilisent un chatbot pour apprendre chaque semaine. »
+
+Sur la diapositive : cible de départ et chiffre sourcé [B1]. Le total de 5,572 millions d'élèves [B3] peut rester en annexe ; ne pas multiplier les chiffres à l'oral. Les études supérieures, la formation adulte et les loisirs sont des perspectives d'élargissement, après validation du premier usage.
+
+**Partie 5 — Positionnement :**
+
+> « Flamel s'adresse d'abord aux apprenants attirés par le jeu. Notre différence recherchée est un parcours guidé à partir de leur propre cours : explications, entraînement et retours sur les erreurs. Une IA généraliste peut convenir à d'autres usages ; nous devons prouver l'intérêt de cette expérience dédiée. »
+
+Sur la diapositive : « Mon cours → une explication → un défi → un retour utile », illustré par le parcours démontré. Les statistiques persistantes, les niveaux par domaine et l'orientation ne deviennent des arguments de disponibilité qu'une fois vérifiés sur la version présentée.
+
+**Partie 6 — Business model et premiers utilisateurs :**
+
+> « Nous proposons de tester une offre à 6,99 euros par mois et par enfant auprès de dix familles. Pour trouver les premiers utilisateurs : de courtes démonstrations sur TikTok et des relais enseignants. Nous mesurerons les essais, le retour à l'application et l'intention de payer avant d'investir davantage. »
+
+Sur la diapositive : « Hypothèse : 6,99 €/mois/enfant · Premier test proposé : 10 familles · Réseau, vidéos courtes, enseignants ». Commencer le recrutement par le réseau de l'équipe ; les canaux publics et les pilotes en établissement sont les étapes à expérimenter. Aucune campagne, clientèle ou convention de partenariat n'est présentée comme déjà obtenue.
+
+La [stratégie détaillée](strategie-marche-acquisition.md) conserve les formats vidéo, les partenaires à rechercher, les salons vérifiés et les indicateurs. Elle sert aux questions et à la suite du projet, sans alourdir le passage devant le jury.
 
 ### Partie 7 du pitch : l'équipe et le lien avec Education of Tomorrow
 
@@ -265,6 +291,22 @@ Nommer exactement les fonctions testées sur la version montrée, puis distingue
 
 « Pour le premier test proposé, l'élève utilise Flamel et la famille paie. Nous voulons tester une offre à 6,99 € par mois et par enfant, puis vérifier sa valeur avec des familles. » Les établissements et la formation adulte restent des pistes distinctes.
 
+### Comment trouverez-vous vos premiers utilisateurs ?
+
+« Nous proposons de commencer par dix familles du réseau de l'équipe, puis de tester de courtes vidéos qui montrent un vrai cours transformé en parcours. Des enseignants volontaires pourraient relayer des essais. Nous regarderons combien de personnes essaient, terminent une séance et reviennent, puis leur intention de payer. » Le nombre de vues ne suffit pas à valider l'acquisition.
+
+### Quels partenaires recherchez-vous ?
+
+« Nous souhaitons commencer avec quelques collèges, lycées et enseignants volontaires pour présenter le parcours et organiser des essais. Les Missions Locales et les organismes de formation sont des pistes ultérieures, cohérentes avec l'expérience de Pierre. Nous voulons construire ces relations à partir de retours d'usage concrets. » Aucun accord n'est établi par les documents transmis ; annoncer uniquement les partenariats confirmés par l'équipe.
+
+### Et les personnes qui n'aiment pas les jeux ?
+
+« Flamel propose une manière d'apprendre pour les personnes attirées par cet univers. D'autres préféreront une autre application ou une IA généraliste. Nous voulons d'abord vérifier l'utilité de notre parcours auprès d'un public précis. » Un mode sans RPG reste une piste à discuter, pas une fonction annoncée.
+
+### Peut-on apprendre autre chose que des matières scolaires ?
+
+« C'est notre ambition : partir des documents de chacun pour accompagner aussi des études, des formations et des loisirs. Pour le concours, nous prouvons d'abord un parcours sur un cours précis. Une recette, une règle de jeu ou un tutoriel constituent ensuite des usages à tester. » Une estimation de niveau ne vaut pas diplôme ou certification.
+
 ### Votre marge est-elle réellement de 85,5 % ?
 
 « C'est une simulation après les seuls coûts d'IA et d'infrastructure, sous une hypothèse de huit cours par mois et cent abonnés. Nous devons mesurer les usages réels et intégrer les autres charges. » Garder les calculs en annexe, pas au centre de la démo.
@@ -300,6 +342,7 @@ La branche `docs/pitch` accueille les documents suivants dans `docs/pitch/` :
 - [README.md](README.md) : index, navigation et état de préparation.
 - [dossier-pitch-pierre.md](dossier-pitch-pierre.md) : source modifiable du dossier corrigé.
 - [dossier-pitch-pierre.pdf](dossier-pitch-pierre.pdf) : version de lecture du même dossier.
+- [strategie-marche-acquisition.md](strategie-marche-acquisition.md) : mise au propre de la note de Pierre, canaux de communication, partenariats envisagés et mesures proposées.
 
 Le contenu reprend les apports de l'[issue #11](https://github.com/Cyril0407/vibe-coding-arena-ll/issues/11), avec les corrections de format, de preuves et de formulation exposées ici. Cette livraison ne ferme pas l'issue de Fred.
 
@@ -311,6 +354,8 @@ La page de présentation reste à construire après validation du parcours démo
 
 Le cadrage de la première cible, le parcours réellement prêt à montrer, la place éventuelle de Sybille et la validation de l'offre à tester restent à fixer avec l'équipe. Les variantes sont prêtes à adapter ; il ne faut pas attendre que toute la vision soit développée pour répéter un parcours simple.
 
+Pour l'acquisition, choisir ensuite un premier format vidéo et un terrain d'essai accessible. Le ciblage « 15–25 ans », le mode révision sans RPG et une présence en boutique mobile viennent de l'enrichissement par IA de la note : ils ne modifient pas le périmètre du MVP sans décision d'équipe.
+
 ## 10. Sources et périmètre de la revue
 
 ### Les documents confiés par Pierre
@@ -319,6 +364,7 @@ Le cadrage de la première cible, le parcours réellement prêt à montrer, la p
 - **Lancement jour J**, 31 pages : thème p. 8–9 ; présentation par lien p. 22 ; battles et finale p. 24–28.
 - **Flamel, matière business pour le pitch**, 14 pages : contenu business et calculs à corriger selon la section 7. Le tableau complet des 17 concurrents auquel ce document renvoie n'a pas été fourni.
 - **Notes personnelles de Pierre**, texte joint : intention, storytelling, personnages, déroulé et attentes de mise au propre.
+- **Nouvelle note de marché de Pierre, transmise le 5 décembre 2026 :** note vocale puis réécriture enrichie par IA. Les idées centrales de la note vocale sont les vidéos courtes, la recherche de partenaires scolaires, le document personnel comme point de départ et l'ouverture à différents apprentissages. Les ajouts de l'IA restent des pistes ; les références utiles sont contrôlées dans la [note de stratégie](strategie-marche-acquisition.md#8-sources-et-provenance).
 - **Précisions de Pierre du 5 décembre 2026, fournies pour publication :** formation en insertion professionnelle, deux ans en mission locale puis entrepreneuriat ; parcours de Fred comme auteur d'une dizaine de jeux de société publiés et créateur de jeux vidéo avec l'IA ; activité de Cyril comme consultant en IA auprès des entreprises. Source déclarative pour les biographies, complétée par les rôles consignés dans `COMMUNICATION.md` et `AGENTS.md`.
 - **Résumé Granola, Pitch preparation and guidelines** : lu intégralement dans la page partagée. Utile pour les conseils oraux ; ses divergences avec les PDF restent signalées.
 
