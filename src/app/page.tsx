@@ -2,12 +2,11 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-[#0e1020] p-8 text-center text-slate-100">
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-[#0e1020] p-8 text-center text-slate-100">
       <h1 className="w-full max-w-md">
-        <span className="sr-only">Flamel, les quêtes du savoir</span>
         <Image
           src="/worlds/branding/flamel-logo-on-dark.png"
-          alt=""
+          alt="Flamel, les quêtes du savoir"
           width={1536}
           height={1024}
           sizes="(max-width: 512px) calc(100vw - 64px), 448px"
@@ -22,7 +21,7 @@ export default function Home() {
         Prends ta leçon en photo. Les habitants de la ville te l&apos;apprennent, les gardiens du
         donjon te la font réviser.
       </p>
-      <p className="text-sm text-slate-500">Chantier en cours, la quête commence bientôt.</p>
+      <p className="text-sm text-slate-400">Chantier en cours, la quête commence bientôt.</p>
     </main>
   );
 }
