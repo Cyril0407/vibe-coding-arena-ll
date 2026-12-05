@@ -4,6 +4,7 @@ import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { XMLParser, XMLValidator } from "fast-xml-parser";
+import { pngDimensions } from "./world-image.js";
 
 type JsonRecord = Record<string, unknown>;
 type Size = readonly [number, number];
@@ -76,10 +77,10 @@ async function assertFile(filename: string, context: string): Promise<void> {
   assert((await stat(filename)).isFile(), `${context} : fichier attendu ${path.relative(root, filename)}.`);
 }
 
-function svgReferences(value: unknown): string[] {
-  if (typeof value === "string") return /\.svg$/i.test(value) ? [value] : [];
-  if (Array.isArray(value)) return value.flatMap(svgReferences);
-  if (value !== null && typeof value === "object") return Object.values(value).flatMap(svgReferences);
+function imageReferences(value: unknown): string[] {
+  if (typeof value === "string") return /\.(svg|png)$/i.test(value) ? [value] : [];
+  if (Array.isArray(value)) return value.flatMap(imageReferences);
+  if (value !== null && typeof value === "object") return Object.values(value).flatMap(imageReferences);
   return [];
 }
 
@@ -88,7 +89,7 @@ async function svgFiles(directory: string): Promise<string[]> {
   const files: string[] = [];
   for (const entry of entries) {
     const location = path.join(directory, entry.name);
-    if (entry.isDirectory()) files.push(...await svgFiles(location));
+    if (entry.isDirectory() && entry.name !== "vendor") files.push(...await svgFiles(location));
     else if (entry.name.endsWith(".svg")) files.push(location);
   }
   return files;
@@ -196,9 +197,16 @@ for (const filename of configs) {
     for (const color of config.pixelPalette) palette.add(text(color, `${filename}, pixelPalette`).toUpperCase());
     assert(palette.size >= 16 && palette.size <= 24, `${filename} : palette de 16 à 24 couleurs requise.`);
   }
-  for (const reference of svgReferences(config)) {
+  let pngCount = 0;
+  for (const reference of imageReferences(config)) {
     const asset = localAsset(directory, reference);
     await assertFile(asset, filename);
+    allAssets.add(`${id}/${reference}`);
+    if (reference.endsWith(".png")) {
+      const buffer = await readFile(asset);
+      pngDimensions(buffer, reference);
+      pngCount += 1;
+    }
   }
   const required = new Map(requiredFiles);
   if (style === "pixel") required.set("tiles.svg", "tiles");
@@ -209,18 +217,17 @@ for (const filename of configs) {
     const category = required.get(relative);
     const expected = category === undefined || category === "tiles" ? undefined : dimensions[style][category];
     await checkSvg(file, style, palette, expected);
-    allAssets.add(`${id}/${relative}`);
   }
-  process.stdout.write(`✓ ${id} : ${files.length} SVG valides, chemins JSON vérifiés.\n`);
+  process.stdout.write(`✓ ${id} : ${files.length} SVG valides, ${pngCount} chemins PNG vérifiés.\n`);
 }
 
 const preview = await readFile(path.join(assetsRoot, "preview.html"), "utf8");
 const previewAssets = new Set<string>();
-for (const match of preview.matchAll(/\b(?:src|href|data)=["']([^"']+\.svg)["']/g)) {
+for (const match of preview.matchAll(/\b(?:src|href|data)=["']([^"']+\.(?:svg|png))["']/g)) {
   const reference = match[1];
   const asset = localAsset(assetsRoot, reference);
   await assertFile(asset, "preview.html");
   previewAssets.add(path.relative(assetsRoot, asset).split(path.sep).join("/"));
 }
-for (const asset of allAssets) assert(previewAssets.has(asset), `preview.html : SVG non présenté ${asset}.`);
-process.stdout.write(`✓ preview.html : les ${allAssets.size} SVG des ${configs.length} univers sont présentés.\n`);
+for (const asset of allAssets) assert(previewAssets.has(asset), `preview.html : asset actif non présenté ${asset}.`);
+process.stdout.write(`✓ preview.html : les ${allAssets.size} assets actifs des ${configs.length} univers sont présentés.\n`);

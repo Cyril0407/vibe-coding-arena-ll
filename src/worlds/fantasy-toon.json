@@ -2,6 +2,7 @@
   "id": "fantasy-toon",
   "name": "Le Val des Lucioles",
   "style": "toon",
+  "layout": { "hub": [[117, 215], [273, 215], [117, 281], [273, 281]], "player": [195, 265], "nodes": [[91, 411], [247, 337], [111, 260], [238, 175], [181, 80]], "mapOffset": 0, "sprite": [64, 64], "scale": 1, "hubSize": [390, 390] },
   "description": "Un village tout rond, des sous-bois malicieux et un sorcier qui a perdu le fil de son cours.",
   "palette": { "bg": "#9CCB78", "accent": "#8170BD", "panel": "#FFF3D6", "ink": "#2E2A3A" },
   "vocab": { "hub": "La place des Lucioles", "hp": "Cœurs", "damage": "Étincelle", "currency": "Graines d'or", "boss": "Le sorcier Tournebulle", "adventureStart": "Suivre les lucioles" },

@@ -2,36 +2,38 @@
   "id": "fantasy-pixel",
   "name": "Les Marches d'Ambre",
   "style": "pixel",
-  "description": "Une auberge au pied du château, des sommets oubliés et un dragon qui garde un drôle de trésor.",
-  "palette": { "bg": "#70A064", "accent": "#9A76AA", "panel": "#FFF3D6", "ink": "#24263D" },
-  "pixelPalette": ["#24263D", "#39415D", "#5D6480", "#9298AD", "#D8E4E8", "#FFF3D6", "#49735A", "#70A064", "#A8C878", "#A46B4B", "#D49B66", "#F2CB8C", "#6B4E86", "#9A76AA", "#CEC1DF", "#477DA8", "#70B9C9", "#F4CA64", "#D96864", "#8B4256"],
+  "layout": { "hub": [[30, 58], [67, 58], [30, 78], [67, 78]], "player": [49, 87], "nodes": [[43, 104], [22, 81], [63, 62], [25, 41], [49, 18]], "mapOffset": 1, "sprite": [16, 24], "scale": 4, "hubSize": [98, 98] },
+  "description": "Une aventure rétro habillée avec les personnages, monstres et tuiles du pack libre Ninja Adventure.",
+  "assetPack": { "name": "Ninja Adventure", "author": "Pixel-Boy et AAA", "license": "CC0-1.0", "source": "https://pixel-boy.itch.io/ninja-adventure-asset-pack", "licenseFile": "vendor/ninja-adventure/LICENSE.txt" },
+  "palette": { "bg": "#3A7050", "accent": "#7757A6", "panel": "#252744", "ink": "#FFFADE" },
+  "pixelPalette": ["#151627", "#252744", "#3F4366", "#686C89", "#9DA4B9", "#DDE1D6", "#FFFADE", "#1F473E", "#3A7050", "#6BA660", "#A1C878", "#6B3D38", "#AB6A43", "#E6AE6D", "#F5D6A0", "#49346B", "#7757A6", "#B994CE", "#234D7A", "#3E7FA6", "#74BCC5", "#F6CE68", "#CE5B60", "#7D3449"],
   "vocab": { "hub": "L'auberge du Départ", "hp": "Cœurs", "damage": "Coup d'éclat", "currency": "Écus", "boss": "Le dragon Bibliogriffe", "adventureStart": "Emprunter le vieux chemin" },
-  "hub": "bg-hub.svg",
-  "map": "map.svg",
-  "icon": "icon.svg",
-  "tiles": "tiles.svg",
-  "player": { "front": "player-front.svg", "back": "player-back.svg" },
+  "hub": "pack/bg-hub.png",
+  "map": "pack/map.png",
+  "icon": "pack/icon.png",
+  "tiles": "pack/tiles.png",
+  "player": { "front": "pack/player-front.png", "back": "pack/player-back.png" },
   "npcs": [
-    { "role": "guide", "name": "Orin le Veilleur", "sprite": "npc-guide.svg", "color": "#9A76AA" },
-    { "role": "teacher-2", "name": "Ada des Archives", "sprite": "npc-teacher-2.svg", "color": "#477DA8" },
-    { "role": "merchant", "name": "Milo, sac à astuces", "sprite": "npc-merchant.svg", "color": "#49735A" },
-    { "role": "advisor", "name": "Sybille des Bifurcations", "sprite": "npc-advisor.svg", "color": "#D96864" }
+    { "role": "guide", "name": "Orin le Veilleur", "sprite": "pack/npc-guide.png", "color": "#7757A6" },
+    { "role": "teacher-2", "name": "Ada des Archives", "sprite": "pack/npc-teacher-2.png", "color": "#3E7FA6" },
+    { "role": "merchant", "name": "Milo, sac à astuces", "sprite": "pack/npc-merchant.png", "color": "#3A7050" },
+    { "role": "advisor", "name": "Sybille des Bifurcations", "sprite": "pack/npc-advisor.png", "color": "#CE5B60" }
   ],
   "zones": [
-    { "name": "La plaine des Hautes Herbes", "bg": "bg-zone-1.svg", "enemy": "enemy-1.svg", "enemyName": "Slime à ressort" },
-    { "name": "Le donjon des Murmures", "bg": "bg-zone-2.svg", "enemy": "enemy-2.svg", "enemyName": "Squelette tête en l'air" },
-    { "name": "Les pics d'Ambre", "bg": "bg-zone-3.svg", "enemy": "enemy-3.svg", "enemyName": "Loup des sommets" },
-    { "name": "Le repaire de Bibliogriffe", "bg": "bg-zone-4.svg", "enemy": "enemy-4.svg", "enemyName": "Chevalier du crépuscule" }
+    { "name": "La plaine des Hautes Herbes", "bg": "pack/bg-zone-1.png", "enemy": "pack/enemy-1.png", "enemyName": "Slime à ressort" },
+    { "name": "Le donjon des Murmures", "bg": "pack/bg-zone-2.png", "enemy": "pack/enemy-2.png", "enemyName": "Squelette tête en l'air" },
+    { "name": "Les pics d'Ambre", "bg": "pack/bg-zone-3.png", "enemy": "pack/enemy-3.png", "enemyName": "La bête des sommets" },
+    { "name": "Le repaire de Bibliogriffe", "bg": "pack/bg-zone-4.png", "enemy": "pack/enemy-4.png", "enemyName": "Chevalier des remparts" }
   ],
-  "boss": { "name": "Le dragon Bibliogriffe", "sprite": "boss.svg", "bg": "bg-zone-4.svg" },
+  "boss": { "name": "Le dragon Bibliogriffe", "sprite": "pack/boss.png", "bg": "pack/bg-zone-4.png" },
   "items": {
-    "shield": { "name": "Écu d'Ambre", "sprite": "items/shield.svg", "description": "Un écu pour reprendre ses esprits." },
-    "hint": { "name": "Grimoire des Échos", "sprite": "items/hint.svg", "description": "Il murmure une piste, jamais la réponse." },
-    "fiftyFifty": { "name": "Pièce à deux faces", "sprite": "items/fifty-fifty.svg", "description": "Une pièce magique pour éclaircir les choix." },
+    "shield": { "name": "Écu d'Ambre", "sprite": "pack/items/shield.png", "description": "Un écu pour reprendre ses esprits." },
+    "hint": { "name": "Grimoire des Échos", "sprite": "pack/items/hint.png", "description": "Il murmure une piste, jamais la réponse." },
+    "fiftyFifty": { "name": "Pièce à deux faces", "sprite": "pack/items/fifty-fifty.png", "description": "Une pièce magique pour éclaircir les choix." },
     "relics": [
-      { "name": "Clé de cristal", "sprite": "items/relic-1.svg", "description": "Pour ouvrir la porte de la prochaine énigme." },
-      { "name": "Médaillon solaire", "sprite": "items/relic-2.svg", "description": "Une petite victoire à garder près du cœur." },
-      { "name": "Œuf de dragon", "sprite": "items/relic-3.svg", "description": "Bibliogriffe vous le confie. Évitez les omelettes." }
+      { "name": "Clé d'or", "sprite": "pack/items/relic-1.png", "description": "Pour ouvrir la porte de la prochaine énigme." },
+      { "name": "Coupe du Voyageur", "sprite": "pack/items/relic-2.png", "description": "Une petite victoire à garder près du cœur." },
+      { "name": "Cristal violet", "sprite": "pack/items/relic-3.png", "description": "Bibliogriffe vous confie un peu de sa magie." }
     ]
   },
   "music": { "hub": "TODO", "battle": "TODO", "victory": "TODO" }

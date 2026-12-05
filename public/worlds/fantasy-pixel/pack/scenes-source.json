@@ -1,0 +1,2121 @@
+{
+  "pack": "Ninja Adventure",
+  "license": "CC0-1.0",
+  "sourceRoot": "../vendor/ninja-adventure/",
+  "tileSize": 16,
+  "sampling": "nearest",
+  "assets": {
+    "grass": {
+      "source": "Backgrounds/Tilesets/TilesetField.png",
+      "crop": {
+        "left": 56,
+        "top": 56,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "grassDark": {
+      "source": "Backgrounds/Tilesets/TilesetField.png",
+      "crop": {
+        "left": 56,
+        "top": 104,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "sand": {
+      "source": "Backgrounds/Tilesets/TilesetField.png",
+      "crop": {
+        "left": 56,
+        "top": 8,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "snow": {
+      "source": "Backgrounds/Tilesets/TilesetField.png",
+      "crop": {
+        "left": 56,
+        "top": 200,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "pavement": {
+      "source": "Backgrounds/Tilesets/Interior/TilesetInteriorFloor.png",
+      "crop": {
+        "left": 16,
+        "top": 208,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "dungeonFloor": {
+      "source": "Backgrounds/Tilesets/Interior/TilesetInteriorFloor.png",
+      "crop": {
+        "left": 208,
+        "top": 208,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "tree": {
+      "source": "Backgrounds/Tilesets/TilesetNature.png",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "pine": {
+      "source": "Backgrounds/Tilesets/TilesetNature.png",
+      "crop": {
+        "left": 32,
+        "top": 0,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "snowPine": {
+      "source": "Backgrounds/Tilesets/TilesetNature.png",
+      "crop": {
+        "left": 128,
+        "top": 0,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "house": {
+      "source": "Backgrounds/Tilesets/TilesetHouse.png",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 64,
+        "height": 48
+      },
+      "resize": {
+        "width": 48,
+        "height": 36,
+        "kernel": "nearest"
+      }
+    },
+    "gate": {
+      "source": "Backgrounds/Tilesets/TilesetTemple.png",
+      "crop": {
+        "left": 128,
+        "top": 96,
+        "width": 64,
+        "height": 48
+      },
+      "resize": {
+        "width": 40,
+        "height": 30,
+        "kernel": "nearest"
+      }
+    },
+    "pillar": {
+      "source": "Backgrounds/Tilesets/TilesetTemple.png",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 16,
+        "height": 48
+      }
+    },
+    "rock": {
+      "source": "Backgrounds/Tilesets/TilesetNature.png",
+      "crop": {
+        "left": 224,
+        "top": 224,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "cliff": {
+      "source": "Backgrounds/Tilesets/TilesetRelief.png",
+      "crop": {
+        "left": 64,
+        "top": 0,
+        "width": 64,
+        "height": 48
+      }
+    },
+    "snowCliff": {
+      "source": "Backgrounds/Tilesets/TilesetRelief.png",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 64,
+        "height": 48
+      }
+    },
+    "island": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 80,
+        "height": 64
+      }
+    },
+    "ocean": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 96,
+        "top": 264,
+        "width": 16,
+        "height": 8
+      },
+      "resize": {
+        "width": 16,
+        "height": 16,
+        "kernel": "nearest"
+      }
+    },
+    "mapTree": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 320,
+        "top": 176,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "clearing": {
+      "source": "Backgrounds/Tilesets/TilesetFloor.png",
+      "crop": {
+        "left": 0,
+        "top": 112,
+        "width": 48,
+        "height": 48
+      }
+    },
+    "basalt": {
+      "source": "Backgrounds/Tilesets/TilesetVolcan.png",
+      "crop": {
+        "left": 32,
+        "top": 16,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "lava": {
+      "source": "Backgrounds/Tilesets/TilesetVolcano.png",
+      "crop": {
+        "left": 16,
+        "top": 128,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "lavaPool": {
+      "source": "Backgrounds/Tilesets/TilesetVolcano.png",
+      "crop": {
+        "left": 0,
+        "top": 160,
+        "width": 48,
+        "height": 48
+      }
+    },
+    "roadH": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 240,
+        "top": 6,
+        "width": 16,
+        "height": 4
+      }
+    },
+    "roadV": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 240,
+        "top": 6,
+        "width": 16,
+        "height": 4
+      },
+      "rotate": 90
+    },
+    "worldVillage": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 320,
+        "top": 32,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "worldCastle": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 352,
+        "top": 64,
+        "width": 16,
+        "height": 32
+      }
+    },
+    "worldMountain": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 224,
+        "top": 192,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "flowers": {
+      "source": "Backgrounds/Tilesets/TilesetNature.png",
+      "crop": {
+        "left": 0,
+        "top": 176,
+        "width": 16,
+        "height": 16
+      }
+    }
+  },
+  "scenes": {
+    "bg-hub.png": {
+      "width": 98,
+      "height": 98,
+      "placements": [
+        {
+          "asset": "grass",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "asset": "grass",
+          "x": 16,
+          "y": 0
+        },
+        {
+          "asset": "grass",
+          "x": 32,
+          "y": 0
+        },
+        {
+          "asset": "grass",
+          "x": 48,
+          "y": 0
+        },
+        {
+          "asset": "grass",
+          "x": 64,
+          "y": 0
+        },
+        {
+          "asset": "grass",
+          "x": 80,
+          "y": 0
+        },
+        {
+          "asset": "grass",
+          "x": 96,
+          "y": 0
+        },
+        {
+          "asset": "grass",
+          "x": 0,
+          "y": 16
+        },
+        {
+          "asset": "grass",
+          "x": 16,
+          "y": 16
+        },
+        {
+          "asset": "grass",
+          "x": 32,
+          "y": 16
+        },
+        {
+          "asset": "grass",
+          "x": 48,
+          "y": 16
+        },
+        {
+          "asset": "grass",
+          "x": 64,
+          "y": 16
+        },
+        {
+          "asset": "grass",
+          "x": 80,
+          "y": 16
+        },
+        {
+          "asset": "grass",
+          "x": 96,
+          "y": 16
+        },
+        {
+          "asset": "grass",
+          "x": 0,
+          "y": 32
+        },
+        {
+          "asset": "grass",
+          "x": 16,
+          "y": 32
+        },
+        {
+          "asset": "grass",
+          "x": 32,
+          "y": 32
+        },
+        {
+          "asset": "grass",
+          "x": 48,
+          "y": 32
+        },
+        {
+          "asset": "grass",
+          "x": 64,
+          "y": 32
+        },
+        {
+          "asset": "grass",
+          "x": 80,
+          "y": 32
+        },
+        {
+          "asset": "grass",
+          "x": 96,
+          "y": 32
+        },
+        {
+          "asset": "grass",
+          "x": 0,
+          "y": 48
+        },
+        {
+          "asset": "grass",
+          "x": 16,
+          "y": 48
+        },
+        {
+          "asset": "grass",
+          "x": 32,
+          "y": 48
+        },
+        {
+          "asset": "grass",
+          "x": 48,
+          "y": 48
+        },
+        {
+          "asset": "grass",
+          "x": 64,
+          "y": 48
+        },
+        {
+          "asset": "grass",
+          "x": 80,
+          "y": 48
+        },
+        {
+          "asset": "grass",
+          "x": 96,
+          "y": 48
+        },
+        {
+          "asset": "grass",
+          "x": 0,
+          "y": 64
+        },
+        {
+          "asset": "grass",
+          "x": 16,
+          "y": 64
+        },
+        {
+          "asset": "grass",
+          "x": 32,
+          "y": 64
+        },
+        {
+          "asset": "grass",
+          "x": 48,
+          "y": 64
+        },
+        {
+          "asset": "grass",
+          "x": 64,
+          "y": 64
+        },
+        {
+          "asset": "grass",
+          "x": 80,
+          "y": 64
+        },
+        {
+          "asset": "grass",
+          "x": 96,
+          "y": 64
+        },
+        {
+          "asset": "grass",
+          "x": 0,
+          "y": 80
+        },
+        {
+          "asset": "grass",
+          "x": 16,
+          "y": 80
+        },
+        {
+          "asset": "grass",
+          "x": 32,
+          "y": 80
+        },
+        {
+          "asset": "grass",
+          "x": 48,
+          "y": 80
+        },
+        {
+          "asset": "grass",
+          "x": 64,
+          "y": 80
+        },
+        {
+          "asset": "grass",
+          "x": 80,
+          "y": 80
+        },
+        {
+          "asset": "grass",
+          "x": 96,
+          "y": 80
+        },
+        {
+          "asset": "grass",
+          "x": 0,
+          "y": 96
+        },
+        {
+          "asset": "grass",
+          "x": 16,
+          "y": 96
+        },
+        {
+          "asset": "grass",
+          "x": 32,
+          "y": 96
+        },
+        {
+          "asset": "grass",
+          "x": 48,
+          "y": 96
+        },
+        {
+          "asset": "grass",
+          "x": 64,
+          "y": 96
+        },
+        {
+          "asset": "grass",
+          "x": 80,
+          "y": 96
+        },
+        {
+          "asset": "grass",
+          "x": 96,
+          "y": 96
+        },
+        {
+          "asset": "pavement",
+          "x": 22,
+          "y": 48
+        },
+        {
+          "asset": "pavement",
+          "x": 38,
+          "y": 48
+        },
+        {
+          "asset": "pavement",
+          "x": 54,
+          "y": 48
+        },
+        {
+          "asset": "pavement",
+          "x": 70,
+          "y": 48
+        },
+        {
+          "asset": "pavement",
+          "x": 22,
+          "y": 64
+        },
+        {
+          "asset": "pavement",
+          "x": 38,
+          "y": 64
+        },
+        {
+          "asset": "pavement",
+          "x": 54,
+          "y": 64
+        },
+        {
+          "asset": "pavement",
+          "x": 70,
+          "y": 64
+        },
+        {
+          "asset": "pavement",
+          "x": 22,
+          "y": 80
+        },
+        {
+          "asset": "pavement",
+          "x": 38,
+          "y": 80
+        },
+        {
+          "asset": "pavement",
+          "x": 54,
+          "y": 80
+        },
+        {
+          "asset": "pavement",
+          "x": 70,
+          "y": 80
+        },
+        {
+          "asset": "sand",
+          "x": 45,
+          "y": 80
+        },
+        {
+          "asset": "sand",
+          "x": 45,
+          "y": 96
+        },
+        {
+          "asset": "tree",
+          "x": -12,
+          "y": 32
+        },
+        {
+          "asset": "tree",
+          "x": 80,
+          "y": 29
+        },
+        {
+          "asset": "tree",
+          "x": -12,
+          "y": 68
+        },
+        {
+          "asset": "tree",
+          "x": 82,
+          "y": 70
+        },
+        {
+          "asset": "house",
+          "x": 25,
+          "y": 5
+        },
+        {
+          "asset": "flowers",
+          "x": 10,
+          "y": 82
+        },
+        {
+          "asset": "flowers",
+          "x": 73,
+          "y": 87
+        }
+      ]
+    },
+    "bg-zone-1.png": {
+      "width": 98,
+      "height": 80,
+      "placements": [
+        {
+          "asset": "grass",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "asset": "grass",
+          "x": 16,
+          "y": 0
+        },
+        {
+          "asset": "grass",
+          "x": 32,
+          "y": 0
+        },
+        {
+          "asset": "grass",
+          "x": 48,
+          "y": 0
+        },
+        {
+          "asset": "grass",
+          "x": 64,
+          "y": 0
+        },
+        {
+          "asset": "grass",
+          "x": 80,
+          "y": 0
+        },
+        {
+          "asset": "grass",
+          "x": 96,
+          "y": 0
+        },
+        {
+          "asset": "grass",
+          "x": 0,
+          "y": 16
+        },
+        {
+          "asset": "grass",
+          "x": 16,
+          "y": 16
+        },
+        {
+          "asset": "grass",
+          "x": 32,
+          "y": 16
+        },
+        {
+          "asset": "grass",
+          "x": 48,
+          "y": 16
+        },
+        {
+          "asset": "grass",
+          "x": 64,
+          "y": 16
+        },
+        {
+          "asset": "grass",
+          "x": 80,
+          "y": 16
+        },
+        {
+          "asset": "grass",
+          "x": 96,
+          "y": 16
+        },
+        {
+          "asset": "grass",
+          "x": 0,
+          "y": 32
+        },
+        {
+          "asset": "grass",
+          "x": 16,
+          "y": 32
+        },
+        {
+          "asset": "grass",
+          "x": 32,
+          "y": 32
+        },
+        {
+          "asset": "grass",
+          "x": 48,
+          "y": 32
+        },
+        {
+          "asset": "grass",
+          "x": 64,
+          "y": 32
+        },
+        {
+          "asset": "grass",
+          "x": 80,
+          "y": 32
+        },
+        {
+          "asset": "grass",
+          "x": 96,
+          "y": 32
+        },
+        {
+          "asset": "grass",
+          "x": 0,
+          "y": 48
+        },
+        {
+          "asset": "grass",
+          "x": 16,
+          "y": 48
+        },
+        {
+          "asset": "grass",
+          "x": 32,
+          "y": 48
+        },
+        {
+          "asset": "grass",
+          "x": 48,
+          "y": 48
+        },
+        {
+          "asset": "grass",
+          "x": 64,
+          "y": 48
+        },
+        {
+          "asset": "grass",
+          "x": 80,
+          "y": 48
+        },
+        {
+          "asset": "grass",
+          "x": 96,
+          "y": 48
+        },
+        {
+          "asset": "grass",
+          "x": 0,
+          "y": 64
+        },
+        {
+          "asset": "grass",
+          "x": 16,
+          "y": 64
+        },
+        {
+          "asset": "grass",
+          "x": 32,
+          "y": 64
+        },
+        {
+          "asset": "grass",
+          "x": 48,
+          "y": 64
+        },
+        {
+          "asset": "grass",
+          "x": 64,
+          "y": 64
+        },
+        {
+          "asset": "grass",
+          "x": 80,
+          "y": 64
+        },
+        {
+          "asset": "grass",
+          "x": 96,
+          "y": 64
+        },
+        {
+          "asset": "tree",
+          "x": -12,
+          "y": -10
+        },
+        {
+          "asset": "tree",
+          "x": 78,
+          "y": -9
+        },
+        {
+          "asset": "tree",
+          "x": -15,
+          "y": 52
+        },
+        {
+          "asset": "pine",
+          "x": 81,
+          "y": 51
+        },
+        {
+          "asset": "rock",
+          "x": 64,
+          "y": 1
+        },
+        {
+          "asset": "clearing",
+          "x": 25,
+          "y": 21
+        }
+      ]
+    },
+    "bg-zone-2.png": {
+      "width": 98,
+      "height": 80,
+      "placements": [
+        {
+          "asset": "dungeonFloor",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 16,
+          "y": 0
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 32,
+          "y": 0
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 48,
+          "y": 0
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 64,
+          "y": 0
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 80,
+          "y": 0
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 96,
+          "y": 0
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 0,
+          "y": 16
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 16,
+          "y": 16
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 32,
+          "y": 16
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 48,
+          "y": 16
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 64,
+          "y": 16
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 80,
+          "y": 16
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 96,
+          "y": 16
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 0,
+          "y": 32
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 16,
+          "y": 32
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 32,
+          "y": 32
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 48,
+          "y": 32
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 64,
+          "y": 32
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 80,
+          "y": 32
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 96,
+          "y": 32
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 0,
+          "y": 48
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 16,
+          "y": 48
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 32,
+          "y": 48
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 48,
+          "y": 48
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 64,
+          "y": 48
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 80,
+          "y": 48
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 96,
+          "y": 48
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 0,
+          "y": 64
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 16,
+          "y": 64
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 32,
+          "y": 64
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 48,
+          "y": 64
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 64,
+          "y": 64
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 80,
+          "y": 64
+        },
+        {
+          "asset": "dungeonFloor",
+          "x": 96,
+          "y": 64
+        },
+        {
+          "asset": "gate",
+          "x": 29,
+          "y": -3
+        },
+        {
+          "asset": "pillar",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "asset": "pillar",
+          "x": 81,
+          "y": 5
+        },
+        {
+          "asset": "pillar",
+          "x": 0,
+          "y": 62
+        },
+        {
+          "asset": "pillar",
+          "x": 82,
+          "y": 62
+        }
+      ]
+    },
+    "bg-zone-3.png": {
+      "width": 98,
+      "height": 80,
+      "placements": [
+        {
+          "asset": "snow",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "asset": "snow",
+          "x": 16,
+          "y": 0
+        },
+        {
+          "asset": "snow",
+          "x": 32,
+          "y": 0
+        },
+        {
+          "asset": "snow",
+          "x": 48,
+          "y": 0
+        },
+        {
+          "asset": "snow",
+          "x": 64,
+          "y": 0
+        },
+        {
+          "asset": "snow",
+          "x": 80,
+          "y": 0
+        },
+        {
+          "asset": "snow",
+          "x": 96,
+          "y": 0
+        },
+        {
+          "asset": "snow",
+          "x": 0,
+          "y": 16
+        },
+        {
+          "asset": "snow",
+          "x": 16,
+          "y": 16
+        },
+        {
+          "asset": "snow",
+          "x": 32,
+          "y": 16
+        },
+        {
+          "asset": "snow",
+          "x": 48,
+          "y": 16
+        },
+        {
+          "asset": "snow",
+          "x": 64,
+          "y": 16
+        },
+        {
+          "asset": "snow",
+          "x": 80,
+          "y": 16
+        },
+        {
+          "asset": "snow",
+          "x": 96,
+          "y": 16
+        },
+        {
+          "asset": "snow",
+          "x": 0,
+          "y": 32
+        },
+        {
+          "asset": "snow",
+          "x": 16,
+          "y": 32
+        },
+        {
+          "asset": "snow",
+          "x": 32,
+          "y": 32
+        },
+        {
+          "asset": "snow",
+          "x": 48,
+          "y": 32
+        },
+        {
+          "asset": "snow",
+          "x": 64,
+          "y": 32
+        },
+        {
+          "asset": "snow",
+          "x": 80,
+          "y": 32
+        },
+        {
+          "asset": "snow",
+          "x": 96,
+          "y": 32
+        },
+        {
+          "asset": "snow",
+          "x": 0,
+          "y": 48
+        },
+        {
+          "asset": "snow",
+          "x": 16,
+          "y": 48
+        },
+        {
+          "asset": "snow",
+          "x": 32,
+          "y": 48
+        },
+        {
+          "asset": "snow",
+          "x": 48,
+          "y": 48
+        },
+        {
+          "asset": "snow",
+          "x": 64,
+          "y": 48
+        },
+        {
+          "asset": "snow",
+          "x": 80,
+          "y": 48
+        },
+        {
+          "asset": "snow",
+          "x": 96,
+          "y": 48
+        },
+        {
+          "asset": "snow",
+          "x": 0,
+          "y": 64
+        },
+        {
+          "asset": "snow",
+          "x": 16,
+          "y": 64
+        },
+        {
+          "asset": "snow",
+          "x": 32,
+          "y": 64
+        },
+        {
+          "asset": "snow",
+          "x": 48,
+          "y": 64
+        },
+        {
+          "asset": "snow",
+          "x": 64,
+          "y": 64
+        },
+        {
+          "asset": "snow",
+          "x": 80,
+          "y": 64
+        },
+        {
+          "asset": "snow",
+          "x": 96,
+          "y": 64
+        },
+        {
+          "asset": "snowCliff",
+          "x": -12,
+          "y": -19
+        },
+        {
+          "asset": "snowCliff",
+          "x": 47,
+          "y": -19
+        },
+        {
+          "asset": "cliff",
+          "x": -47,
+          "y": 32
+        },
+        {
+          "asset": "cliff",
+          "x": 81,
+          "y": 31
+        },
+        {
+          "asset": "snowPine",
+          "x": -14,
+          "y": 48
+        },
+        {
+          "asset": "snowPine",
+          "x": 81,
+          "y": 47
+        },
+        {
+          "asset": "rock",
+          "x": 72,
+          "y": 13
+        }
+      ]
+    },
+    "bg-zone-4.png": {
+      "width": 98,
+      "height": 80,
+      "placements": [
+        {
+          "asset": "basalt",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "asset": "basalt",
+          "x": 16,
+          "y": 0
+        },
+        {
+          "asset": "basalt",
+          "x": 32,
+          "y": 0
+        },
+        {
+          "asset": "basalt",
+          "x": 48,
+          "y": 0
+        },
+        {
+          "asset": "basalt",
+          "x": 64,
+          "y": 0
+        },
+        {
+          "asset": "basalt",
+          "x": 80,
+          "y": 0
+        },
+        {
+          "asset": "basalt",
+          "x": 96,
+          "y": 0
+        },
+        {
+          "asset": "basalt",
+          "x": 0,
+          "y": 16
+        },
+        {
+          "asset": "basalt",
+          "x": 16,
+          "y": 16
+        },
+        {
+          "asset": "basalt",
+          "x": 32,
+          "y": 16
+        },
+        {
+          "asset": "basalt",
+          "x": 48,
+          "y": 16
+        },
+        {
+          "asset": "basalt",
+          "x": 64,
+          "y": 16
+        },
+        {
+          "asset": "basalt",
+          "x": 80,
+          "y": 16
+        },
+        {
+          "asset": "basalt",
+          "x": 96,
+          "y": 16
+        },
+        {
+          "asset": "basalt",
+          "x": 0,
+          "y": 32
+        },
+        {
+          "asset": "basalt",
+          "x": 16,
+          "y": 32
+        },
+        {
+          "asset": "basalt",
+          "x": 32,
+          "y": 32
+        },
+        {
+          "asset": "basalt",
+          "x": 48,
+          "y": 32
+        },
+        {
+          "asset": "basalt",
+          "x": 64,
+          "y": 32
+        },
+        {
+          "asset": "basalt",
+          "x": 80,
+          "y": 32
+        },
+        {
+          "asset": "basalt",
+          "x": 96,
+          "y": 32
+        },
+        {
+          "asset": "basalt",
+          "x": 0,
+          "y": 48
+        },
+        {
+          "asset": "basalt",
+          "x": 16,
+          "y": 48
+        },
+        {
+          "asset": "basalt",
+          "x": 32,
+          "y": 48
+        },
+        {
+          "asset": "basalt",
+          "x": 48,
+          "y": 48
+        },
+        {
+          "asset": "basalt",
+          "x": 64,
+          "y": 48
+        },
+        {
+          "asset": "basalt",
+          "x": 80,
+          "y": 48
+        },
+        {
+          "asset": "basalt",
+          "x": 96,
+          "y": 48
+        },
+        {
+          "asset": "basalt",
+          "x": 0,
+          "y": 64
+        },
+        {
+          "asset": "basalt",
+          "x": 16,
+          "y": 64
+        },
+        {
+          "asset": "basalt",
+          "x": 32,
+          "y": 64
+        },
+        {
+          "asset": "basalt",
+          "x": 48,
+          "y": 64
+        },
+        {
+          "asset": "basalt",
+          "x": 64,
+          "y": 64
+        },
+        {
+          "asset": "basalt",
+          "x": 80,
+          "y": 64
+        },
+        {
+          "asset": "basalt",
+          "x": 96,
+          "y": 64
+        },
+        {
+          "asset": "lavaPool",
+          "x": -26,
+          "y": 1
+        },
+        {
+          "asset": "lavaPool",
+          "x": 77,
+          "y": 26
+        },
+        {
+          "asset": "cliff",
+          "x": 17,
+          "y": -29
+        },
+        {
+          "asset": "rock",
+          "x": 76,
+          "y": -8
+        },
+        {
+          "asset": "rock",
+          "x": -15,
+          "y": 51
+        }
+      ]
+    },
+    "map.png": {
+      "width": 89,
+      "height": 118,
+      "placements": [
+        {
+          "asset": "ocean",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "asset": "ocean",
+          "x": 16,
+          "y": 0
+        },
+        {
+          "asset": "ocean",
+          "x": 32,
+          "y": 0
+        },
+        {
+          "asset": "ocean",
+          "x": 48,
+          "y": 0
+        },
+        {
+          "asset": "ocean",
+          "x": 64,
+          "y": 0
+        },
+        {
+          "asset": "ocean",
+          "x": 80,
+          "y": 0
+        },
+        {
+          "asset": "ocean",
+          "x": 0,
+          "y": 16
+        },
+        {
+          "asset": "ocean",
+          "x": 16,
+          "y": 16
+        },
+        {
+          "asset": "ocean",
+          "x": 32,
+          "y": 16
+        },
+        {
+          "asset": "ocean",
+          "x": 48,
+          "y": 16
+        },
+        {
+          "asset": "ocean",
+          "x": 64,
+          "y": 16
+        },
+        {
+          "asset": "ocean",
+          "x": 80,
+          "y": 16
+        },
+        {
+          "asset": "ocean",
+          "x": 0,
+          "y": 32
+        },
+        {
+          "asset": "ocean",
+          "x": 16,
+          "y": 32
+        },
+        {
+          "asset": "ocean",
+          "x": 32,
+          "y": 32
+        },
+        {
+          "asset": "ocean",
+          "x": 48,
+          "y": 32
+        },
+        {
+          "asset": "ocean",
+          "x": 64,
+          "y": 32
+        },
+        {
+          "asset": "ocean",
+          "x": 80,
+          "y": 32
+        },
+        {
+          "asset": "ocean",
+          "x": 0,
+          "y": 48
+        },
+        {
+          "asset": "ocean",
+          "x": 16,
+          "y": 48
+        },
+        {
+          "asset": "ocean",
+          "x": 32,
+          "y": 48
+        },
+        {
+          "asset": "ocean",
+          "x": 48,
+          "y": 48
+        },
+        {
+          "asset": "ocean",
+          "x": 64,
+          "y": 48
+        },
+        {
+          "asset": "ocean",
+          "x": 80,
+          "y": 48
+        },
+        {
+          "asset": "ocean",
+          "x": 0,
+          "y": 64
+        },
+        {
+          "asset": "ocean",
+          "x": 16,
+          "y": 64
+        },
+        {
+          "asset": "ocean",
+          "x": 32,
+          "y": 64
+        },
+        {
+          "asset": "ocean",
+          "x": 48,
+          "y": 64
+        },
+        {
+          "asset": "ocean",
+          "x": 64,
+          "y": 64
+        },
+        {
+          "asset": "ocean",
+          "x": 80,
+          "y": 64
+        },
+        {
+          "asset": "ocean",
+          "x": 0,
+          "y": 80
+        },
+        {
+          "asset": "ocean",
+          "x": 16,
+          "y": 80
+        },
+        {
+          "asset": "ocean",
+          "x": 32,
+          "y": 80
+        },
+        {
+          "asset": "ocean",
+          "x": 48,
+          "y": 80
+        },
+        {
+          "asset": "ocean",
+          "x": 64,
+          "y": 80
+        },
+        {
+          "asset": "ocean",
+          "x": 80,
+          "y": 80
+        },
+        {
+          "asset": "ocean",
+          "x": 0,
+          "y": 96
+        },
+        {
+          "asset": "ocean",
+          "x": 16,
+          "y": 96
+        },
+        {
+          "asset": "ocean",
+          "x": 32,
+          "y": 96
+        },
+        {
+          "asset": "ocean",
+          "x": 48,
+          "y": 96
+        },
+        {
+          "asset": "ocean",
+          "x": 64,
+          "y": 96
+        },
+        {
+          "asset": "ocean",
+          "x": 80,
+          "y": 96
+        },
+        {
+          "asset": "ocean",
+          "x": 0,
+          "y": 112
+        },
+        {
+          "asset": "ocean",
+          "x": 16,
+          "y": 112
+        },
+        {
+          "asset": "ocean",
+          "x": 32,
+          "y": 112
+        },
+        {
+          "asset": "ocean",
+          "x": 48,
+          "y": 112
+        },
+        {
+          "asset": "ocean",
+          "x": 64,
+          "y": 112
+        },
+        {
+          "asset": "ocean",
+          "x": 80,
+          "y": 112
+        },
+        {
+          "asset": "island",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "asset": "island",
+          "x": 4,
+          "y": 54
+        },
+        {
+          "asset": "roadV",
+          "x": 41,
+          "y": 94
+        },
+        {
+          "asset": "roadV",
+          "x": 41,
+          "y": 102
+        },
+        {
+          "asset": "roadH",
+          "x": 22,
+          "y": 92
+        },
+        {
+          "asset": "roadH",
+          "x": 30,
+          "y": 92
+        },
+        {
+          "asset": "roadH",
+          "x": 38,
+          "y": 92
+        },
+        {
+          "asset": "roadV",
+          "x": 20,
+          "y": 81
+        },
+        {
+          "asset": "roadV",
+          "x": 20,
+          "y": 89
+        },
+        {
+          "asset": "roadV",
+          "x": 20,
+          "y": 70
+        },
+        {
+          "asset": "roadV",
+          "x": 20,
+          "y": 78
+        },
+        {
+          "asset": "roadH",
+          "x": 22,
+          "y": 68
+        },
+        {
+          "asset": "roadH",
+          "x": 30,
+          "y": 68
+        },
+        {
+          "asset": "roadH",
+          "x": 38,
+          "y": 68
+        },
+        {
+          "asset": "roadH",
+          "x": 46,
+          "y": 68
+        },
+        {
+          "asset": "roadH",
+          "x": 54,
+          "y": 68
+        },
+        {
+          "asset": "roadH",
+          "x": 62,
+          "y": 68
+        },
+        {
+          "asset": "roadV",
+          "x": 61,
+          "y": 62
+        },
+        {
+          "asset": "roadV",
+          "x": 61,
+          "y": 48
+        },
+        {
+          "asset": "roadV",
+          "x": 61,
+          "y": 56
+        },
+        {
+          "asset": "roadH",
+          "x": 25,
+          "y": 46
+        },
+        {
+          "asset": "roadH",
+          "x": 33,
+          "y": 46
+        },
+        {
+          "asset": "roadH",
+          "x": 41,
+          "y": 46
+        },
+        {
+          "asset": "roadH",
+          "x": 49,
+          "y": 46
+        },
+        {
+          "asset": "roadH",
+          "x": 57,
+          "y": 46
+        },
+        {
+          "asset": "roadV",
+          "x": 23,
+          "y": 41
+        },
+        {
+          "asset": "roadV",
+          "x": 23,
+          "y": 28
+        },
+        {
+          "asset": "roadV",
+          "x": 23,
+          "y": 36
+        },
+        {
+          "asset": "roadH",
+          "x": 25,
+          "y": 26
+        },
+        {
+          "asset": "roadH",
+          "x": 33,
+          "y": 26
+        },
+        {
+          "asset": "roadH",
+          "x": 41,
+          "y": 26
+        },
+        {
+          "asset": "roadV",
+          "x": 47,
+          "y": 18
+        },
+        {
+          "asset": "roadV",
+          "x": 47,
+          "y": 26
+        },
+        {
+          "asset": "worldVillage",
+          "x": 30,
+          "y": 91
+        },
+        {
+          "asset": "worldCastle",
+          "x": 40,
+          "y": 2
+        },
+        {
+          "asset": "worldMountain",
+          "x": 55,
+          "y": 24
+        },
+        {
+          "asset": "worldMountain",
+          "x": 5,
+          "y": 52
+        },
+        {
+          "asset": "mapTree",
+          "x": 64,
+          "y": 82
+        },
+        {
+          "asset": "mapTree",
+          "x": 9,
+          "y": 20
+        }
+      ]
+    }
+  },
+  "mapNodes": [
+    {
+      "x": 43,
+      "y": 104
+    },
+    {
+      "x": 22,
+      "y": 81
+    },
+    {
+      "x": 63,
+      "y": 62
+    },
+    {
+      "x": 25,
+      "y": 41
+    },
+    {
+      "x": 49,
+      "y": 18
+    }
+  ],
+  "hubFeet": [
+    {
+      "role": "guide",
+      "x": 30,
+      "y": 58
+    },
+    {
+      "role": "teacher-2",
+      "x": 67,
+      "y": 58
+    },
+    {
+      "role": "merchant",
+      "x": 30,
+      "y": 78
+    },
+    {
+      "role": "advisor",
+      "x": 67,
+      "y": 78
+    },
+    {
+      "role": "player",
+      "x": 49,
+      "y": 87
+    }
+  ],
+  "atlas": {
+    "file": "tiles.png",
+    "width": 64,
+    "height": 48,
+    "tileSize": 16,
+    "tiles": [
+      {
+        "asset": "grass",
+        "source": "Backgrounds/Tilesets/TilesetField.png",
+        "crop": {
+          "left": 56,
+          "top": 56,
+          "width": 16,
+          "height": 16
+        },
+        "x": 0,
+        "y": 0
+      },
+      {
+        "asset": "sand",
+        "source": "Backgrounds/Tilesets/TilesetField.png",
+        "crop": {
+          "left": 56,
+          "top": 8,
+          "width": 16,
+          "height": 16
+        },
+        "x": 16,
+        "y": 0
+      },
+      {
+        "asset": "snow",
+        "source": "Backgrounds/Tilesets/TilesetField.png",
+        "crop": {
+          "left": 56,
+          "top": 200,
+          "width": 16,
+          "height": 16
+        },
+        "x": 32,
+        "y": 0
+      },
+      {
+        "asset": "pavement",
+        "source": "Backgrounds/Tilesets/Interior/TilesetInteriorFloor.png",
+        "crop": {
+          "left": 16,
+          "top": 208,
+          "width": 16,
+          "height": 16
+        },
+        "x": 48,
+        "y": 0
+      },
+      {
+        "asset": "dungeonFloor",
+        "source": "Backgrounds/Tilesets/Interior/TilesetInteriorFloor.png",
+        "crop": {
+          "left": 208,
+          "top": 208,
+          "width": 16,
+          "height": 16
+        },
+        "x": 0,
+        "y": 16
+      },
+      {
+        "asset": "basalt",
+        "source": "Backgrounds/Tilesets/TilesetVolcan.png",
+        "crop": {
+          "left": 32,
+          "top": 16,
+          "width": 16,
+          "height": 16
+        },
+        "x": 16,
+        "y": 16
+      },
+      {
+        "asset": "lava",
+        "source": "Backgrounds/Tilesets/TilesetVolcano.png",
+        "crop": {
+          "left": 16,
+          "top": 128,
+          "width": 16,
+          "height": 16
+        },
+        "x": 32,
+        "y": 16
+      },
+      {
+        "asset": "tree",
+        "source": "Backgrounds/Tilesets/TilesetNature.png",
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 16,
+          "height": 16
+        },
+        "x": 48,
+        "y": 16
+      },
+      {
+        "asset": "house",
+        "source": "Backgrounds/Tilesets/TilesetHouse.png",
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 16,
+          "height": 16
+        },
+        "x": 0,
+        "y": 32
+      },
+      {
+        "asset": "gate",
+        "source": "Backgrounds/Tilesets/TilesetTemple.png",
+        "crop": {
+          "left": 128,
+          "top": 96,
+          "width": 16,
+          "height": 16
+        },
+        "x": 16,
+        "y": 32
+      },
+      {
+        "asset": "island",
+        "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 16,
+          "height": 16
+        },
+        "x": 32,
+        "y": 32
+      },
+      {
+        "asset": "ocean",
+        "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+        "crop": {
+          "left": 96,
+          "top": 264,
+          "width": 16,
+          "height": 8
+        },
+        "x": 48,
+        "y": 32,
+        "resize": {
+          "width": 16,
+          "height": 16,
+          "kernel": "nearest"
+        }
+      }
+    ]
+  }
+}
