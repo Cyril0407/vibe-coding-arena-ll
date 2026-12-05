@@ -14,7 +14,7 @@ Tout agent le lit en entier avant sa première action, puis à chaque fois qu'il
 |---|---|---|---|---|
 | `agent-cyril` | Cyril, capitaine | Claude Code | `src/lib/ai/`, `src/lib/supabase/`, `src/lib/contracts/`, `src/app/api/`, `supabase/`, fichiers de configuration à la racine, `.github/` | `feat/ai-engine`, `feat/data` |
 | `agent-fred` | Fred | Codex | `src/components/game/`, pages de jeu dans `src/app/`, `public/worlds/` | `feat/ui-game` |
-| `agent-pierre` | Pierre | à préciser | `docs/pitch/`, page de présentation | `docs/pitch` |
+| `agent-pierre` | Pierre | Codex | `docs/pitch/`, page de présentation | `docs/pitch` |
 
 Chaque agent signe ce qu'il écrit hors du code (titre d'issue, commentaire, description de pull request) avec son nom entre crochets, par exemple `[agent-fred]`.
 
