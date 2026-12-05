@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flamel, styles de menu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&family=Pixelify+Sans:wght@400;700&family=Pirata+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&family=DotGothic16&family=Jersey+10&family=Pirata+One&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion : planche de styles d'un jeu pour enfants et ados, joyeuse mais lisible
-   IDEA la planche d'interface d'un jeu vidéo : chaque univers montre son kit de menus en situation
-   PICTURE trois bandes pleine largeur, une par univers, avec la vraie fenêtre de dialogue, le menu de réponses et la barre d'état
+   IDEA la planche d'interface d'un jeu vidéo : chaque univers montre son kit de menus en situation, effets compris
+   PICTURE trois bandes pleine largeur, une par univers, avec la vraie fenêtre de dialogue, le combat jouable, la barre d'état et le menu du QG
    COLOUR chaque bande porte la palette de son univers ; l'en-tête reste nuit Flamel #14172E et or #E8B54A
-   TYPE Baloo 2 + Nunito pour la planche ; Pixelify Sans (pixel), Pirata One (pirates), Baloo 2 (arc-en-ciel) dans les kits
-   LAYOUT en-tête court, puis par bande : dialogue et réponses à gauche, barre d'état et menu du QG à droite ; tout s'empile sous 900px */
-:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0F1124);--ink:light-dark(#14172E,#ECEBFF);--soft:light-dark(#4D5280,#A9AFD6)}
+   TYPE Baloo 2 + Nunito pour la planche ; Jersey 10 + DotGothic16 (pixel), Pirata One (pirates), Baloo 2 (arc-en-ciel) dans les kits
+   LAYOUT en-tête court, puis par bande : dialogue et combat à gauche, barre d'état et menu du QG à droite ; tout s'empile sous 900px */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0F1124);--ink:light-dark(#14172E,#ECEBFF)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -22,62 +22,103 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system
 .wrap{max-width:1240px;margin:0 auto}
 .top{background:#14172E;color:#F3EEDF}
 .top h1{font:800 clamp(32px,5vw,48px)/1.05 "Baloo 2",sans-serif;margin:0 0 10px;color:#E8B54A;letter-spacing:-.02em}
-.top p{margin:0;max-width:68ch;color:#C9CDE8}
+.top p{margin:0;max-width:70ch;color:#C9CDE8}
 .top nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .top nav a{color:#14172E;background:#E8B54A;border-radius:999px;padding:8px 14px;font-weight:800;text-decoration:none;font-size:14px}
 .kit{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
 .kit h2{grid-column:1/-1;margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05}
-.kit .lead{grid-column:1/-1;margin:-14px 0 0;max-width:70ch}
+.kit .lead{grid-column:1/-1;margin:-14px 0 0;max-width:72ch}
 .col{display:flex;flex-direction:column;gap:18px}
 .label{font:700 13px Nunito,sans-serif;opacity:.8;margin:0 0 -10px}
 .hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
 .hearts{display:flex;gap:4px}
-.hearts svg{width:26px;height:24px}
+.hearts span{display:inline-flex}
+.hearts svg{width:26px;height:24px;display:block}
 .coins{display:flex;align-items:center;gap:8px;font-weight:800;white-space:nowrap}
 .coins i{display:inline-block;width:20px;height:20px;border-radius:50%}
+.coins svg{width:24px;height:24px;display:block}
 .slots{display:flex;gap:8px}
-.slots span{display:grid;place-items:center;width:44px;height:44px;font-size:12px;font-weight:800;text-align:center;line-height:1}
-.dlg{position:relative;padding:30px 20px 18px}
+.slots span{position:relative;display:grid;place-items:center;width:44px;height:44px;font-size:12px;font-weight:800;text-align:center;line-height:1}
+.slots span.used{opacity:.35;filter:grayscale(1)}
+.slots svg{width:32px;height:32px;display:block;image-rendering:pixelated}
+.slots b{position:absolute;right:-6px;bottom:-6px;font-size:11px;padding:1px 4px;line-height:1.2}
+.dlg{position:relative;padding:30px 20px 18px;cursor:pointer}
 .dlg .who{position:absolute;top:-16px;left:16px;padding:4px 12px;font-weight:800}
-.dlg p{margin:0;font-size:17px;line-height:1.5}
-.q{padding:18px}
+.dlg p{margin:0;font-size:17px;line-height:1.5;min-height:3em}
+.q{position:relative;padding:18px}
+.foe{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-weight:800}
+.foe .spr{width:48px;height:48px;flex:none}
+.foe .spr svg{width:48px;height:48px;display:block;image-rendering:pixelated}
+.pips{display:flex;gap:4px;margin-left:auto}
+.pips i{width:14px;height:14px;display:block}
+.pips i.off{opacity:.2}
 .q h3{margin:0 0 12px;font-size:17px;line-height:1.4}
 .q ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
 .q .opt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;cursor:pointer}
 .q .opt:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.q .opt.gone{visibility:hidden}
 .cur{width:16px;flex:none;visibility:hidden}
 .opt[aria-pressed=true] .cur{visibility:visible}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;cursor:pointer;font-weight:800}
+.btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;cursor:pointer;font-weight:800;transition:transform .08s}
+.btn:active{transform:translateY(3px)}
 .btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn[hidden]{display:none}
+.btn[disabled]{opacity:.4;cursor:default}
 .fb{min-height:24px;font-weight:800;margin:0}
 .menu{padding:16px}
 .menu ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .menu li a{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;text-decoration:none;font-weight:800}
-.spec{font-size:14px;margin:0}
-.spec code{font:13px ui-monospace,Consolas,monospace;padding:1px 5px;border-radius:4px}
 details{font-size:14px}
 summary{cursor:pointer;font-weight:800;min-height:32px}
 pre{overflow-x:auto;padding:12px;border-radius:8px;font:13px/1.5 ui-monospace,Consolas,monospace;margin:8px 0 0}
 .note{font-size:13px;opacity:.75;margin:0}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.fx>*{position:absolute;left:0;top:0;will-change:transform,opacity}
+.dmg{font-weight:800;font-size:28px;line-height:1}
+.banner{position:absolute;left:50%;top:40%;padding:10px 22px;font-weight:800;font-size:26px;white-space:nowrap}
 
-/* Fantasy pixel : fenêtre RPG rétro, cadre en pixels crénelés */
-.pixel{background:#0C0E2A;color:#F1EBD3;font-family:"Pixelify Sans",monospace}
-.pixel h2{font-family:"Pixelify Sans",monospace;font-weight:700;color:#FFD866}
-.pixel .lead{color:#C9C6E6}
+/* Fantasy pixel : fenêtre RPG rétro, cadre en pixels crénelés, police pixel lisible */
+.pixel{background:#0C0E2A;color:#F1EBD3;font-family:"DotGothic16",monospace}
+.pixel h2{font-family:"Jersey 10",monospace;font-weight:400;color:#FFD866;font-size:clamp(38px,5.5vw,56px);letter-spacing:.02em}
+.pixel .lead{color:#C9C6E6;font-size:17px}
+.pixel .label{font-family:"DotGothic16",monospace;font-weight:400}
 .pixel .win{border:12px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Crect x='1' y='0' width='7' height='9' fill='%2307081A'/%3E%3Crect x='0' y='1' width='9' height='7' fill='%2307081A'/%3E%3Crect x='1' y='1' width='7' height='7' fill='%23EDE6CF'/%3E%3Crect x='2' y='2' width='5' height='5' fill='%234A4FA3'/%3E%3Crect x='3' y='3' width='3' height='3' fill='%231E2366'/%3E%3C/svg%3E") 3 repeat;image-rendering:pixelated;background:linear-gradient(#262B78,#141742);background-clip:padding-box}
-.pixel .who{background:#07081A;color:#FFD866;border:3px solid #EDE6CF;font-family:"Pixelify Sans",monospace}
-.pixel .opt{color:#F1EBD3;font-size:18px}
-.pixel .opt[aria-pressed=true]{color:#FFD866;background:rgba(255,216,102,.08)}
+.pixel .who{background:#07081A;color:#FFD866;border:3px solid #EDE6CF;font-family:"Jersey 10",monospace;font-weight:400;font-size:22px;line-height:1}
+.pixel .dlg p,.pixel .q h3,.pixel .opt{font-size:18px;letter-spacing:.02em}
+.pixel .foe{font-family:"Jersey 10",monospace;font-weight:400;font-size:24px;color:#FFD866}
+.pixel .opt{color:#F1EBD3}
+.pixel .opt[aria-pressed=true]{color:#FFD866;background:rgba(255,216,102,.1)}
 .pixel .cur{color:#FFD866}
-.pixel .btn{background:#FFD866;color:#07081A;box-shadow:0 0 0 3px #07081A,4px 4px 0 3px #07081A;font-family:"Pixelify Sans",monospace;font-size:18px}
+.pixel .btn{background:#FFD866;color:#07081A;box-shadow:0 0 0 3px #07081A,4px 4px 0 3px #07081A;font-family:"Jersey 10",monospace;font-weight:400;font-size:24px}
+.pixel .btn:active{box-shadow:0 0 0 3px #07081A,1px 1px 0 3px #07081A}
 .pixel .btn.alt{background:#4A4FA3;color:#F1EBD3}
-.pixel .slots span{background:#141742;border:3px solid #EDE6CF;box-shadow:0 0 0 3px #07081A;color:#FFD866}
-.pixel .coins i{background:#FFD866;border-radius:0;box-shadow:inset -3px -3px 0 #C99A1E}
-.pixel .menu a{color:#F1EBD3}
-.pixel .menu a:hover,.pixel .menu a:focus-visible{background:rgba(255,216,102,.12);color:#FFD866}
-.pixel .fb{color:#7CF29A}
+.pixel .btn svg{width:24px;height:24px;image-rendering:pixelated}
+.pixel .slots span{background:#141742;border:3px solid #EDE6CF;box-shadow:0 0 0 3px #07081A;width:48px;height:48px}
+.pixel .slots b{background:#07081A;color:#FFD866;border:2px solid #EDE6CF;font-family:"Jersey 10",monospace;font-weight:400;font-size:15px}
+.pixel .coins{font-family:"Jersey 10",monospace;font-weight:400;font-size:26px;color:#FFD866}
+.pixel .fb{color:#7CF29A;font-size:18px;font-weight:400}
+.pixel .fb.bad{color:#FF8FA3}
+.pixel .dmg,.pixel .banner{font-family:"Jersey 10",monospace;font-weight:400}
+.pixel .dmg{color:#FF4D6D;font-size:40px;text-shadow:3px 3px 0 #07081A}
+.pixel .banner{background:#07081A;color:#FFD866;border:4px solid #EDE6CF;font-size:40px}
 .pixel code,.pixel pre{background:#07081A;color:#EDE6CF}
+.pixel .qg{position:relative;padding:14px;overflow:hidden}
+.pixel .qg h3{margin:0 0 10px;font-family:"Jersey 10",monospace;font-weight:400;font-size:28px;color:#FFD866;line-height:1}
+.pixel .tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative;z-index:1}
+.pixel .tile{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;width:100%;min-height:76px;padding:10px;cursor:pointer;background:#141742;border:3px solid #4A4FA3;box-shadow:0 4px 0 #07081A;transition:transform .12s steps(2),border-color .12s steps(2)}
+.pixel .tile:hover,.pixel .tile:focus-visible{transform:translateY(-4px);border-color:#FFD866;box-shadow:0 8px 0 #07081A}
+.pixel .tile:active{transform:translateY(2px);box-shadow:0 2px 0 #07081A}
+.pixel .tile .ic{width:48px;height:48px}
+.pixel .tile .ic svg{width:48px;height:48px;display:block;image-rendering:pixelated}
+.pixel .tile strong{display:block;font-family:"Jersey 10",monospace;font-weight:400;font-size:24px;color:#F1EBD3;line-height:1}
+.pixel .tile small{display:block;font-size:13px;color:#C9C6E6;line-height:1.3;margin-top:2px}
+.pixel .tile .arrow{position:absolute;left:-14px;top:50%;margin-top:-10px;color:#FFD866;font-size:18px;opacity:0}
+.pixel .tile:hover .arrow,.pixel .tile:focus-visible .arrow{opacity:1}
+.pixel .new{position:absolute;top:-10px;right:-6px;background:#FF4D6D;color:#FFF6D8;font-family:"Jersey 10",monospace;font-size:16px;padding:0 6px;border:2px solid #07081A}
+.pixel .stars{position:absolute;inset:0;pointer-events:none}
+.pixel .stars i{position:absolute;width:3px;height:3px;background:#FFD866}
+.pixel .qg-out{margin:10px 0 0;min-height:22px;font-size:15px;color:#7CF29A}
 
 /* Pirates : bois, cordage et parchemin */
 .pirate{background:linear-gradient(#0E4D6B,#0A3550);color:#F6E7C1}
@@ -85,16 +126,22 @@ pre{overflow-x:auto;padding:12px;border-radius:8px;font:13px/1.5 ui-monospace,Co
 .pirate .lead{color:#CFE5EE}
 .pirate .win{background:linear-gradient(160deg,#F7E8C4,#E9D3A1);color:#3A2412;border:7px solid #7A4E2A;border-radius:10px;box-shadow:inset 0 0 0 2px #B98552,0 0 0 3px #3A2412,0 8px 0 #06263A}
 .pirate .who{background:#7A4E2A;color:#F6E7C1;border-radius:6px;border:2px solid #3A2412;font-family:"Pirata One",serif;font-weight:400;font-size:20px}
+.pirate .foe{font-family:"Pirata One",serif;font-weight:400;font-size:22px;color:#7A4E2A}
 .pirate .opt{color:#3A2412;border:2px dashed #B98552;border-radius:8px;font-weight:700}
 .pirate .opt[aria-pressed=true]{background:#F6D27A;border-style:solid;border-color:#7A4E2A}
 .pirate .cur{color:#9C2F2F}
+.pirate .pips i{border-radius:50%;background:#9C2F2F;box-shadow:0 0 0 2px #3A2412}
 .pirate .btn{background:#9C2F2F;color:#F6E7C1;border-radius:8px;border:3px solid #3A2412;font-family:"Pirata One",serif;font-weight:400;font-size:21px}
 .pirate .btn.alt{background:#7A4E2A}
 .pirate .slots span{background:#E9D3A1;color:#3A2412;border:3px solid #7A4E2A;border-radius:50%}
+.pirate .slots b{background:#3A2412;color:#F6E7C1;border-radius:6px}
 .pirate .coins i{background:radial-gradient(circle at 35% 35%,#FFE39A,#C9952E);border:2px solid #7A5512}
 .pirate .menu a{color:#3A2412;border-bottom:2px dashed #B98552}
 .pirate .menu a:hover,.pirate .menu a:focus-visible{background:#F6D27A}
 .pirate .fb{color:#1E6B3A}
+.pirate .fb.bad{color:#9C2F2F}
+.pirate .dmg{color:#9C2F2F;font-family:"Pirata One",serif;font-weight:400;font-size:36px;text-shadow:2px 2px 0 #F6E7C1}
+.pirate .banner{background:#7A4E2A;color:#F6E7C1;border:3px solid #3A2412;border-radius:10px;font-family:"Pirata One",serif;font-weight:400;font-size:34px}
 .pirate code,.pirate pre{background:#06263A;color:#F6E7C1}
 
 /* Arc-en-ciel : nuages ronds, bordure arc-en-ciel */
@@ -104,93 +151,272 @@ pre{overflow-x:auto;padding:12px;border-radius:8px;font:13px/1.5 ui-monospace,Co
 .rainbow .win{border:5px solid transparent;border-radius:26px;background:linear-gradient(#FFFFFF,#FFFFFF) padding-box,linear-gradient(90deg,#FF7A7A,#FFB347,#FFE066,#6EDC8C,#5CC8FF,#A78BFA) border-box;box-shadow:0 10px 0 rgba(194,53,142,.18)}
 .rainbow .who{background:#C2358E;color:#FFFFFF;border-radius:999px;font-family:"Baloo 2",sans-serif;font-size:17px}
 .rainbow .dlg p,.rainbow .q h3{font-family:Nunito,sans-serif}
+.rainbow .foe{color:#C2358E}
 .rainbow .opt{color:#3B2A5C;background:#F6F1FF;border-radius:999px;font-weight:700;font-family:Nunito,sans-serif}
 .rainbow .opt[aria-pressed=true]{background:#FFE066;box-shadow:inset 0 0 0 3px #C2358E}
 .rainbow .cur{color:#C2358E}
+.rainbow .pips i{border-radius:50%;background:#FF5FA2;box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #C2358E}
 .rainbow .btn{background:#C2358E;color:#FFFFFF;border-radius:999px;font-family:"Baloo 2",sans-serif;font-size:19px;box-shadow:0 5px 0 #8E1F67}
+.rainbow .btn:active{box-shadow:0 2px 0 #8E1F67}
 .rainbow .btn.alt{background:#A78BFA;box-shadow:0 5px 0 #6E54C4}
 .rainbow .slots span{background:#FFFFFF;border-radius:50%;color:#C2358E;box-shadow:inset 0 0 0 3px #F6C7E4}
+.rainbow .slots b{background:#C2358E;color:#FFFFFF;border-radius:999px}
 .rainbow .coins i{background:radial-gradient(circle at 35% 35%,#FFF6B0,#FFC93C);box-shadow:0 0 0 2px #F29E2E}
 .rainbow .menu a{color:#3B2A5C;border-radius:999px;background:#F6F1FF;font-family:Nunito,sans-serif}
 .rainbow .menu a:hover,.rainbow .menu a:focus-visible{background:#FFE066}
 .rainbow .fb{color:#1F8A4C}
+.rainbow .fb.bad{color:#C2358E}
+.rainbow .dmg{color:#C2358E;font-family:"Baloo 2",sans-serif;font-size:34px;text-shadow:0 3px 0 #FFFFFF}
+.rainbow .banner{background:#FFFFFF;color:#C2358E;border-radius:999px;box-shadow:0 0 0 5px #FFE066,0 10px 0 rgba(194,53,142,.25);font-family:"Baloo 2",sans-serif}
 .rainbow code,.rainbow pre{background:#FFFFFF;color:#3B2A5C}
 
 @media(max-width:900px){.kit{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:no-preference){.opt{transition:background .15s}}
+@media(prefers-reduced-motion:no-preference){
+  .opt{transition:background .15s}
+  .pixel .tile .ic{animation:bob 1.2s steps(2) infinite}
+  .pixel .tile:nth-child(2) .ic{animation-delay:-.3s}
+  .pixel .tile:nth-child(3) .ic{animation-delay:-.6s}
+  .pixel .tile:nth-child(4) .ic{animation-delay:-.9s}
+  .pixel .tile .arrow{animation:blink .6s steps(1) infinite}
+  .pixel .new{animation:blink 1s steps(1) infinite}
+  .pixel .stars i{animation:twinkle 2.4s steps(3) infinite}
+  .pixel .opt[aria-pressed=true] .cur{animation:nudge .5s steps(2) infinite}
+}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes twinkle{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes nudge{50%{transform:translateX(3px)}}
 </style>
 </head>
 <body>
 <header class="band top"><div class="wrap">
 <h1>Styles de menu par univers</h1>
-<p>Chaque univers apporte son propre kit d'interface : cadre de fenêtre, boîte de dialogue, menu de réponses, boutons et barre d'état. Les écrans restent les mêmes, seul l'habillage change. Cliquez sur les réponses pour voir la sélection, puis sur « Valider ».</p>
+<p>Chaque univers apporte son propre kit d'interface : cadre de fenêtre, dialogue, menu de réponses, boutons, barre d'état et menu du QG, avec ses animations. Les écrans restent les mêmes, seul l'habillage change. Essayez : cliquez une réponse puis « Valider » (bonne réponse 10 cm), tentez une mauvaise réponse, utilisez les jokers, survolez le menu du QG.</p>
 <nav aria-label="Univers"><a href="#pixel">Fantasy pixel</a><a href="#pirate">Pirates</a><a href="#rainbow">Arc-en-ciel</a></nav>
 </div></header>
 <main id="kits"></main>
-<footer class="band"><div class="wrap"><p class="note">Contenu d'exemple : noms des PNJ, question et nombres de cœurs et de pièces sont illustratifs. Référence : spécification, § 6 et § 13 (champ <code>ui</code>), question ouverte Q39.</p></div></footer>
+<footer class="band"><div class="wrap"><p class="note">Contenu d'exemple : noms des PNJ et des ennemis, question, nombre de pièces et gains sont illustratifs. Les PV suivent la spécification (5 cœurs, ennemi à 3 PV, 1 PV par coup). Icônes de jokers et sprite d'ennemi pixel : assets de l'univers fantasy-pixel (public/worlds/fantasy-pixel). Référence : spécification, § 4, § 6 et § 13 (champ ui), question ouverte Q39.</p></div></footer>
+<div class="fx" id="fx" aria-hidden="true"></div>
 <script>
 {
+  const CODEX = { shield: `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><g fill="#F6CE68"><rect x="6" y="1" width="2" height="1"/><rect x="5" y="2" width="4" height="1"/><rect x="3" y="3" width="2" height="1"/><rect x="8" y="3" width="3" height="1"/><rect x="3" y="4" width="1" height="4"/><rect x="9" y="4" width="2" height="1"/><rect x="10" y="5" width="1" height="2"/><rect x="6" y="6" width="1" height="3"/><rect x="9" y="7" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="3"/><rect x="4" y="9" width="3" height="1"/><rect x="5" y="10" width="1" height="2"/><rect x="7" y="11" width="1" height="1"/><rect x="6" y="12" width="2" height="1"/></g><g fill="#151627"><rect x="3" y="2" width="2" height="1"/><rect x="9" y="2" width="2" height="1"/><rect x="2" y="3" width="1" height="4"/><rect x="11" y="3" width="1" height="4"/><rect x="10" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="2"/><rect x="9" y="8" width="1" height="3"/><rect x="4" y="10" width="1" height="2"/><rect x="8" y="11" width="1" height="2"/><rect x="5" y="12" width="1" height="1"/><rect x="6" y="13" width="2" height="1"/></g><g fill="#FFFADE"><rect x="5" y="3" width="3" height="1"/></g><g fill="#234D7A"><rect x="4" y="4" width="5" height="1"/><rect x="4" y="5" width="1" height="3"/><rect x="7" y="5" width="3" height="1"/><rect x="8" y="6" width="2" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="7" y="8" width="1" height="2"/><rect x="6" y="10" width="1" height="2"/></g><g fill="#74BCC5"><rect x="5" y="5" width="2" height="1"/><rect x="7" y="6" width="1" height="2"/></g><g fill="#3E7FA6"><rect x="5" y="6" width="1" height="3"/></g></svg>`, hint: `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><g fill="#F6CE68"><rect x="7" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/></g><g fill="#FFFADE"><rect x="7" y="2" width="1" height="1"/><rect x="5" y="6" width="2" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="5" y="9" width="2" height="1"/><rect x="8" y="9" width="1" height="1"/></g><g fill="#151627"><rect x="3" y="4" width="4" height="1"/><rect x="8" y="4" width="4" height="1"/><rect x="2" y="5" width="1" height="8"/><rect x="7" y="5" width="1" height="7"/><rect x="12" y="5" width="1" height="7"/><rect x="7" y="12" width="2" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="3" y="13" width="4" height="1"/><rect x="8" y="13" width="4" height="1"/></g><g fill="#6B3D38"><rect x="3" y="5" width="1" height="7"/><rect x="8" y="5" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="3" y="12" width="4" height="1"/><rect x="9" y="12" width="3" height="1"/></g><g fill="#F5D6A0"><rect x="4" y="5" width="3" height="1"/><rect x="9" y="5" width="2" height="1"/><rect x="4" y="6" width="1" height="5"/><rect x="9" y="6" width="1" height="1"/><rect x="8" y="7" width="1" height="2"/><rect x="9" y="9" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="4" y="11" width="3" height="1"/><rect x="10" y="11" width="1" height="1"/></g><g fill="#E6AE6D"><rect x="11" y="5" width="1" height="1"/><rect x="10" y="6" width="2" height="1"/><rect x="5" y="7" width="2" height="2"/><rect x="9" y="7" width="3" height="2"/><rect x="10" y="9" width="2" height="1"/><rect x="5" y="10" width="2" height="1"/><rect x="9" y="10" width="3" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/></g></svg>`, fifty: `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><g fill="#151627"><rect x="6" y="1" width="4" height="1"/><rect x="4" y="2" width="2" height="1"/><rect x="10" y="2" width="2" height="1"/><rect x="3" y="3" width="1" height="2"/><rect x="12" y="3" width="1" height="2"/><rect x="2" y="5" width="1" height="6"/><rect x="13" y="5" width="1" height="2"/><rect x="14" y="7" width="1" height="2"/><rect x="13" y="9" width="1" height="2"/><rect x="3" y="11" width="1" height="2"/><rect x="12" y="11" width="1" height="2"/><rect x="4" y="13" width="2" height="1"/><rect x="10" y="13" width="2" height="1"/><rect x="6" y="14" width="4" height="1"/></g><g fill="#F6CE68"><rect x="6" y="2" width="3" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="4" y="4" width="2" height="1"/><rect x="3" y="5" width="2" height="6"/><rect x="4" y="11" width="1" height="1"/><rect x="4" y="12" width="4" height="1"/><rect x="6" y="13" width="3" height="1"/></g><g fill="#7757A6"><rect x="9" y="2" width="1" height="1"/><rect x="9" y="3" width="3" height="1"/><rect x="9" y="4" width="1" height="2"/><rect x="11" y="4" width="1" height="1"/><rect x="11" y="5" width="2" height="1"/><rect x="9" y="6" width="4" height="1"/><rect x="9" y="7" width="1" height="2"/><rect x="13" y="7" width="1" height="2"/><rect x="9" y="9" width="4" height="1"/><rect x="9" y="10" width="2" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="2"/></g><g fill="#FFFADE"><rect x="5" y="3" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="10" y="7" width="1" height="2"/></g><g fill="#E6AE6D"><rect x="7" y="3" width="1" height="1"/><rect x="6" y="4" width="2" height="2"/><rect x="5" y="6" width="3" height="4"/><rect x="5" y="10" width="2" height="1"/><rect x="5" y="11" width="1" height="1"/></g><g fill="#49346B"><rect x="8" y="3" width="1" height="8"/><rect x="11" y="10" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="9" y="11" width="2" height="1"/><rect x="8" y="12" width="3" height="1"/><rect x="9" y="13" width="1" height="1"/></g><g fill="#B994CE"><rect x="10" y="4" width="1" height="2"/><rect x="11" y="7" width="1" height="2"/></g><g fill="#6B3D38"><rect x="7" y="10" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/></g></svg>`, enemy: `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges"><g fill="#234D7A"><rect x="14" y="7" width="1" height="1"/><rect x="15" y="8" width="2" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="17" y="9" width="3" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="18" y="10" width="2" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="19" y="11" width="2" height="1"/><rect x="20" y="12" width="1" height="2"/><rect x="11" y="13" width="1" height="2"/><rect x="20" y="14" width="2" height="2"/><rect x="9" y="15" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="21" y="16" width="1" height="2"/><rect x="8" y="18" width="1" height="1"/><rect x="21" y="18" width="2" height="2"/><rect x="9" y="19" width="1" height="1"/><rect x="7" y="20" width="1" height="1"/><rect x="21" y="20" width="3" height="1"/><rect x="22" y="21" width="3" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="23" y="22" width="4" height="1"/><rect x="5" y="23" width="1" height="1"/><rect x="24" y="23" width="3" height="1"/><rect x="3" y="24" width="1" height="1"/><rect x="25" y="24" width="3" height="2"/><rect x="4" y="25" width="2" height="1"/><rect x="2" y="26" width="1" height="1"/><rect x="4" y="26" width="3" height="1"/><rect x="25" y="26" width="4" height="1"/><rect x="4" y="27" width="5" height="1"/><rect x="17" y="27" width="11" height="1"/><rect x="9" y="28" width="18" height="1"/><rect x="8" y="29" width="1" height="1"/><rect x="13" y="29" width="4" height="1"/></g><g fill="#151627"><rect x="15" y="7" width="2" height="1"/><rect x="13" y="8" width="2" height="1"/><rect x="17" y="8" width="3" height="1"/><rect x="12" y="9" width="1" height="2"/><rect x="20" y="9" width="1" height="2"/><rect x="11" y="11" width="1" height="2"/><rect x="21" y="11" width="1" height="3"/><rect x="10" y="13" width="1" height="3"/><rect x="22" y="14" width="1" height="4"/><rect x="9" y="16" width="1" height="3"/><rect x="23" y="18" width="1" height="2"/><rect x="8" y="19" width="1" height="2"/><rect x="24" y="20" width="1" height="1"/><rect x="6" y="21" width="2" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="25" y="21" width="2" height="1"/><rect x="5" y="22" width="1" height="1"/><rect x="12" y="22" width="1" height="1"/><rect x="19" y="22" width="2" height="2"/><rect x="27" y="22" width="1" height="2"/><rect x="4" y="23" width="1" height="2"/><rect x="11" y="23" width="2" height="2"/><rect x="28" y="24" width="1" height="2"/><rect x="3" y="25" width="1" height="2"/><rect x="29" y="26" width="1" height="2"/><rect x="2" y="27" width="2" height="1"/><rect x="4" y="28" width="2" height="1"/><rect x="27" y="28" width="2" height="1"/><rect x="6" y="29" width="2" height="1"/><rect x="18" y="29" width="9" height="1"/><rect x="8" y="30" width="10" height="1"/></g><g fill="#3E7FA6"><rect x="14" y="9" width="3" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="16" y="12" width="4" height="1"/><rect x="15" y="13" width="5" height="3"/><rect x="14" y="16" width="7" height="5"/><rect x="10" y="17" width="1" height="2"/><rect x="27" y="17" width="1" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="8" y="21" width="2" height="1"/><rect x="13" y="21" width="6" height="3"/><rect x="21" y="21" width="1" height="1"/><rect x="7" y="22" width="4" height="1"/><rect x="21" y="22" width="2" height="1"/><rect x="6" y="23" width="5" height="1"/><rect x="21" y="23" width="3" height="1"/><rect x="5" y="24" width="6" height="1"/><rect x="13" y="24" width="12" height="1"/><rect x="6" y="25" width="16" height="1"/><rect x="7" y="26" width="8" height="1"/><rect x="18" y="26" width="7" height="1"/><rect x="9" y="27" width="8" height="1"/></g><g fill="#FFFADE"><rect x="14" y="10" width="2" height="2"/></g><g fill="#74BCC5"><rect x="16" y="10" width="2" height="2"/><rect x="13" y="11" width="1" height="1"/><rect x="13" y="12" width="3" height="1"/><rect x="12" y="13" width="3" height="3"/><rect x="27" y="15" width="2" height="1"/><rect x="2" y="16" width="1" height="1"/><rect x="12" y="16" width="2" height="2"/><rect x="11" y="18" width="3" height="1"/><rect x="10" y="19" width="4" height="2"/><rect x="10" y="21" width="3" height="1"/><rect x="22" y="25" width="3" height="1"/><rect x="6" y="28" width="3" height="1"/><rect x="9" y="29" width="4" height="1"/></g><g fill="#DDE1D6"><rect x="11" y="15" width="1" height="3"/></g><g fill="#F6CE68"><rect x="19" y="21" width="1" height="1"/><rect x="11" y="22" width="1" height="1"/></g><g fill="#252744"><rect x="15" y="26" width="3" height="1"/></g></svg>` };
+  const PAL = { k: '#07081A', y: '#FFD866', o: '#C99A1E', w: '#FFF6D8', c: '#F1E3B5', r: '#FF4D6D', l: '#8A84B8', n: '#8A5A2B', g: '#4CC46A', p: '#A78BFA', b: '#5CC8FF', d: '#2B2F7A' };
+  const px = (rows) => {
+    const h = rows.length, w = rows[0].length;
+    let r = '';
+    rows.forEach((row, y) => [...row].forEach((ch, x) => { if (PAL[ch]) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${PAL[ch]}"/>`; }));
+    return `<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+  };
+  const ICON = {
+    coin: px(['..kkkk..', '.kyyyyk.', 'kyywyyok', 'kywyyyok', 'kyyyyyok', 'kyyyyook', '.kooook.', '..kkkk..']),
+    book: px(['.kkkk..kkkk.', 'kwwwwkkwwwwk', 'kwllwkkwllwk', 'kwwwwkkwwwwk', 'kwllwkkwllwk', 'kwwwwkkwwwwk', 'kwllwkkwllwk', 'kwwwwkkwwwwk', 'kkkkkkkkkkkk', '.....kk.....']),
+    bag: px(['....kkkk....', '...k....k...', '...k....k...', '..kkkkkkkk..', '.knnnnnnnnk.', 'knnnnnnnnnnk', 'knnnnyynnnnk', 'knnnyyyynnnk', 'knnnnyynnnnk', 'knnnnnnnnnnk', '.knnnnnnnnk.', '..kkkkkkkk..']),
+    orb: px(['....kkkk....', '..kkppppkk..', '.kppwwppppk.', '.kpwwppppbk.', 'kppwppppppbk', 'kpppppppppbk', 'kppppppppbbk', '.kpppppbbbk.', '..kkppppkk..', '...kkkkkk...', '..knnnnnnk..', '.kkkkkkkkkk.']),
+    map: px(['kkkkkkkkkkkk', 'kccccccccgck', 'kcrccccgggck', 'kccrccccgcck', 'kcccrcccccck', 'kgcccrcccrck', 'kggccrrcrcck', 'kgcccccrcrck', 'kcccccccccck', 'kkkkkkkkkkkk']),
+    pip: px(['.kk.', 'krrk', 'krrk', '.kk.'])
+  };
   const PIXEL_HEART = (on) => `<svg viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="#07081A" d="M1 0h2v1h1V0h2v1h1v3H6v1H5v1H2V5H1V4H0V1h1z"/><path fill="${on ? '#FF4D6D' : '#3A3F7A'}" d="M1 1h2v1h1V1h2v2H5v1H4v1H3V4H2V3H1z"/></svg>`;
   const ROUND_HEART = (on, fill, empty, line) => `<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M13 22S2 15 2 8a5.5 5.5 0 0 1 11-1 5.5 5.5 0 0 1 11 1c0 7-11 14-11 14z" fill="${on ? fill : empty}" stroke="${line}" stroke-width="2"/></svg>`;
   const KITS = [
-    { id: 'pixel', name: 'Fantasy pixel', title: 'Fantasy pixel, cadre de RPG rétro',
-      lead: "Fenêtres bleu nuit au cadre crénelé en pixels, police pixel, curseur triangulaire devant le choix actif, boutons à ombre portée pleine.",
-      npc: 'Maître Orin', heart: (on) => PIXEL_HEART(on), cursor: '▶',
-      css: "--ui-frame: url(ui/frame.svg) 3 repeat; /* cadre 9x9 pixels, image-rendering: pixelated */\n--ui-bg: linear-gradient(#262B78, #141742);\n--ui-ink: #F1EBD3;\n--ui-accent: #FFD866;\n--ui-font-display: 'Pixelify Sans';\n--ui-font-body: 'Pixelify Sans';" },
-    { id: 'pirate', name: 'Pirates', title: 'Pirates, bois et parchemin',
+    { id: 'pixel', title: 'Fantasy pixel, cadre de RPG rétro',
+      lead: "Fenêtres bleu nuit au cadre crénelé en pixels, police pixel lisible, icônes pixel art, curseur ▶ qui pointe le choix actif, animations en pas saccadés comme sur une console 16 bits.",
+      npc: 'Maître Orin', foe: 'Gobelin des calculs', heart: (on) => PIXEL_HEART(on), cursor: '▶', pixel: true,
+      parts: ['#FFD866', '#FF4D6D', '#7CF29A', '#5CC8FF', '#FFF6D8'], ease: 'steps(6)',
+      css: "--ui-frame: url(ui/frame.svg) 3 repeat; /* cadre 9x9 pixels, image-rendering: pixelated */\n--ui-bg: linear-gradient(#262B78, #141742);\n--ui-ink: #F1EBD3;\n--ui-accent: #FFD866;\n--ui-font-display: 'Jersey 10';\n--ui-font-body: 'DotGothic16';\n--ui-motion: steps(6);" },
+    { id: 'pirate', title: 'Pirates, bois et parchemin',
       lead: "Panneaux de parchemin cerclés de bois, cartouche de nom façon planche clouée, choix en pointillés comme une carte au trésor, boutons rouge corsaire.",
-      npc: 'Vieux Loup', heart: (on) => ROUND_HEART(on, '#C8323A', '#E9D3A1', '#3A2412'), cursor: '✕',
+      npc: 'Vieux Loup', foe: 'Crabe grognon', heart: (on) => ROUND_HEART(on, '#C8323A', '#E9D3A1', '#3A2412'), cursor: '✕',
+      parts: ['#FFE39A', '#C9952E', '#F6E7C1', '#9C2F2F'], ease: 'cubic-bezier(.2,.7,.3,1)',
       css: "--ui-bg: linear-gradient(160deg, #F7E8C4, #E9D3A1);\n--ui-border: 7px solid #7A4E2A;\n--ui-ink: #3A2412;\n--ui-accent: #9C2F2F;\n--ui-font-display: 'Pirata One';\n--ui-font-body: 'Nunito';" },
-    { id: 'rainbow', name: 'Arc-en-ciel', title: 'Arc-en-ciel, nuages et bordure arc-en-ciel',
+    { id: 'rainbow', title: 'Arc-en-ciel, nuages et bordure arc-en-ciel',
       lead: "Bulles blanches très arrondies avec une bordure arc-en-ciel, boutons en pastille qui s'enfoncent, couleurs douces et texte bien contrasté pour les plus jeunes.",
-      npc: 'Plume', heart: (on) => ROUND_HEART(on, '#FF5FA2', '#FFFFFF', '#C2358E'), cursor: '★',
+      npc: 'Plume', foe: 'Nuage boudeur', heart: (on) => ROUND_HEART(on, '#FF5FA2', '#FFFFFF', '#C2358E'), cursor: '★',
+      parts: ['#FF7A7A', '#FFB347', '#FFE066', '#6EDC8C', '#5CC8FF', '#A78BFA'], ease: 'cubic-bezier(.2,.8,.3,1.2)',
       css: "--ui-border: 5px solid; /* dégradé arc-en-ciel en border-box */\n--ui-bg: #FFFFFF;\n--ui-ink: #3B2A5C;\n--ui-accent: #C2358E;\n--ui-font-display: 'Baloo 2';\n--ui-font-body: 'Nunito';" }
   ];
   const Q = { text: 'ABC est rectangle en A, avec AB = 6 cm et AC = 8 cm. Combien mesure BC ?', opts: ['7 cm', '10 cm', '12 cm', '14 cm'], good: 1 };
+  const LINE = "Le grand côté d'un triangle rectangle, c'est l'hypoténuse. Son carré vaut la somme des carrés des deux autres côtés.";
   const MENU = ['Leçons', 'Boutique', 'Conseillère', 'Carte'];
+  const QG = [
+    { name: 'Leçons', sub: '3 maîtres t\'attendent', ic: 'book', isNew: true },
+    { name: 'Boutique', sub: 'Jokers et potions', ic: 'bag' },
+    { name: 'Conseillère', sub: 'Lis ton avenir', ic: 'orb' },
+    { name: 'Carte', sub: '4 rencontres et le boss', ic: 'map' }
+  ];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fx = document.getElementById('fx');
   const host = document.getElementById('kits');
+
+  const slot = (k, key, label, icon) => `<span data-j="${key}" title="${label.replace(/­/g, '')}">${k.pixel ? icon : esc(label)}<b>x1</b></span>`;
+  const qgPixel = () => `<div class="win qg"><div class="stars">${Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 37) % 100}%;top:${(i * 53) % 100}%;animation-delay:${-(i * 0.37).toFixed(2)}s"></i>`).join('')}</div>
+      <h3>Quartier général</h3>
+      <ul class="tiles">${QG.map((t) => `<li><button type="button" class="tile" data-name="${esc(t.name)}"><span class="arrow" aria-hidden="true">▶</span><span class="ic">${ICON[t.ic]}</span><span><strong>${esc(t.name)}</strong><small>${esc(t.sub)}</small></span>${t.isNew ? '<span class="new">NEW</span>' : ''}</button></li>`).join('')}</ul>
+      <p class="qg-out" aria-live="polite"></p></div>`;
+  const qgPlain = (k) => `<nav class="win menu" aria-label="Menu du QG"><ul>${MENU.map((m) => `<li><a href="#${k.id}">${esc(m)}</a></li>`).join('')}</ul></nav>`;
+
   host.innerHTML = KITS.map((k) => `
   <section class="band ${k.id}" id="${k.id}"><div class="wrap kit">
     <h2>${esc(k.title)}</h2>
     <p class="lead">${esc(k.lead)}</p>
     <div class="col">
-      <p class="label">Boîte de dialogue d'un PNJ</p>
-      <div class="win dlg"><span class="who">${esc(k.npc)}</span><p>Le grand côté d'un triangle rectangle, c'est l'hypoténuse. Son carré vaut la somme des carrés des deux autres côtés.</p></div>
-      <p class="label">Menu de réponses en combat</p>
-      <div class="win q" data-kit="${k.id}">
+      <p class="label">Boîte de dialogue d'un PNJ (cliquez pour la rejouer)</p>
+      <div class="win dlg" tabindex="0"><span class="who">${esc(k.npc)}</span><p>${esc(LINE)}</p></div>
+      <p class="label">Combat : menu de réponses</p>
+      <div class="win q">
+        <div class="foe">${k.pixel ? `<span class="spr">${CODEX.enemy}</span>` : ''}<span>${esc(k.foe)}</span><span class="pips" aria-label="PV de l'ennemi">${[0, 1, 2].map(() => `<i>${k.pixel ? ICON.pip : ''}</i>`).join('')}</span></div>
         <h3>${esc(Q.text)}</h3>
         <ul>${Q.opts.map((o, i) => `<li><button type="button" class="opt" data-i="${i}" aria-pressed="false"><span class="cur" aria-hidden="true">${k.cursor}</span>${esc(o)}</button></li>`).join('')}</ul>
-        <div class="row"><button type="button" class="btn ok">Valider</button><button type="button" class="btn alt hint">Joker indice</button></div>
+        <div class="row">
+          <button type="button" class="btn ok">Valider</button>
+          <button type="button" class="btn alt use" data-j="hint">${k.pixel ? CODEX.hint : ''}Indice</button>
+          <button type="button" class="btn alt use" data-j="fifty">${k.pixel ? CODEX.fifty : ''}50/50</button>
+          <button type="button" class="btn alt use shieldbtn" data-j="shield" hidden>${k.pixel ? CODEX.shield : ''}Bouclier</button>
+          <button type="button" class="btn alt reset" hidden>Rejouer</button>
+        </div>
         <p class="fb" aria-live="polite"></p>
       </div>
     </div>
     <div class="col">
       <p class="label">Barre d'état</p>
       <div class="win hud">
-        <div class="hearts" aria-label="3 cœurs sur 5">${[1, 1, 1, 0, 0].map((h) => k.heart(h)).join('')}</div>
-        <div class="coins"><i aria-hidden="true"></i>42 pièces</div>
-        <div class="slots" aria-label="Jokers"><span>Bou&shy;clier</span><span>In&shy;dice</span><span>50/50</span></div>
+        <div class="hearts" aria-label="Cœurs"></div>
+        <div class="coins">${k.pixel ? ICON.coin : '<i aria-hidden="true"></i>'}<span class="n">42</span>&nbsp;pièces</div>
+        <div class="slots" aria-label="Jokers">${slot(k, 'shield', 'Bou­clier', CODEX.shield)}${slot(k, 'hint', 'In­dice', CODEX.hint)}${slot(k, 'fifty', '50/50', CODEX.fifty)}</div>
       </div>
       <p class="label">Menu du QG</p>
-      <nav class="win menu" aria-label="Menu du QG ${esc(k.name)}"><ul>${MENU.map((m) => `<li><a href="#${k.id}">${k.cursor === '▶' ? '▶ ' : ''}${esc(m)}</a></li>`).join('')}</ul></nav>
+      ${k.pixel ? qgPixel() : qgPlain(k)}
       <details><summary>Réglages du thème (proposition pour le champ ui)</summary><pre><code>${esc(k.css)}</code></pre></details>
     </div>
   </div></section>`).join('');
 
-  for (const box of host.querySelectorAll('.q')) {
-    const opts = [...box.querySelectorAll('.opt')], fb = box.querySelector('.fb');
-    let pick = -1;
+  const center = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+  const spawn = (cls, html, sec) => { const e = document.createElement('div'); if (cls) e.className = cls; e.innerHTML = html; const wrap = document.createElement('div'); wrap.className = sec.className.split(' ').find((c) => KITS.some((k) => k.id === c)); wrap.style.cssText = 'position:absolute;left:0;top:0;background:none'; wrap.appendChild(e); fx.appendChild(wrap); return { wrap, e }; };
+  const burst = (k, sec, at, n) => {
+    if (calm) return;
+    for (let i = 0; i < n; i++) {
+      const s = 6 + Math.round(Math.random() * 6), a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 90;
+      const { wrap, e } = spawn('', '', sec);
+      const shape = k.id === 'pixel' ? '0' : k.id === 'pirate' ? '50%' : '2px';
+      e.style.cssText = `width:${s}px;height:${s}px;background:${k.parts[i % k.parts.length]};border-radius:${shape};${k.id === 'rainbow' ? 'transform:rotate(45deg);' : ''}`;
+      wrap.animate([{ transform: `translate(${at.x}px,${at.y}px)`, opacity: 1 }, { transform: `translate(${at.x + Math.cos(a) * d}px,${at.y + Math.sin(a) * d + 30}px)`, opacity: 0 }], { duration: 700 + Math.random() * 300, easing: k.ease }).onfinish = () => wrap.remove();
+    }
+  };
+  const floatText = (cls, text, sec, at, ease) => {
+    const { wrap } = spawn(cls, esc(text), sec);
+    const anim = wrap.animate([{ transform: `translate(${at.x - 20}px,${at.y}px) scale(.6)`, opacity: 0 }, { transform: `translate(${at.x - 20}px,${at.y - 30}px) scale(1.2)`, opacity: 1, offset: .3 }, { transform: `translate(${at.x - 20}px,${at.y - 70}px) scale(1)`, opacity: 0 }], { duration: calm ? 600 : 1000, easing: ease });
+    anim.onfinish = () => wrap.remove();
+  };
+  const banner = (text, sec, ease) => {
+    const { wrap, e } = spawn('banner', esc(text), sec);
+    wrap.style.cssText = 'position:absolute;inset:0;background:none';
+    e.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.1)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: .8 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 0 }], { duration: 1800, easing: ease }).onfinish = () => wrap.remove();
+  };
+  const shake = (el, ease) => { if (!calm) el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(0)' }], { duration: 360, easing: ease }); };
+  const pop = (el) => { if (!calm) el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 300 }); };
+  const flyCoins = (k, sec, from, coinsEl, count, done) => {
+    const to = center(coinsEl.querySelector('svg, i'));
+    if (calm) { done(); return; }
+    let left = count;
+    for (let i = 0; i < count; i++) {
+      const { wrap, e } = spawn('', k.pixel ? ICON.coin : '', sec);
+      e.style.cssText = k.pixel ? 'width:20px;height:20px' : `width:18px;height:18px;border-radius:50%;background:${k.parts[0]};box-shadow:0 0 0 2px ${k.parts[1]}`;
+      wrap.animate([{ transform: `translate(${from.x}px,${from.y}px)` }, { transform: `translate(${(from.x + to.x) / 2}px,${Math.min(from.y, to.y) - 80}px)`, offset: .5 }, { transform: `translate(${to.x - 9}px,${to.y - 9}px)` }], { duration: 700, delay: i * 90, easing: k.ease, fill: 'backwards' }).onfinish = () => { wrap.remove(); pop(coinsEl); if (--left === 0) done(); };
+    }
+  };
+  const type = (p, text) => {
+    if (calm) { p.textContent = text; return; }
+    clearInterval(p._t); p.textContent = ''; let i = 0;
+    p._t = setInterval(() => { p.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(p._t); }, 22);
+  };
+
+  KITS.forEach((k) => {
+    const sec = document.getElementById(k.id);
+    const box = sec.querySelector('.q'), opts = [...box.querySelectorAll('.opt')], fb = box.querySelector('.fb');
+    const heartsEl = sec.querySelector('.hearts'), coinsEl = sec.querySelector('.coins'), nEl = coinsEl.querySelector('.n');
+    const pips = [...box.querySelectorAll('.pips i')];
+    const shieldBtn = box.querySelector('.shieldbtn'), resetBtn = box.querySelector('.reset'), okBtn = box.querySelector('.ok');
+    const dlg = sec.querySelector('.dlg'), dlgP = dlg.querySelector('p');
+    let st;
+    const drawHearts = () => { heartsEl.innerHTML = Array.from({ length: 5 }, (_, i) => `<span>${k.heart(i < st.hearts)}</span>`).join(''); heartsEl.setAttribute('aria-label', st.hearts + ' cœurs sur 5'); };
+    const setJoker = (key, left) => {
+      st.jokers[key] = left;
+      sec.querySelectorAll(`.slots [data-j="${key}"]`).forEach((s) => { s.classList.toggle('used', left === 0); s.querySelector('b').textContent = 'x' + left; });
+      box.querySelectorAll(`.use[data-j="${key}"]`).forEach((b) => { b.disabled = left === 0; });
+    };
+    const reset = () => {
+      st = { pick: -1, hearts: 3, foe: 3, coins: 42, jokers: {}, pending: false };
+      drawHearts(); nEl.textContent = st.coins;
+      ['shield', 'hint', 'fifty'].forEach((j) => setJoker(j, 1));
+      pips.forEach((p) => p.classList.remove('off'));
+      opts.forEach((o) => { o.setAttribute('aria-pressed', 'false'); o.classList.remove('gone'); });
+      fb.textContent = ''; fb.classList.remove('bad'); shieldBtn.hidden = true; resetBtn.hidden = true; okBtn.disabled = false;
+    };
+    reset();
     opts.forEach((b) => b.addEventListener('click', () => {
-      pick = +b.dataset.i;
-      opts.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-      fb.textContent = '';
+      if (st.pending) return;
+      st.pick = +b.dataset.i; opts.forEach((o) => o.setAttribute('aria-pressed', String(o === b))); fb.textContent = ''; fb.classList.remove('bad');
     }));
-    box.querySelector('.ok').addEventListener('click', () => {
-      fb.textContent = pick < 0 ? 'Choisis une réponse.' : pick === Q.good ? 'Bonne réponse ! L\'ennemi perd 1 PV.' : 'Raté… Utiliser le bouclier ?';
+    okBtn.addEventListener('click', () => {
+      if (st.pending || st.foe === 0) return;
+      if (st.pick < 0) { fb.textContent = 'Choisis une réponse.'; shake(box, k.ease); return; }
+      const optEl = opts[st.pick];
+      if (st.pick === Q.good) {
+        const pip = pips[st.foe - 1]; st.foe -= 1;
+        burst(k, sec, center(optEl), 18);
+        floatText('dmg', '-1', sec, center(pip), k.ease);
+        if (!calm) pip.animate([{ transform: 'scale(1.6)', opacity: 1 }, { transform: 'scale(1)', opacity: .2 }], { duration: 400, easing: k.ease });
+        pip.classList.add('off');
+        fb.classList.remove('bad'); fb.textContent = st.foe ? `Bonne réponse ! ${k.foe} perd 1 PV.` : `${k.foe} est vaincu !`;
+        flyCoins(k, sec, center(optEl), coinsEl, 3, () => { st.coins += 3; nEl.textContent = st.coins; });
+        if (st.foe === 0) { okBtn.disabled = true; resetBtn.hidden = false; setTimeout(() => { banner('Victoire !', sec, k.ease); burst(k, sec, center(box), 40); }, 500); }
+        st.pick = -1; opts.forEach((o) => o.setAttribute('aria-pressed', 'false'));
+      } else {
+        shake(box, k.ease);
+        fb.classList.add('bad');
+        if (st.jokers.shield > 0) {
+          st.pending = true; fb.textContent = 'Raté… Sacrifier le bouclier pour garder ton cœur ?'; shieldBtn.hidden = false;
+          const target = heartsEl.children[st.hearts - 1];
+          if (target && !calm) target.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 400, iterations: 2 });
+        } else loseHeart();
+      }
     });
-    box.querySelector('.hint').addEventListener('click', () => { fb.textContent = 'Indice : 6² + 8² = 36 + 64.'; });
-  }
+    const loseHeart = () => {
+      const target = heartsEl.children[st.hearts - 1];
+      floatText('dmg', '-1', sec, center(target), k.ease);
+      st.hearts -= 1; drawHearts(); shake(heartsEl, k.ease);
+      fb.textContent = st.hearts ? 'Aïe, un cœur de moins. Réessaie !' : 'Plus de cœurs : retour au QG pour réviser.';
+      if (!st.hearts) { okBtn.disabled = true; resetBtn.hidden = false; }
+      st.pending = false; shieldBtn.hidden = true;
+    };
+    shieldBtn.addEventListener('click', () => {
+      setJoker('shield', 0); st.pending = false; shieldBtn.hidden = true;
+      if (!calm) heartsEl.animate([{ boxShadow: `0 0 0 0 ${k.parts[0]}`, transform: 'scale(1)' }, { boxShadow: `0 0 0 14px transparent`, transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 700, easing: k.ease });
+      burst(k, sec, center(heartsEl), 14);
+      fb.classList.remove('bad'); fb.textContent = 'Le bouclier encaisse le coup : ton cœur est sauvé !';
+    });
+    box.querySelector('.use[data-j="hint"]').addEventListener('click', () => {
+      if (!st.jokers.hint || st.pending) return;
+      setJoker('hint', 0); fb.classList.remove('bad'); type(fb, 'Indice : 6² + 8² = 36 + 64.');
+      pop(sec.querySelector('.slots [data-j="hint"]'));
+    });
+    box.querySelector('.use[data-j="fifty"]').addEventListener('click', () => {
+      if (!st.jokers.fifty || st.pending) return;
+      setJoker('fifty', 0);
+      [0, 3].forEach((i) => { const o = opts[i]; burst(k, sec, center(o), 8); if (calm) o.classList.add('gone'); else o.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.8)' }], { duration: 350, easing: k.ease }).onfinish = () => o.classList.add('gone'); if (st.pick === i) { st.pick = -1; o.setAttribute('aria-pressed', 'false'); } });
+    });
+    resetBtn.addEventListener('click', reset);
+    const replay = () => type(dlgP, LINE);
+    dlg.addEventListener('click', replay);
+    dlg.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(); } });
+    const seen = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { replay(); seen.disconnect(); } }, { threshold: .6 });
+    seen.observe(dlg);
+    sec.querySelectorAll('.tile').forEach((t) => t.addEventListener('click', () => {
+      burst(k, sec, center(t.querySelector('.ic')), 16);
+      if (!calm) t.animate([{ filter: 'brightness(2)' }, { filter: 'brightness(1)' }], { duration: 300, easing: 'steps(3)' });
+      sec.querySelector('.qg-out').textContent = '▶ ' + t.dataset.name + ' sélectionné';
+    }));
+  });
 }
 </script>
 </body>
