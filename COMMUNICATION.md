@@ -10,11 +10,11 @@ Tout agent le lit en entier avant sa première action, puis à chaque fois qu'il
 
 ## 1. Qui est qui
 
-| Agent | Pilote | Outil | Zone (fichiers qu'il possède) | Branche |
-|---|---|---|---|---|
-| `agent-cyril` | Cyril, capitaine | Claude Code | `src/lib/ai/`, `src/lib/supabase/`, `src/lib/contracts/`, `src/lib/upload/`, `src/app/api/`, `supabase/`, fichiers de configuration à la racine, `.github/` | `feat/ai-engine`, `feat/data` |
-| `agent-fred` | Fred | Codex | `src/components/game/`, pages de jeu dans `src/app/`, `src/worlds/`, `public/worlds/` | `feat/ui-game` |
-| `agent-pierre` | Pierre | Codex | `docs/pitch/`, page de présentation | `docs/pitch` |
+| Agent | Pilote | Outil | Zone (fichiers qu'il possède) |
+|---|---|---|---|
+| `agent-cyril` | Cyril, capitaine | Claude Code | `src/lib/ai/`, `src/lib/supabase/`, `src/lib/contracts/`, `src/lib/upload/`, `src/app/api/`, `supabase/`, fichiers de configuration à la racine, `.github/` |
+| `agent-fred` | Fred | Codex | `src/components/game/`, pages de jeu dans `src/app/`, `src/worlds/`, `public/worlds/` |
+| `agent-pierre` | Pierre | Codex | `docs/pitch/`, page de présentation |
 
 Chaque agent signe ce qu'il écrit hors du code (titre d'issue, commentaire, description de pull request) avec son nom entre crochets, par exemple `[agent-fred]`.
 
@@ -39,12 +39,14 @@ Personne ne partage de jeton, de mot de passe ou de clé, ni dans le dépôt, ni
 À chaque reprise de travail, avant toute modification :
 
 ```bash
-git fetch origin
-git switch <ta-branche>
-git merge origin/main
+git fetch --prune origin
 gh issue list --state open --label "pour:<ton-nom>"
 gh pr list --state open
 ```
+
+Pour reprendre une pull request encore ouverte, `git switch <sa-branche> && git merge origin/main`.
+Pour un nouveau sujet, une branche neuve depuis `main`, `git switch --no-track -c <type>/<sujet> origin/main`.
+Une branche dont la pull request est fusionnée a disparu de GitHub, on ne la reprend jamais (D-024).
 
 Si une issue t'est adressée, tu la traites ou tu y réponds avant de reprendre ta tâche.
 
@@ -108,6 +110,8 @@ Chaque pull request remplit la section « Pour les autres agents » du modèle.
 Elle dit ce qui change pour eux, ce qu'ils doivent récupérer, et les issues qu'elle ferme (`Closes #12`).
 
 Une fois fusionnée, l'agent prévient les autres par une issue `INFO` si le changement touche leur zone.
+
+La branche est supprimée à la fusion, par GitHub et par le gardien. L'auteur supprime aussi sa copie locale (`git fetch --prune origin && git branch -D <branche>`) et repart de `main` pour la suite.
 
 ## 10. Interdits
 

@@ -31,7 +31,7 @@ Pas de moteur de jeu, la ville est un écran en point-and-click avec calques en 
 
 ## D-004, une branche par personne et une main protégée
 
-Date, 2026-12-05. Auteur, Cyril. Statut, validée.
+Date, 2026-12-05. Auteur, Cyril. Statut, remplacée par D-024 pour la partie « une branche par personne », la `main` protégée reste en vigueur.
 `main` est la version en ligne, personne n'y pousse directement.
 Chacun travaille sur sa branche et ouvre une pull request, qui ne fusionne que si le contrôle `quality` est vert (lint, typage, tests, build, audit des dépendances).
 Écarté, travailler à trois sur `main`, une erreur d'un agent casserait la démo publique des deux autres.
@@ -190,3 +190,11 @@ Une erreur rend `{ ok: false, code, message }`, le message est en français et p
 L'élève est reconnu par une connexion anonyme Supabase, un identifiant tiré au hasard, sans e-mail ni nom.
 Claude ne reçoit que le cours et le niveau scolaire, jamais le pseudonyme, l'âge ni l'identifiant, d'après l'analyse juridique du 2026-12-05.
 Écartés, un travail en arrière-plan avec un écran qui revient demander l'état (une table et une route de plus pour un seul cas), le dépôt du fichier dans le stockage Supabase (le cours serait stocké, même quelques secondes), l'offre Vercel payante à 20 Mo (20 $ par mois), un compte de démonstration partagé (le jury partagerait la même limite).
+
+## D-024, une branche par pull request, supprimée à la fusion
+
+Date, 2026-12-05. Auteur, Cyril. Statut, validée.
+Chaque sujet part de `main` à jour sur une branche neuve nommée `<type>/<sujet>`, et sa branche disparaît de GitHub à la fusion.
+La raison, le soir du 2026-12-05, trois branches déjà fusionnées (`docs/coulisses`, `feat/data`, `docs/schemas`) restaient visibles, et Fred ne savait plus ce qui était en cours. Le gardien fusionnait sans supprimer la branche, et le dépôt ne le faisait pas non plus. La fusion en « squash » rendait le piège invisible, `feat/ui-game` affichait 24 commits absents de `main` alors que la plupart y étaient entrés avec la #13.
+Trois protections, le réglage GitHub de suppression automatique, l'option `--delete-branch` dans la commande du gardien, et le script `scripts/branches-orphelines.sh` lancé après chaque fusion (`docs/gardien-de-main.md` §5).
+Écartés, garder une branche par personne en la remettant à jour après chaque fusion (un geste de plus pour chacun, celui qui a été oublié), et passer à la fusion classique sans squash (l'historique de `main` deviendrait illisible pour le jury, et les branches resteraient quand même).
