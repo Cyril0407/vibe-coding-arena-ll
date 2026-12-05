@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="24" viewBox="0 0 16 24" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">Nicolas Flamel, l’alchimiste</title>
+  <path fill="#252744" d="M5 1h6v1h2v2h1v3h1v2h-2v4h-1v2h1v2h1v5H2v-5h1v-2h1v-2H3V9H1V7h1V4h1V2h2Z"/>
+  <path fill="#4C5599" d="M5 2h6v1h2v4H3V4h1V3h1Z"/>
+  <path fill="#2B3166" d="M10 3h2v1h1v3h-3Z"/>
+  <path fill="#FFD879" d="M2 7h12v2H2Z"/>
+  <path fill="#E8B54A" d="M2 8h12v1H2Z"/>
+  <path fill="#F3C9A0" d="M4 9h8v4h-1v1H5v-1H4Z"/>
+  <path fill="#3A2A2A" d="M5 10h2v1H5Zm4 0h2v1H9Z"/>
+  <path fill="#E8A889" d="M7 11h2v2H7Z"/>
+  <path fill="#A63A4B" d="M4 15h8v2h1v4H3v-4h1Z"/>
+  <path fill="#6E2232" d="M11 16h1v1h1v4h-2Z"/>
+  <path fill="#D9677A" d="M4 17h1v4H4Z"/>
+  <path fill="#E8B54A" d="M3 20h10v1H3Z"/>
+  <path fill="#F3EEDF" d="M4 12h2v1h4v-1h2v3h-1v1h-1v1H6v-1H5v-1H4Z"/>
+  <path fill="#FFFFFF" d="M6 12h1v1h2v-1h1v2H6Z"/>
+  <path fill="#CFC8B6" d="M10 14h1v1h-1v1H9v1H7v-1h2v-1h1Z"/>
+  <path fill="#F3C9A0" d="M3 17h2v2H3Zm8 0h2v2h-2Z"/>
+  <path fill="#DDEBFF" d="M7 16h2v2h1v1h1v2h-1v1H6v-1H5v-2h1v-1h1Z"/>
+  <path fill="#8A5A2B" d="M7 16h2v1H7Z"/>
+  <path fill="#E8A33A" d="M6 20h4v1H9v1H7v-1H6Z"/>
+  <path fill="#FFE48A" d="M6 19h4v1H6Z"/>
+  <path fill="#FFF6D2" d="M7 19h1v1H7Z"/>
+</svg>

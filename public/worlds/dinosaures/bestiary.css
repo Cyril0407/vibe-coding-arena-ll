@@ -1,0 +1,14 @@
+/* Native 128×64 artist frames, displayed at exactly three times their size. */
+.flamel-screen[data-world-id=dinosaures] .fm-enemy[data-dino-detailed] {
+  width: 384px !important;
+  height: 192px !important;
+  max-width: none !important;
+  left: var(--dino-art-left, 40%) !important;
+  top: 52% !important;
+  z-index: 2;
+  object-fit: cover !important;
+  object-position: 0% 50%;
+  image-rendering: pixelated;
+  animation: none;
+  filter: drop-shadow(0 3px 0 #0c20244d);
+}

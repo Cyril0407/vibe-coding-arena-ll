@@ -3,6 +3,25 @@
 Une entrée par session de travail, la plus récente en haut.
 Chaque entrée raconte l'image du moment, ce qui a été fait, pourquoi, et ce qui a été corrigé en route.
 
+## 2026-12-05, soir, la première pull request de Fred passe le contrôle technique
+
+### L'image
+
+La PR #13 arrivait avec plus de 4 000 fichiers, comme un camion de déménagement entier à inspecter avant qu'il entre dans la maison.
+Chaque carton a été ouvert, rangé par univers, et vérifié contre les règles du dépôt.
+
+### Fait
+
+Cinq agents spécialisés ont relu la PR en parallèle (code, TypeScript, React, accessibilité, sécurité et droits), puis la boucle qualité et un essai réel sur ordinateur et téléphone.
+Neuf corrections ont été ajoutées sur la branche de Fred, chacune expliquée dans la PR.
+Les décisions D-020 à D-022 sont écrites, D-006 et D-014 sont précisées.
+
+### Corrigé en route
+
+Deux packs payants de l'univers dinosaures étaient republiés en entier, archive comprise, ce que leur licence interdit. Seules les images du jeu restent, un test empêche leur retour.
+La spécification citait un jeu existant comme modèle, la phrase est retirée.
+La maquette publiée avait plusieurs commits de retard sur sa source, un test bloque désormais cet écart.
+
 ## 2026-12-05, après-midi, le contrat et les coulisses
 
 ### L'image

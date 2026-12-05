@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "assets": {
+    "pack/bg-hub.png": {
+      "sources": [
+        "viktor-hahn-ruins",
+        "tokyogeisha-city"
+      ],
+      "license": "CC-BY-4.0",
+      "changes": "Composition originale de matériaux et objets entiers du pack ; éclairage, raccords, chemins et accessoires en pixel art originaux."
+    },
+    "pack/bg-zone-1.png": {
+      "sources": [
+        "viktor-hahn-ruins",
+        "tokyogeisha-city"
+      ],
+      "license": "CC-BY-4.0",
+      "changes": "Composition originale de matériaux et objets entiers du pack ; éclairage, raccords, chemins et accessoires en pixel art originaux."
+    },
+    "pack/bg-zone-2.png": {
+      "sources": [
+        "viktor-hahn-ruins",
+        "tokyogeisha-city"
+      ],
+      "license": "CC-BY-4.0",
+      "changes": "Composition originale de matériaux et objets entiers du pack ; éclairage, raccords, chemins et accessoires en pixel art originaux."
+    },
+    "pack/bg-zone-3.png": {
+      "sources": [
+        "viktor-hahn-ruins",
+        "tokyogeisha-city"
+      ],
+      "license": "CC-BY-4.0",
+      "changes": "Composition originale de matériaux et objets entiers du pack ; éclairage, raccords, chemins et accessoires en pixel art originaux."
+    },
+    "pack/bg-zone-4.png": {
+      "sources": [
+        "viktor-hahn-ruins",
+        "tokyogeisha-city"
+      ],
+      "license": "CC-BY-4.0",
+      "changes": "Composition originale de matériaux et objets entiers du pack ; éclairage, raccords, chemins et accessoires en pixel art originaux."
+    },
+    "pack/map.png": {
+      "locationOrder": [
+        "Rocade verte",
+        "Triage des oubliés",
+        "Serres dormantes",
+        "Relais des racines",
+        "Gardien des Racines"
+      ],
+      "sources": [
+        "viktor-hahn-ruins"
+      ],
+      "license": "CC-BY-4.0",
+      "changes": "Carte terrestre originale, bâtiments entiers composés avec le pack, route continue et cinq nœuds."
+    },
+    "pack/player-front.png": {
+      "source": "vendor/demonicated-helix/helix_full_sheet.png",
+      "frame": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "license": "CC-BY-SA-4.0",
+      "author": "DeMoNiCaTeD",
+      "changes": "Cadre entier ; variante de veste et accessoires originaux, silhouette adulte conservée."
+    },
+    "pack/player-back.png": {
+      "source": "vendor/demonicated-helix/helix_full_sheet.png",
+      "frame": [
+        0,
+        320,
+        64,
+        64
+      ],
+      "license": "CC-BY-SA-4.0",
+      "author": "DeMoNiCaTeD",
+      "changes": "Cadre entier ; variante de veste et accessoires originaux, silhouette adulte conservée."
+    },
+    "pack/npc-guide.png": {
+      "source": "vendor/demonicated-helix/helix_full_sheet.png",
+      "frame": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "license": "CC-BY-SA-4.0",
+      "author": "DeMoNiCaTeD",
+      "changes": "Cadre entier ; variante de veste et accessoires originaux, silhouette adulte conservée."
+    },
+    "pack/npc-teacher-2.png": {
+      "source": "vendor/demonicated-helix/helix_full_sheet.png",
+      "frame": [
+        0,
+        128,
+        64,
+        64
+      ],
+      "license": "CC-BY-SA-4.0",
+      "author": "DeMoNiCaTeD",
+      "changes": "Cadre entier ; variante de veste et accessoires originaux, silhouette adulte conservée."
+    },
+    "pack/npc-merchant.png": {
+      "source": "vendor/demonicated-helix/helix_full_sheet.png",
+      "frame": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "license": "CC-BY-SA-4.0",
+      "author": "DeMoNiCaTeD",
+      "changes": "Cadre entier ; variante de veste et accessoires originaux, silhouette adulte conservée."
+    },
+    "pack/npc-advisor.png": {
+      "source": "vendor/demonicated-helix/helix_full_sheet.png",
+      "frame": [
+        0,
+        128,
+        64,
+        64
+      ],
+      "license": "CC-BY-SA-4.0",
+      "author": "DeMoNiCaTeD",
+      "changes": "Cadre entier ; variante de veste et accessoires originaux, silhouette adulte conservée."
+    },
+    "pack/enemy-1.png": {
+      "source": "vendor/skorpio-mechs/source/Mech12-merged.png",
+      "originalPSD": "Mech12.psd",
+      "frame": "image composite entière du PSD",
+      "license": "CC-BY-SA-3.0",
+      "author": "Skorpio",
+      "changes": "Import du composite PSD entier ; teinte désaturée et redimensionnement au plus proche voisin."
+    },
+    "pack/enemy-2.png": {
+      "source": "vendor/skorpio-mechs/source/Mech5-merged.png",
+      "originalPSD": "Mech5.psd",
+      "frame": "image composite entière du PSD",
+      "license": "CC-BY-SA-3.0",
+      "author": "Skorpio",
+      "changes": "Import du composite PSD entier ; teinte désaturée et redimensionnement au plus proche voisin."
+    },
+    "pack/enemy-3.png": {
+      "source": "vendor/skorpio-mechs/source/Mech7-merged.png",
+      "originalPSD": "Mech7.psd",
+      "frame": "image composite entière du PSD",
+      "license": "CC-BY-SA-3.0",
+      "author": "Skorpio",
+      "changes": "Import du composite PSD entier ; teinte désaturée et redimensionnement au plus proche voisin."
+    },
+    "pack/enemy-4.png": {
+      "source": "vendor/skorpio-mechs/source/Mech8-merged.png",
+      "originalPSD": "Mech8.psd",
+      "frame": "image composite entière du PSD",
+      "license": "CC-BY-SA-3.0",
+      "author": "Skorpio",
+      "changes": "Import du composite PSD entier ; teinte désaturée et redimensionnement au plus proche voisin."
+    },
+    "pack/boss.png": {
+      "source": "vendor/skorpio-mechs/source/Mech11-merged.png",
+      "originalPSD": "Mech11.psd",
+      "frame": "image composite entière du PSD",
+      "license": "CC-BY-SA-3.0",
+      "author": "Skorpio",
+      "changes": "Import du composite PSD entier ; teinte désaturée et redimensionnement au plus proche voisin."
+    },
+    "items/shield.svg": {
+      "author": "Équipe Flamel avec Codex",
+      "license": "Création originale pour le projet ; aucune licence de diffusion ajoutée",
+      "changes": "Complément vectoriel original pour les objets absents des packs retenus."
+    },
+    "items/hint.svg": {
+      "author": "Équipe Flamel avec Codex",
+      "license": "Création originale pour le projet ; aucune licence de diffusion ajoutée",
+      "changes": "Complément vectoriel original pour les objets absents des packs retenus."
+    },
+    "items/fifty-fifty.svg": {
+      "author": "Équipe Flamel avec Codex",
+      "license": "Création originale pour le projet ; aucune licence de diffusion ajoutée",
+      "changes": "Complément vectoriel original pour les objets absents des packs retenus."
+    },
+    "items/relic-1.svg": {
+      "author": "Équipe Flamel avec Codex",
+      "license": "Création originale pour le projet ; aucune licence de diffusion ajoutée",
+      "changes": "Complément vectoriel original pour les objets absents des packs retenus."
+    },
+    "items/relic-2.svg": {
+      "author": "Équipe Flamel avec Codex",
+      "license": "Création originale pour le projet ; aucune licence de diffusion ajoutée",
+      "changes": "Complément vectoriel original pour les objets absents des packs retenus."
+    },
+    "items/relic-3.svg": {
+      "author": "Équipe Flamel avec Codex",
+      "license": "Création originale pour le projet ; aucune licence de diffusion ajoutée",
+      "changes": "Complément vectoriel original pour les objets absents des packs retenus."
+    },
+    "icon.svg": {
+      "author": "Équipe Flamel avec Codex",
+      "license": "Création originale pour le projet ; aucune licence de diffusion ajoutée",
+      "changes": "Complément vectoriel original pour les objets absents des packs retenus."
+    }
+  },
+  "crops": {
+    "texture-grass": {
+      "file": "vendor/viktor-hahn-ruins/ruins_tileset.png",
+      "rectangle": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "kind": "tileable material"
+    },
+    "texture-paving": {
+      "file": "vendor/viktor-hahn-ruins/ruins_tileset.png",
+      "rectangle": [
+        160,
+        0,
+        32,
+        32
+      ],
+      "kind": "tileable material"
+    },
+    "texture-brick": {
+      "file": "vendor/viktor-hahn-ruins/ruins_tileset.png",
+      "rectangle": [
+        288,
+        32,
+        32,
+        32
+      ],
+      "kind": "tileable material"
+    },
+    "texture-rough-concrete": {
+      "file": "vendor/viktor-hahn-ruins/ruins_tileset.png",
+      "rectangle": [
+        848,
+        16,
+        16,
+        32
+      ],
+      "kind": "tileable material"
+    },
+    "texture-asphalt": {
+      "file": "vendor/viktor-hahn-ruins/ruins_tileset.png",
+      "rectangle": [
+        384,
+        64,
+        32,
+        32
+      ],
+      "kind": "tileable material"
+    },
+    "texture-roof": {
+      "file": "vendor/viktor-hahn-ruins/ruins_tileset.png",
+      "rectangle": [
+        224,
+        32,
+        32,
+        32
+      ],
+      "kind": "tileable material"
+    },
+    "ground-rubble": {
+      "file": "vendor/viktor-hahn-ruins/ruins_tileset.png",
+      "rectangle": [
+        496,
+        16,
+        80,
+        80
+      ],
+      "kind": "complete object"
+    },
+    "vegetation": {
+      "file": "vendor/viktor-hahn-ruins/ruins_tileset.png",
+      "rectangle": [
+        0,
+        160,
+        96,
+        128
+      ],
+      "kind": "complete object"
+    },
+    "damaged-wall": {
+      "file": "vendor/viktor-hahn-ruins/ruins_tileset.png",
+      "rectangle": [
+        96,
+        160,
+        288,
+        128
+      ],
+      "kind": "complete object"
+    },
+    "bunker-arch": {
+      "file": "vendor/viktor-hahn-ruins/ruins_tileset.png",
+      "rectangle": [
+        528,
+        160,
+        256,
+        160
+      ],
+      "kind": "complete object",
+      "isolation": "Seule la composante alpha connexe principale est conservée ; fragments voisins de gravats exclus."
+    },
+    "window-intact": {
+      "file": "vendor/viktor-hahn-ruins/ruins_tileset.png",
+      "rectangle": [
+        672,
+        64,
+        32,
+        64
+      ],
+      "kind": "complete object"
+    },
+    "window-shattered": {
+      "file": "vendor/viktor-hahn-ruins/ruins_tileset.png",
+      "rectangle": [
+        800,
+        64,
+        32,
+        64
+      ],
+      "kind": "complete object"
+    },
+    "lamp-upright": {
+      "file": "vendor/viktor-hahn-ruins/ruins_tileset.png",
+      "rectangle": [
+        576,
+        32,
+        32,
+        128
+      ],
+      "kind": "complete object"
+    },
+    "lamp-bent": {
+      "file": "vendor/viktor-hahn-ruins/ruins_tileset.png",
+      "rectangle": [
+        416,
+        256,
+        96,
+        96
+      ],
+      "kind": "complete object"
+    }
+  },
+  "packs": [
+    {
+      "id": "viktor-hahn-ruins",
+      "name": "Ruined Modern City Tileset",
+      "author": "Viktor Hahn (Unnamed)",
+      "license": "CC-BY-4.0",
+      "source": "https://opengameart.org/content/ruined-modern-city-tileset"
+    },
+    {
+      "id": "tokyogeisha-city",
+      "name": "Ruined City Background",
+      "author": "TokyoGeisha",
+      "license": "CC0-1.0",
+      "source": "https://opengameart.org/content/ruined-city-background"
+    },
+    {
+      "id": "demonicated-helix",
+      "name": "8 Directional 2D Point and Click Male Character",
+      "author": "DeMoNiCaTeD",
+      "license": "CC-BY-SA-4.0",
+      "source": "https://opengameart.org/content/8-directional-2d-point-and-click-male-character"
+    },
+    {
+      "id": "skorpio-mechs",
+      "name": "Space Ship & Mech Construction Kit 2 — Mechs",
+      "author": "Skorpio",
+      "license": "CC-BY-SA-3.0",
+      "source": "https://opengameart.org/content/space-ship-mech-construction-kit-2"
+    }
+  ]
+}

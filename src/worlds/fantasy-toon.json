@@ -1,0 +1,60 @@
+{
+  "id": "fantasy-toon",
+  "status": "ready",
+  "name": "Le Val des Lucioles",
+  "style": "toon",
+  "layout": { "hub": [[117, 215], [273, 215], [117, 281], [273, 281]], "player": [195, 265], "nodes": [[91, 411], [247, 337], [111, 260], [238, 175], [181, 80]], "mapOffset": 0, "sprite": [64, 64], "scale": 1, "hubSize": [390, 390] },
+  "description": "Un village tout rond, des sous-bois malicieux et un sorcier qui a perdu le fil de son cours.",
+  "palette": { "bg": "#9CCB78", "accent": "#8170BD", "panel": "#FFF3D6", "ink": "#2E2A3A" },
+  "ui": {
+    "--ui-bg": "#E7F0DA",
+    "--ui-ink": "#2E2A3A",
+    "--ui-accent": "#6C579F",
+    "--ui-font-display": "'Nunito', 'Trebuchet MS', sans-serif",
+    "--ui-font-body": "'Nunito', 'Trebuchet MS', sans-serif",
+    "--ui-motion": "cubic-bezier(.2,.7,.3,1)",
+    "--ui-border": "3px solid #4C405B",
+    "background": "#E7F0DA",
+    "surface": "#FFF3D6",
+    "elevated": "#FFFAEC",
+    "ink": "#2E2A3A",
+    "muted": "#655A6B",
+    "accent": "#6C579F",
+    "accentInk": "#FFF8E8",
+    "border": "#4C405B",
+    "success": "#2F7051",
+    "danger": "#AB465A",
+    "radius": "18px",
+    "borderWidth": "3px",
+    "fontFamily": "'Nunito', 'Trebuchet MS', sans-serif",
+    "frame": null
+  },
+  "vocab": { "hub": "La place des Lucioles", "hp": "Cœurs", "damage": "Étincelle", "currency": "Graines d'or", "boss": "Le sorcier Tournebulle", "adventureStart": "Suivre les lucioles" },
+  "hub": "bg-hub.svg",
+  "map": "map.svg",
+  "icon": "icon.svg",
+  "player": { "front": "player-front.svg", "back": "player-back.svg" },
+  "npcs": [
+    { "role": "guide", "name": "Maître Brindille", "sprite": "npc-guide.svg", "color": "#8170BD" },
+    { "role": "teacher-2", "name": "Professeure Pimprenelle", "sprite": "npc-teacher-2.svg", "color": "#68B8A0" },
+    { "role": "merchant", "name": "Basile Troc-et-Tout", "sprite": "npc-merchant.svg", "color": "#E69B61" }
+  ],
+  "zones": [
+    { "name": "Le bois Chuchoteur", "bg": "bg-zone-1.svg", "enemy": "enemy-1.svg", "enemyName": "Le gobelin Gribouille" },
+    { "name": "La grotte aux Échos", "bg": "bg-zone-2.svg", "enemy": "enemy-2.svg", "enemyName": "Le troll du petit pont" },
+    { "name": "Les ruines Feuille-à-Feuille", "bg": "bg-zone-3.svg", "enemy": "enemy-3.svg", "enemyName": "Le slime Menthol" },
+    { "name": "La tour Tournebulle", "bg": "bg-zone-4.svg", "enemy": "enemy-4.svg", "enemyName": "La chauve-souris Chut" }
+  ],
+  "boss": { "name": "Le sorcier Tournebulle", "sprite": "boss.svg", "bg": "bg-zone-4.svg" },
+  "items": {
+    "shield": { "name": "Bouclier de feuille", "sprite": "items/shield.svg", "description": "Une feuille solide pour garder le sourire." },
+    "hint": { "name": "Carnet à idées", "sprite": "items/hint.svg", "description": "Une petite lecture quand tout semble touffu." },
+    "fiftyFifty": { "name": "Fioles jumelles", "sprite": "items/fifty-fifty.svg", "description": "Deux petites fioles pour éclaircir les réponses." },
+    "relics": [
+      { "name": "Médaillon de curiosité", "sprite": "items/relic-1.svg", "description": "Chaque question fait pousser quelque chose." },
+      { "name": "Grimoire des sous-bois", "sprite": "items/relic-2.svg", "description": "Pour ouvrir la prochaine page de l'aventure." },
+      { "name": "Couronne des Lucioles", "sprite": "items/relic-3.svg", "description": "Une récompense qui brille même sans pile." }
+    ]
+  },
+  "music": { "hub": null, "battle": null, "victory": null }
+}

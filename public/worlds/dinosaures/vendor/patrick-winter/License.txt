@@ -1,0 +1,12 @@
+T-Rex Animation Pack
+Artist: Patrick_Winter / Patrick Winter Assets
+Source: https://patrick-winter.itch.io/t-rex-animation-pack
+Retrieved: 2026-12-05
+
+The original, complete terms supplied with the pack are preserved in t_rex_pack/readme.rtf.
+The artist permits use and modification in personal and commercial games, applications, and creative products, including products that are sold commercially.
+The asset pack, its files, and modified versions must not be made available as a standalone asset collection. Do not claim authorship of the original artwork.
+All ownership and other reserved rights remain with the creator. The files are supplied without warranty.
+The source page declares: No generative AI was used.
+
+Flamel credits Patrick_Winter. This notice records the original conditions; it does not replace or expand them. Normalized frames preserve the original pixels and add transparent margins only.

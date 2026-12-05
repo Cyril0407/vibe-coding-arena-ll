@@ -1,0 +1,16 @@
+{
+  "directory": "lpc-modern-streets",
+  "file": "terrains/base_road_tile.png",
+  "author": "Faufilage",
+  "license": "CC0-1.0",
+  "source": "https://opengameart.org/content/lpc-modern-streets",
+  "download": "https://opengameart.org/sites/default/files/lpc_modern_streets.zip",
+  "downloadedOn": "2026-12-05",
+  "sha256": "ca6ebc6f7d59b0ca8c1068ce8380b24f7413dd02173d91ff8dead2d7516c101f",
+  "retainedFiles": [
+    "terrains/base_road_tile.png",
+    "terrains/cracks_transparent.png",
+    "LICENSE-CC0-1.0.txt",
+    "source.json"
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "pack": "Platformer Art Candy / Candy Caverns",
+  "author": "Kenney / Kenney Vleugels",
+  "page_url": "https://kenney.nl/assets/platformer-art-candy",
+  "download_url": "https://kenney.nl/download-link/6173736574732f706c6174666f726d65722d6172742d63616e6479",
+  "download_method": "Endpoint officiel de lien signé, avec cookie de session obtenu sur page_url et en-tête Referer ; réponse JSON.url pointant vers le ZIP gratuit.",
+  "archive_filename": "kenney_platformer-art-candy.zip",
+  "archive_sha256": "28f1dcdd38a9fbfba917531ed6d86887537248b150858f7d24f92c167bd45639",
+  "archive_bytes": 590798,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license_file": "license.txt",
+  "license_verified": "Page officielle et fichier de licence fourni dans le ZIP : CC0 et usage commercial explicitement autorisé.",
+  "downloaded_on": "2026-12-05",
+  "retained_content": "Bonbons, sucettes, gâteaux, chocolat et éléments de décor colorés, atlas PNG et planche vectorielle.",
+  "usage_notes": "Décors de plateforme de profil, utilisables comme accessoires. Ne contient pas de licorne animée ni de château vu du dessus.",
+  "retained_files": [
+    {
+      "path": "sheet.png",
+      "bytes": 86264
+    },
+    {
+      "path": "Tiles/cake.png",
+      "bytes": 2356
+    },
+    {
+      "path": "Tiles/cakeCenter.png",
+      "bytes": 1731
+    },
+    {
+      "path": "Tiles/cakeCenter_rounded.png",
+      "bytes": 2214
+    },
+    {
+      "path": "Tiles/cakeCliffLeft.png",
+      "bytes": 2504
+    },
+    {
+      "path": "Tiles/cakeCliffLeftAlt.png",
+      "bytes": 2433
+    },
+    {
+      "path": "Tiles/cakeCliffRight.png",
+      "bytes": 2486
+    },
+    {
+      "path": "Tiles/cakeCliffRightAlt.png",
+      "bytes": 2383
+    },
+    {
+      "path": "Tiles/cakeHalf.png",
+      "bytes": 1974
+    },
+    {
+      "path": "Tiles/cakeHalfAlt.png",
+      "bytes": 2456
+    },
+    {
+      "path": "Tiles/cakeHalfAltLeft.png",
+      "bytes": 2336
+    },
+    {
+      "path": "Tiles/cakeHalfAltMid.png",
+      "bytes": 2184
+    },
+    {
+      "path": "Tiles/cakeHalfAltRight.png",
+      "bytes": 2288
+    },
+    {
+      "path": "Tiles/cakeHalfLeft.png",
+      "bytes": 1880
+    },
+    {
+      "path": "Tiles/cakeHalfMid.png",
+      "bytes": 1708
+    },
+    {
+      "path": "Tiles/cakeHalfRight.png",
+      "bytes": 1871
+    },
+    {
+      "path": "Tiles/cakeHillLeft.png",
+      "bytes": 1604
+    },
+    {
+      "path": "Tiles/cakeHillLeft2.png",
+      "bytes": 1768
+    },
+    {
+      "path": "Tiles/cakeHillRight.png",
+      "bytes": 1601
+    },
+    {
+      "path": "Tiles/cakeHillRight2.png",
+      "bytes": 1846
+    },
+    {
+      "path": "Tiles/cakeLedgeLeft.png",
+      "bytes": 1131
+    },
+    {
+      "path": "Tiles/cakeLedgeRight.png",
+      "bytes": 1144
+    },
+    {
+      "path": "Tiles/cakeLeft.png",
+      "bytes": 2252
+    },
+    {
+      "path": "Tiles/cakeMid.png",
+      "bytes": 1990
+    },
+    {
+      "path": "Tiles/cakeRight.png",
+      "bytes": 2247
+    },
+    {
+      "path": "Tiles/candyBlue.png",
+      "bytes": 1860
+    },
+    {
+      "path": "Tiles/candyGreen.png",
+      "bytes": 1889
+    },
+    {
+      "path": "Tiles/candyRed.png",
+      "bytes": 1849
+    },
+    {
+      "path": "Tiles/candyYellow.png",
+      "bytes": 15838
+    },
+    {
+      "path": "Tiles/canePink.png",
+      "bytes": 1311
+    },
+    {
+      "path": "Tiles/canePinkSmall.png",
+      "bytes": 2568
+    },
+    {
+      "path": "Tiles/canePinkTop.png",
+      "bytes": 2239
+    },
+    {
+      "path": "Tiles/canePinkTopAlt.png",
+      "bytes": 2178
+    },
+    {
+      "path": "Tiles/cherry.png",
+      "bytes": 2795
+    },
+    {
+      "path": "Tiles/choco.png",
+      "bytes": 2534
+    },
+    {
+      "path": "Tiles/chocoCenter.png",
+      "bytes": 1902
+    },
+    {
+      "path": "Tiles/chocoCenter_rounded.png",
+      "bytes": 2398
+    },
+    {
+      "path": "Tiles/chocoCliffLeft.png",
+      "bytes": 2568
+    },
+    {
+      "path": "Tiles/chocoCliffLeftAlt.png",
+      "bytes": 2274
+    },
+    {
+      "path": "Tiles/chocoCliffRight.png",
+      "bytes": 2528
+    },
+    {
+      "path": "Tiles/chocoCliffRightAlt.png",
+      "bytes": 2528
+    },
+    {
+      "path": "Tiles/chocoHalf.png",
+      "bytes": 2102
+    },
+    {
+      "path": "Tiles/chocoHalfAlt.png",
+      "bytes": 2574
+    },
+    {
+      "path": "Tiles/chocoHalfAltLeft.png",
+      "bytes": 2402
+    },
+    {
+      "path": "Tiles/chocoHalfAltMid.png",
+      "bytes": 2200
+    },
+    {
+      "path": "Tiles/chocoHalfAltRight.png",
+      "bytes": 2402
+    },
+    {
+      "path": "Tiles/chocoHalfLeft.png",
+      "bytes": 1953
+    },
+    {
+      "path": "Tiles/chocoHalfMid.png",
+      "bytes": 1746
+    },
+    {
+      "path": "Tiles/chocoHalfRight.png",
+      "bytes": 1938
+    },
+    {
+      "path": "Tiles/chocoHillLeft.png",
+      "bytes": 1510
+    },
+    {
+      "path": "Tiles/chocoHillLeft2.png",
+      "bytes": 1905
+    },
+    {
+      "path": "Tiles/chocoHillRight.png",
+      "bytes": 1429
+    },
+    {
+      "path": "Tiles/chocoHillRight2.png",
+      "bytes": 1958
+    },
+    {
+      "path": "Tiles/chocoLedgeLeft.png",
+      "bytes": 1152
+    },
+    {
+      "path": "Tiles/chocoLedgeRight.png",
+      "bytes": 1158
+    },
+    {
+      "path": "Tiles/chocoLeft.png",
+      "bytes": 2370
+    },
+    {
+      "path": "Tiles/chocoMid.png",
+      "bytes": 2115
+    },
+    {
+      "path": "Tiles/chocoRight.png",
+      "bytes": 2373
+    },
+    {
+      "path": "Tiles/cookieBrown.png",
+      "bytes": 1552
+    },
+    {
+      "path": "Tiles/cookieChoco.png",
+      "bytes": 1586
+    },
+    {
+      "path": "Tiles/cookiePink.png",
+      "bytes": 1489
+    },
+    {
+      "path": "Tiles/creamChoco.png",
+      "bytes": 2120
+    },
+    {
+      "path": "Tiles/creamMocca.png",
+      "bytes": 2064
+    },
+    {
+      "path": "Tiles/creamPink.png",
+      "bytes": 1934
+    },
+    {
+      "path": "Tiles/creamVanilla.png",
+      "bytes": 1882
+    },
+    {
+      "path": "Tiles/cupCake.png",
+      "bytes": 1763
+    },
+    {
+      "path": "Tiles/gummyWormGreenEnd.png",
+      "bytes": 1452
+    },
+    {
+      "path": "Tiles/gummyWormGreenHead.png",
+      "bytes": 2816
+    },
+    {
+      "path": "Tiles/gummyWormGreenMid.png",
+      "bytes": 2741
+    },
+    {
+      "path": "Tiles/gummyWormRedEnd.png",
+      "bytes": 15413
+    },
+    {
+      "path": "Tiles/gummyWormRedHead.png",
+      "bytes": 2671
+    },
+    {
+      "path": "Tiles/gummyWormRedMid.png",
+      "bytes": 2604
+    },
+    {
+      "path": "Tiles/heart.png",
+      "bytes": 1814
+    },
+    {
+      "path": "Tiles/hillCaneChoco.png",
+      "bytes": 1570
+    },
+    {
+      "path": "Tiles/hillCaneChocoTop.png",
+      "bytes": 2121
+    },
+    {
+      "path": "Tiles/hillCaneGreen.png",
+      "bytes": 1593
+    },
+    {
+      "path": "Tiles/hillCaneGreenTop.png",
+      "bytes": 2077
+    },
+    {
+      "path": "Tiles/hillCanePink.png",
+      "bytes": 1457
+    },
+    {
+      "path": "Tiles/hillCanePinkTop.png",
+      "bytes": 1896
+    },
+    {
+      "path": "Tiles/hillCaneRed.png",
+      "bytes": 1630
+    },
+    {
+      "path": "Tiles/hillCaneRedTop.png",
+      "bytes": 2100
+    },
+    {
+      "path": "Tiles/lollipopBase.png",
+      "bytes": 1044
+    },
+    {
+      "path": "Tiles/lollipopBaseBeige.png",
+      "bytes": 1049
+    },
+    {
+      "path": "Tiles/lollipopBaseBrown.png",
+      "bytes": 1048
+    },
+    {
+      "path": "Tiles/lollipopBaseCake.png",
+      "bytes": 1462
+    },
+    {
+      "path": "Tiles/lollipopBasePink.png",
+      "bytes": 1399
+    },
+    {
+      "path": "Tiles/lollipopFruitGreen.png",
+      "bytes": 2888
+    },
+    {
+      "path": "Tiles/lollipopFruitRed.png",
+      "bytes": 3383
+    },
+    {
+      "path": "Tiles/lollipopFruitYellow.png",
+      "bytes": 3428
+    },
+    {
+      "path": "Tiles/lollipopGreen.png",
+      "bytes": 3586
+    },
+    {
+      "path": "Tiles/lollipopRed.png",
+      "bytes": 3644
+    },
+    {
+      "path": "Tiles/lollipopWhiteGreen.png",
+      "bytes": 3539
+    },
+    {
+      "path": "Tiles/lollipopWhiteRed.png",
+      "bytes": 3558
+    },
+    {
+      "path": "Tiles/waffleChoco.png",
+      "bytes": 1992
+    },
+    {
+      "path": "Tiles/wafflePink.png",
+      "bytes": 1949
+    },
+    {
+      "path": "Tiles/waffleWhite.png",
+      "bytes": 1955
+    },
+    {
+      "path": "Vector/sheet.svg",
+      "bytes": 166933
+    },
+    {
+      "path": "license.txt",
+      "bytes": 486
+    }
+  ]
+}

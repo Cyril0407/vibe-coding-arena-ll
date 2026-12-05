@@ -45,7 +45,7 @@ Rien ne se code sans avoir été décidé et écrit.
 | Étape | Ce qu'on produit | Où | Statut |
 |---|---|---|---|
 | Stratégie | Le plan de bataille, le périmètre de démo et le planning | `docs/plan-strategie.md` | En place |
-| Maquettes | 13 écrans dessinés, triés en démo et « plus tard » avant tout code | Issue #6, D-014 | Prévu (PR #13, tri à confirmer avec Fred) |
+| Maquettes | 16 écrans dessinés et jouables dans `public/worlds/maquette.html`, triés en démo et « plus tard » avant tout code | D-014, D-021 | En place (PR #13) |
 | Contrat | La forme exacte des données échangées entre l'IA et les écrans, testée | `src/lib/contracts/` | En place |
 | Décision | Chaque choix avec sa raison et les options écartées | `docs/decisions.md` | En place |
 

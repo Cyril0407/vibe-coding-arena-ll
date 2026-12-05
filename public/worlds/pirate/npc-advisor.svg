@@ -1,0 +1,32 @@
+<svg color="#9475BF" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <g stroke="#233C50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="32" cy="60" rx="20" ry="3" fill="#233C50" opacity=".15" stroke="none"/>
+    <path d="M18 23q-4-14 8-17 10-5 17 3 10 2 7 14l-2 18-31-1Z" fill="#493E51"/>
+    <path d="M23 51h8v9H20q-3-5 3-9Zm11 0h8q7 6 2 9H34Z" fill="#79533F"/>
+    <g>
+      <path d="M21 35q11-6 22 0l6 19q-17 8-34 0Z" fill="currentColor"/>
+      <path d="M19 37q-9 1-8 13l9 1 5-13Zm26 0q10 2 8 13l-9 1-5-13Z" fill="currentColor"/>
+      <path d="M19 14q10-7 25 0l2 6q-15-6-28 0Z" fill="currentColor"/>
+    </g>
+    <path d="m28 34 4 10 4-10" fill="#FFF1CF"/>
+    <path d="M21 49h22v6H21Z" fill="#79533F"/>
+    <ellipse cx="18" cy="24" rx="3" ry="5" fill="#B87958"/>
+    <ellipse cx="46" cy="24" rx="3" ry="5" fill="#B87958"/>
+    <path d="M19 19q0-10 13-10t13 10v9q-2 12-13 12T19 28Z" fill="#B87958"/>
+    <path d="M18 19q1-14 12-14 16-2 18 15-12 1-19-9-1 8-11 8Z" fill="#493E51"/>
+    <path d="M19 14q12-6 26 0l1 5q-14-5-28 0Z" fill="#F5BD58"/>
+    <circle cx="26" cy="25" r="2" fill="#233C50" stroke="none"/>
+    <circle cx="38" cy="25" r="2" fill="#233C50" stroke="none"/>
+    <path d="M29 32q3 3 6 0" fill="none" stroke-width="1.5"/>
+    <circle cx="17" cy="31" r="3" fill="none" stroke="#F5BD58" stroke-width="2.5"/>
+    <circle cx="47" cy="31" r="3" fill="none" stroke="#F5BD58" stroke-width="2.5"/>
+    <path d="m10 43 7-2 8 3 8-1-1 14-8 1-8-3-7 2Z" fill="#FFF1CF"/>
+    <path d="m17 42-1 13m9-10-1 12" fill="none" stroke="#AE6948" stroke-width="1.2"/>
+    <path d="m13 49 5-2 5 4 6-3" fill="none" stroke="#ED826E" stroke-width="1.5" stroke-dasharray="2 3"/>
+    <ellipse cx="10" cy="48" rx="3" ry="4" fill="#B87958"/>
+    <ellipse cx="50" cy="49" rx="4" ry="5" fill="#B87958"/>
+    <circle cx="44" cy="49" r="9" fill="#F5BD58"/>
+    <circle cx="44" cy="49" r="6" fill="#FFF1CF" stroke-width="1.2"/>
+    <path d="m46 44-1 6-4 4 1-6Z" fill="#ED826E" stroke-width="1.2"/>
+  </g>
+</svg>

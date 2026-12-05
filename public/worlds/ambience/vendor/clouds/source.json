@@ -1,0 +1,33 @@
+{
+  "source": "https://kenney.nl/assets/background-elements-remastered",
+  "name": "Background Elements Remastered",
+  "id": "clouds",
+  "license": "CC0-1.0",
+  "files": [
+    {
+      "bytes": 4048,
+      "height": 242,
+      "sha256": "d1b46bbad9f7b68d6a939c5a9978115066e88c26f225492c573fa9a1afea933d",
+      "file": "cloud1.png",
+      "width": 406
+    },
+    {
+      "bytes": 4607,
+      "height": 312,
+      "sha256": "cdb2c2e1675a6a044a9badb0641b9f26245951425aa35af962f755954c2d7b5a",
+      "file": "cloud2.png",
+      "width": 392
+    },
+    {
+      "bytes": 4398,
+      "height": 278,
+      "sha256": "7edd765beee8a24dc2aef31c10092539e04b59963ec8fbb415b2f6c88227222f",
+      "file": "cloud3.png",
+      "width": 432
+    }
+  ],
+  "selection": "3 original Retina cloud PNG assets. Downloaded through public download-link endpoint.",
+  "downloadedAt": "2026-12-05",
+  "author": "Kenney",
+  "archiveSha256": "9c904f0b7c52a15aeb2cbf454de641620cfb9025b1611a0a21bd8c46992f4568"
+}

@@ -1,0 +1,8 @@
+dinosaurs_ [Version 1.1]
+Author: Kevin's Mom's House (formerly analogStudios_)
+Source: https://kevins-moms-house.itch.io/dinosaurs
+
+Creative Commons Zero v1.0 Universal (CC0-1.0)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The artist states on the source page that credit is appreciated but not necessary and links CC0. The source page states no generative AI was used.

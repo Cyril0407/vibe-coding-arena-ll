@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<g stroke="#142D2A" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+
+<defs><linearGradient id="anky-skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#857859"/><stop offset="1" stop-color="#A89C73"/></linearGradient></defs>
+<ellipse cx="66" cy="116" rx="49" ry="3.5" fill="#142D2A" opacity=".15" stroke="none"/>
+<path d="m46 89 6 6-1 17 7 2v3H44l-2-17Zm38 1 7 4-1 17 8 3v3H83l-3-19Z" fill="#5B6350"/>
+<path d="M46 76 29 83 14 86l-1 7 23-3 16-3Z" fill="#8E8763"/>
+<path d="m35 82-2 7m-6-5-1 6m-5-4v5" fill="none" stroke="#BFB18A" stroke-width="1.2"/>
+<path d="M16 82q-6-5-11 0-5 6 1 12 7 4 13-1l2-6Z" fill="#B0A27C"/>
+<path d="m5 85 4-2 6 2 2 4-7 4-5-2Z" fill="#C7B892" stroke="none"/>
+<path d="M35 82q1-17 18-21 24-7 40 6l10 18q-5 16-31 16-31 1-37-12Z" fill="url(#anky-skin)"/>
+<path d="M41 91q25 11 54-3-10 16-34 12-15 0-20-5Z" fill="#BAB18C" stroke="none"/>
+<path d="M44 86q8-1 11 9l-3 14 2 5 8 1v3H46l-4-14 1-12Z" fill="#91916C"/>
+<path d="M83 86q8-2 11 7l-2 15 4 7h8v3H88l-5-17Z" fill="#A29C73"/>
+<path d="M95 77q8-6 16-1l10 9 2 9-9 5-14-4-6-9Z" fill="#96916A"/>
+<path d="m98 78 1-8 8 7m7 10 7-6-1 10m-21 4-1 4 7-3" fill="#BEB089"/>
+<path d="m117 90 6 1v4l-7 3-2-3Z" fill="#66694F"/>
+<path d="m110 83 5 1" fill="none" stroke-width="1.5"/>
+<circle cx="113" cy="85" r=".9" fill="#142D2A" stroke="none"/>
+<path d="m115 94 6 .5" stroke-width=".7"/>
+<path d="m39 75 4-5 6 4-5 4Zm10-9 6-4 6 4-5 5Zm15-5 7-3 6 5-6 5Zm15 3 6-1 8 6-7 4Zm11 9 7-1 5 8-8 2Z" fill="#B8AB83"/>
+<path d="m44 80 7-6 7 7-6 7Zm15-6 7-6 8 6-7 7Zm16 1 7-5 8 9-8 5Zm-18 13 7-7 7 6-5 7Zm18 2 7-6 7 6-6 6Z" fill="#A99F78"/>
+<path d="m43 72 1 4m12-11v3m15-7v4m14 3 2 3m-35 9 1 7m14-15v7m15-5 1 8m-19 3 1 6m17-3v6" fill="none" stroke="#D4C69C" stroke-width=".8"/>
+<path d="m37 83-6-3 3 8m5 1-5 2 7 4m52-13 6 1-4 6" fill="#C2B28B"/>
+<path d="m48 116 1-2 3 3m4 0 1-2 3 3m30-1 1-2 3 3m4-1 1-2 3 3" fill="#D9CFAB" stroke-width=".5"/>
+
+</g></svg>

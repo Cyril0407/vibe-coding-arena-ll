@@ -1,0 +1,197 @@
+{
+  "id": "hantee",
+  "status": "ready",
+  "name": "Le Manoir des Murmures",
+  "style": "toon",
+  "layout": {
+    "hub": [
+      [
+        117,
+        224
+      ],
+      [
+        273,
+        224
+      ],
+      [
+        117,
+        309
+      ],
+      [
+        273,
+        309
+      ]
+    ],
+    "player": [
+      195,
+      282
+    ],
+    "nodes": [
+      [
+        91,
+        411
+      ],
+      [
+        247,
+        337
+      ],
+      [
+        111,
+        260
+      ],
+      [
+        238,
+        175
+      ],
+      [
+        181,
+        80
+      ]
+    ],
+    "mapOffset": 0,
+    "sprite": [
+      64,
+      64
+    ],
+    "scale": 1,
+    "hubSize": [
+      390,
+      390
+    ]
+  },
+  "description": "Un manoir plein de petits frissons, de grands livres et de fantômes qui disent pardon quand ils traversent les murs.",
+  "palette": {
+    "bg": "#B8A0B9",
+    "accent": "#7963A6",
+    "panel": "#FFF3D6",
+    "ink": "#2E2A3A"
+  },
+  "ui": {
+    "--ui-bg": "#251D34",
+    "--ui-ink": "#FFF3D6",
+    "--ui-accent": "#E3B66F",
+    "--ui-font-display": "'Nunito', 'Trebuchet MS', sans-serif",
+    "--ui-font-body": "'Nunito', 'Trebuchet MS', sans-serif",
+    "--ui-motion": "cubic-bezier(.2,.7,.3,1)",
+    "--ui-border": "2px solid #A789B8",
+    "background": "#251D34",
+    "surface": "#372B49",
+    "elevated": "#49375E",
+    "ink": "#FFF3D6",
+    "muted": "#D6BFD7",
+    "accent": "#E3B66F",
+    "accentInk": "#2E2238",
+    "border": "#A789B8",
+    "success": "#8DDDC9",
+    "danger": "#F1A2A8",
+    "radius": "16px",
+    "borderWidth": "2px",
+    "fontFamily": "'Nunito', 'Trebuchet MS', sans-serif",
+    "frame": null
+  },
+  "vocab": {
+    "hub": "Le hall des Petits Frissons",
+    "hp": "Bravoure",
+    "damage": "Éclat de courage",
+    "currency": "Luciolettes",
+    "boss": "Le spectre Chut-de-Lune",
+    "adventureStart": "Pousser la porte qui grince"
+  },
+  "hub": "bg-hub.svg",
+  "map": "map.svg",
+  "icon": "icon.svg",
+  "player": {
+    "front": "player-front.svg",
+    "back": "player-back.svg"
+  },
+  "npcs": [
+    {
+      "role": "guide",
+      "name": "Gaspard, gardien des clefs",
+      "sprite": "npc-guide.svg",
+      "color": "#7963A6"
+    },
+    {
+      "role": "teacher-2",
+      "name": "Professeure Lune",
+      "sprite": "npc-teacher-2.svg",
+      "color": "#679F9A"
+    },
+    {
+      "role": "merchant",
+      "name": "Mirette, chineuse de bougies",
+      "sprite": "npc-merchant.svg",
+      "color": "#BE8F6F"
+    }
+  ],
+  "zones": [
+    {
+      "name": "La bibliothèque des Chuchotis",
+      "bg": "bg-zone-1.svg",
+      "enemy": "enemy-1.svg",
+      "enemyName": "Plumo, fantôme distrait"
+    },
+    {
+      "name": "Le grenier des Trouvailles",
+      "bg": "bg-zone-2.svg",
+      "enemy": "enemy-2.svg",
+      "enemyName": "Potiron, roi de la grimace"
+    },
+    {
+      "name": "La cave aux Bocaux",
+      "bg": "bg-zone-3.svg",
+      "enemy": "enemy-3.svg",
+      "enemyName": "Filomène, huit petites chaussettes"
+    },
+    {
+      "name": "La galerie de Minuit",
+      "bg": "bg-zone-4.svg",
+      "enemy": "enemy-4.svg",
+      "enemyName": "Sir Cling, armure désaccordée"
+    }
+  ],
+  "boss": {
+    "name": "Le spectre Chut-de-Lune",
+    "sprite": "boss.svg",
+    "bg": "bg-zone-4.svg"
+  },
+  "items": {
+    "shield": {
+      "name": "Bougie de courage",
+      "sprite": "items/shield.svg",
+      "description": "Une petite flamme pour les grands moments de doute."
+    },
+    "hint": {
+      "name": "Loupe des indices",
+      "sprite": "items/hint.svg",
+      "description": "Les idées timides adorent se cacher dans les détails."
+    },
+    "fiftyFifty": {
+      "name": "Miroir jumeau",
+      "sprite": "items/fifty-fifty.svg",
+      "description": "Deux reflets pour faire le ménage dans les réponses."
+    },
+    "relics": [
+      {
+        "name": "La clef des Mystères",
+        "sprite": "items/relic-1.svg",
+        "description": "Elle ouvre les portes, surtout celles de la curiosité."
+      },
+      {
+        "name": "Le livre de Minuit",
+        "sprite": "items/relic-2.svg",
+        "description": "Un ouvrage qui garde ses meilleures histoires pour toi."
+      },
+      {
+        "name": "La lanterne des Braves",
+        "sprite": "items/relic-3.svg",
+        "description": "Pour éclairer ta prochaine aventure, même en plein jour."
+      }
+    ]
+  },
+  "music": {
+    "hub": null,
+    "battle": null,
+    "victory": null
+  }
+}

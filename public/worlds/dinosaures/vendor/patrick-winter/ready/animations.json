@@ -1,0 +1,281 @@
+{
+  "artist": "Patrick_Winter",
+  "source": "https://patrick-winter.itch.io/t-rex-animation-pack",
+  "frameSize": [
+    128,
+    64
+  ],
+  "normalization": "Original pixels preserved. Each source cell is horizontally centered and bottom-aligned on a transparent 128×64 canvas.",
+  "animations": {
+    "idle": {
+      "strip": "idle-strip.png",
+      "frames": [
+        "idle-01.png",
+        "idle-02.png",
+        "idle-03.png",
+        "idle-04.png",
+        "idle-05.png",
+        "idle-06.png",
+        "idle-07.png",
+        "idle-08.png",
+        "idle-09.png",
+        "idle-10.png",
+        "idle-11.png",
+        "idle-12.png",
+        "idle-13.png",
+        "idle-14.png",
+        "idle-15.png",
+        "idle-16.png",
+        "idle-17.png",
+        "idle-18.png",
+        "idle-19.png",
+        "idle-20.png"
+      ],
+      "frameCount": 20,
+      "sourceFrameSize": [
+        108,
+        42
+      ],
+      "sourceFrameDurationsMs": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    },
+    "attack": {
+      "strip": "attack-strip.png",
+      "frames": [
+        "attack-01.png",
+        "attack-02.png",
+        "attack-03.png",
+        "attack-04.png",
+        "attack-05.png",
+        "attack-06.png",
+        "attack-07.png",
+        "attack-08.png",
+        "attack-09.png",
+        "attack-10.png"
+      ],
+      "frameCount": 10,
+      "sourceFrameSize": [
+        108,
+        42
+      ],
+      "sourceFrameDurationsMs": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    },
+    "walk": {
+      "strip": "walk-strip.png",
+      "frames": [
+        "walk-01.png",
+        "walk-02.png",
+        "walk-03.png",
+        "walk-04.png",
+        "walk-05.png",
+        "walk-06.png",
+        "walk-07.png",
+        "walk-08.png",
+        "walk-09.png",
+        "walk-10.png",
+        "walk-11.png",
+        "walk-12.png",
+        "walk-13.png",
+        "walk-14.png",
+        "walk-15.png",
+        "walk-16.png",
+        "walk-17.png",
+        "walk-18.png",
+        "walk-19.png"
+      ],
+      "frameCount": 19,
+      "sourceFrameSize": [
+        110,
+        42
+      ],
+      "sourceFrameDurationsMs": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    },
+    "run": {
+      "strip": "run-strip.png",
+      "frames": [
+        "run-01.png",
+        "run-02.png",
+        "run-03.png",
+        "run-04.png",
+        "run-05.png",
+        "run-06.png",
+        "run-07.png",
+        "run-08.png"
+      ],
+      "frameCount": 8,
+      "sourceFrameSize": [
+        110,
+        42
+      ],
+      "sourceFrameDurationsMs": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    },
+    "roar": {
+      "strip": "roar-strip.png",
+      "frames": [
+        "roar-01.png",
+        "roar-02.png",
+        "roar-03.png",
+        "roar-04.png",
+        "roar-05.png",
+        "roar-06.png",
+        "roar-07.png",
+        "roar-08.png",
+        "roar-09.png",
+        "roar-10.png",
+        "roar-11.png",
+        "roar-12.png",
+        "roar-13.png",
+        "roar-14.png",
+        "roar-15.png",
+        "roar-16.png",
+        "roar-17.png",
+        "roar-18.png",
+        "roar-19.png",
+        "roar-20.png",
+        "roar-21.png"
+      ],
+      "frameCount": 21,
+      "sourceFrameSize": [
+        110,
+        42
+      ],
+      "sourceFrameDurationsMs": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    },
+    "hurt": {
+      "strip": "hurt-strip.png",
+      "frames": [
+        "hurt-01.png",
+        "hurt-02.png",
+        "hurt-03.png",
+        "hurt-04.png",
+        "hurt-05.png",
+        "hurt-06.png",
+        "hurt-07.png",
+        "hurt-08.png",
+        "hurt-09.png"
+      ],
+      "frameCount": 9,
+      "sourceFrameSize": [
+        112,
+        42
+      ],
+      "sourceFrameDurationsMs": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    }
+  },
+  "portrait": {
+    "file": "portrait.png",
+    "source": "idle-01.png",
+    "crop": {
+      "left": 84,
+      "top": 24,
+      "width": 32,
+      "height": 32
+    },
+    "outputSize": [
+      64,
+      64
+    ],
+    "method": "nearest"
+  },
+  "thumbnail": {
+    "file": "thumbnail.png",
+    "source": "idle-01.png",
+    "outputSize": [
+      64,
+      64
+    ],
+    "method": "nearest, transparent canvas"
+  }
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <ellipse cx="64" cy="119" rx="43" ry="5" fill="#3D304F" opacity=".15"/>
+  <g stroke="#3D304F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="45" cy="111" rx="13" ry="7" fill="#8DDDC9"/>
+    <ellipse cx="82" cy="111" rx="13" ry="7" fill="#8DDDC9"/>
+    <path d="M35 77Q62 65 91 77Q102 89 94 106Q65 118 31 105Q25 89 35 77Z" fill="#AA8BE1"/>
+    <path d="M35 82Q24 78 20 87Q16 98 29 102L40 95M90 81Q102 77 108 87Q113 98 101 103L88 95" fill="#8DDDC9"/>
+    <path d="M36 35Q20 21 9 31Q6 42 31 51M91 34Q107 22 119 32Q120 44 97 51" fill="#8DDDC9"/>
+    <path d="M16 33L29 40M110 34L99 41" fill="none" stroke="#60B9A7" stroke-width="3"/>
+    <path d="M30 43Q29 19 63 18Q98 18 99 46L96 65Q87 83 64 84Q39 83 32 66Z" fill="#8DDDC9"/>
+    <path d="M35 34Q38 18 51 18Q51 10 60 8Q62 17 71 18Q81 13 87 19L89 30Q77 24 69 29Q56 24 45 34Z" fill="#AA8BE1"/>
+    <path d="M43 27L48 24M57 19L61 21" stroke="#D9C7F5" fill="none" stroke-width="3"/>
+    <path d="M42 45Q47 42 51 45" fill="none"/>
+    <ellipse cx="48" cy="52" rx="3.7" ry="5" fill="#3D304F" stroke="none"/>
+    <path d="M77 51Q82 46 87 51" fill="none" stroke-width="3.5"/>
+    <ellipse cx="65" cy="59" rx="8" ry="6" fill="#60B9A7" stroke="none"/>
+    <ellipse cx="39" cy="62" rx="6" ry="4" fill="#F49BC0" stroke="none"/>
+    <ellipse cx="91" cy="62" rx="6" ry="4" fill="#F49BC0" stroke="none"/>
+    <path d="M50 68Q65 80 81 66Q66 70 50 68Z" fill="#FFF8E8" stroke-width="2.5"/>
+    <path d="M60 71V75M69 70V75" stroke-width="1.5"/>
+    <path d="M42 85Q62 80 86 87L83 105Q62 110 41 103Z" fill="#F49BC0"/>
+    <path d="M45 87L49 91M77 100L80 103" stroke="#FFF8E8" stroke-width="3"/>
+    <ellipse cx="32" cy="94" rx="7" ry="6" fill="#8DDDC9"/>
+    <ellipse cx="94" cy="94" rx="7" ry="6" fill="#8DDDC9"/>
+    <path d="M57 93Q62 85 68 93Q74 101 64 103Q54 101 57 93Z" fill="#FFD779" stroke-width="2"/>
+    <path d="M104 60L110 57M105 69H113M16 65L22 68" fill="none" stroke="#FFD779" stroke-width="3"/>
+  </g>
+</svg>

@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Flamel · L’Archipel des Petits Savoirs</title>
+<style>
+:root{--paper:#FFF1CF;--ink:#233C50;--coral:#ED826E;--teal:#53BDB5;--line:#D8C79E;--white:#FFFAEB;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0}button,input,a{-webkit-tap-highlight-color:transparent}button,input{font:inherit}button,a{touch-action:manipulation}button{color:inherit}a{color:inherit;text-underline-offset:4px}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #347F89;outline-offset:5px}img,svg{display:block;max-width:100%}button svg{pointer-events:none}h1,h2,h3,p{margin:0}p{line-height:1.6}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500}h2{font-size:clamp(29px,4vw,42px);line-height:1.08}h3{font-size:15px;line-height:1.4}main{max-width:1160px;margin:auto;padding:0 36px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.topbar{max-width:1160px;margin:auto;padding:25px 36px;display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line)}.wordmark{text-decoration:none;display:flex;align-items:center;gap:8px;font-size:23px;font-weight:800;letter-spacing:-.05em}.wordmark span{font-size:23px;color:#C96657}.edition{font-size:10px;font-weight:700;letter-spacing:.12em;text-align:right}.hero{padding:57px 0 43px;display:flex;align-items:center;justify-content:space-between;gap:24px}.hero h1{font-size:clamp(40px,6.3vw,74px);line-height:1.02;letter-spacing:-.04em;margin:15px 0 20px;max-width:800px}.hero h1 em{color:#BC6254;font-style:italic}.hero-copy{max-width:580px;font-size:16px}.hero-stamp{flex:0 0 145px;transform:rotate(6deg);border:1px dashed #C5B386;padding:18px;border-radius:28px}.hero-stamp img{width:108px;height:108px}.hero-stamp p{text-align:center;font-size:9px;letter-spacing:.12em;font-weight:800;margin-top:8px}.index{padding:17px 0;display:flex;gap:22px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;font-weight:700}.index a{text-decoration:none}.index a:hover{color:#B55D51}.section{padding:45px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}.section-head .eyebrow{color:#547478;margin-bottom:10px}.section-head>p{max-width:310px;font-size:13px}.overview{display:grid;grid-template-columns:1fr .8fr;gap:44px}.hub-wrap{max-width:480px}.hub-scene{position:relative;width:100%;aspect-ratio:1;border:2px solid var(--ink);border-radius:24px;overflow:hidden;background:var(--teal)}.hub-scene>.scene-bg{width:100%;height:100%;object-fit:contain}.resident{position:absolute;padding:0;border:0;background:transparent;transform:translate(-50%,-100%);border-radius:12px}.resident:hover{filter:drop-shadow(0 0 3px #FFF1CF)}.resident svg{width:100%;height:100%;color:inherit}.hub-caption{margin-top:13px;font-size:13px}.hub-caption strong{display:block;font-size:15px;margin-bottom:3px}.outfits{margin-top:22px;padding-top:18px;border-top:1px dashed #CBB88E}.outfits>p{font-size:11px;font-weight:700;margin-bottom:12px}.outfit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.outfit{display:flex;align-items:center;gap:8px;min-width:0;font-size:11px}.outfit span{line-height:1.4}.outfit input{flex:0 0 28px;width:28px;height:28px;padding:2px;border:1px solid #B4AA8F;background:var(--white);border-radius:50%;cursor:pointer}.map-wrap{display:flex;flex-direction:column;align-items:center}.map-wrap>img{width:354px;height:auto;max-width:100%}.map-caption{width:100%;max-width:354px;display:flex;justify-content:space-between;gap:12px;font-size:11px;font-weight:700;margin-top:9px}.map-legend{font-size:12px;margin-top:13px;max-width:354px}.legend-dot{display:inline-block;width:9px;height:9px;background:var(--coral);border-radius:50%;margin-right:5px}.battle-layout{display:grid;grid-template-columns:minmax(0,480px) 1fr;gap:38px;align-items:center}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid #A8B1A2;border-radius:20px;background:transparent;padding:8px 13px;font-size:12px;min-height:38px}.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}.battle-scene{position:relative;aspect-ratio:390/320;border:2px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--teal)}.battle-scene>.scene-bg{width:100%;height:100%;object-fit:contain}.battle-enemy{position:absolute;left:54%;top:40%;width:32.820513%;height:auto;transform:translate(-50%,-50%)}.battle-enemy.is-boss{top:42%;width:49.230769%}.battle-player{position:absolute;left:35%;bottom:5.625%;width:20.512821%;height:auto}.battle-note{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-top:12px;font-size:11px}.battle-text h3{font-family:Georgia,"Times New Roman",serif;font-size:29px;font-weight:500;margin:13px 0}.battle-text>p{font-size:14px}.battle-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;background:#F7D796;padding:6px 9px;border-radius:5px}.battle-items{display:flex;gap:8px;margin-top:21px}.battle-items img{width:48px;height:48px;padding:3px;border:1px solid #D6BD8E;border-radius:12px;background:#FFF8E5}.gallery-section{padding:34px 0 10px}.gallery-section h3{font-size:16px;margin-bottom:16px;display:flex;align-items:center;gap:10px}.gallery-section h3 span{font-size:10px;font-weight:600;letter-spacing:.06em;color:#567278}.asset-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.asset-card{min-width:0;border:1px solid #D4C19A;border-radius:15px;overflow:hidden;background:#FFF7E2}.asset-button{display:flex;width:100%;height:142px;justify-content:center;align-items:center;border:0;border-bottom:1px solid #DECEA8;background:radial-gradient(circle at center,#FFFDF4 0,#F5E9CE 100%);padding:17px;transition:background .15s}.asset-button:hover{background:#E4F1DF}.asset-button img,.asset-button svg{object-fit:contain;width:auto;height:auto;max-width:100%;max-height:100%}.asset-button svg{color:inherit}.scenery .asset-button{height:190px;padding:10px}.scenery .asset-button img{height:100%;width:100%}.asset-caption{padding:12px 13px 13px}.asset-caption h4{font-size:12px;line-height:1.45;margin:0 0 5px}.asset-caption a{font-size:10px;overflow-wrap:anywhere;color:#536A6E}.asset-description{font-size:11px;color:#5B706F;margin-top:7px;line-height:1.5}.license{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:33px 0}.license p{font-size:12px}.license h3{font-size:13px;margin:0 0 9px}.license-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:11px}.footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify-content:space-between;gap:16px;font-size:11px}.footer a{white-space:nowrap}dialog{border:2px solid var(--ink);border-radius:22px;background:var(--paper);color:var(--ink);padding:24px;width:min(680px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto}dialog::backdrop{background:#172F40B3;backdrop-filter:blur(3px)}.dialog-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.dialog-head h2{font-size:25px;line-height:1.2}.close{width:36px;height:36px;flex:0 0 36px;border:1px solid #C2B28D;background:var(--white);border-radius:50%;font-size:23px;line-height:1}.inspect-art{margin:20px 0;padding:16px;display:flex;justify-content:center;align-items:center;background:repeating-conic-gradient(#EEE7D4 0 25%,#FBF5E6 0 50%) 0/20px 20px;border-radius:15px;min-height:220px}.inspect-art img,.inspect-art svg{width:auto;height:auto;max-width:100%;max-height:55dvh;object-fit:contain}.inspect-art.is-sprite img,.inspect-art.is-sprite svg{width:256px;height:256px}.inspect-meta{font-size:12px;margin-bottom:12px}.inspect-source{font-size:12px;font-weight:700}.noscript{padding:24px;border:2px solid var(--coral);margin:24px 0}
+@media(min-width:900px){.scenery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){main{padding:0 22px}.topbar{padding:20px 22px}.hero{padding:35px 0 30px}.hero-stamp{flex-basis:108px;padding:11px}.hero-stamp img{width:84px;height:84px}.hero-copy{font-size:14px}.overview{gap:26px;grid-template-columns:1fr 1fr}.section-head{align-items:flex-start}.section-head>p{max-width:230px}.battle-layout{grid-template-columns:1fr;gap:23px}.battle-layout>div:first-child{max-width:480px;width:100%;margin:auto}.battle-text{max-width:480px;margin:auto;width:100%}.asset-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.asset-button{height:118px;padding:14px}.scenery .asset-button{height:160px}.license{gap:24px}.outfit-grid{grid-template-columns:1fr}}
+@media(max-width:520px){main{padding:0 18px}.topbar{padding:18px}.edition{max-width:125px;font-size:9px;line-height:1.6}.hero{position:relative;display:block;padding:31px 0 27px}.hero h1{font-size:45px;max-width:360px}.hero .eyebrow{max-width:215px;font-size:10px}.hero-copy{max-width:270px}.hero-stamp{display:none}.index{gap:12px 20px;font-size:11px}.section{padding:30px 0}.section-head{display:block;margin-bottom:20px}.section-head>p{max-width:100%;margin-top:12px;font-size:12px}.overview{grid-template-columns:1fr;gap:29px}.hub-wrap{margin:auto;width:100%}.outfit-grid{grid-template-columns:1fr 1fr}.map-wrap{padding-top:23px;border-top:1px dashed #CBB88E}.map-wrap>img{max-width:100%;height:auto}.asset-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.asset-button{height:127px}.scenery .asset-button{height:166px}.asset-caption{padding:10px}.asset-caption h4{font-size:11px}.asset-caption a{font-size:9px}.gallery-section{padding:26px 0 6px}.license{grid-template-columns:1fr;gap:23px;padding:26px 0}.footer{font-size:10px}.tab{font-size:11px;padding:7px 11px}.battle-note{font-size:10px}.battle-text h3{font-size:25px}.inspect-art{padding:8px}.dialog-head h2{font-size:22px}dialog{padding:19px}.outfit{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.asset-button{transition:none}}
+.inspect-art svg{color:inherit}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="wordmark" href="#top"><span aria-hidden="true">✦</span> flamel</a><p class="edition">CARNET DES MONDES<br>UNIVERS 03 · PIRATES</p></header>
+<main id="top">
+<section class="hero"><div><p class="eyebrow">Un équipage de petits curieux</p><h1>Le savoir prend<br>le <em>grand large.</em></h1><p class="hero-copy">Bienvenue dans l’Archipel des Petits Savoirs. Des escales ensoleillées, des trésors à partager et un kraken plein de questions.</p></div><div class="hero-stamp"><img src="icon.svg" width="96" height="96" alt="Un petit voilier corail sur une mer turquoise"><p>TOUTES VOILES DEHORS</p></div></section>
+<nav class="index" aria-label="Sommaire de la planche"><a href="#equipage">01 · Le navire & la carte</a><a href="#escales">02 · Les escales</a><a href="#collection">03 · Les 24 assets</a><a href="#credits">04 · Les crédits</a></nav>
+<noscript><p class="noscript">Activez JavaScript pour afficher les compositions et la collection. Les fichiers SVG restent accessibles directement depuis le dossier de cet univers.</p></noscript>
+<section class="section" id="equipage"><div class="section-head"><div><p class="eyebrow">01 / Préparer l’aventure</p><h2>Un pont, cinq compagnons.<br>Tout un océan devant soi.</h2></div><p>Le QG rassemble les quatre PNJ et votre moussaillon. La route relie quatre rencontres au repaire de Krakou.</p></div><div class="overview"><div class="hub-wrap"><div class="hub-scene" id="hub-scene"><img class="scene-bg" src="bg-hub.svg" width="390" height="390" alt="Le pont de l’Étoile Curieuse, QG de l’équipage"></div><p class="hub-caption"><strong>Le pont de l’Étoile Curieuse</strong>Choisissez un compagnon pour le voir de plus près.</p><div class="outfits"><p>À chaque marin, sa couleur de tenue.</p><div class="outfit-grid" id="outfit-controls"></div></div></div><figure class="map-wrap" style="margin:0"><img src="map.svg" width="354" height="470" alt="Carte de l’archipel : une route maritime continue passe par quatre rencontres puis rejoint le boss"><figcaption class="map-caption"><span>4 RENCONTRES</span><span>1 GRAND KRAKEN</span></figcaption><p class="map-legend"><span class="legend-dot" aria-hidden="true"></span>Suivre le fil des questions, d’escale en escale.</p></figure></div></section>
+<section class="section" id="escales"><div class="section-head"><div><p class="eyebrow">02 / Tester les compositions</p><h2>Une question à l’horizon.</h2></div><p>Changez d’escale pour observer chaque décor avec ses personnages, à l’échelle de l’écran de jeu.</p></div><div class="battle-layout"><div><div class="tabs" role="tablist" aria-label="Choisir une escale"><button class="tab" type="button" role="tab" id="tab-0" aria-controls="battle-panel" aria-selected="true" data-scene="0">Le port</button><button class="tab" type="button" role="tab" id="tab-1" aria-controls="battle-panel" aria-selected="false" tabindex="-1" data-scene="1">L’île</button><button class="tab" type="button" role="tab" id="tab-2" aria-controls="battle-panel" aria-selected="false" tabindex="-1" data-scene="2">La mer</button><button class="tab" type="button" role="tab" id="tab-3" aria-controls="battle-panel" aria-selected="false" tabindex="-1" data-scene="3">Le repaire</button><button class="tab" type="button" role="tab" id="tab-4" aria-controls="battle-panel" aria-selected="false" tabindex="-1" data-scene="4">Krakou</button></div><div role="tabpanel" id="battle-panel" aria-labelledby="tab-0"><div class="battle-scene"><img class="scene-bg" id="battle-bg" src="bg-zone-1.svg" width="390" height="320" alt="Le port des Alizés"><img class="battle-enemy" id="battle-enemy" src="enemy-1.svg" width="128" height="128" alt="Le marchand Vent-en-Poupe"><img class="battle-player" src="player-back.svg" width="64" height="64" alt="Le moussaillon vu de dos sur le quai, la plage ou le pont du navire"></div><p class="battle-note"><span id="battle-location">Le port des Alizés</span><span>COMPOSITION 390 × 320</span></p></div></div><div class="battle-text"><span class="battle-tag" id="battle-tag">RENCONTRE 01 / 04</span><h3 id="battle-name">Le marchand Vent-en-Poupe</h3><p id="battle-copy">À quai, les idées s’échangent comme les trésors. Le marchand vous attend sur l’eau, devant les maisons du port.</p><div class="battle-items" aria-label="Les trois jokers"><img src="items/shield.svg" width="64" height="64" alt="Voile de secours"><img src="items/hint.svg" width="64" height="64" alt="Longue-vue"><img src="items/fifty-fifty.svg" width="64" height="64" alt="Carte au trésor"></div></div></div></section>
+<section class="section" id="collection"><div class="section-head"><div><p class="eyebrow">03 / La collection complète</p><h2>Petits formats.<br>Grandes aventures.</h2></div><p>24 fichiers SVG. Touchez une illustration pour l’agrandir ; son nom de fichier ouvre l’original.</p></div><div id="asset-groups"></div></section>
+<section class="license" id="credits"><div><h3>Un univers original pour Flamel.</h3><p>Décors, équipage, ennemis, Krakou, objets et icône : créations vectorielles originales pour cet univers. Les tenues des PNJ sont recolorables ; les accessoires conservent leurs couleurs.</p></div><div><h3>Une petite voile venue de Kenney.</h3><p>Le voilier décoratif de la carte est adapté du <strong>Pirate Pack</strong> de <strong>Kenney Vleugels / Kenney</strong>, sous licence <strong>CC0-1.0</strong>. Géométrie extraite des groupes <code>Layer0_73_MEMBER_0_FILL</code> à <code>Layer0_73_MEMBER_3_FILL</code> de <code>Vector/shipsMiscellaneous_vector.svg</code>. La licence et la provenance du pack téléchargé sont conservées dans le dossier vendor.</p><div class="license-links"><a href="vendor/kenney-pirate-pack/License.txt" target="_blank" rel="noopener">Licence CC0 ↗</a><a href="vendor/kenney-pirate-pack/source.json" target="_blank" rel="noopener">Provenance du pack ↗</a><a href="https://kenney.nl/assets/pirate-pack" target="_blank" rel="noopener">Page de Kenney ↗</a></div></div></section>
+<footer class="footer"><p>Flamel · Les quêtes du savoir<br>L’Archipel des Petits Savoirs</p><div><a href="overview.png" target="_blank" rel="noopener">Planche PNG ↗</a> · <a href="#top">Revenir à bord ↑</a></div></footer>
+</main>
+<dialog id="inspector" aria-labelledby="inspect-title"><div class="dialog-head"><h2 id="inspect-title"></h2><button class="close" id="close-inspector" type="button" aria-label="Fermer l’agrandissement">×</button></div><div class="inspect-art" id="inspect-art"></div><p class="inspect-meta" id="inspect-meta"></p><a class="inspect-source" id="inspect-source" target="_blank" rel="noopener">Ouvrir le fichier original ↗</a></dialog>
+<script type="application/json" id="world-data">{
+  "id": "pirate",
+  "name": "L’Archipel des Petits Savoirs",
+  "style": "toon",
+  "layout": {
+    "hub": [
+      [
+        113,
+        218
+      ],
+      [
+        277,
+        218
+      ],
+      [
+        114,
+        295
+      ],
+      [
+        276,
+        295
+      ]
+    ],
+    "player": [
+      195,
+      280
+    ],
+    "nodes": [
+      [
+        74,
+        406
+      ],
+      [
+        257,
+        330
+      ],
+      [
+        102,
+        256
+      ],
+      [
+        251,
+        179
+      ],
+      [
+        178,
+        82
+      ]
+    ],
+    "mapOffset": 0,
+    "sprite": [
+      64,
+      64
+    ],
+    "scale": 1,
+    "hubSize": [
+      390,
+      390
+    ]
+  },
+  "description": "Toutes voiles dehors ! Un équipage curieux, des îles à explorer et un kraken qui adore les grandes questions.",
+  "palette": {
+    "bg": "#83CBC7",
+    "accent": "#ED826E",
+    "panel": "#FFF1CF",
+    "ink": "#233C50"
+  },
+  "vocab": {
+    "hub": "Le pont de l’Étoile Curieuse",
+    "hp": "Coque",
+    "damage": "Abordage",
+    "currency": "Doublons",
+    "boss": "Krakou, gardien des marées",
+    "adventureStart": "Lever l’ancre"
+  },
+  "hub": "bg-hub.svg",
+  "map": "map.svg",
+  "icon": "icon.svg",
+  "assetPack": {
+    "name": "Pirate Pack · voilier de la carte",
+    "author": "Kenney Vleugels / Kenney",
+    "license": "CC0-1.0",
+    "source": "https://kenney.nl/assets/pirate-pack",
+    "licenseFile": "vendor/kenney-pirate-pack/License.txt"
+  },
+  "player": {
+    "front": "player-front.svg",
+    "back": "player-back.svg"
+  },
+  "npcs": [
+    {
+      "role": "guide",
+      "name": "Capitaine Barbécume",
+      "sprite": "npc-guide.svg",
+      "color": "#427A9C"
+    },
+    {
+      "role": "teacher-2",
+      "name": "Alma, maîtresse des vents",
+      "sprite": "npc-teacher-2.svg",
+      "color": "#53BDB5"
+    },
+    {
+      "role": "merchant",
+      "name": "Paco, roi du troc",
+      "sprite": "npc-merchant.svg",
+      "color": "#ED826E"
+    },
+    {
+      "role": "advisor",
+      "name": "Naya, traceuse d’horizons",
+      "sprite": "npc-advisor.svg",
+      "color": "#9475BF"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Le port des Alizés",
+      "bg": "bg-zone-1.svg",
+      "enemy": "enemy-1.svg",
+      "enemyName": "Le marchand Vent-en-Poupe"
+    },
+    {
+      "name": "L’île aux Coquillages",
+      "bg": "bg-zone-2.svg",
+      "enemy": "enemy-2.svg",
+      "enemyName": "Le corsaire Corail"
+    },
+    {
+      "name": "La mer des Mille Vagues",
+      "bg": "bg-zone-3.svg",
+      "enemy": "enemy-3.svg",
+      "enemyName": "Le galion Doré"
+    },
+    {
+      "name": "Le repaire des Marées",
+      "bg": "bg-zone-4.svg",
+      "enemy": "enemy-4.svg",
+      "enemyName": "Requin Fripon"
+    }
+  ],
+  "boss": {
+    "name": "Krakou, gardien des marées",
+    "sprite": "boss.svg",
+    "bg": "bg-zone-4.svg"
+  },
+  "items": {
+    "shield": {
+      "name": "Voile de secours",
+      "sprite": "items/shield.svg",
+      "description": "Une voile solide pour protéger la coque après une mauvaise réponse."
+    },
+    "hint": {
+      "name": "Longue-vue",
+      "sprite": "items/hint.svg",
+      "description": "Un coup d’œil au loin pour découvrir l’indice de la question."
+    },
+    "fiftyFifty": {
+      "name": "Carte au trésor",
+      "sprite": "items/fifty-fifty.svg",
+      "description": "Une route plus claire pour écarter la moitié des mauvais choix du QCM."
+    },
+    "relics": [
+      {
+        "name": "Boussole des savoirs",
+        "sprite": "items/relic-1.svg",
+        "description": "La curiosité indique toujours un nouvel horizon."
+      },
+      {
+        "name": "Perle des marées",
+        "sprite": "items/relic-2.svg",
+        "description": "Un petit trésor pour les grandes découvertes."
+      },
+      {
+        "name": "Couronne des Sept Mers",
+        "sprite": "items/relic-3.svg",
+        "description": "Le trésor d’un équipage qui apprend ensemble."
+      }
+    ]
+  },
+  "music": {
+    "hub": "TODO",
+    "battle": "TODO",
+    "victory": "TODO"
+  }
+}
+</script>
+<template id="sprite-guide"><svg color="#427A9C" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <g stroke="#233C50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="32" cy="60" rx="19" ry="3" fill="#233C50" opacity=".15" stroke="none"/>
+    <path d="M22 51h9v9H20q-4-4 2-9Zm12 0h8q7 5 2 9H34Z" fill="#79533F"/>
+    <g>
+      <path d="M20 35q12-7 24 0l3 18q-15 7-30 0Z" fill="currentColor"/>
+      <path d="m21 36 8-3 3 19-9-5Zm22 0-8-3-3 19 9-5Z" fill="#FFF1CF"/>
+      <path d="M15 37q-6 3-3 12l7 1 4-13Zm34 0q6 3 3 12l-7 1-4-13Z" fill="currentColor"/>
+      <path d="M12 17q2-9 11-8 9-13 18 0 10-1 12 8l-9 4H21Z" fill="currentColor"/>
+    </g>
+    <path d="M18 45q-9-1-8 5 2 5 9 2m27-7q9-1 8 5-2 5-9 2" fill="#F2C49C"/>
+    <path d="M19 48h26v6H19Z" fill="#79533F"/>
+    <rect x="29" y="48" width="7" height="7" rx="1" fill="#F5BD58"/>
+    <ellipse cx="17" cy="26" rx="3" ry="5" fill="#F2C49C"/>
+    <ellipse cx="47" cy="26" rx="3" ry="5" fill="#F2C49C"/>
+    <path d="M18 20q0-12 14-12t14 12v12q-3 13-14 13T18 32Z" fill="#F2C49C"/>
+    <path d="M18 21v10l5-3v-8Zm28 0v10l-5-3v-8Z" fill="#FFF1CF"/>
+    <path d="M15 17q17-6 34 0l-4 5H20Z" fill="#F5BD58"/>
+    <path d="m30 7 2-3 2 3 3 1-3 2-2 3-2-3-3-2Z" fill="#FFF1CF" stroke-width="1.3"/>
+    <path d="M23 27h5m8 0h5" fill="none" stroke="#FFF1CF" stroke-width="3"/>
+    <ellipse cx="26" cy="30" rx="1.8" ry="2.3" fill="#233C50" stroke="none"/>
+    <ellipse cx="38" cy="30" rx="1.8" ry="2.3" fill="#233C50" stroke="none"/>
+    <path d="M32 34q-3-3-6 0l-5 1q3 7 11 2 8 5 11-2l-5-1q-3-3-6 0Z" fill="#FFF1CF"/>
+    <path d="M30 40q2 2 4 0" fill="none" stroke-width="1.5"/>
+    <circle cx="48" cy="33" r="3" fill="none" stroke="#F5BD58" stroke-width="2.5"/>
+  </g>
+</svg>
+</template>
+<template id="sprite-teacher-2"><svg color="#53BDB5" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <g stroke="#233C50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="32" cy="60" rx="19" ry="3" fill="#233C50" opacity=".15" stroke="none"/>
+    <path d="M19 23q-2-17 13-18 17 0 16 19l2 20-12-4H23l-9 3Z" fill="#AE6948"/>
+    <path d="M23 51h8v9H20q-3-5 3-9Zm11 0h8q7 6 2 9H34Z" fill="#79533F"/>
+    <g>
+      <path d="M21 36q11-7 22 0l4 19q-14 6-29 0Z" fill="currentColor"/>
+      <path d="M20 37q-9 2-8 12l8 3 5-13Zm24 0q9 2 8 12l-8 3-5-13Z" fill="currentColor"/>
+    </g>
+    <path d="m27 34 5 12 5-12" fill="#FFF1CF"/>
+    <path d="m23 38 16 17" fill="none" stroke="#79533F" stroke-width="4"/>
+    <ellipse cx="18" cy="23" rx="3" ry="5" fill="#F3C29C"/>
+    <ellipse cx="46" cy="23" rx="3" ry="5" fill="#F3C29C"/>
+    <path d="M19 18q0-11 13-11t13 11v9q-2 12-13 12T19 27Z" fill="#F3C29C"/>
+    <path d="M18 18q1-14 14-13 14 0 15 14-12 1-17-8-3 9-12 7Z" fill="#AE6948"/>
+    <path d="M22 8q9-5 18 1" fill="none" stroke="#ED826E" stroke-width="4"/>
+    <g fill="#FFF1CF" fill-opacity=".35" stroke-width="1.8">
+      <circle cx="25" cy="24" r="6"/><circle cx="39" cy="24" r="6"/>
+      <path d="M31 24h2m-14-2-3-1m29 1 3-1" fill="none"/>
+    </g>
+    <circle cx="25" cy="24" r="1.7" fill="#233C50" stroke="none"/>
+    <circle cx="39" cy="24" r="1.7" fill="#233C50" stroke="none"/>
+    <path d="M29 32q3 3 6 0" fill="none" stroke-width="1.5"/>
+    <path d="M12 43q9-3 18 2v13q-9-5-18-2Zm18 2q9-5 18-2v13q-9-3-18 2Z" fill="#FFF1CF"/>
+    <path d="M12 44v12q9-2 18 3 9-5 18-3V44" fill="none" stroke="#ED826E" stroke-width="3"/>
+    <path d="M17 47h6m-6 4h6m13-4h6m-6 4h6" fill="none" stroke="#AE6948" stroke-width="1.5"/>
+    <ellipse cx="12" cy="50" rx="3" ry="4" fill="#F3C29C"/>
+    <ellipse cx="49" cy="50" rx="3" ry="4" fill="#F3C29C"/>
+  </g>
+</svg>
+</template>
+<template id="sprite-merchant"><svg color="#ED826E" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <g stroke="#233C50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="32" cy="60" rx="21" ry="3" fill="#233C50" opacity=".15" stroke="none"/>
+    <path d="M20 51h11v9H18q-4-5 2-9Zm14 0h11q7 6 1 9H34Z" fill="#79533F"/>
+    <g>
+      <path d="M19 34q13-7 26 0 8 8 5 22-18 7-36 0-3-14 5-22Z" fill="currentColor"/>
+      <path d="M17 36q-9 2-8 12l8 4 7-15Zm30 0q9 2 8 12l-8 4-7-15Z" fill="currentColor"/>
+      <path d="M18 15Q17 5 31 5q16-1 17 11l-15 5Z" fill="currentColor"/>
+      <path d="m46 13 9 2-4 5 3 6-11-6" fill="currentColor"/>
+    </g>
+    <path d="M25 35h14v18H25Z" fill="#FFF1CF"/>
+    <path d="M26 40h12m-12 6h12" fill="none" stroke="#427A9C" stroke-width="3"/>
+    <ellipse cx="17" cy="23" rx="3" ry="5" fill="#D89D72"/>
+    <ellipse cx="47" cy="23" rx="3" ry="5" fill="#D89D72"/>
+    <path d="M18 17q0-10 14-10t14 10v12q-2 12-14 12T18 29Z" fill="#D89D72"/>
+    <path d="M18 16q13-5 28 0v6q-15-6-28 0Z" fill="#ED826E"/>
+    <path d="M21 15q10-2 20 0" fill="none" stroke="#FFF1CF" stroke-width="2"/>
+    <path d="M23 27q3-3 6 0m7 0q3-3 6 0" fill="none" stroke-width="2.2"/>
+    <path d="M27 33q5 5 10 0" fill="#FFF1CF" stroke-width="1.5"/>
+    <path d="M14 45q17-5 36 0v13H14Z" fill="#AE6948"/>
+    <path d="M14 45q0-9 18-9t18 9Z" fill="#CE9160"/>
+    <path d="M21 39v19m22-19v19" fill="none" stroke="#F5BD58" stroke-width="4"/>
+    <path d="M14 47h36" fill="none"/>
+    <rect x="28" y="44" width="8" height="9" rx="2" fill="#F5BD58"/>
+    <circle cx="32" cy="48" r="1.5" fill="#233C50" stroke="none"/>
+    <ellipse cx="13" cy="48" rx="4" ry="5" fill="#D89D72"/>
+    <ellipse cx="51" cy="48" rx="4" ry="5" fill="#D89D72"/>
+  </g>
+</svg>
+</template>
+<template id="sprite-advisor"><svg color="#9475BF" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <g stroke="#233C50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="32" cy="60" rx="20" ry="3" fill="#233C50" opacity=".15" stroke="none"/>
+    <path d="M18 23q-4-14 8-17 10-5 17 3 10 2 7 14l-2 18-31-1Z" fill="#493E51"/>
+    <path d="M23 51h8v9H20q-3-5 3-9Zm11 0h8q7 6 2 9H34Z" fill="#79533F"/>
+    <g>
+      <path d="M21 35q11-6 22 0l6 19q-17 8-34 0Z" fill="currentColor"/>
+      <path d="M19 37q-9 1-8 13l9 1 5-13Zm26 0q10 2 8 13l-9 1-5-13Z" fill="currentColor"/>
+      <path d="M19 14q10-7 25 0l2 6q-15-6-28 0Z" fill="currentColor"/>
+    </g>
+    <path d="m28 34 4 10 4-10" fill="#FFF1CF"/>
+    <path d="M21 49h22v6H21Z" fill="#79533F"/>
+    <ellipse cx="18" cy="24" rx="3" ry="5" fill="#B87958"/>
+    <ellipse cx="46" cy="24" rx="3" ry="5" fill="#B87958"/>
+    <path d="M19 19q0-10 13-10t13 10v9q-2 12-13 12T19 28Z" fill="#B87958"/>
+    <path d="M18 19q1-14 12-14 16-2 18 15-12 1-19-9-1 8-11 8Z" fill="#493E51"/>
+    <path d="M19 14q12-6 26 0l1 5q-14-5-28 0Z" fill="#F5BD58"/>
+    <circle cx="26" cy="25" r="2" fill="#233C50" stroke="none"/>
+    <circle cx="38" cy="25" r="2" fill="#233C50" stroke="none"/>
+    <path d="M29 32q3 3 6 0" fill="none" stroke-width="1.5"/>
+    <circle cx="17" cy="31" r="3" fill="none" stroke="#F5BD58" stroke-width="2.5"/>
+    <circle cx="47" cy="31" r="3" fill="none" stroke="#F5BD58" stroke-width="2.5"/>
+    <path d="m10 43 7-2 8 3 8-1-1 14-8 1-8-3-7 2Z" fill="#FFF1CF"/>
+    <path d="m17 42-1 13m9-10-1 12" fill="none" stroke="#AE6948" stroke-width="1.2"/>
+    <path d="m13 49 5-2 5 4 6-3" fill="none" stroke="#ED826E" stroke-width="1.5" stroke-dasharray="2 3"/>
+    <ellipse cx="10" cy="48" rx="3" ry="4" fill="#B87958"/>
+    <ellipse cx="50" cy="49" rx="4" ry="5" fill="#B87958"/>
+    <circle cx="44" cy="49" r="9" fill="#F5BD58"/>
+    <circle cx="44" cy="49" r="6" fill="#FFF1CF" stroke-width="1.2"/>
+    <path d="m46 44-1 6-4 4 1-6Z" fill="#ED826E" stroke-width="1.2"/>
+  </g>
+</svg>
+</template>
+<script>
+const world = JSON.parse(document.getElementById('world-data').textContent);
+const npcByFile = new Map(world.npcs.map(npc => [npc.sprite, npc]));
+const assets = new Map();
+const create = (tag, className) => { const element = document.createElement(tag); if (className) element.className = className; return element; };
+function art(file, name, size) {
+  if (npcByFile.has(file)) {
+    const npc = npcByFile.get(file);
+    const svg = document.getElementById(`sprite-${npc.role}`).content.firstElementChild.cloneNode(true);
+    svg.setAttribute('aria-hidden', 'true');
+    return svg;
+  }
+  const image = create('img');
+  image.src = file; image.alt = name; image.width = size[0]; image.height = size[1];
+  return image;
+}
+function showAsset(file) {
+  const asset = assets.get(file);
+  const stage = document.getElementById('inspect-art');
+  stage.replaceChildren(art(file, asset.name, asset.size));
+  stage.classList.toggle('is-sprite', asset.size[0] <= 192);
+  if (npcByFile.has(file)) stage.style.color = npcByFile.get(file).color;
+  else stage.style.removeProperty('color');
+  document.getElementById('inspect-title').textContent = asset.name;
+  document.getElementById('inspect-meta').textContent = `${asset.size[0]} × ${asset.size[1]} px · ${file}`;
+  document.getElementById('inspect-source').href = file;
+  document.getElementById('inspector').showModal();
+}
+function card(asset) {
+  assets.set(asset.file, asset);
+  const article = create('article', 'asset-card');
+  const button = create('button', 'asset-button');
+  button.type = 'button'; button.dataset.file = asset.file;
+  button.setAttribute('aria-label', `Agrandir : ${asset.name}`);
+  if (npcByFile.has(asset.file)) { button.style.color = npcByFile.get(asset.file).color; button.dataset.outfit = npcByFile.get(asset.file).role; }
+  button.append(art(asset.file, asset.name, asset.size));
+  button.addEventListener('click', () => showAsset(asset.file));
+  const caption = create('div', 'asset-caption');
+  const title = create('h4'); title.textContent = asset.name;
+  const link = create('a'); link.href = asset.file; link.target = '_blank'; link.rel = 'noopener'; link.textContent = `${asset.file} ↗`;
+  caption.append(title, link);
+  if (asset.description) { const description = create('p', 'asset-description'); description.textContent = asset.description; caption.append(description); }
+  article.append(button, caption); return article;
+}
+function group(title, kind, entries) {
+  const section = create('div', 'gallery-section');
+  const heading = create('h3'); heading.textContent = title;
+  const count = create('span'); count.textContent = `${entries.length} SVG`; heading.append(count);
+  const grid = create('div', `asset-grid ${kind}`); entries.forEach(entry => grid.append(card(entry)));
+  section.append(heading, grid); document.getElementById('asset-groups').append(section);
+}
+const asset = (file, name, size, description) => ({file, name, size, description});
+group('Les lieux de l’aventure', 'scenery', [asset(world.hub, world.vocab.hub, [390,390]), asset(world.map, 'La route de l’archipel', [354,470]), ...world.zones.map(zone => asset(zone.bg, zone.name, [390,320]))]);
+group('L’équipage & le moussaillon', 'characters', [...world.npcs.map(npc => asset(npc.sprite, npc.name, [64,64])), asset(world.player.front, 'Le moussaillon · face', [64,64]), asset(world.player.back, 'Le moussaillon · dos', [64,64])]);
+group('Les quatre rencontres & le boss', 'encounters', [...world.zones.map(zone => asset(zone.enemy, zone.enemyName, [128,128])), asset(world.boss.sprite, world.boss.name, [192,192])]);
+group('Les jokers & les trésors', 'items', [world.items.shield, world.items.hint, world.items.fiftyFifty, ...world.items.relics].map(item => asset(item.sprite, item.name, [64,64], item.description)));
+group('L’emblème de l’archipel', 'extras', [asset(world.icon, 'L’Archipel des Petits Savoirs', [96,96])]);
+const hub = document.getElementById('hub-scene');
+function resident(file, name, position, npc) {
+  const element = create('button', 'resident');
+  element.type = 'button'; element.setAttribute('aria-label', `Agrandir : ${name}`);
+  element.style.left = `${position[0] / world.layout.hubSize[0] * 100}%`;
+  element.style.top = `${position[1] / world.layout.hubSize[1] * 100}%`;
+  element.style.width = `${world.layout.sprite[0] / world.layout.hubSize[0] * 100}%`;
+  element.style.height = `${world.layout.sprite[1] / world.layout.hubSize[1] * 100}%`;
+  if (npc) { element.style.color = npc.color; element.dataset.outfit = npc.role; }
+  element.append(art(file, name, world.layout.sprite)); element.addEventListener('click', () => showAsset(file)); hub.append(element);
+}
+world.npcs.forEach((npc, index) => {
+  resident(npc.sprite, npc.name, world.layout.hub[index], npc);
+  const label = create('label', 'outfit');
+  const input = create('input'); input.type = 'color'; input.value = npc.color; input.setAttribute('aria-label', `Couleur de la tenue de ${npc.name}`);
+  const name = create('span'); name.textContent = npc.name;
+  input.addEventListener('input', () => { npc.color = input.value; document.querySelectorAll(`[data-outfit="${npc.role}"]`).forEach(element => element.style.color = npc.color); });
+  label.append(input, name); document.getElementById('outfit-controls').append(label);
+});
+resident(world.player.front, 'Le moussaillon · face', world.layout.player);
+const sceneCopies = ['À quai, les idées s’échangent comme les trésors. Le marchand vous attend sur l’eau, devant les maisons du port.', 'Une plage dorée, des palmiers et un corsaire aux voiles corail : une nouvelle question se cache à cette escale.', 'Cap sur le large. Le galion Doré fend les vagues tandis que votre équipage rassemble ses connaissances.', 'Au pied de l’arche de pierre, Requin Fripon veille sur l’entrée du repaire. Même les grandes dents ont le sourire.', 'Krakou vous attend au creux de son repaire. Toutes les découvertes de l’aventure se retrouvent pour cette dernière rencontre.'];
+const tabs = Array.from(document.querySelectorAll('[data-scene]'));
+function selectScene(index) {
+  const boss = index === world.zones.length;
+  const scene = boss ? {name:world.zones[3].name, bg:world.boss.bg, enemy:world.boss.sprite, enemyName:world.boss.name} : world.zones[index];
+  tabs.forEach((tab, position) => { tab.setAttribute('aria-selected', String(position === index)); tab.tabIndex = position === index ? 0 : -1; });
+  document.getElementById('battle-panel').setAttribute('aria-labelledby', `tab-${index}`);
+  const background = document.getElementById('battle-bg'); background.src = scene.bg; background.alt = scene.name;
+  const enemy = document.getElementById('battle-enemy'); enemy.src = scene.enemy; enemy.alt = scene.enemyName; enemy.width = boss ? 192 : 128; enemy.height = boss ? 192 : 128; enemy.classList.toggle('is-boss', boss);
+  document.getElementById('battle-location').textContent = scene.name;
+  document.getElementById('battle-name').textContent = scene.enemyName;
+  document.getElementById('battle-tag').textContent = boss ? 'LE GRAND KRAKEN' : `RENCONTRE 0${index+1} / 04`;
+  document.getElementById('battle-copy').textContent = sceneCopies[index];
+}
+tabs.forEach((tab, index) => { tab.addEventListener('click', () => selectScene(index)); tab.addEventListener('keydown', event => { const movements = {ArrowRight:1,ArrowLeft:-1}; if (event.key in movements) { event.preventDefault(); const next = (index + movements[event.key] + tabs.length) % tabs.length; selectScene(next); tabs[next].focus(); } else if (event.key === 'Home' || event.key === 'End') { event.preventDefault(); const next = event.key === 'Home' ? 0 : tabs.length-1; selectScene(next); tabs[next].focus(); } }); });
+document.getElementById('close-inspector').addEventListener('click', () => document.getElementById('inspector').close());
+selectScene(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<g stroke="#142D2A" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+
+<defs><linearGradient id="tric-skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7A8060"/><stop offset="1" stop-color="#A6A27B"/></linearGradient></defs>
+<ellipse cx="67" cy="116" rx="47" ry="3.5" fill="#142D2A" opacity=".15" stroke="none"/>
+<path d="m40 82 7 7-2 18 2 7h8v3H41l-4-13Zm39 2 8 4-2 24 7 2v3H79l-3-23Z" fill="#536550"/>
+<path d="M41 63q-18 4-32-3 5 9 24 16l12-1Z" fill="#7A8060"/>
+<path d="M28 75q-2-13 13-20 21-8 43 8l8 18q-10 16-30 14-27 4-34-11Z" fill="url(#tric-skin)"/>
+<path d="M34 84q21 13 48 2-7 12-29 8-13 1-19-6Z" fill="#C0B38D" stroke="none"/>
+<path d="M35 64q14-11 37-3" fill="none" stroke="#B9B48C" stroke-width="2"/>
+<path d="M43 79q11-1 13 10l-4 13 1 12 9 1v3H46l-4-17 2-12-4-6Z" fill="#8A916C"/>
+<path d="M74 81q8-2 12 6l-1 16 4 12h8v3H82l-6-17-2-12Z" fill="#949975"/>
+<path d="m48 90-2 11 3 12m30-21 1 12 4 10" fill="none" stroke="#5D6E55"/>
+<path d="M88 48q-7-8-16-3l-2 8-4 3 3 10-1 9 9 10 12 5 13-10-1-17Z" fill="#6C7356"/>
+<path d="M87 49q-7-5-13-1l-1 8-4 3 3 8-1 7 9 9 9 2 8-8-1-13Z" fill="#A8A17A"/>
+<path d="m77 50 4 8 8 4m-16-3 9 6 4 12m-12-7 9 4m1-24 4 10" fill="none" stroke="#C8BB93" stroke-width="1"/>
+<path d="M92 61q8-6 14 2l10 10 6 10-4 7-11 2-13-8-9-7Z" fill="#929671"/>
+<path d="m104 65 6-23-9 17Z" fill="#D9CFAB"/>
+<path d="m110 68 11-25-4 25Z" fill="#E9DFC5"/>
+<path d="m118 78 6-12-1 15Z" fill="#D9CFAB"/>
+<path d="m117 84 7 1-2 5-5 2-2-4Z" fill="#5E634C"/>
+<path d="M109 73q3-2 5 0" fill="none" stroke-width="1.4"/>
+<circle cx="112" cy="74" r="1" fill="#142D2A" stroke="none"/>
+<path d="m107 85 10 3m-10-7 4 2" fill="none" stroke-width=".8"/>
+<path d="m32 74 1 1m7-4 2 1m12-6 1 1m7 4 1 1m-11 6 2 1m15-3 1 1m-7 8 2 1m17-10 1 1m-46 6 1 1m15-2 1 1" fill="none" stroke="#4D624E" stroke-width=".8"/>
+<path d="m48 116 1-2 3 3m4 0 1-2 3 3m24-1 1-2 3 3m4-1 1-2 3 3" fill="#D9CFAB" stroke-width=".5"/>
+
+</g></svg>

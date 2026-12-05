@@ -1,0 +1,64 @@
+{
+  "name": "Pixel Dinosaur Sprites",
+  "author": "reodesuxz",
+  "source": "https://reodesuxz.itch.io/free-pixel-dinosaur-sprites-32x32",
+  "license": "Licence personnalisée : usage et modification dans les jeux autorisés ; redistribution comme pack interdite.",
+  "licenseFile": "License.txt",
+  "noGenerativeAI": "Déclaration de l’artiste sur la page source.",
+  "usage": "Cinq sprites intégrés aux rencontres de Flamel et une icône. Aucun pack autonome redistribué.",
+  "files": [
+    {
+      "source": "raptor/raptor_green.png",
+      "output": "enemy-1.png",
+      "outputSize": [
+        32,
+        32
+      ],
+      "sourceSha256": "51be93957fb70376adb59f74e2ccb107e3def5f8896e906e4b9b210b689da76d"
+    },
+    {
+      "source": "parasaurolophus/parasaurolophus_green.png",
+      "output": "enemy-2.png",
+      "outputSize": [
+        32,
+        32
+      ],
+      "sourceSha256": "7242a150442ea9bc3a700acd9f1cdee7336c9cb623cdf60e238f6a1a9f7536d2"
+    },
+    {
+      "source": "triceratops/triceratops_green.png",
+      "output": "enemy-3.png",
+      "outputSize": [
+        32,
+        32
+      ],
+      "sourceSha256": "da379aab28f3cf8a366062cf1c9bca9a946a855fca2b8646db242ab7aa5804f7"
+    },
+    {
+      "source": "ankylosaurus/ankylosaurus_blue.png",
+      "output": "enemy-4.png",
+      "outputSize": [
+        32,
+        32
+      ],
+      "sourceSha256": "7f2486b22094f96fe04ed72a9d7ab6efc241a015af9eed9dd28bd0f2a22c38c7"
+    },
+    {
+      "source": "trex/trex_orange.png",
+      "output": "boss.png",
+      "outputSize": [
+        64,
+        64
+      ],
+      "sourceSha256": "2cf22dfc98b054de6934cd49b484a0ea8ba465f50fb175811b2a046a2357e2b9"
+    }
+  ],
+  "icon": {
+    "source": "trex/trex_orange.png",
+    "output": "icon.png",
+    "outputSize": [
+      24,
+      24
+    ]
+  }
+}
