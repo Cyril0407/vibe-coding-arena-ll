@@ -58,7 +58,9 @@ flowchart TB
 
 ```mermaid
 erDiagram
+    PROFIL ||--o{ PACK : "fait générer"
     PROFIL ||--o{ AVENTURE : joue
+    PROFIL ||--o{ GENERATION : "compte ses appels"
     PACK ||--o{ AVENTURE : "sert de livre à"
     AVENTURE ||--o{ REPONSE : contient
     PROFIL {
@@ -72,6 +74,10 @@ erDiagram
         uuid id
         text empreinte
         jsonb contenu
+    }
+    GENERATION {
+        bigint id
+        timestamptz date
     }
     AVENTURE {
         uuid id
@@ -88,7 +94,10 @@ erDiagram
 ```
 
 La maîtrise d'une notion est calculée à la volée par une vue (part de réponses justes sur cette notion), elle n'est jamais stockée à part.
-Le schéma définitif sera posé dans `supabase/migrations/` et ce document mis à jour.
+Un pack appartient à l'élève qui l'a fait générer, son empreinte évite de régénérer le même cours pour lui.
+Le journal des générations (`generation_events`) compte les appels à l'IA pour la limite d'appels, seul le serveur le lit et l'écrit.
+Le schéma est posé dans `supabase/migrations/`, en anglais dans le code (`profiles`, `course_packs`, `adventures`, `answers`, `generation_events`).
+Chaque table a ses règles d'accès, testées par `supabase/tests/`.
 
 ## Les contrôles automatiques
 
