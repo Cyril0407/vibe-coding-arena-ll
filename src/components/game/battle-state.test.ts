@@ -1,8 +1,59 @@
 import { describe, expect, it } from "vitest";
 import { pythagorasPack } from "../../lib/contracts/course-pack.example";
-import { createBattleState, getReviewNotions, parseBattleState } from "./battle-state";
+import { createBattleAnswer, createBattleState, getReviewNotions, parseBattleState, resumeBattleState, type BattleState } from "./battle-state";
 
 const questions = pythagorasPack.notions[0].questions;
+
+describe("battle answer evidence", () => {
+  it("keeps retries in the same attempt and starts a different one when the encounter restarts", () => {
+    const first = resumeBattleState(createBattleState());
+    const question = questions[0];
+    if (question.type !== "mcq") throw new Error("This fixture must start with an MCQ");
+    const wrong = createBattleAnswer(question, pythagorasPack.notions[0].id, first, (question.answerIndex + 1) % 4);
+    const right = createBattleAnswer(question, pythagorasPack.notions[0].id, first, question.answerIndex);
+    expect(wrong.attemptId).toBe(first.attemptId);
+    expect(right.attemptId).toBe(first.attemptId);
+    expect(right.eventId).not.toBe(wrong.eventId);
+    const restarted = createBattleState();
+    expect(restarted.attemptId).toEqual(expect.stringMatching(/^[0-9a-f-]{36}$/u));
+    expect(restarted.attemptId).not.toBe(first.attemptId);
+  });
+
+  it("records the selected MCQ choice and its grade independently of future state changes", () => {
+    const question = questions[0];
+    if (question.type !== "mcq") throw new Error("This fixture must start with an MCQ");
+    const state = resumeBattleState(createBattleState());
+    const evidence = createBattleAnswer(question, pythagorasPack.notions[0].id, state, question.answerIndex);
+    expect(evidence).toMatchObject({ attemptId: state.attemptId, questionId: question.id, selected: question.answerIndex, answer: "", correct: true });
+    expect(createBattleAnswer(question, pythagorasPack.notions[0].id, state, (question.answerIndex + 1) % 4).correct).toBe(false);
+  });
+
+  it("keeps the original typed text while using shared answer matching", () => {
+    const question = questions.find((item) => item.type === "short");
+    if (!question || question.type !== "short") throw new Error("This fixture must include a typed answer");
+    const answer = `  ${question.acceptedAnswers[0].toLocaleUpperCase("fr")}  `;
+    const evidence = createBattleAnswer(question, pythagorasPack.notions[0].id, { ...resumeBattleState(createBattleState()), answer });
+    expect(evidence).toMatchObject({ selected: null, answer, correct: true });
+  });
+
+  it("retains legacy progress instead of silently restarting an old local encounter", () => {
+    const legacy: BattleState = createBattleState();
+    delete legacy.attemptId;
+    legacy.questionIndex = 2;
+    legacy.hearts = 1;
+    legacy.shieldLeft = false;
+    const resumed = resumeBattleState(legacy);
+    expect(resumed).toMatchObject({ questionIndex: 2, hearts: 1, shieldLeft: false });
+    expect(resumed.attemptId).toEqual(expect.stringMatching(/^[0-9a-f-]{36}$/u));
+    expect(parseBattleState(legacy, questions)).not.toBeNull();
+  });
+
+  it("leaves boss evidence under the synthesis rather than claiming one notion", () => {
+    const evidence = createBattleAnswer(pythagorasPack.boss.steps[0], "boss", resumeBattleState(createBattleState()), 0);
+    expect(evidence.notionId).toBe("boss");
+    expect(evidence.questionId).toBe(pythagorasPack.boss.steps[0].id);
+  });
+});
 
 describe("targeted review", () => {
   it("returns the notion of the failed encounter rather than the first village notion", () => {

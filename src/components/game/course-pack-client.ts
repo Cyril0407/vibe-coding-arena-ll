@@ -131,7 +131,7 @@ export function createLiveClient(deps: LiveClientDependencies): CoursePackClient
   };
 }
 
-/** The live switch stays explicit while the browser modules are awaiting Cyril’s delivery. */
+/** A missing browser connection still offers the preloaded course. */
 export const liveClient: CoursePackClient = {
   async submit() {
     return {
@@ -142,8 +142,15 @@ export const liveClient: CoursePackClient = {
   },
 };
 
-export function getCoursePackClient(deps?: LiveClientDependencies): CoursePackClient {
+/** A configured deployment uses real courses; an explicit mock switch keeps rehearsals offline. */
+export function isLiveCourseMode(): boolean {
+  if (process.env.NEXT_PUBLIC_COURSE_PACK_CLIENT === "mock") return false;
   return process.env.NEXT_PUBLIC_COURSE_PACK_CLIENT === "live"
+    || Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
+}
+
+export function getCoursePackClient(deps?: LiveClientDependencies): CoursePackClient {
+  return isLiveCourseMode()
     ? deps ? createLiveClient(deps) : liveClient
     : mockClient;
 }

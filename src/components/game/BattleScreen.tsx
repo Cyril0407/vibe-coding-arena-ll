@@ -3,15 +3,14 @@
 import { useState, type FormEvent } from "react";
 import type { CoursePack } from "@/lib/contracts/course-pack";
 import { worldAsset, type WorldConfig } from "@/worlds";
-import { isShortAnswerCorrect } from "./answer-matching";
-import { createBattleState, getReviewNotions, type BattleAnswer, type BattleState } from "./battle-state";
+import { createBattleAnswer, createBattleState, getReviewNotions, resumeBattleState, type BattleAnswer, type BattleState } from "./battle-state";
 import styles from "./adventure.module.css";
 
 interface BattleScreenProps {
   pack: CoursePack;
   world: WorldConfig;
   notionIndex: number | null;
-  onComplete: (earnedXp: number) => void;
+  onComplete: (earnedXp: number, attemptId: string) => void;
   onRetreat: (notionId: string) => void;
   initialState?: BattleState;
   onStateChange?: (state: BattleState) => void;
@@ -19,7 +18,7 @@ interface BattleScreenProps {
 }
 
 export function BattleScreen({ pack, world, notionIndex, onComplete, onRetreat, initialState, onStateChange, onAnswer }: BattleScreenProps) {
-  const [battle, setBattle] = useState<BattleState>(() => initialState ?? createBattleState());
+  const [battle, setBattle] = useState(() => resumeBattleState(initialState ?? createBattleState()));
   const [choosingReview, setChoosingReview] = useState(false);
   const { questionIndex, hearts, mistakes, result, selected, answer, hint, hintsLeft, shieldLeft, shieldUsed, fiftyLeft, hiddenChoices } = battle;
   const boss = notionIndex === null;
@@ -33,7 +32,7 @@ export function BattleScreen({ pack, world, notionIndex, onComplete, onRetreat, 
   const reviewNotions = getReviewNotions(pack, notionIndex);
 
   function updateBattle(patch: Partial<BattleState>) {
-    const next = { ...battle, ...patch };
+    const next = { ...battle, ...patch, attemptId: patch.attemptId ?? battle.attemptId };
     setBattle(next);
     onStateChange?.(next);
   }
@@ -43,25 +42,27 @@ export function BattleScreen({ pack, world, notionIndex, onComplete, onRetreat, 
     else setChoosingReview(true);
   }
 
-  function checkAnswer(correct: boolean, choice: number | null = null) {
+  function checkAnswer(choice: number | null = null) {
     if (result !== null || defeated) return;
+    const evidence = createBattleAnswer(question, notion?.id ?? "boss", battle, choice);
+    const correct = evidence.correct;
     updateBattle({
       selected: choice,
       result: correct,
       hearts: correct ? hearts : Math.max(0, hearts - 1),
       mistakes: mistakes + (correct ? 0 : 1),
     });
-    onAnswer?.({ eventId: crypto.randomUUID(), questionId: question.id, notionId: notion?.id ?? "boss", correct });
+    onAnswer?.(evidence);
   }
 
   function submitAnswer(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (question.type === "short" && answer.trim()) checkAnswer(isShortAnswerCorrect(answer, question.acceptedAnswers));
+    if (question.type === "short" && answer.trim()) checkAnswer();
   }
 
   function nextQuestion() {
     if (result === true && questionIndex === questions.length - 1) {
-      onComplete(Math.max(10, questions.length * 20 - mistakes * 5));
+      onComplete(Math.max(10, questions.length * 20 - mistakes * 5), battle.attemptId);
       return;
     }
     updateBattle({ questionIndex: questionIndex + (result === true ? 1 : 0), result: null, selected: null, answer: "", hint: false, hiddenChoices: [], shieldUsed: false });
@@ -115,7 +116,7 @@ export function BattleScreen({ pack, world, notionIndex, onComplete, onRetreat, 
           <div className={styles.choices} role="group" aria-labelledby="combat-question">
             {question.choices.map((choice, index) => {
               const state = result === null ? "idle" : index === question.answerIndex ? "right" : index === selected ? "wrong" : "locked";
-              return <button key={index} className={`fm-answer ${styles.answer}`} data-answer-state={state} disabled={result !== null || hiddenChoices.includes(index)} onClick={() => checkAnswer(index === question.answerIndex, index)}><span className={styles.answerBadge} aria-hidden="true">{state === "right" ? "✓" : state === "wrong" ? "×" : "ABCD"[index]}</span><span>{hiddenChoices.includes(index) ? "Choix écarté" : choice}</span>{state === "right" && <span className={styles.srOnly}>, bonne réponse</span>}{state === "wrong" && <span className={styles.srOnly}>, mauvaise réponse</span>}</button>;
+              return <button key={index} className={`fm-answer ${styles.answer}`} data-answer-state={state} disabled={result !== null || hiddenChoices.includes(index)} onClick={() => checkAnswer(index)}><span className={styles.answerBadge} aria-hidden="true">{state === "right" ? "✓" : state === "wrong" ? "×" : "ABCD"[index]}</span><span>{hiddenChoices.includes(index) ? "Choix écarté" : choice}</span>{state === "right" && <span className={styles.srOnly}>, bonne réponse</span>}{state === "wrong" && <span className={styles.srOnly}>, mauvaise réponse</span>}</button>;
             })}
           </div>
         ) : (

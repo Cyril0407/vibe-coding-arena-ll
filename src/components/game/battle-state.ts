@@ -1,72 +1,24 @@
-import { z } from "zod";
 import type { CoursePack, Notion, Question } from "../../lib/contracts/course-pack";
-import { isShortAnswerCorrect } from "./answer-matching";
+import { isShortAnswerCorrect, type BattleAnswer, type BattleState } from "../../lib/contracts/battle-state";
 
-export const battleStateSchema = z.object({
-  questionIndex: z.number().int().min(0),
-  hearts: z.number().int().min(0).max(5),
-  mistakes: z.number().int().min(0),
-  result: z.boolean().nullable(),
-  selected: z.number().int().min(0).max(3).nullable(),
-  answer: z.string().max(120),
-  hint: z.boolean(),
-  hintsLeft: z.number().int().min(0).max(2),
-  shieldLeft: z.boolean(),
-  shieldUsed: z.boolean(),
-  fiftyLeft: z.boolean(),
-  hiddenChoices: z.array(z.number().int().min(0).max(3)).max(2),
-});
+export { battleStateSchema, createBattleState, parseBattleState, type BattleAnswer, type BattleState } from "../../lib/contracts/battle-state";
 
-export type BattleState = z.infer<typeof battleStateSchema>;
-
-export interface BattleAnswer {
-  eventId: string;
-  questionId: string;
-  /** A boss step can cover several notions; the pack does not identify one notion per step. */
-  notionId: string;
-  correct: boolean;
+/** Old local games keep their resources and question; subsequent answers get an attempt identity. */
+export function resumeBattleState(saved: BattleState): BattleState & { attemptId: string } {
+  return { ...saved, attemptId: saved.attemptId ?? crypto.randomUUID() };
 }
 
-export function createBattleState(): BattleState {
+/** Preserve what was entered so the server can grade it independently. */
+export function createBattleAnswer(question: Question, notionId: string, state: BattleState & { attemptId: string }, selected: number | null = null): BattleAnswer {
   return {
-    questionIndex: 0,
-    hearts: 5,
-    mistakes: 0,
-    result: null,
-    selected: null,
-    answer: "",
-    hint: false,
-    hintsLeft: 2,
-    shieldLeft: true,
-    shieldUsed: false,
-    fiftyLeft: true,
-    hiddenChoices: [],
+    eventId: crypto.randomUUID(),
+    attemptId: state.attemptId,
+    questionId: question.id,
+    notionId,
+    selected: question.type === "mcq" ? selected : null,
+    answer: question.type === "short" ? state.answer : "",
+    correct: question.type === "mcq" ? selected === question.answerIndex : isShortAnswerCorrect(state.answer, question.acceptedAnswers),
   };
-}
-
-/** A checkpoint is browser data, so it must still fit the question being resumed. */
-export function parseBattleState(value: unknown, questions: readonly Question[]): BattleState | null {
-  const parsed = battleStateSchema.safeParse(value);
-  if (!parsed.success) return null;
-  const state = parsed.data;
-  const question = questions[state.questionIndex];
-  if (!question) return null;
-  if (state.hearts === 0 && state.result !== false) return null;
-  if (state.shieldUsed && (state.shieldLeft || state.result !== false)) return null;
-  if (state.hint && state.hintsLeft === 2) return null;
-  if (new Set(state.hiddenChoices).size !== state.hiddenChoices.length) return null;
-  if (state.hiddenChoices.length > 0 && state.fiftyLeft) return null;
-  if (question.type === "short") {
-    if (state.selected !== null || state.hiddenChoices.length > 0) return null;
-    if (state.result !== null && (!state.answer.trim() || isShortAnswerCorrect(state.answer, question.acceptedAnswers) !== state.result)) return null;
-  } else {
-    if (state.selected !== null && state.selected >= question.choices.length) return null;
-    if (state.hiddenChoices.some((index) => index >= question.choices.length || index === question.answerIndex)) return null;
-    if (state.result !== null && (state.selected === null || (state.selected === question.answerIndex) !== state.result)) return null;
-    if (state.selected !== null && state.hiddenChoices.includes(state.selected)) return null;
-  }
-  if (state.result === null && state.selected !== null) return null;
-  return state;
 }
 
 /** Boss questions have no per-step notion mapping: offer the notions actually used by that boss. */
