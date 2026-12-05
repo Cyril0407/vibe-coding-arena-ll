@@ -14,15 +14,6 @@
         "height": 16
       }
     },
-    "grassDark": {
-      "source": "Backgrounds/Tilesets/TilesetField.png",
-      "crop": {
-        "left": 56,
-        "top": 104,
-        "width": 16,
-        "height": 16
-      }
-    },
     "sand": {
       "source": "Backgrounds/Tilesets/TilesetField.png",
       "crop": {
@@ -77,15 +68,6 @@
         "height": 32
       }
     },
-    "snowPine": {
-      "source": "Backgrounds/Tilesets/TilesetNature.png",
-      "crop": {
-        "left": 128,
-        "top": 0,
-        "width": 32,
-        "height": 32
-      }
-    },
     "house": {
       "source": "Backgrounds/Tilesets/TilesetHouse.png",
       "crop": {
@@ -105,12 +87,12 @@
       "crop": {
         "left": 128,
         "top": 96,
-        "width": 64,
+        "width": 48,
         "height": 48
       },
       "resize": {
-        "width": 40,
-        "height": 30,
+        "width": 32,
+        "height": 32,
         "kernel": "nearest"
       }
     },
@@ -126,37 +108,10 @@
     "rock": {
       "source": "Backgrounds/Tilesets/TilesetNature.png",
       "crop": {
-        "left": 224,
+        "left": 240,
         "top": 224,
         "width": 32,
         "height": 32
-      }
-    },
-    "cliff": {
-      "source": "Backgrounds/Tilesets/TilesetRelief.png",
-      "crop": {
-        "left": 64,
-        "top": 0,
-        "width": 64,
-        "height": 48
-      }
-    },
-    "snowCliff": {
-      "source": "Backgrounds/Tilesets/TilesetRelief.png",
-      "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 64,
-        "height": 48
-      }
-    },
-    "island": {
-      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
-      "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 80,
-        "height": 64
       }
     },
     "ocean": {
@@ -209,34 +164,6 @@
         "height": 16
       }
     },
-    "lavaPool": {
-      "source": "Backgrounds/Tilesets/TilesetVolcano.png",
-      "crop": {
-        "left": 0,
-        "top": 160,
-        "width": 48,
-        "height": 48
-      }
-    },
-    "roadH": {
-      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
-      "crop": {
-        "left": 240,
-        "top": 6,
-        "width": 16,
-        "height": 4
-      }
-    },
-    "roadV": {
-      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
-      "crop": {
-        "left": 240,
-        "top": 6,
-        "width": 16,
-        "height": 4
-      },
-      "rotate": 90
-    },
     "worldVillage": {
       "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
       "crop": {
@@ -259,9 +186,9 @@
       "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
       "crop": {
         "left": 224,
-        "top": 192,
-        "width": 32,
-        "height": 32
+        "top": 160,
+        "width": 16,
+        "height": 16
       }
     },
     "flowers": {
@@ -272,6 +199,323 @@
         "width": 16,
         "height": 16
       }
+    },
+    "rockSmall": {
+      "source": "Backgrounds/Tilesets/TilesetNature.png",
+      "crop": {
+        "left": 272,
+        "top": 272,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "pavementRight": {
+      "source": "Backgrounds/Tilesets/Interior/TilesetInteriorFloor.png",
+      "crop": {
+        "left": 16,
+        "top": 208,
+        "width": 8,
+        "height": 16
+      }
+    },
+    "pavementBottom": {
+      "source": "Backgrounds/Tilesets/Interior/TilesetInteriorFloor.png",
+      "crop": {
+        "left": 16,
+        "top": 208,
+        "width": 16,
+        "height": 8
+      }
+    },
+    "pavementCorner": {
+      "source": "Backgrounds/Tilesets/Interior/TilesetInteriorFloor.png",
+      "crop": {
+        "left": 16,
+        "top": 208,
+        "width": 8,
+        "height": 8
+      }
+    },
+    "pathNarrow": {
+      "source": "Backgrounds/Tilesets/TilesetField.png",
+      "crop": {
+        "left": 56,
+        "top": 8,
+        "width": 12,
+        "height": 16
+      }
+    },
+    "pathEnd": {
+      "source": "Backgrounds/Tilesets/TilesetField.png",
+      "crop": {
+        "left": 56,
+        "top": 8,
+        "width": 12,
+        "height": 2
+      }
+    },
+    "snowWall": {
+      "source": "Backgrounds/Tilesets/TilesetRelief.png",
+      "crop": {
+        "left": 80,
+        "top": 0,
+        "width": 16,
+        "height": 48
+      }
+    },
+    "volcanWall": {
+      "source": "Backgrounds/Tilesets/TilesetVolcan.png",
+      "crop": {
+        "left": 80,
+        "top": 0,
+        "width": 16,
+        "height": 48
+      }
+    },
+    "snowTreeSmall": {
+      "source": "Backgrounds/Tilesets/TilesetNature.png",
+      "crop": {
+        "left": 160,
+        "top": 0,
+        "width": 32,
+        "height": 32
+      },
+      "resize": {
+        "width": 16,
+        "height": 16,
+        "kernel": "nearest"
+      }
+    },
+    "lavaNW": {
+      "source": "Backgrounds/Tilesets/TilesetVolcano.png",
+      "crop": {
+        "left": 0,
+        "top": 160,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "lavaN": {
+      "source": "Backgrounds/Tilesets/TilesetVolcano.png",
+      "crop": {
+        "left": 32,
+        "top": 160,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "lavaNE": {
+      "source": "Backgrounds/Tilesets/TilesetVolcano.png",
+      "crop": {
+        "left": 48,
+        "top": 160,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "lavaW": {
+      "source": "Backgrounds/Tilesets/TilesetVolcano.png",
+      "crop": {
+        "left": 0,
+        "top": 192,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "lavaE": {
+      "source": "Backgrounds/Tilesets/TilesetVolcano.png",
+      "crop": {
+        "left": 48,
+        "top": 192,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "lavaSW": {
+      "source": "Backgrounds/Tilesets/TilesetVolcano.png",
+      "crop": {
+        "left": 0,
+        "top": 208,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "lavaS": {
+      "source": "Backgrounds/Tilesets/TilesetVolcano.png",
+      "crop": {
+        "left": 32,
+        "top": 208,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "lavaSE": {
+      "source": "Backgrounds/Tilesets/TilesetVolcano.png",
+      "crop": {
+        "left": 48,
+        "top": 208,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "islandTop": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 80,
+        "height": 16
+      }
+    },
+    "islandBody": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 0,
+        "top": 16,
+        "width": 80,
+        "height": 16
+      }
+    },
+    "islandBottom": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 0,
+        "top": 32,
+        "width": 80,
+        "height": 32
+      }
+    },
+    "islandGrass": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 12,
+        "top": 8,
+        "width": 24,
+        "height": 24
+      }
+    },
+    "worldSnowMountain": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 224,
+        "top": 208,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "worldCave": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 240,
+        "top": 208,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "mapRoadV16": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 240,
+        "top": 6,
+        "width": 16,
+        "height": 4
+      },
+      "rotate": 90
+    },
+    "mapRoadH16": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 240,
+        "top": 6,
+        "width": 16,
+        "height": 4
+      }
+    },
+    "mapRoadH9": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 240,
+        "top": 6,
+        "width": 9,
+        "height": 4
+      }
+    },
+    "mapRoadV15": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 240,
+        "top": 6,
+        "width": 15,
+        "height": 4
+      },
+      "rotate": 90
+    },
+    "mapRoadH13": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 240,
+        "top": 6,
+        "width": 13,
+        "height": 4
+      }
+    },
+    "mapRoadV12": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 240,
+        "top": 6,
+        "width": 12,
+        "height": 4
+      },
+      "rotate": 90
+    },
+    "mapRoadH10": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 240,
+        "top": 6,
+        "width": 10,
+        "height": 4
+      }
+    },
+    "mapRoadV13": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 240,
+        "top": 6,
+        "width": 13,
+        "height": 4
+      },
+      "rotate": 90
+    },
+    "mapRoadV1": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 240,
+        "top": 6,
+        "width": 1,
+        "height": 4
+      },
+      "rotate": 90
+    },
+    "mapRoadH12": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 240,
+        "top": 6,
+        "width": 12,
+        "height": 4
+      }
+    },
+    "mapRoadV14": {
+      "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+      "crop": {
+        "left": 240,
+        "top": 6,
+        "width": 14,
+        "height": 4
+      },
+      "rotate": 90
     }
   },
   "scenes": {
@@ -540,7 +784,7 @@
           "y": 48
         },
         {
-          "asset": "pavement",
+          "asset": "pavementRight",
           "x": 70,
           "y": 48
         },
@@ -560,37 +804,37 @@
           "y": 64
         },
         {
-          "asset": "pavement",
+          "asset": "pavementRight",
           "x": 70,
           "y": 64
         },
         {
-          "asset": "pavement",
+          "asset": "pavementBottom",
           "x": 22,
           "y": 80
         },
         {
-          "asset": "pavement",
+          "asset": "pavementBottom",
           "x": 38,
           "y": 80
         },
         {
-          "asset": "pavement",
+          "asset": "pavementBottom",
           "x": 54,
           "y": 80
         },
         {
-          "asset": "pavement",
+          "asset": "pavementCorner",
           "x": 70,
           "y": 80
         },
         {
-          "asset": "sand",
+          "asset": "pathNarrow",
           "x": 45,
           "y": 80
         },
         {
-          "asset": "sand",
+          "asset": "pathEnd",
           "x": 45,
           "y": 96
         },
@@ -622,12 +866,12 @@
         {
           "asset": "flowers",
           "x": 10,
-          "y": 82
+          "y": 80
         },
         {
           "asset": "flowers",
           "x": 73,
-          "y": 87
+          "y": 80
         }
       ]
     },
@@ -811,6 +1055,11 @@
           "y": 64
         },
         {
+          "asset": "clearing",
+          "x": 25,
+          "y": 21
+        },
+        {
           "asset": "tree",
           "x": -12,
           "y": -10
@@ -834,11 +1083,6 @@
           "asset": "rock",
           "x": 64,
           "y": 1
-        },
-        {
-          "asset": "clearing",
-          "x": 25,
-          "y": 21
         }
       ]
     },
@@ -1023,8 +1267,8 @@
         },
         {
           "asset": "gate",
-          "x": 29,
-          "y": -3
+          "x": 33,
+          "y": 0
         },
         {
           "asset": "pillar",
@@ -1035,16 +1279,6 @@
           "asset": "pillar",
           "x": 81,
           "y": 5
-        },
-        {
-          "asset": "pillar",
-          "x": 0,
-          "y": 62
-        },
-        {
-          "asset": "pillar",
-          "x": 82,
-          "y": 62
         }
       ]
     },
@@ -1228,39 +1462,54 @@
           "y": 64
         },
         {
-          "asset": "snowCliff",
-          "x": -12,
-          "y": -19
+          "asset": "snowWall",
+          "x": 0,
+          "y": -20
         },
         {
-          "asset": "snowCliff",
-          "x": 47,
-          "y": -19
+          "asset": "snowWall",
+          "x": 16,
+          "y": -20
         },
         {
-          "asset": "cliff",
-          "x": -47,
-          "y": 32
+          "asset": "snowWall",
+          "x": 32,
+          "y": -20
         },
         {
-          "asset": "cliff",
-          "x": 81,
+          "asset": "snowWall",
+          "x": 48,
+          "y": -20
+        },
+        {
+          "asset": "snowWall",
+          "x": 64,
+          "y": -20
+        },
+        {
+          "asset": "snowWall",
+          "x": 80,
+          "y": -20
+        },
+        {
+          "asset": "snowWall",
+          "x": 96,
+          "y": -20
+        },
+        {
+          "asset": "rockSmall",
+          "x": 79,
           "y": 31
         },
         {
-          "asset": "snowPine",
-          "x": -14,
-          "y": 48
+          "asset": "snowTreeSmall",
+          "x": 1,
+          "y": 60
         },
         {
-          "asset": "snowPine",
+          "asset": "snowTreeSmall",
           "x": 81,
-          "y": 47
-        },
-        {
-          "asset": "rock",
-          "x": 72,
-          "y": 13
+          "y": 60
         }
       ]
     },
@@ -1444,29 +1693,99 @@
           "y": 64
         },
         {
-          "asset": "lavaPool",
-          "x": -26,
-          "y": 1
-        },
-        {
-          "asset": "lavaPool",
-          "x": 77,
-          "y": 26
-        },
-        {
-          "asset": "cliff",
-          "x": 17,
+          "asset": "volcanWall",
+          "x": 0,
           "y": -29
         },
         {
-          "asset": "rock",
-          "x": 76,
-          "y": -8
+          "asset": "volcanWall",
+          "x": 16,
+          "y": -29
         },
         {
-          "asset": "rock",
-          "x": -15,
-          "y": 51
+          "asset": "volcanWall",
+          "x": 32,
+          "y": -29
+        },
+        {
+          "asset": "volcanWall",
+          "x": 48,
+          "y": -29
+        },
+        {
+          "asset": "volcanWall",
+          "x": 64,
+          "y": -29
+        },
+        {
+          "asset": "volcanWall",
+          "x": 80,
+          "y": -29
+        },
+        {
+          "asset": "volcanWall",
+          "x": 96,
+          "y": -29
+        },
+        {
+          "asset": "lavaN",
+          "x": -10,
+          "y": 24
+        },
+        {
+          "asset": "lavaNE",
+          "x": 6,
+          "y": 24
+        },
+        {
+          "asset": "lava",
+          "x": -10,
+          "y": 40
+        },
+        {
+          "asset": "lavaE",
+          "x": 6,
+          "y": 40
+        },
+        {
+          "asset": "lavaS",
+          "x": -10,
+          "y": 56
+        },
+        {
+          "asset": "lavaSE",
+          "x": 6,
+          "y": 56
+        },
+        {
+          "asset": "lavaNW",
+          "x": 77,
+          "y": 28
+        },
+        {
+          "asset": "lavaN",
+          "x": 93,
+          "y": 28
+        },
+        {
+          "asset": "lavaW",
+          "x": 77,
+          "y": 44
+        },
+        {
+          "asset": "lava",
+          "x": 93,
+          "y": 44
+        },
+        {
+          "asset": "lavaSW",
+          "x": 77,
+          "y": 60
+        },
+        {
+          "asset": "lavaS",
+          "x": 93,
+          "y": 60
         }
       ]
     },
@@ -1715,169 +2034,164 @@
           "y": 112
         },
         {
-          "asset": "island",
+          "asset": "islandTop",
           "x": 4,
-          "y": 0
+          "y": 4
         },
         {
-          "asset": "island",
+          "asset": "islandBody",
           "x": 4,
-          "y": 54
+          "y": 20
         },
         {
-          "asset": "roadV",
+          "asset": "islandBody",
+          "x": 4,
+          "y": 36
+        },
+        {
+          "asset": "islandBody",
+          "x": 4,
+          "y": 52
+        },
+        {
+          "asset": "islandBody",
+          "x": 4,
+          "y": 68
+        },
+        {
+          "asset": "islandBottom",
+          "x": 4,
+          "y": 84
+        },
+        {
+          "asset": "islandGrass",
+          "x": 32,
+          "y": 84
+        },
+        {
+          "asset": "mapRoadV16",
           "x": 41,
-          "y": 94
+          "y": 90
         },
         {
-          "asset": "roadV",
-          "x": 41,
-          "y": 102
-        },
-        {
-          "asset": "roadH",
-          "x": 22,
-          "y": 92
-        },
-        {
-          "asset": "roadH",
-          "x": 30,
-          "y": 92
-        },
-        {
-          "asset": "roadH",
-          "x": 38,
-          "y": 92
-        },
-        {
-          "asset": "roadV",
+          "asset": "mapRoadH16",
           "x": 20,
-          "y": 81
+          "y": 90
         },
         {
-          "asset": "roadV",
+          "asset": "mapRoadH9",
+          "x": 36,
+          "y": 90
+        },
+        {
+          "asset": "mapRoadV15",
           "x": 20,
-          "y": 89
+          "y": 79
         },
         {
-          "asset": "roadV",
+          "asset": "mapRoadV15",
           "x": 20,
-          "y": 70
+          "y": 68
         },
         {
-          "asset": "roadV",
+          "asset": "mapRoadH16",
           "x": 20,
-          "y": 78
-        },
-        {
-          "asset": "roadH",
-          "x": 22,
           "y": 68
         },
         {
-          "asset": "roadH",
-          "x": 30,
+          "asset": "mapRoadH16",
+          "x": 36,
           "y": 68
         },
         {
-          "asset": "roadH",
-          "x": 38,
+          "asset": "mapRoadH13",
+          "x": 52,
           "y": 68
         },
         {
-          "asset": "roadH",
-          "x": 46,
-          "y": 68
-        },
-        {
-          "asset": "roadH",
-          "x": 54,
-          "y": 68
-        },
-        {
-          "asset": "roadH",
-          "x": 62,
-          "y": 68
-        },
-        {
-          "asset": "roadV",
+          "asset": "mapRoadV12",
           "x": 61,
-          "y": 62
+          "y": 60
         },
         {
-          "asset": "roadV",
+          "asset": "mapRoadV16",
           "x": 61,
           "y": 48
         },
         {
-          "asset": "roadV",
-          "x": 61,
-          "y": 56
-        },
-        {
-          "asset": "roadH",
-          "x": 25,
-          "y": 46
-        },
-        {
-          "asset": "roadH",
-          "x": 33,
-          "y": 46
-        },
-        {
-          "asset": "roadH",
-          "x": 41,
-          "y": 46
-        },
-        {
-          "asset": "roadH",
-          "x": 49,
-          "y": 46
-        },
-        {
-          "asset": "roadH",
-          "x": 57,
-          "y": 46
-        },
-        {
-          "asset": "roadV",
+          "asset": "mapRoadH16",
           "x": 23,
-          "y": 41
+          "y": 48
         },
         {
-          "asset": "roadV",
+          "asset": "mapRoadH16",
+          "x": 39,
+          "y": 48
+        },
+        {
+          "asset": "mapRoadH10",
+          "x": 55,
+          "y": 48
+        },
+        {
+          "asset": "mapRoadV13",
           "x": 23,
-          "y": 28
+          "y": 39
         },
         {
-          "asset": "roadV",
+          "asset": "mapRoadV16",
           "x": 23,
-          "y": 36
-        },
-        {
-          "asset": "roadH",
-          "x": 25,
           "y": 26
         },
         {
-          "asset": "roadH",
-          "x": 33,
+          "asset": "mapRoadV1",
+          "x": 23,
+          "y": 42
+        },
+        {
+          "asset": "mapRoadH16",
+          "x": 23,
           "y": 26
         },
         {
-          "asset": "roadH",
-          "x": 41,
+          "asset": "mapRoadH12",
+          "x": 39,
           "y": 26
         },
         {
-          "asset": "roadV",
+          "asset": "mapRoadV14",
           "x": 47,
+          "y": 16
+        },
+        {
+          "asset": "worldMountain",
+          "x": 60,
+          "y": 30
+        },
+        {
+          "asset": "worldMountain",
+          "x": 8,
+          "y": 50
+        },
+        {
+          "asset": "worldSnowMountain",
+          "x": 44,
+          "y": 52
+        },
+        {
+          "asset": "worldCave",
+          "x": 14,
+          "y": 68
+        },
+        {
+          "asset": "mapTree",
+          "x": 9,
           "y": 18
         },
         {
-          "asset": "roadV",
-          "x": 47,
-          "y": 26
+          "asset": "mapTree",
+          "x": 65,
+          "y": 87
         },
         {
           "asset": "worldVillage",
@@ -1888,26 +2202,6 @@
           "asset": "worldCastle",
           "x": 40,
           "y": 2
-        },
-        {
-          "asset": "worldMountain",
-          "x": 55,
-          "y": 24
-        },
-        {
-          "asset": "worldMountain",
-          "x": 5,
-          "y": 52
-        },
-        {
-          "asset": "mapTree",
-          "x": 64,
-          "y": 82
-        },
-        {
-          "asset": "mapTree",
-          "x": 9,
-          "y": 20
         }
       ]
     }
@@ -1964,7 +2258,7 @@
   "atlas": {
     "file": "tiles.png",
     "width": 64,
-    "height": 48,
+    "height": 64,
     "tileSize": 16,
     "tiles": [
       {
@@ -2052,11 +2346,11 @@
         "y": 16
       },
       {
-        "asset": "tree",
-        "source": "Backgrounds/Tilesets/TilesetNature.png",
+        "asset": "volcanWall",
+        "source": "Backgrounds/Tilesets/TilesetVolcan.png",
         "crop": {
-          "left": 0,
-          "top": 0,
+          "left": 80,
+          "top": 32,
           "width": 16,
           "height": 16
         },
@@ -2064,11 +2358,11 @@
         "y": 16
       },
       {
-        "asset": "house",
-        "source": "Backgrounds/Tilesets/TilesetHouse.png",
+        "asset": "lavaNW",
+        "source": "Backgrounds/Tilesets/TilesetVolcano.png",
         "crop": {
           "left": 0,
-          "top": 0,
+          "top": 160,
           "width": 16,
           "height": 16
         },
@@ -2076,11 +2370,11 @@
         "y": 32
       },
       {
-        "asset": "gate",
-        "source": "Backgrounds/Tilesets/TilesetTemple.png",
+        "asset": "lavaN",
+        "source": "Backgrounds/Tilesets/TilesetVolcano.png",
         "crop": {
-          "left": 128,
-          "top": 96,
+          "left": 32,
+          "top": 160,
           "width": 16,
           "height": 16
         },
@@ -2088,11 +2382,11 @@
         "y": 32
       },
       {
-        "asset": "island",
-        "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+        "asset": "lavaNE",
+        "source": "Backgrounds/Tilesets/TilesetVolcano.png",
         "crop": {
-          "left": 0,
-          "top": 0,
+          "left": 48,
+          "top": 160,
           "width": 16,
           "height": 16
         },
@@ -2100,21 +2394,64 @@
         "y": 32
       },
       {
-        "asset": "ocean",
-        "source": "Backgrounds/Tilesets/TilesetWorldMap.png",
+        "asset": "lavaE",
+        "source": "Backgrounds/Tilesets/TilesetVolcano.png",
         "crop": {
-          "left": 96,
-          "top": 264,
+          "left": 48,
+          "top": 192,
           "width": 16,
-          "height": 8
+          "height": 16
         },
         "x": 48,
-        "y": 32,
-        "resize": {
+        "y": 32
+      },
+      {
+        "asset": "lavaSW",
+        "source": "Backgrounds/Tilesets/TilesetVolcano.png",
+        "crop": {
+          "left": 0,
+          "top": 208,
           "width": 16,
-          "height": 16,
-          "kernel": "nearest"
-        }
+          "height": 16
+        },
+        "x": 0,
+        "y": 48
+      },
+      {
+        "asset": "lavaS",
+        "source": "Backgrounds/Tilesets/TilesetVolcano.png",
+        "crop": {
+          "left": 32,
+          "top": 208,
+          "width": 16,
+          "height": 16
+        },
+        "x": 16,
+        "y": 48
+      },
+      {
+        "asset": "lavaSE",
+        "source": "Backgrounds/Tilesets/TilesetVolcano.png",
+        "crop": {
+          "left": 48,
+          "top": 208,
+          "width": 16,
+          "height": 16
+        },
+        "x": 32,
+        "y": 48
+      },
+      {
+        "asset": "lavaW",
+        "source": "Backgrounds/Tilesets/TilesetVolcano.png",
+        "crop": {
+          "left": 0,
+          "top": 192,
+          "width": 16,
+          "height": 16
+        },
+        "x": 48,
+        "y": 48
       }
     ]
   }
