@@ -75,7 +75,7 @@ describe("generateCoursePack", () => {
     let clock = 0;
     const model = scriptedModel([{ ...reply(trapped()) }]);
     const send = async (messages: ChatMessage[]) => {
-      clock += 55_000;
+      clock += 140_000;
       return model.send(messages);
     };
     const result = await generateCoursePack({ model: { ...model, send }, pages, audience, now: () => clock });

@@ -182,8 +182,8 @@ En production, leurs adresses renvoient vers la maquette (`next.config.ts`), ell
 ## D-023, une route de génération unique, des photos réduites avant l'envoi
 
 Date, 2026-12-05. Auteur, Cyril. Statut, validée.
-`POST /api/course-packs` reçoit 1 à 10 photos ou 1 PDF, 4 Mo au total. Elle vérifie l'élève, contrôle le fichier, consulte le registre des cours déjà faits, applique les limites, appelle Claude puis archive le pack, en une seule requête de 120 s au plus.
-L'écran bascule sur le cours de démonstration Pythagore au bout de 60 s.
+`POST /api/course-packs` reçoit 1 à 10 photos ou 1 PDF, 4 Mo au total. Elle vérifie l'élève, contrôle le fichier, consulte le registre des cours déjà faits, applique les limites, appelle Claude puis archive le pack, en une seule requête de 300 s au plus (limite de Vercel gratuit).
+Mesures réelles du 2026-12-05, une page en 45 à 60 s et 0,12 $, 23 pages en 105 s et 0,30 $, un document de 124 pages refusé avant tout appel payant. L'écran montre la lecture du cours pendant l'attente, jusqu'à 2 minutes. La démo se fait avec la photo d'une page.
 Les photos sont réduites dans le navigateur avant l'envoi (`shrinkPhotos` dans `src/lib/upload/shrink-photo.ts`), car une fonction Vercel refuse tout envoi au-dessus de 4,5 Mo. Les 10 Mo annoncés dans l'issue #18 sont abandonnés pour cette raison.
 Le pack et le compteur de générations sont rangés en base, ils portent les limites de 10 générations par heure et par élève et 150 par jour. L'âge et le niveau viennent du profil de l'élève, jamais de l'écran.
 Une erreur rend `{ ok: false, code, message }`, le message est en français et prêt à afficher.

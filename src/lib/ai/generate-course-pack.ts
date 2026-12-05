@@ -34,12 +34,15 @@ export type GenerationResult = GenerationOutcome & { meta: GenerationMeta };
 export type Audience = { age: number; level: string };
 
 const MAX_ATTEMPTS = 2;
-/** Un cours de quelques pages tient largement dessous. Au-delà, le coût et le temps d'attente explosent. */
+/** Environ 25 pages. Au-delà (un manuel entier), le coût et l'attente ne sont plus raisonnables pour une séance. */
 export const MAX_COURSE_INPUT_TOKENS = 50_000;
-/** Temps total accordé à Claude, sous les 120 s de la fonction Vercel, pour toujours répondre à l'écran. */
-const TOTAL_BUDGET_MS = 100_000;
+/**
+ * Temps total accordé à Claude, sous les 300 s de la fonction Vercel, pour toujours répondre à l'écran.
+ * Mesures du 2026-12-05 : 1 page en 45 à 60 s, 23 pages en 105 s.
+ */
+const TOTAL_BUDGET_MS = 280_000;
 /** Une seconde tentative ne démarre que si la première a été assez rapide pour qu'elle tienne dans le budget. */
-const RETRY_DEADLINE_MS = 45_000;
+const RETRY_DEADLINE_MS = 130_000;
 /** Tarif Claude Opus 5.5 en dollars par million de jetons, réflexion comprise dans la sortie. */
 const PRICE_PER_MILLION = { input: 4, output: 20 };
 

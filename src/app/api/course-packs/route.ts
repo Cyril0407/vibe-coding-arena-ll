@@ -3,8 +3,11 @@ import { generateCoursePack } from "@/lib/ai/generate-course-pack";
 import { handleGenerate, UNEXPECTED_ERROR, type GenerateResponse } from "@/lib/ai/handle-generate";
 import { createGenerationStore, createServerClient, verifyStudent } from "@/lib/supabase/server";
 
-/** Claude a 100 s au plus, la marge laisse toujours le temps de répondre à l'écran. Il bascule sur Pythagore à 60 s. */
-export const maxDuration = 120;
+/**
+ * Limite de Vercel gratuit. Claude a 280 s au plus, la marge laisse toujours le temps de répondre à l'écran.
+ * Une page prend 45 à 60 s, l'écran attend jusqu'à 2 minutes en montrant la lecture du cours.
+ */
+export const maxDuration = 300;
 
 const limitFromEnv = (name: string, fallback: number) => {
   const value = Number.parseInt(process.env[name] ?? "", 10);
