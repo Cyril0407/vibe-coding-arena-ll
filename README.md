@@ -126,4 +126,5 @@ Les règles de code sont dans [AGENTS.md](AGENTS.md), lues automatiquement par c
 Le journal de chantier, les décisions, l'architecture, la sécurité, le RGPD, les maquettes et le pitch sont rassemblés dans **[docs/README.md](docs/README.md)**.
 
 Nicolas Flamel, notre guide, a été dessiné par Fred.
-Tous les décors, personnages et noms sont créés par l'équipe.
+Les univers et l'interface sont conçus par Fred, à partir de ses dessins et de packs graphiques libres de droits, dont la licence est jointe à chaque univers.
+Aucun personnage, nom, musique ou décor n'est repris d'un jeu existant.

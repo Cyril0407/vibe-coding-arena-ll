@@ -74,4 +74,4 @@ Pas de moteur de jeu. Ville en point-and-click avec calques en parallaxe CSS, co
 ## Direction artistique
 
 Style JRPG en 2.5D, univers arc-en-ciel comme base, d'autres univers déclinés par changement d'assets.
-Tous les assets sont créés par l'équipe. Aucun sprite, nom, musique ou décor repris d'un jeu existant (Octopath Traveler, Live A Live, Zelda).
+Les assets sont dessinés par l'équipe ou pris dans des packs libres de droits, avec leur licence jointe dans le dossier de l'univers. Aucun sprite, nom, musique ou décor repris d'un jeu existant (Octopath Traveler, Live A Live, Zelda).

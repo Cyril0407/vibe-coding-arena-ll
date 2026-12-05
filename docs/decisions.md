@@ -49,7 +49,9 @@ Détail dans `COMMUNICATION.md`.
 Date, 2026-12-05. Auteur, Fred. Statut, validée.
 Un univers est un fichier de réglages (noms, personnages, vocabulaire, palette) et un dossier d'images dans `public/worlds/<univers>/`.
 Ajouter un univers ne demande aucun code.
+Les images sont dessinées par Fred ou prises dans des packs libres de droits (Kenney, Ninja Adventure), licence jointe dans le dossier de l'univers.
 Aucun sprite, nom, musique ou décor n'est repris d'un jeu existant.
+Précision du 2026-12-05 après-midi, la règle d'origine « tous les assets sont créés par l'équipe » ne tenait pas compte des packs libres, elle est corrigée dans `AGENTS.md`.
 
 ## D-007, un cours de secours pré-chargé
 
