@@ -2,6 +2,7 @@ import { allWorlds } from "./registry.generated";
 import type { WorldConfig } from "./types";
 
 export type { WorldConfig, WorldItem, WorldStatus, WorldStyle, WorldUiTheme } from "./types";
+export { getCharacter, sharedCharacters } from "./characters";
 
 /** Univers publiés. Le registre complet, brouillons compris, est généré depuis les JSON. */
 export const worlds: readonly WorldConfig[] = allWorlds.filter((world) => world.status === "ready");

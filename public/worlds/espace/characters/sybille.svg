@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="-32 -60 64 64" role="img" aria-label="Sybille, navigatrice du Petit-Orbite">
+  <g stroke="#2E2A3A" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="0" cy="0" rx="20" ry="3.7" fill="#000000" opacity=".18" stroke="none"/>
+    <path d="M-19-38q-1-19 19-19 21 0 20 22l-5 20-30-1Z" fill="#5D4C67"/>
+    <rect x="-13" y="-10" width="10" height="8" rx="3" fill="#576A86"/>
+    <rect x="3" y="-10" width="10" height="8" rx="3" fill="#576A86"/>
+    <path d="M-12-27Q0-32 12-27L15-9Q0-3-15-9Z" fill="#80D9D4"/>
+    <path d="m-7-26 7 8 7-8-3 17h-8Z" fill="#F3EEE3"/>
+    <path d="M-13-12h26" stroke="#576A86" stroke-width="3"/>
+    <ellipse cx="-15" cy="-19" rx="4" ry="7" fill="#F3EEE3"/>
+    <ellipse cx="15" cy="-19" rx="4" ry="7" fill="#F3EEE3"/>
+    <path d="M-12-22h-6m1 3h5" stroke="#79AEE3" stroke-width="2"/>
+    <rect x="-4" y="-16" width="8" height="6" rx="2" fill="#FFC94A" stroke-width="1.5"/>
+    <path d="m0-15 1 2-1 2-1-2Z" fill="#F3EEE3" stroke="none"/>
+    <ellipse cx="0" cy="-37" rx="17" ry="17" fill="#DDA583"/>
+    <path d="M-16-42q0-13 16-12 17 1 17 13-9 1-17-6-4 7-16 5Z" fill="#5D4C67"/>
+    <path d="M-13-45q6-8 16-6" fill="none" stroke="#8C7186" stroke-width="3"/>
+    <path d="M-16-33q-5 12 1 16m31-16q5 12-1 16" fill="none" stroke="#5D4C67" stroke-width="5"/>
+    <ellipse cx="-6" cy="-36" rx="2.2" ry="3.2" fill="#2E2A3A" stroke="none"/>
+    <ellipse cx="6" cy="-36" rx="2.2" ry="3.2" fill="#2E2A3A" stroke="none"/>
+    <ellipse cx="-11" cy="-29" rx="3.4" ry="2" fill="#F095A0" stroke="none"/>
+    <ellipse cx="11" cy="-29" rx="3.4" ry="2" fill="#F095A0" stroke="none"/>
+    <path d="M-3-28q3 3 6 0" fill="none" stroke-width="1.7"/>
+    <circle cx="-15" cy="-28" r="2" fill="#FFC94A" stroke-width="1.2"/>
+    <circle cx="15" cy="-28" r="2" fill="#FFC94A" stroke-width="1.2"/>
+    <path d="M-20-38q-3-21 20-21 24 0 21 21" fill="none" stroke="#576A86" stroke-width="3"/>
+    <rect x="-23" y="-42" width="7" height="13" rx="3" fill="#80D9D4" stroke-width="2"/>
+    <rect x="16" y="-42" width="7" height="13" rx="3" fill="#80D9D4" stroke-width="2"/>
+    <path d="M-20-32q0 8 9 8" fill="none" stroke="#576A86" stroke-width="2"/>
+    <circle cx="-10" cy="-24" r="2" fill="#FFC94A" stroke-width="1.2"/>
+    <g transform="translate(21 -13) rotate(8)" stroke-width="1.7">
+      <rect x="-8" y="-12" width="16" height="21" rx="3" fill="#576A86"/>
+      <rect x="-5" y="-9" width="10" height="13" rx="1" fill="#BDF4E9"/>
+      <path d="m0-7 3 4-3 4-3-4Z" fill="#79AEE3" stroke-width="1"/>
+      <path d="M-4-3h8M0-8V2" stroke="#344D85" stroke-width=".8"/>
+      <circle cx="0" cy="6.5" r="1" fill="#FFC94A" stroke="none"/>
+    </g>
+  </g>
+</svg>

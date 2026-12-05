@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="Nicolas Flamel, alchimiste de l’Abri des Semences">
+  <path fill="#18271F" d="M22 60h22v2H22Z" opacity=".45"/>
+  <path fill="#263329" d="M25 42h17v6h-2v11h-7V48h-2v11h-7V48h1Z"/>
+  <path fill="#53604A" d="M26 44h5v11h-5Zm9 0h5v11h-5Z"/>
+  <path fill="#35392E" d="M25 53h5v4h-5Zm9 0h5v4h-5Z"/>
+  <path fill="#242822" d="M24 56h7v4h-9v-2h2Zm10 0h6v2h2v2h-8Z"/>
+  <path fill="#263329" d="M23 23h18v2h4v5h2v15h-5v4H22v-4h-5V30h2v-5h4Z"/>
+  <path fill="#65775C" d="M24 24h16v3h3v17h-3v3H24v-3h-4V28h4Z"/>
+  <path fill="#4C604D" d="M36 25h5v3h2v16h-4v3h-4Z"/>
+  <path fill="#8B9870" d="M24 28h3v14h-5V31h2Zm4 9h4v3h-4Z"/>
+  <path fill="#A18C62" d="M22 26h3v18h-3Zm16 1h3v17h-3Z"/>
+  <path fill="#293F34" d="M22 39h20v3H22Z"/>
+  <path fill="#D8B875" d="M30 39h5v3h-5Z"/>
+  <path fill="#A18C62" d="M22 42h6v5h-6Z"/>
+  <path fill="#B2AA86" d="M23 42h4v1h-4Z"/>
+  <path fill="#263329" d="M17 31h5v15h-5Zm26-1h4v15h-4Z"/>
+  <path fill="#65775C" d="M18 31h3v10h-3Zm25-1h3v10h-3Z"/>
+  <path fill="#F3C9A0" d="M18 41h3v5h-3Z"/>
+  <path fill="#263329" d="M26 6h11v2h3v13h-2v5H25v-4h-2V10h3Z"/>
+  <path fill="#D9D9BD" d="M25 10h3v9h-4v-7h1Zm11 0h3v9h-3Z"/>
+  <path fill="#F3C9A0" d="M28 10h8v3h2v7h-2v3h-8v-3h-2v-7h2Z"/>
+  <path fill="#D9A47C" d="M35 13h3v7h-2v3h-2v-5h1Z"/>
+  <path fill="#293F34" d="M28 15h3v1h-3Zm6 0h3v1h-3Z"/>
+  <path fill="#F3EEDF" d="M26 19h3v2h6v-2h3v5h-2v4h-3v2h-3v-2h-3v-4h-1Z"/>
+  <path fill="#BABFA7" d="M35 22h2v3h-2v3h-2v2h-3v-2h3v-3h2Z"/>
+  <path fill="#FFFFFF" d="M29 19h2v1h2v-1h2v3h-6Z"/>
+  <path fill="#A18C62" d="M25 5h13v2h2v4H24V7h1Z"/>
+  <path fill="#D8B875" d="M25 5h12v1H25Zm-3 6h20v2H22Z"/>
+  <path fill="#53604A" d="M24 9h16v2H24Z"/>
+  <path fill="#293F34" d="M46 30h6v6h2v2h2v7h-2v2h-2v1h-6v-1h-2v-2h-2v-7h2v-2h2Z"/>
+  <path fill="#A4BB9D" d="M48 31h2v6h2v2h2v5h-2v2h-6v-2h-2v-5h2v-2h2Z"/>
+  <path fill="#D8B875" d="M44 41h10v3h-2v2h-6v-2h-2Z"/>
+  <path fill="#F0D99A" d="M45 41h7v1h-7Z"/>
+  <path fill="#E3DFC7" d="M45 39h2v2h-2Zm3-6h1v3h-1Z"/>
+  <path fill="#805D40" d="M46 28h6v3h-6Z"/>
+  <path fill="#B2AA86" d="M47 28h4v1h-4Z"/>
+  <path fill="#F3C9A0" d="M43 32h5v4h-5Zm5 1h2v1h-2Z"/>
+  <path fill="#D9A47C" d="M44 35h4v1h-4Zm3-2h1v2h-1Z"/>
+</svg>

@@ -20,3 +20,10 @@ Les anciennes versions SVG des décors, personnages, rencontres et carte restent
 **Pixel Art Wasteland**, par **CodeManu**, a été téléchargé et examiné mais n’est utilisé par aucun asset actif. Source officielle : https://opengameart.org/content/pixel-art-wasteland . Licence **CC0 1.0**, confirmée sur cette page. Les fichiers restent dans `vendor/codemanu-wasteland/`, accompagnés d’une provenance et du texte CC0. Ce pack miniature a été écarté au profit des matières et silhouettes plus détaillées retenues ci-dessus.
 
 Aucun audio n’est livré : les champs musique suivent le contrat existant et restent explicitement à produire.
+
+
+## Flamel et Sybille · tenues de cet univers
+
+Flamel réparateur alchimiste tient sa fiole et Sybille éclaireuse des semences tient son carnet d’orientation, en silhouettes adultes sur grille de pixels.
+
+Les deux dessins SVG dans `characters/flamel.svg` et `characters/sybille.svg` sont des créations vectorielles originales réalisées pour l’équipe Flamel avec Codex. Ils conservent l’identité des personnages communs et possèdent leurs propres vêtements et accessoires. Aucun pixel, tracé ni personnage d’un pack tiers ou d’une franchise n’est repris. Aucune licence de diffusion autonome n’est ajoutée à ces créations de l’équipe.
