@@ -1,6 +1,6 @@
-# vibe-coding-arena-ll
+# Flamel, les quêtes du savoir
 
-Projet de l'équipe Cyril, Fred et Pierre pour la Vibe Coding Arena II (EuraTechnologies, Lille, 5 et 6 décembre 2026), thème Education of Tomorrow.
+Dépôt `vibe-coding-arena-ll`. Projet de l'équipe Cyril, Fred et Pierre pour la Vibe Coding Arena II (EuraTechnologies, Lille, 5 et 6 décembre 2026), thème Education of Tomorrow.
 
 Tu prends ton cours en photo, l'IA en fait une aventure de jeu de rôle.
 

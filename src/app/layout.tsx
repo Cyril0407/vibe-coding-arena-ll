@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Vibe Coding Arena II, ton cours devient une aventure",
-  description: "Jeu de rôle éducatif propulsé par l’IA, Education of Tomorrow",
+  title: "Flamel, les quêtes du savoir",
+  description: "Ton cours devient une aventure. Jeu de rôle éducatif propulsé par l’IA.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
