@@ -8,6 +8,7 @@ Ce dossier rassemble le travail de Pierre pour les battles et le jury final : me
 
 - [Lire le dossier complet en Markdown](dossier-pitch-pierre.md), source modifiable.
 - [Lire le dossier en PDF](dossier-pitch-pierre.pdf), version de lecture.
+- [Consulter les preuves et limites du moteur IA](dossier-pitch-pierre.md#11-annexe-technique--preuves-et-limites-du-moteur-ia), annexe incluse dans le dossier et son PDF.
 - [Lire la stratégie de marché, de communication et de partenariats](strategie-marche-acquisition.md), mise au propre de la nouvelle note de Pierre et annexe pour les questions du jury.
 
 ## Maquette visuelle retenue par Pierre
@@ -44,6 +45,7 @@ Les sources, règles détaillées et divergences entre documents figurent dans l
 | Répondre aux jurés | [8. Questions du jury](dossier-pitch-pierre.md#8-réponses-courtes-aux-questions-du-jury) |
 | Répétition et répartition du travail | [9. Préparation concrète](dossier-pitch-pierre.md#9-préparation-concrète-et-suite-dans-github) |
 | Retrouver les références | [10. Sources](dossier-pitch-pierre.md#10-sources-et-périmètre-de-la-revue) |
+| Défendre les contrôles IA, les essais et le choix du modèle | [11. Annexe technique](dossier-pitch-pierre.md#11-annexe-technique--preuves-et-limites-du-moteur-ia) |
 
 ## État de préparation
 
@@ -51,7 +53,9 @@ Le récit et les formats ont été relus. La première minute explicite le rôle
 
 Avant le passage, vérifier sur la version exacte du MVP l'import du cours, les contenus générés, la correction, la progression et le parcours de secours. Nommer clairement ce qui est fonctionnel, préchargé, maquetté ou envisagé. L'audit produit du dossier est daté et conserve ses références de commits ; il ne constitue pas une attestation de l'état actuel du déploiement.
 
-Le cadrage sur les familles, le prix de 6,99 euros par mois et par enfant et le pilote de dix familles restent des **propositions à confirmer avec l'équipe**. Les coûts sont une simulation ; aucun résultat pédagogique ou commercial n'est présenté comme acquis.
+Le cadrage sur les familles, le prix de 6,99 euros par mois et par enfant et le pilote de dix familles restent des **propositions à confirmer avec l'équipe**. Les calculs de marge restent une simulation, à distinguer des coûts mesurés dans les essais IA ; aucun résultat pédagogique ou commercial n'est présenté comme acquis.
+
+La PR #25 a été fusionnée le 5 décembre à 23 h 27, heure de Paris. Les contrôles du moteur apparaissent désormais dans la minute de battle et la partie solution de la finale. Les réponses au jury et l'annexe reprennent les 34 essais Sonnet documentés, les quatre corrections provoquées, les six essais finaux, les temps et les coûts avec leurs limites. L'absence de défaut relevé sur ces exemples n'est pas une garantie de cours toujours justes. Le déploiement et le parcours complet restent à vérifier sur l'URL présentée.
 
 La note de marché précise les premiers canaux envisagés : vidéos courtes montrant le vrai parcours, réseau de l'équipe et relais enseignants, puis expérimentations avec des établissements. La finale en reprend l'essentiel dans ses parties 4, 5 et 6 ; les battles gardent leur format problème, solution et démonstration. Les pistes de partenariats, de salons et de publicité restent des actions à explorer.
 

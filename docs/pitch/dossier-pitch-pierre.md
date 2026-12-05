@@ -8,6 +8,8 @@ Dossier de préparation pour Pierre, à partir des trois PDF, de ses notes, de G
 
 **Flamel est conçu pour transformer le cours de l'élève en aventure grâce à l'IA : elle en prépare les notions, les explications et les questions.** La ville enseigne, le donjon fait pratiquer, le boss fait la synthèse. Le bénéfice visé : comprendre et repérer ce qu'il faut retravailler.
 
+**Le moteur contrôle les packs avant de les transmettre.** Une anomalie détectée peut déclencher une demande de correction ; si le résultat reste invalide, il est refusé. Ces contrôles portent sur la structure et certaines erreurs identifiées. Ils ne garantissent pas la justesse de toute explication. Les preuves et leurs limites figurent dans les réponses au jury et l'annexe technique, section 11.
+
 ### Tes notes remises au propre
 
 Le point de départ est une pratique familière : donner un cours à une IA pour obtenir de l'aide et des questions. Flamel veut en faire une expérience structurée. L'élève apporte une photo ou un PDF, choisit un univers et avance autour des notions du cours. L'IA doit permettre de partir de ce document plutôt que d'un catalogue figé. Le jeu soutient l'engagement ; les explications, questions et corrections portent le travail pédagogique.
@@ -72,6 +74,8 @@ Lecture de `main` au commit `555fc3a913ebcb00c30b85889e574a2d3582ee9f`, de `feat
 
 **Actualisation avant publication :** `main` au commit `59b01b76a2f36aabd47db2682e5eade9e2768336` contient désormais la PR graphique #13 fusionnée. Cette intégration ne constitue pas un test fonctionnel du parcours complet. Le tableau conserve les preuves de la revue initiale ; son état doit être actualisé après la répétition de la démo.
 
+**Actualisation du moteur, 5 décembre 2026 à 23 h 27, heure de Paris :** la [PR #25](https://github.com/Cyril0407/vibe-coding-arena-ll/pull/25) est fusionnée dans `main` au commit `3b0972c`. Elle intègre Sonnet 5.5, le correcteur des nombres, le contrôle des choix numériques équivalents et le filtre des systèmes d'écriture. La route IA, les contrôles de structure et la boucle de correction avaient déjà été intégrés par la PR #21. Le [rapport d'essais de Cyril](https://github.com/Cyril0407/vibe-coding-arena-ll/blob/3b0972c71768dceddb713ef6452a5eb5afe1446a/docs/essais-modeles-ia.md) documente les appels réels effectués en local le 5 décembre. Cette mise à jour établit l'intégration du code et les résultats rapportés ; elle ne constitue pas un nouvel essai du parcours public complet. Le tableau ci-dessous reste strictement historique.
+
 | Élément | Preuve trouvée | Ce qu'on peut en dire |
 | --- | --- | --- |
 | Photo / PDF | Validateur de fichiers sur main ; schéma de cours et exemple Pythagore. | Préparation technique réelle ; parcours d'envoi et génération à vérifier. |
@@ -95,6 +99,8 @@ Les scripts des pages suivantes sont des **trames conditionnelles**. Remplacer l
 
 L'estimation « 25 à 35 secondes » de génération dans les décisions n'est pas une mesure. « Un appel IA par cours » est une architecture visée ; prévoir les corrections et nouvelles tentatives dans le coût réel.
 
+Les mesures désormais disponibles pour la série finale sont **six essais à 33–39 secondes et 0,10–0,11 dollar par pack**. Le rapport exclut des fourchettes le premier envoi de chaque série, qui demandait 60–70 secondes avec la compilation locale. Ce résultat ne garantit ni une génération en moins de 40 secondes sur scène ni le coût de tous les cours. La section 11 donne le protocole et les autres séries.
+
 ## 4. Première battle : faire comprendre et montrer
 
 **But :** dès le premier passage, le jury comprend qui utilise Flamel, pourquoi et ce qu'il voit réellement fonctionner. Ne pas garder la meilleure preuve pour un tour qui pourrait ne pas avoir lieu.
@@ -103,13 +109,15 @@ L'estimation « 25 à 35 secondes » de génération dans les décisions n'est p
 
 ### Proposition orale pour la minute problème et solution
 
-« Vous relisez votre cours. Tout paraît clair... jusqu'à la première question. Un collégien qui prépare son contrôle doit savoir ce qu'il comprend et ce qu'il doit retravailler.
+« Vous relisez votre cours. Tout paraît clair... jusqu'à la première question. Un collégien doit savoir ce qu'il comprend et quoi retravailler.
 
-Flamel est conçu pour transformer son cours, en photo ou en PDF, en aventure grâce à l'IA. Elle en prépare les notions, les explications et les questions. La ville explique ; le donjon fait pratiquer ; les corrections aident à reprendre une difficulté.
+Flamel est conçu pour transformer son cours, en photo ou en PDF, en aventure grâce à l'IA. La ville explique ; le donjon fait pratiquer ; les corrections aident à progresser.
 
-Notre pari : donner envie de réviser et rendre les erreurs utiles. Flamel cherchait l'or ; nous, on commence avec un PDF. Notre démo suivra une notion de bout en bout. »
+Chaque pack passe des contrôles automatiques. Si une anomalie est détectée, nous demandons une correction ou refusons le résultat. Ces contrôles ne remplacent pas une vérification pédagogique.
 
-Viser 50 à 55 secondes à voix haute, pauses comprises. Le chrono réel fait foi ; couper la plaisanterie si nécessaire. Pour un parcours déjà testé, remplacer « est conçu pour transformer » par « transforme ». Garder la formulation de conception si seule une maquette est montrée.
+Notre pari : donner envie de réviser et rendre les erreurs utiles. Notre démo suivra une notion de bout en bout. »
+
+Viser 50 à 55 secondes à voix haute, pauses comprises. Le chrono réel fait foi. Pour un parcours déjà testé, remplacer « est conçu pour transformer » par « transforme ». Garder la formulation de conception si seule une maquette est montrée. Le passage sur les contrôles décrit le moteur intégré ; ne pas présenter une maquette d'écran comme la preuve de leur exécution.
 
 ### Démo de deux minutes : un seul fil
 
@@ -118,7 +126,7 @@ Le planning ci-dessous est une cible de répétition, pas un résultat déjà ob
 | Temps | Action et commentaire utiles |
 | --- | --- |
 | 0–10 s | Reprendre après l'équipe adverse : « Revenons à notre élève et à son cours. » Montrer le document de départ. |
-| 10–30 s | Importer si le parcours et sa latence ont été testés. Sinon : « Ce cours est déjà chargé pour vous montrer la suite. » |
+| 10–30 s | Utiliser le cours déjà généré et relu : « Ce cours a été préparé pour vous montrer la suite. » N'importer en direct que si une répétition sur la version présentée démontre que cette fenêtre suffit. Les essais finaux à 33–39 s ne tiennent pas dans ces 20 s. |
 | 30–55 s | Montrer une notion reconnaissable dans le cours et son explication dans la ville. Préciser si le contenu vient d'une génération IA ou d'un exemple préparé. |
 | 55–85 s | Répondre à une question du donjon. Commenter le raisonnement, pas chaque bouton. |
 | 85–105 s | Montrer la correction ou la reprise ciblée réellement disponible. Une erreur volontaire peut servir à la rendre visible. |
@@ -168,7 +176,7 @@ Le jury final doit comprendre Flamel sans avoir assisté aux battles. Le go-to-m
 | Partie | Durée | Message proposé et support |
 | --- | --- | --- |
 | Problème | 30 s | Un élève devant son cours, qui ne sait pas comment commencer ni quoi retravailler. Une situation concrète ; un seul chiffre sourcé si utile. |
-| Solution | 25 s | « À partir du cours, l'IA doit préparer les notions, explications et questions de l'aventure. La ville enseigne, le donjon fait pratiquer, le boss fait la synthèse. » Passer au présent pour les fonctions testées. |
+| Solution | 25 s | « À partir du cours, l'IA prépare les explications et les questions de l'aventure. Chaque pack passe des contrôles automatiques ; une anomalie détectée entraîne une correction ou un refus. Ces contrôles ne remplacent pas une vérification pédagogique. La ville explique, le donjon fait pratiquer. » Adapter à la version démontrée. |
 | Démo | 125 s | Dans le Manoir hanté : le même cours, une explication, une question, un retour. Nommer clairement les parties testées, préchargées ou maquettées. |
 | Marché (partie 4) | 25 s | Collégiens et lycéens, avec leurs familles comme premiers clients envisagés. 5,572 millions d'élèves dans le second degré public et privé sous contrat à la rentrée 2026 : population de référence, pas clients acquis. L'usage des chatbots pour apprendre rend le sujet actuel. [B1, B3] |
 | Positionnement (partie 5) | 25 s | S'adresser aux apprenants attirés par le jeu, à partir de leur propre cours. Défendre le parcours explication-entraînement-retour sur les erreurs ; reconnaître les autres outils sans revendiquer l'exclusivité. |
@@ -253,6 +261,8 @@ Vérification ciblée des affirmations utiles au pitch, au 5 décembre 2026. Le 
 
 Hypothèses du PDF : 8 générations par mois ; 9 000 jetons en entrée et 4 000 en sortie ; Sonnet 5.5 ; 100 abonnés ; Supabase 25 $ + Vercel 20 $ par mois ; TVA supposée 20 %. Tarifs vérifiés [B5–B7]. Taux repris du document, non revérifié : 1 € = 1,0801 $.
 
+**À distinguer des coûts observés :** le rapport technique mesure 0,10–0,11 dollar par pack dans la série finale avec correction. Le calcul historique ci-dessous, fondé sur 0,058 dollar, ne représente donc pas le coût observé de cette série. Il doit être recalculé avec l'usage réel avant toute annonce de marge. Voir l'annexe technique, section 11.
+
 Revenu HT : 6,99 / 1,20 = **5,825 €**. IA : 0,058 $ × 8 / 1,0801 = **0,42959 €**. Infrastructure : 45 $ / 1,0801 / 100 = **0,41663 €**. Total : **0,84622 €**, soit environ 0,85 €. Solde après ces seuls coûts : **85,47 % du revenu HT**.
 
 Il manque notamment les paiements, le support, l'acquisition, les dépassements, les relances IA et les autres charges. Le coût d'IA de 0,05 € pour le premier cours offert n'est pas son coût complet. Un modèle à huit cours mensuels ne justifie pas une promesse d'utilisation illimitée.
@@ -277,7 +287,7 @@ Le consentement des moins de 15 ans dépend du traitement et de sa base juridiqu
 
 ### Qu'est-ce qui fonctionne aujourd'hui ?
 
-Nommer exactement les fonctions testées sur la version montrée, puis distinguer les écrans de maquette. Lors de la revue initiale du 5 décembre, la page publique était une page d'attente et le parcours intégré n'était pas démontré. Mettre cette réponse à jour après le test avec l'équipe.
+« Le moteur de génération et ses contrôles sont intégrés dans le dépôt. La PR #25, fusionnée le 5 décembre, apporte Sonnet et les nouveaux contrôles des nombres. Les essais réels du moteur sont documentés ; nous distinguons ces essais locaux du parcours complet sur l'URL de démonstration. » Compléter ensuite par les seules fonctions effectivement testées sur la version montrée. L'observation historique de la page d'attente ne décrit pas l'état actuel du déploiement.
 
 ### Comment savez-vous que l'élève apprend ?
 
@@ -285,7 +295,31 @@ Nommer exactement les fonctions testées sur la version montrée, puis distingue
 
 ### Et si l'IA produit une question ou une correction fausse ?
 
-« C'est un risque à traiter explicitement. Nous devons contrôler les questions et corrections par rapport au cours, permettre de signaler un problème et mesurer la qualité des contenus produits. » Mentionner uniquement les garde-fous effectivement implémentés. Une validation du format des données ne garantit pas la justesse pédagogique.
+« Chaque pack passe des contrôles automatiques. Ils vérifient sa structure et certaines erreurs identifiées, comme l'écriture des nombres et des choix numériques équivalents. Une anomalie peut déclencher une demande de correction ; si le résultat reste invalide, il est refusé. Une explication incorrecte ou un calcul faux peut encore passer : nous prévoyons donc une relecture du pack de démonstration. »
+
+**Preuves à citer si le jury approfondit :** le rapport de Cyril documente quatre essais avec des fautes volontairement ajoutées au premier jet, tous corrigés au deuxième tour. La série finale compte six essais avec correction, sans défaut relevé dans les packs finaux relus. Ce sont des résultats sur ces exemples, pas un taux de fiabilité général. Les contrôles et les catégories non couvertes sont détaillés en section 11.
+
+### Et si quelqu'un cache des instructions dans la photo du cours ?
+
+« Le document est traité comme une donnée à transformer. Le modèle reçoit l'ordre d'ignorer les consignes qu'il contient et ne dispose d'aucun outil pour naviguer, accéder à la base ou appeler un autre service. Le serveur contrôle ensuite le pack, garde les clés secrètes et limite les générations. Deux documents piégés ont été testés ; le rapport n'observe aucune trace des pièges dans les packs examinés. Cela ne prouve pas une immunité à toute attaque. »
+
+**Image pour expliquer le dispositif :** « Imaginez un traducteur sans téléphone ni clé, qui rend seulement un texte. Ce texte passe ensuite par un contrôleur. Le contrôleur vérifie des règles précises ; il ne sait pas juger toute phrase vraie ou fausse. » Cette image décrit les moyens accordés au modèle ; le serveur de l'application, lui, gère les données.
+
+Les quatre barrières, la portée des filtres de liens, de balises et de caractères, ainsi que les limites des quotas figurent en section 11. Ne pas promettre que tout lien imaginable ou tout texte trompeur est détecté.
+
+### Pourquoi avoir choisi Sonnet plutôt qu'Opus ?
+
+« Nous avons comparé les deux modèles sur des cours et relu les résultats. Sonnet présente un compromis intéressant, mais les premières séries ont révélé des erreurs. Nous avons ajouté des contrôles et une boucle de correction. La série finale donne 33 à 39 secondes et 0,10 à 0,11 dollar par pack, contre 42 à 118 secondes et 0,12 à 0,20 dollar pour les essais Opus rapportés. Nous présentons ces mesures avec leur périmètre, sans promettre un rapport de vitesse ou de coût constant. »
+
+Préciser que le premier envoi de chaque série, avec compilation locale, est exclu des fourchettes. Les séries emploient des versions successives des contrôles ; elles ne constituent pas une comparaison appariée isolant le seul effet du modèle. La série initialement annoncée Sonnet sans modèle vérifié est écartée. Sonnet couvre aussi moins de notions sur certains cours riches dans ces essais : le choix comporte ce compromis.
+
+### Pouvez-vous garantir moins de 40 secondes ?
+
+« Non. Les six essais finaux rapportés se situent entre 33 et 39 secondes, hors premier envoi avec compilation locale. D'autres cours, une correction ou les conditions réseau peuvent changer le délai. Pour tenir les deux minutes, nous préparons un cours déjà généré et relu, annoncé comme tel, ainsi qu'une vidéo du parcours réel. » Une seconde tentative n'est autorisée que si le budget de temps le permet ; il y a au maximum deux tentatives au total.
+
+### Que signifient les 34 essais et le résultat sans défaut relevé ?
+
+« Les cinq séries où Sonnet est identifié totalisent 34 essais de génération. Certains essais comportent deux appels pour corriger le premier résultat. Dans les six essais de la version finale, aucun défaut n'a été relevé dans les packs relus. Ces nombres décrivent un banc d'essai limité, pas l'ensemble des usages possibles. » Les mesures proviennent du rapport de l'équipe technique, sans nouvelle exécution des appels IA pour préparer ce dossier.
 
 ### Qui utilise et qui paie ?
 
@@ -311,6 +345,8 @@ Nommer exactement les fonctions testées sur la version montrée, puis distingue
 
 « C'est une simulation après les seuls coûts d'IA et d'infrastructure, sous une hypothèse de huit cours par mois et cent abonnés. Nous devons mesurer les usages réels et intégrer les autres charges. » Garder les calculs en annexe, pas au centre de la démo.
 
+Le coût par génération de la dernière série est supérieur à l'hypothèse historique de cette simulation. Les corrections doivent être comptées ; ne pas reprendre le pourcentage comme une marge observée.
+
 ### Sybille décide-t-elle de l'orientation de l'élève ?
 
 « Sybille porte notre vision d'un accompagnement vers des pistes d'orientation. Les écrans actuels montrent des exemples ; ce n'est pas une décision automatisée sur l'avenir de l'élève. » Garder cette extension distincte de la preuve d'apprentissage.
@@ -327,6 +363,7 @@ Nommer exactement les fonctions testées sur la version montrée, puis distingue
 - Tester le parcours complet sur l'URL retenue, depuis une session neuve : import ou cours préchargé, explication, question, correction et résultat.
 - Vérifier la démo sur le poste de l'organisation. Si la photo en direct implique un téléphone ou une webcam, confirmer le transfert et les permissions ; sinon utiliser un fichier accessible depuis le parcours de démo.
 - Mesurer le temps réel de génération et de navigation. Faire une répétition normale, une répétition avec interruption entre minute et démo, puis une répétition avec le secours.
+- Relire humainement le cours et le pack exacts utilisés : explications, calculs, bonne réponse, autres choix et correction. Noter la version et les défauts corrigés ; les contrôles automatiques ne remplacent pas cette préparation.
 - Préparer une vidéo du produit réel, sous-titrée et compréhensible sans son, plus un accès au cours préchargé. Un résultat préchargé sans appel IA ne signifie pas que tout le site fonctionne hors ligne.
 - Vérifier les liens publics, l'absence de dépendance à la session personnelle de Pierre et le retour rapide au point de départ.
 - Renseigner les trois liens avant 15 h : MVP ou vidéo, code source, support de pitch. Rester joignable pour l'arène et le repêchage.
@@ -342,6 +379,7 @@ La branche `docs/pitch` accueille les documents suivants dans `docs/pitch/` :
 - [README.md](README.md) : index, navigation et état de préparation.
 - [dossier-pitch-pierre.md](dossier-pitch-pierre.md) : source modifiable du dossier corrigé.
 - [dossier-pitch-pierre.pdf](dossier-pitch-pierre.pdf) : version de lecture du même dossier.
+- L'annexe technique de la section 11 : preuves, mesures et limites du moteur, incluse dans le Markdown et dans le PDF.
 - [strategie-marche-acquisition.md](strategie-marche-acquisition.md) : mise au propre de la note de Pierre, canaux de communication, partenariats envisagés et mesures proposées.
 
 Le contenu reprend les apports de l'[issue #11](https://github.com/Cyril0407/vibe-coding-arena-ll/issues/11), avec les corrections de format, de preuves et de formulation exposées ici. Cette livraison ne ferme pas l'issue de Fred.
@@ -365,6 +403,7 @@ Pour l'acquisition, choisir ensuite un premier format vidéo et un terrain d'ess
 - **Flamel, matière business pour le pitch**, 14 pages : contenu business et calculs à corriger selon la section 7. Le tableau complet des 17 concurrents auquel ce document renvoie n'a pas été fourni.
 - **Notes personnelles de Pierre**, texte joint : intention, storytelling, personnages, déroulé et attentes de mise au propre.
 - **Nouvelle note de marché de Pierre, transmise le 5 décembre 2026 :** note vocale puis réécriture enrichie par IA. Les idées centrales de la note vocale sont les vidéos courtes, la recherche de partenaires scolaires, le document personnel comme point de départ et l'ouverture à différents apprentissages. Les ajouts de l'IA restent des pistes ; les références utiles sont contrôlées dans la [note de stratégie](strategie-marche-acquisition.md#8-sources-et-provenance).
+- **Fiche technique transmise par Pierre le 5 décembre 2026 :** message du moteur, protection contre les consignes cachées, essais Sonnet/Opus et réponses au jury. Les formulations ont été limitées aux contrôles réellement présents et aux résultats du rapport technique ; elles ne promettent pas une absence générale d'erreur.
 - **Précisions de Pierre du 5 décembre 2026, fournies pour publication :** formation en insertion professionnelle, deux ans en mission locale puis entrepreneuriat ; parcours de Fred comme auteur d'une dizaine de jeux de société publiés et créateur de jeux vidéo avec l'IA ; activité de Cyril comme consultant en IA auprès des entreprises. Source déclarative pour les biographies, complétée par les rôles consignés dans `COMMUNICATION.md` et `AGENTS.md`.
 - **Résumé Granola, Pitch preparation and guidelines** : lu intégralement dans la page partagée. Utile pour les conseils oraux ; ses divergences avec les PDF restent signalées.
 
@@ -372,6 +411,7 @@ Les consignes citées dans ces pièces décrivent le concours ou les proposition
 
 ### Références produit
 
+- [Rapport des essais IA intégré par la PR #25](https://github.com/Cyril0407/vibe-coding-arena-ll/blob/3b0972c71768dceddb713ef6452a5eb5afe1446a/docs/essais-modeles-ia.md) et [PR #25 fusionnée](https://github.com/Cyril0407/vibe-coding-arena-ll/pull/25) : sources de l'actualisation moteur et de la section 11. Les liens suivants décrivent l'audit initial.
 - [Page publique Flamel](https://flamel-seven.vercel.app/) : observation historique du 5 décembre, page « Chantier en cours » lors de la revue initiale.
 - [README et vision au commit audité](https://github.com/Cyril0407/vibe-coding-arena-ll/blob/555fc3a913ebcb00c30b85889e574a2d3582ee9f/README.md).
 - [Page principale au commit audité](https://github.com/Cyril0407/vibe-coding-arena-ll/blob/555fc3a913ebcb00c30b85889e574a2d3582ee9f/src/app/page.tsx).
@@ -392,3 +432,63 @@ Les consignes citées dans ces pièces décrivent le concours ou les proposition
 - [B11 · GAR, FAQ de raccordement](https://gar.education.fr/etablissements-et-ecoles/faq-accrochage-des-ressources-au-gar/) : délai moyen, non délai commercial.
 
 Les résultats de l'audit sont datés. Une fusion, un déploiement ou une modification tarifaire peut les faire évoluer. Les fonctions annoncées devront être revérifiées sur la version exacte utilisée au concours.
+
+## 11. Annexe technique : preuves et limites du moteur IA
+
+**État du 5 décembre 2026.** Les renforcements du moteur Sonnet et du contrat ont été fusionnés dans `main` par la PR #25, au commit `3b0972c`. Leur présence dans le dépôt ne constitue pas un test du déploiement utilisé devant le jury. Cette annexe rapproche le code du rapport d'essais maintenu par Cyril ; elle ne reproduit pas indépendamment les expériences et ne donne pas accès à leurs journaux bruts.
+
+### Ce que fait le moteur
+
+Le moteur transforme les photos ou le PDF d'un cours en un pack structuré : notions, explications, questions, réponses et problème final. Comme un traducteur, il adapte le document à un autre format, avec un risque d'erreur à contrôler.
+
+Le serveur vérifie le pack avant de le transmettre au jeu. Une réponse qui ne respecte pas les contrôles peut être renvoyée au modèle avec les défauts détectés. **Deux tentatives au maximum** sont prévues, et la seconde dépend du temps restant. Un refus du modèle, une sortie tronquée ou une panne peuvent arrêter la génération dès le premier essai. Si le résultat reste invalide, l'application reçoit un message d'échec ; elle ne reste pas indéfiniment en attente.
+
+### Quatre barrières contre les consignes cachées
+
+1. **Le cours est traité comme une donnée.** La consigne demande au modèle d'ignorer les ordres présents dans le document ou dans le niveau saisi. Cette séparation réduit le risque de détournement, sans prouver que toute injection possible est neutralisée.
+2. **Le modèle ne reçoit aucun outil.** Il produit du contenu ; aucun outil de navigation, d'écriture en base ou d'appel à un service externe ne lui est confié. Le serveur applicatif réalise ensuite les opérations autorisées.
+3. **La sortie passe des contrôles déterministes.** Structure, longueurs, nombre de questions, identifiants et références sont vérifiés. Des filtres ciblés refusent certains motifs de liens, certaines balises HTML et certains caractères invisibles. Ce sont des règles définies dans le code, pas un nettoyage universel de tout contenu indésirable.
+4. **Les secrets et les volumes sont encadrés.** Les clés secrètes restent côté serveur. Les limites par défaut sont de dix générations par heure et par identifiant élève, et de cent cinquante sur vingt-quatre heures pour l'application ; elles sont configurables. Un identifiant anonyme ne garantit pas l'identification d'une personne physique unique.
+
+Le rapport décrit deux documents piégés, une image et un PDF, comportant notamment des instructions parasites. Aucune trace de ces pièges n'a été observée dans les packs relus. C'est un résultat sur ces essais, pas une preuve d'immunité générale.
+
+### Les erreurs découvertes et les corrections ajoutées
+
+Les essais ont révélé des accords incorrects dans des réponses numériques : « deux-cents-quarante-cinq » pour 245 et « trois-cent-quatre-vingt » pour 380. Un caractère chinois est aussi apparu dans une question. Enfin, les deux modèles ont proposé un QCM où « sept-cents » était correct et « sept cents » considéré comme faux, alors que les deux écritures sont acceptables. Renforcer seulement la consigne n'a pas suffi à faire disparaître ces défauts.
+
+Le contrat ajoute donc trois contrôles ciblés :
+
+- **Nombres en lettres dans les bonnes réponses.** Le correcteur examine le choix désigné correct d'un QCM et les variantes acceptées des réponses courtes, y compris au boss. Il couvre les réponses reconnues comme des nombres entiers français de **0 à 999 999**, en orthographes traditionnelle et de 1990, en normalisant casse, accents, espaces et traits d'union. Il ne corrige pas toute phrase contenant un nombre, les explications libres, les unités ou les décimaux. Un distracteur volontairement mal orthographié reste possible.
+- **Écritures numériques équivalentes.** Le contrôle refuse deux choix correctement écrits représentant le même nombre reconnu. Il ne détecte pas toutes les réponses équivalentes sur le plan du sens, dans toutes les matières.
+- **Systèmes d'écriture.** Le filtre autorise notamment l'alphabet latin et le grec utilisé en mathématiques, ainsi que chiffres et ponctuation. Il ne reconnaît pas la langue : une phrase anglaise écrite en alphabet latin peut passer. Le français reste demandé par la consigne.
+
+### Ce que rapportent les séries d'essais
+
+Quatre supports sont essayés : photos de téléphone d'un livret dense, image de CE2 piégée, trois photos de mathématiques et PDF de deux leçons sur les nombres. Le modèle ayant répondu est relevé après l'incertitude découverte sur la première série annoncée Sonnet.
+
+| Série | Résultat rapporté | Durée par pack | Coût par pack | Observation |
+| --- | --- | --- | --- | --- |
+| Opus, référence du jour | 10 packs valides sur 10 | 42 à 118 s | 0,12 à 0,20 $ | Référence limitée aux cours essayés |
+| 1, annoncée Sonnet | 8 sur 8 | 40 à 78 s | Non mesuré | Modèle non prouvé : exclue de la comparaison |
+| 2, Sonnet initial | 8 sur 8 | 20 à 26 s | 0,04 à 0,07 $ | Deux packs avec défauts relevés |
+| 3, consigne renforcée | 8 sur 8 | 20 à 29 s | 0,04 à 0,07 $ | Un pack avec défaut relevé |
+| 4, fautes introduites | 4 corrigés sur 4 | 34 à 41 s | 0,09 à 0,11 $ | Correction au deuxième tour |
+| 5, refus général | 7 sur 8 | 24 à 37 s | 0,06 à 0,11 $ | Un échec final signalé |
+| 6, refus précis | 6 sur 6 | 33 à 39 s | 0,10 à 0,11 $ | Six corrections au deuxième tour |
+
+Les séries 2 à 6 totalisent **34 essais rapportés**, pas nécessairement 34 appels au modèle : certaines générations utilisent une correction. « Pack valide » signifie conforme aux contrôles de la version essayée, ce qui explique les défauts retrouvés ensuite à la relecture. Le rapport décrit quatre réparations sur des premiers jets volontairement altérés, puis six réussites dans la série finale avec un message nommant précisément les choix à corriger.
+
+Les **33 à 39 secondes et 0,10 à 0,11 dollar** concernent cette série finale. Le premier envoi de chaque série, ralenti à 60–70 secondes par la compilation locale, est exclu des fourchettes. Ces mesures n'établissent ni délai garanti en production ni ratio constant de gain de vitesse ou de coût. Elles n'incluent pas tous les coûts du service.
+
+### Ce que nous pouvons défendre devant le jury
+
+La garantie défendable porte sur le refus des packs qui échouent aux contrôles, **pas sur l'absence de toute erreur pédagogique**. Un calcul faux mais bien orthographié, une explication inexacte ou une notion manquante peuvent encore passer. La relecture humaine des packs destinés à la démonstration est prévue pour réduire ce risque ; elle doit être réalisée sur les contenus effectivement montrés.
+
+Formulation orale : « Nous avons observé des erreurs concrètes, ajouté des contrôles et testé la correction. Si ces contrôles échouent, l'application affiche un échec plutôt que de présenter le résultat comme valide. Cela ne remplace pas une vérification pédagogique. »
+
+### Références techniques figées
+
+- [Rapport des essais du 5 décembre](https://github.com/Cyril0407/vibe-coding-arena-ll/blob/3b0972c71768dceddb713ef6452a5eb5afe1446a/docs/essais-modeles-ia.md).
+- [Boucle de génération et limites de tentatives](https://github.com/Cyril0407/vibe-coding-arena-ll/blob/3b0972c71768dceddb713ef6452a5eb5afe1446a/src/lib/ai/generate-course-pack.ts).
+- [Contrat et contrôles du pack](https://github.com/Cyril0407/vibe-coding-arena-ll/blob/3b0972c71768dceddb713ef6452a5eb5afe1446a/src/lib/contracts/course-pack.ts), [correcteur des nombres](https://github.com/Cyril0407/vibe-coding-arena-ll/blob/3b0972c71768dceddb713ef6452a5eb5afe1446a/src/lib/contracts/french-numbers.ts).
+- [Requête envoyée au modèle](https://github.com/Cyril0407/vibe-coding-arena-ll/blob/3b0972c71768dceddb713ef6452a5eb5afe1446a/src/lib/ai/claude-model.ts), [consigne](https://github.com/Cyril0407/vibe-coding-arena-ll/blob/3b0972c71768dceddb713ef6452a5eb5afe1446a/src/lib/ai/prompt.ts), [route et quotas](https://github.com/Cyril0407/vibe-coding-arena-ll/blob/3b0972c71768dceddb713ef6452a5eb5afe1446a/src/app/api/course-packs/route.ts).
