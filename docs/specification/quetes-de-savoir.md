@@ -124,8 +124,12 @@ Trois jokers :
 - Le **bouclier** ne s'active pas à l'avance : **après une mauvaise réponse**, le jeu propose de le sacrifier pour garder son cœur.
 - Les jokers s'**achètent avec l'argent du jeu**, les **pièces**, à la **boutique du QG**.
 - Quand le joueur **échoue trop**, il reçoit des **jokers rares et puissants**, pour le soutenir.
-- **[À TRANCHER Q12]** Façon de gagner des pièces, prix des jokers ; le nom « pièces » est-il le même dans tous les univers, ou suit-il le vocabulaire de l'univers (`vocabulary.coins`, ex. « doublons » chez les pirates) ?
-- **[À TRANCHER Q38]** Jokers rares : lesquels et leurs effets ; à partir de combien d'échecs le joueur en reçoit ; combien.
+- Gains de pièces : **1 par bonne réponse**, **5 par ennemi vaincu**, **15 pour le boss**. Un joker coûte **10 pièces** à la boutique.
+- « Pièces » est le nom par défaut ; un univers peut le renommer par son vocabulaire (`vocabulary.coins`, ex. « doublons » chez les pirates).
+- Jokers rares de soutien :
+  - **Élixir de Flamel** : rend tous les cœurs ;
+  - **Pierre philosophale** : réussit automatiquement une question, sauf contre le boss.
+- Le joueur en reçoit **un après 3 mauvaises réponses d'affilée ou après une défaite**, au **maximum un par aventure**.
 
 ### 4.2 Boss
 
@@ -139,7 +143,14 @@ Trois jokers :
 - **XP** et **niveaux** du joueur.
 - **Inventaire** : jokers, reliques.
 - **Succès** : 5 dans la démo.
-- **[À TRANCHER Q14]** Gains d'XP (par bonne réponse, par victoire, par boss), courbe de niveaux, liste et conditions des 5 succès.
+- Gains d'XP : **10 par bonne réponse**, **50 par ennemi vaincu**, **150 pour le boss**.
+- Passer au niveau suivant demande **100 XP × le niveau actuel**.
+- Les 5 succès :
+  - **Premier cours** : finir sa première aventure ;
+  - **Sans faute** : battre un boss sans perdre de cœur ;
+  - **Persévérant** : gagner une aventure après une défaite ;
+  - **Voyageur** : jouer dans 3 univers différents ;
+  - **Maître des notions** : réussir toutes les notions d'un cours du premier coup.
 
 ---
 
@@ -240,7 +251,7 @@ La difficulté du cours est **fixée par l'IA à la génération** ; le **prof p
 
 ### 8.5 Remédiation
 
-Les erreurs sont comptées **par notion** dans l'aventure. Après une défaite, les PNJ réexpliquent les notions ratées, en s'appuyant sur l'explication alternative du pack. **[À TRANCHER Q21]** La remédiation est-elle une génération IA à la volée, ou uniquement l'explication alternative déjà présente dans le pack ?
+Les erreurs sont comptées **par notion** dans l'aventure. Après une défaite, les PNJ réexpliquent les notions ratées, en s'appuyant sur l'explication alternative du pack. La remédiation **n'appelle pas l'IA à la volée** : elle utilise uniquement l'**explication alternative déjà présente dans le pack**.
 
 ---
 
@@ -290,7 +301,7 @@ Règles :
 | `inventory` | jokers, reliques |
 | `achievements` | succès débloqués |
 
-**[À TRANCHER Q23]** L'élève doit-il avoir un compte pour jouer, ou un mode invité est-il prévu (démo devant jury) ?
+L'élève peut **jouer sans compte (mode invité)** ; c'est le mode de la démo. Le compte reste proposé pour sauvegarder sa progression et rejoindre une classe ; dans le tutoriel, Nicolas Flamel explique la création de compte et propose aussi « Jouer sans compte ».
 
 ### 11.3 Où vivent les valeurs
 
@@ -298,7 +309,7 @@ Règles :
 
 ### 11.4 Pack de secours
 
-Un pack déjà généré est embarqué pour jouer **hors ligne** si le réseau lâche pendant la démo. **[À TRANCHER Q25]** Bascule manuelle (bouton caché) ou automatique ? (Une bascule automatique est un fallback : elle doit être explicitement décidée.)
+Un pack déjà généré est embarqué pour jouer **hors ligne** si le réseau lâche pendant la démo. La bascule vers ce pack est **manuelle**, par un bouton discret ; il n'y a pas de bascule automatique.
 
 ### 11.5 Tests
 
@@ -462,16 +473,11 @@ Règles proposées :
 | Q3 | Régime de discipline : arrêt uniforme, ou zones stricte / souple (lesquelles) ? |
 | Q4 | Liste des niveaux du profil et bornes d'âge. |
 | Q5 | Le prof peut-il éditer le pack à la relecture ? |
-| Q12 | Gain des pièces, prix des jokers, nom fixe ou selon l'univers. |
-| Q14 | XP, courbe de niveaux, liste des 5 succès. |
 | Q18 | Conduite si la seconde passe trouve une réponse fausse. |
 | Q19 | Stockage et attente des répliques de PNJ. |
 | Q20 | Modèle(s) Claude par étape. |
-| Q21 | Remédiation : IA à la volée ou explication alternative seule ? |
 | Q22 | Recueil des goûts et sélection des pistes de la conseillère. |
-| Q23 | Compte élève obligatoire ou mode invité ? |
 | Q24 | Emplacement des valeurs du produit (fichier de config). |
-| Q25 | Pack de secours : bascule manuelle ou automatique ? |
 | Q26 | Tests imposés. |
 | Q29 | Production des assets d'un univers de prof (génération IA in-app, import, Codex puis import). |
 | Q30 | Assets obligatoires d'un univers, conduite si un asset manque. |
@@ -480,5 +486,4 @@ Règles proposées :
 | Q34 | Normalisation avant comparaison à la liste, conduite si l'IA est injoignable. |
 | Q36 | Forme du raccourci de démo vers le boss. |
 | Q37 | Nicolas Flamel : apparence selon l'univers, tutoriel passable ou rejouable, premier lancement seulement ? |
-| Q38 | Jokers rares : lesquels, effets, seuil d'échecs, quantité. |
 | Q39 | Styles de menu : thème CSS déclaré dans le JSON d'univers, ou images de cadre. |
