@@ -7,9 +7,10 @@
   "noGenerativeAISource": "https://pixramen.itch.io/2d-dino-character-velociraptor",
   "retrieved": "2026-12-05",
   "archive": {
-    "file": "velociraptor.7z",
+    "originalFile": "velociraptor.7z",
     "bytes": 784339,
-    "sha256": "1d5bd600ca17679a1c33111bf9c085c25ea01642e86fdf64b6762e54bb9f2bf5"
+    "sha256": "1d5bd600ca17679a1c33111bf9c085c25ea01642e86fdf64b6762e54bb9f2bf5",
+    "note": "Archive d'origine et images brutes gardées hors du dépôt public, seules les images prêtes pour le jeu (ready/) sont publiées."
   },
   "animations": {
     "raptor-idle": {
