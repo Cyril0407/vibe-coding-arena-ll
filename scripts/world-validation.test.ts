@@ -152,5 +152,6 @@ describe("contrôle des univers", () => {
     world.status = "ready";
     await save();
     expect(spawnSync(process.execPath, ["--input-type=module", "-e", script]).status).toBe(1);
-  });
+    // Deux processus Node lancés à la suite : plus de 5 s sur une machine chargée ou un disque lent.
+  }, 30_000);
 });
