@@ -210,3 +210,12 @@ Sonnet a produit des nombres en lettres mal orthographiés acceptés comme bonne
 Le contrat relit désormais chaque nombre en lettres, refuse toute écriture autre que le français et tout QCM à deux réponses justes. Un pack fautif est renvoyé à Claude avec un message qui nomme la correction, et n'atteint jamais l'élève.
 Version finale, 6 cours de nombres sur 6 corrigés au deuxième tour, et 4 fautes glissées exprès sur 4 corrigées.
 Écartés, rester sur Opus (deux à trois fois plus cher et deux fois plus lent, avec le même défaut de QCM) et Sonnet sans contrôle (une faute enseignée à un élève).
+
+## D-026, les fonctions serveur tournent à Paris
+
+Date, 2026-12-05. Auteur, Cyril. Statut, validée.
+`vercel.json` fixe la région des fonctions à `cdg1` (Paris), au lieu de `iad1` (Washington) par défaut. L'offre gratuite de Vercel permet de choisir une région unique.
+La base Supabase est à Paris (`eu-west-3`), chaque envoi de cours fait une dizaine d'allers-retours avec elle, et les données des élèves (pseudonyme, âge, niveau, réponses) ne traversent plus l'Atlantique. Seul le cours, sans aucune donnée sur l'élève, part vers l'API de Claude.
+Le gain de temps est faible, environ une demi-seconde par envoi, la raison principale est la protection des données.
+Écarté, rester à Washington (aucun risque technique, mais les données des élèves transitent hors d'Europe).
+
