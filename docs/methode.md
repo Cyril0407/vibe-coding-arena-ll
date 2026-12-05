@@ -46,7 +46,7 @@ Rien ne se code sans avoir été décidé et écrit.
 |---|---|---|---|
 | Stratégie | Le plan de bataille, le périmètre de démo et le planning | `docs/plan-strategie.md` | En place |
 | Maquettes | 13 écrans dessinés, triés en démo et « plus tard » avant tout code | Issue #6, D-014 | Prévu (PR #13, tri à confirmer avec Fred) |
-| Contrat | La forme exacte des données échangées entre l'IA et les écrans, testée | `src/lib/contracts/` | Prévu (PR #7) |
+| Contrat | La forme exacte des données échangées entre l'IA et les écrans, testée | `src/lib/contracts/` | En place |
 | Décision | Chaque choix avec sa raison et les options écartées | `docs/decisions.md` | En place |
 
 Le contrat est la pièce centrale.
@@ -80,7 +80,9 @@ Elle passe aussi par le gardien de `main`, l'agent de Cyril et ses agents spéci
 | Tests de bout en bout | Le parcours complet de l'élève, joué par un robot navigateur sur l'adresse de prévisualisation | Prévu |
 
 Les tests du contrat montrent le niveau d'exigence.
-Ils vérifient que l'exemple est accepté, qu'un identifiant en double, une notion inconnue, une réponse hors des choix ou un nombre de questions faux sont refusés, et que la conversion du contrat pour Claude redonne l'exemple à l'identique.
+35 tests vérifient que l'exemple est accepté et que chaque pack invalide est refusé, identifiant en double, notion inconnue, réponse hors des choix, ordre facile moyen difficile non respecté, texte vide ou trop long.
+Ils refusent aussi ce qu'un cours piégé pourrait faire écrire à l'IA, un lien, une balise HTML, un caractère invisible.
+Chacun de ces tests a d'abord été lancé contre l'ancienne version du contrat, où 16 échouaient, la preuve qu'ils attrapent un vrai trou.
 
 ## 5. Les contrôles sur la base de données
 
