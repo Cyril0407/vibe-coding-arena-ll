@@ -23,21 +23,19 @@
     [logo.width, logo.height] = size;
     logo.decoding = 'async';
     if (variant === 'hero' && !light) {
-      // Logo de la présentation : le portail, puis l'étoile qui y apparaît.
+      // Logo de la présentation, en calques : les pages du livre s'ouvrent, l'arc-en-ciel se trace, un trait de lumière écrit le nom, l'étoile s'allume.
       const art = document.createElement('span');
       art.className = 'fm-brand-logo fm-brand-art';
       art.setAttribute('role', 'img');
       art.setAttribute('aria-label', logo.alt);
-      logo.className = '';
-      logo.alt = '';
-      logo.src = new URL('flamel-logo-portal.png', assetBase).href;
-      const star = document.createElement('img');
-      star.className = 'fm-brand-star';
-      star.src = new URL('flamel-logo-star.png', assetBase).href;
-      star.alt = '';
-      star.width = 149;
-      star.height = 154;
-      art.append(logo, star);
+      for (const [name, file] of [['rainbow', 'rainbow'], ['page-left', 'book'], ['page-right', 'book'], ['title', 'text'], ['title-shine', 'text'], ['tagline', 'text'], ['tagline-shine', 'text'], ['star', 'star']]) {
+        const layer = document.createElement('img');
+        layer.className = `fm-brand-${name}`;
+        layer.src = new URL(`flamel-logo-${file}.png`, assetBase).href;
+        layer.alt = '';
+        layer.decoding = 'async';
+        art.append(layer);
+      }
       element.append(art);
     } else {
       element.append(logo);

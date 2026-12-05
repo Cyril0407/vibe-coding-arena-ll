@@ -438,6 +438,10 @@ pre{margin:16px 0 0;padding:16px;overflow-x:auto;border:1px solid var(--line);bo
 .spark-burst i.star{border-radius:0;background:#FFF6D8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 @keyframes spark-flash{0%{opacity:0;transform:scale(.2)}25%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
 @keyframes spark-fly{0%{opacity:1;transform:translate(0,0) scale(.4) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r))}}
+/* Accueil de Flamel : d'abord le logo seul, qui s'anime, puis l'écran apparaît. */
+.scr>.fm-splash{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#0E1020;animation:fm-splash-out .5s ease-in 2.3s forwards}
+.fm-splash .fm-brand--hero .fm-brand-logo{width:300px}
+@keyframes fm-splash-out{to{opacity:0;visibility:hidden}}
 </style>
 <link rel="stylesheet" href="../../public/worlds/atelier.css">
 <link rel="stylesheet" href="../../public/worlds/flamel-brand.css">
@@ -1070,6 +1074,13 @@ function focus(s) {
   view.querySelector('.side').appendChild(hint);
   const stage = view.querySelector('.stage'), scr = view.querySelector('.scr');
   mount(s, scr);
+  if (s.id === 'bienvenue' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const splash = document.createElement('div');
+    splash.className = 'fm-splash';
+    splash.setAttribute('aria-hidden', 'true');
+    splash.innerHTML = '<div data-flamel-brand="hero">Flamel</div>';
+    scr.appendChild(splash);
+  }
   const launched = appLaunch;
   appLaunch = false;
   if (!s.fluid) {
