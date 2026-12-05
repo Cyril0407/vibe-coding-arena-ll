@@ -145,3 +145,11 @@ La suite prévue est un espace de connexion où chaque élève retrouve son hist
 La base est prête, un compte anonyme se transforme en compte avec e-mail sans perdre son historique, car toutes les données de l'élève sont rattachées à son identifiant de compte.
 Écarté pendant le concours, une connexion par e-mail dès la démo, une étape de plus devant le jury et une donnée personnelle de plus à protéger.
 
+## D-019, le contrat est la dernière barrière devant une sortie d'IA piégée
+
+Date, 2026-12-05. Auteur, Cyril. Statut, validée.
+Chaque texte du pack est non vide, borné en longueur, sans lien, sans balise HTML et sans caractère invisible, et le pack entier tient en 40 000 caractères.
+L'ordre des questions est imposé, facile en QCM, moyenne, difficile en réponse courte.
+La sortie structurée de l'API Claude impose la forme mais pas les longueurs ni les règles de cohérence, le moteur IA revalide donc chaque pack et renvoie le message d'erreur au modèle pour correction.
+Écarté, le filtre des mots d'univers dans le contrat (« cœur » est légitime en biologie), la règle reste dans la consigne donnée au modèle.
+

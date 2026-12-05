@@ -63,7 +63,7 @@ flowchart LR
 
 Le livre de quêtes est écrit une seule fois par cours et par élève, sans aucun mot d'univers.
 Le même cours se rejoue donc chez les pirates ou chez les licornes sans nouvel appel à l'IA.
-Sa forme exacte est un contrat partagé entre l'IA et les écrans, `src/lib/contracts/course-pack.ts` (pull request #7).
+Sa forme exacte est un contrat partagé entre l'IA et les écrans, [`src/lib/contracts/course-pack.ts`](src/lib/contracts/course-pack.ts).
 
 ![Le même cours dans trois univers, et la progression de l'élève](docs/images/univers-et-progression.jpg)
 
