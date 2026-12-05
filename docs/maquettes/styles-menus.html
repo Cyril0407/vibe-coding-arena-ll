@@ -3,201 +3,250 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flamel, styles de menu</title>
+<title>Flamel, kits de menus par univers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&family=DotGothic16&family=Jersey+10&family=Pirata+One&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Alegreya+SC:wght@700&family=Pixelify+Sans:wght@600&family=IM+Fell+English+SC&family=Fredoka:wght@600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion : planche de styles d'un jeu pour enfants et ados, joyeuse mais lisible
-   IDEA la planche d'interface d'un jeu vidéo : chaque univers montre son kit de menus en situation, effets compris
-   PICTURE trois bandes pleine largeur, une par univers, avec la vraie fenêtre de dialogue, le combat jouable, la barre d'état et le menu du QG
-   COLOUR chaque bande porte la palette de son univers ; l'en-tête reste nuit Flamel #14172E et or #E8B54A
-   TYPE Baloo 2 + Nunito pour la planche ; Jersey 10 + DotGothic16 (pixel), Pirata One (pirates), Baloo 2 (arc-en-ciel) dans les kits
-   LAYOUT en-tête court, puis par bande : dialogue et combat à gauche, barre d'état et menu du QG à droite ; tout s'empile sous 900px */
-:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0F1124);--ink:light-dark(#14172E,#ECEBFF)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* Planche des kits de menus, design system « Fenêtre d'or » (docs/maquettes/design-system.md).
+   Un univers change le décor, les jetons et la police de titre ; la structure des 4 pièces reste la même.
+   Grille de 4, texte Atkinson Hyperlegible Next, une police d'affichage par kit. */
+:root{color-scheme:dark;--page:#0E1020;--page-ink:#EDE8DA;--page-muted:#A8ADC8;--page-line:#2E3354;--gold:#D9A845;
+  --body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.top{background:#14172E;color:#F3EEDF}
-.top h1{font:800 clamp(32px,5vw,48px)/1.05 "Baloo 2",sans-serif;margin:0 0 10px;color:#E8B54A;letter-spacing:-.02em}
-.top p{margin:0;max-width:70ch;color:#C9CDE8}
-.top nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.top nav a{color:#14172E;background:#E8B54A;border-radius:999px;padding:8px 14px;font-weight:800;text-decoration:none;font-size:14px}
-.kit{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
-.kit h2{grid-column:1/-1;margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05}
-.kit .lead{grid-column:1/-1;margin:-14px 0 0;max-width:72ch}
-.kit .src{grid-column:1/-1;margin:-18px 0 0}
-.col{display:flex;flex-direction:column;gap:18px}
-.label{font:700 13px Nunito,sans-serif;opacity:.8;margin:0 0 -10px}
-.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--page);color:var(--page-ink);font:400 16px/24px var(--body);font-variant-numeric:tabular-nums lining-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:32px}
+@media(max-width:600px){.wrap{padding-inline:20px}.top{position:static}.top .wrap{gap:0 24px}.logo{min-height:56px}}
+:focus-visible{outline:2px solid var(--accent,var(--gold));outline-offset:2px}
+
+/* Cadre de la planche */
+.top{position:sticky;top:0;z-index:20;background:var(--page);box-shadow:inset 0 -1px 0 var(--page-line)}
+.top .wrap{display:flex;align-items:stretch;gap:32px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;margin:0;font:700 24px/1 "Alegreya SC",serif;color:var(--gold)}
+.logo span{margin-left:12px;font:400 15px/20px var(--body);color:var(--page-muted)}
+.tabs{display:flex;gap:24px;margin:0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
+.top nav{display:flex;max-width:100%}
+.tabs a{position:relative;display:flex;align-items:center;height:100%;min-height:44px;color:var(--page-muted);text-decoration:none;white-space:nowrap}
+.tabs a:hover{color:var(--page-ink)}
+.tabs a[aria-current=true]{color:var(--page-ink);font-weight:600}
+.tabs a[aria-current=true]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold)}
+.intro{padding-block:32px}
+.intro p{margin:0;max-width:60ch;color:var(--page-muted);text-wrap:pretty}
+.intro strong{color:var(--page-ink);font-weight:600}
+
+/* Bande d'un kit */
+.band{padding-block:48px;background:var(--band);color:var(--band-ink)}
+.head h2{margin:0 0 8px;font:var(--dw) 28px/36px var(--display);letter-spacing:-.01em;text-wrap:balance}
+.head p{margin:0;max-width:60ch;color:var(--band-muted);text-wrap:pretty}
+.head .src{margin-top:8px;font-size:13px;line-height:18px;font-weight:600}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 48px;margin-top:32px;align-items:start}
+@media(min-width:1180px){.band>.wrap{display:grid;grid-template-columns:256px minmax(0,1fr);gap:48px;align-items:start}.band .head{position:sticky;top:96px}.kit{margin-top:0}}
+.col{display:flex;flex-direction:column;gap:12px}
+.label{margin:12px 0 0;font-size:13px;line-height:18px;font-weight:600;color:var(--band-muted)}
+.label:first-child{margin-top:0}
+
+/* Fenêtre */
+.win{position:relative;background:var(--surface);color:var(--ink);border:var(--bw) solid var(--line);border-radius:var(--radius);padding:16px}
+.wtitle{margin:0;font:var(--dw) 17px/24px var(--display)}
+.plate{position:absolute;top:-12px;left:16px;display:flex;align-items:center;height:24px;padding:0 12px;background:var(--accent);color:var(--accent-ink);font:var(--dw) 15px/1 var(--display);border-radius:min(var(--radius),8px);white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+
+/* Dialogue */
+.dlg{display:flex;gap:16px;align-items:flex-start;padding:20px 20px 16px;cursor:pointer;margin-top:12px}
+.dlg .face{flex:none;width:72px;height:72px;display:grid;place-items:center;background:var(--elevated);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden}
+.dlg .face img{width:64px;height:64px;object-fit:contain}
+.dlg p{flex:1;margin:0;font-size:17px;line-height:26px;text-wrap:pretty}
+.dlg .rest{color:transparent}
+.dlg .more{position:absolute;right:8px;bottom:8px;font-size:10px;line-height:1;color:var(--accent);opacity:0}
+.dlg.done .more{opacity:1}
+
+/* Scène (décor derrière le HUD et l'ennemi) */
+.scene{position:relative;height:200px;border-radius:var(--radius);overflow:hidden;background:var(--scene)}
+.scene.tall{height:120px}
+.scene .actor{position:absolute;left:50%;bottom:36px;width:96px;height:96px;margin-left:-48px}
+.scene .actor img,.scene .actor svg{width:100%;height:100%;object-fit:contain;display:block}
+.ghost{display:block;width:100%;height:100%;border-radius:50% 50% 12px 12px;background:var(--line-strong);opacity:.4}
+
+/* HUD : une seule barre, sur le décor */
+.hud{position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;background:var(--hud-bg);color:var(--hud-ink);border-radius:var(--radius);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lvl{display:flex;flex-direction:column;gap:4px;font:var(--dw) 15px/1 var(--display)}
+.lvl .gauge{width:64px;height:4px}
 .hearts{display:flex;gap:4px}
-.hearts span{display:inline-flex}
-.hearts svg{width:26px;height:24px;display:block}
-.coins{display:flex;align-items:center;gap:8px;font-weight:800;white-space:nowrap}
-.coins i{display:inline-block;width:20px;height:20px;border-radius:50%}
-.coins svg{width:24px;height:24px;display:block}
-.slots{display:flex;gap:8px}
-.slots span{position:relative;display:grid;place-items:center;width:44px;height:44px;font-size:12px;font-weight:800;text-align:center;line-height:1}
-.slots span.used{opacity:.35;filter:grayscale(1)}
-.slots svg,.slots img{width:32px;height:32px;display:block;image-rendering:pixelated;object-fit:contain}
-.slots b{position:absolute;right:-6px;bottom:-6px;font-size:11px;padding:1px 4px;line-height:1.2}
-.dlg{position:relative;padding:30px 20px 18px;cursor:pointer}
-.dlg .who{position:absolute;top:-16px;left:16px;padding:4px 12px;font-weight:800}
-.dlg p{margin:0;font-size:17px;line-height:1.5;min-height:3em}
-.q{position:relative;padding:18px}
-.foe{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-weight:800}
-.foe .spr{width:48px;height:48px;flex:none}
-.foe .spr svg,.foe .spr img{width:48px;height:48px;display:block;image-rendering:pixelated;object-fit:contain}
-.pips{display:flex;gap:4px;margin-left:auto}
-.pips i{width:14px;height:14px;display:block}
-.pips i.off{opacity:.2}
-.q h3{margin:0 0 12px;font-size:17px;line-height:1.4}
-.q ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
-.q .opt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;cursor:pointer}
-.q .opt:focus-visible{outline:3px solid currentColor;outline-offset:2px}
-.q .opt.gone{visibility:hidden}
-.cur{width:16px;flex:none;visibility:hidden}
-.opt[aria-pressed=true] .cur{visibility:visible}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;cursor:pointer;font-weight:800;transition:transform .08s}
-.btn:active{transform:translateY(3px)}
-.btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.btn[hidden]{display:none}
-.btn[disabled]{opacity:.4;cursor:default}
-.fb{min-height:24px;font-weight:800;margin:0}
-.menu{padding:16px}
-.menu ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.menu li a{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;text-decoration:none;font-weight:800}
-details{font-size:14px}
-summary{cursor:pointer;font-weight:800;min-height:32px}
-pre{overflow-x:auto;padding:12px;border-radius:8px;font:13px/1.5 ui-monospace,Consolas,monospace;margin:8px 0 0}
-.note{font-size:13px;opacity:.75;margin:0}
+.hearts span{display:block;width:16px;height:16px}
+.hearts span.off{opacity:.3}
+.hearts svg{width:16px;height:16px;display:block}
+.coins{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:15px;line-height:20px;font-weight:700}
+.coins svg{width:16px;height:16px;display:block}
+
+/* Jauges */
+.gauge{display:block;height:8px;background:var(--track);border-radius:var(--radius);overflow:hidden}
+.gauge i{display:block;height:100%;background:var(--hp)}
+.gauge.xp i{background:var(--accent)}
+
+/* Combat */
+.foehud{position:absolute;left:12px;top:12px;width:224px;padding:8px 12px;background:var(--hud-bg);color:var(--hud-ink);border-radius:var(--radius);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.foehud .name{display:block;font:var(--dw) 15px/20px var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foehud .row{display:flex;align-items:center;gap:8px;margin-top:4px}
+.foehud .gauge{flex:1}
+.foehud .val{font-size:13px;line-height:18px;font-weight:600;color:var(--hud-muted)}
+.q{margin-top:-24px;margin-inline:12px}
+.taunt{margin:0 0 8px;font-size:15px;line-height:20px;font-style:italic;color:var(--muted)}
+.qtext{margin:0 0 16px;font-size:19px;line-height:26px;font-weight:600;text-wrap:balance}
+.hintline{display:flex;gap:8px;align-items:flex-start;margin:-4px 0 16px;font-size:15px;line-height:20px;color:var(--muted)}
+.hintline[hidden]{display:none}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 16px;background:var(--surface);color:var(--ink);border:var(--bw) solid var(--line-strong);border-radius:var(--radius);font-weight:600;cursor:pointer}
+.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.opt:not([aria-disabled=true]):hover,.opt:not([aria-disabled=true]):active{background:var(--elevated)}
+.opt .key{flex:none;display:grid;place-items:center;width:28px;height:28px;background:var(--elevated);border-radius:min(var(--radius),6px);font-size:15px;font-weight:700}
+.opt .key svg{width:16px;height:16px}
+.opt.picked{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt.picked .key{background:var(--accent);color:var(--accent-ink)}
+.opt.good{border-color:var(--success);box-shadow:inset 0 0 0 1px var(--success);background:color-mix(in srgb,var(--success) 18%,var(--surface))}
+.opt.good .key{background:var(--success);color:var(--surface)}
+.opt.bad{border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger);background:color-mix(in srgb,var(--danger) 18%,var(--surface))}
+.opt.bad .key{background:var(--danger);color:var(--surface)}
+.opt[aria-disabled=true]{cursor:default}
+.opt.locked{opacity:.45}
+.opt.gone{opacity:.35;text-decoration:line-through}
+.tray{position:relative;margin-top:16px;min-height:216px;display:flex;flex-direction:column;justify-content:flex-end}
+.jokers{display:flex;gap:8px;align-items:center}
+.jokers .cap{margin-left:auto;font-size:13px;line-height:18px;font-weight:600;color:var(--muted)}
+.slot{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:56px;height:56px;background:var(--elevated);border:var(--bw) solid var(--line-strong);border-radius:var(--radius);cursor:pointer}
+.slot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.slot img,.slot svg{width:28px;height:28px;display:block;object-fit:contain}
+.slot b{position:absolute;right:-4px;bottom:-4px;padding:0 4px;font-size:13px;line-height:16px;font-weight:700;background:var(--band);color:var(--band-ink);border-radius:min(var(--radius),4px)}
+.slot.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.slot[aria-disabled=true]{opacity:.35;filter:grayscale(1);cursor:default}
+.sheet{position:absolute;left:-16px;right:-16px;bottom:-16px;z-index:2;padding:16px 20px;background:var(--surface);color:var(--ink);border:var(--bw) solid var(--line);border-left:4px solid var(--tone);border-radius:var(--radius);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.sheet[hidden]{display:none}
+.sheet.ok{--tone:var(--success)}
+.sheet.ko{--tone:var(--danger)}
+.sheet h4{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:17px;line-height:24px;font-weight:700}
+.sheet h4 svg{width:20px;height:20px;flex:none;color:var(--tone)}
+.sheet p{margin:0 0 12px;font-size:15px;line-height:22px}
+.acts{display:flex;flex-direction:column;gap:8px}
+
+/* Boutons */
+.cta{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:0 24px;background:var(--accent);color:var(--accent-ink);font-size:16px;line-height:20px;font-weight:700;border-radius:var(--radius);cursor:pointer;text-align:center}
+.cta:hover{background:color-mix(in srgb,var(--accent) 92%,var(--ink))}
+.cta:focus-visible,.lnk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lnk{all:unset;box-sizing:border-box;align-self:center;display:flex;align-items:center;min-height:44px;padding:0 12px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.lnk[hidden],.cta[hidden]{display:none}
+
+/* Menu du QG : une fenêtre, des lignes */
+.qg{padding:8px 0}
+.qg .wtitle{padding:8px 16px 8px}
+.rows{list-style:none;margin:0;padding:0}
+.mrow{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 16px 8px 24px;cursor:pointer;box-shadow:inset 0 -1px 0 var(--line-soft)}
+.rows li:last-child .mrow{box-shadow:none}
+.mrow:hover{background:var(--elevated)}
+.mrow:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.mrow[aria-current=true]{background:var(--accent-soft)}
+.mrow[aria-current=true]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+.mrow .cur{position:absolute;left:8px;top:50%;margin-top:-9px;font-size:12px;line-height:18px;color:var(--accent);opacity:0}
+.mrow[aria-current=true] .cur,.mrow:focus-visible .cur{opacity:1}
+.mrow .ic{flex:none;display:grid;place-items:center;width:36px;height:36px;color:var(--accent)}
+.mrow .ic svg{width:24px;height:24px}
+.mrow .txt{flex:1;display:flex;flex-direction:column}
+.mrow strong{font-weight:600;font-size:16px;line-height:22px}
+.mrow small{font-size:15px;line-height:20px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.mrow .chev{flex:none;width:16px;height:16px;color:var(--muted)}
+
+/* Réglages */
+details{margin-top:12px;font-size:15px;line-height:20px}
+summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:600;color:var(--band-ink);list-style:none;text-decoration:underline;text-decoration-color:var(--band-muted);text-underline-offset:4px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:8px;height:8px;margin:0 4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .16s}
+details[open]>summary::before{transform:rotate(45deg)}
+pre{margin:8px 0 0;padding:12px 16px;overflow-x:auto;background:var(--code-bg);color:var(--code-ink);border-radius:var(--radius);font:13px/20px ui-monospace,Consolas,monospace}
+
+.foot{padding-block:32px;box-shadow:inset 0 1px 0 var(--page-line)}
+.foot p{margin:0;max-width:72ch;font-size:13px;line-height:18px;color:var(--page-muted)}
 .fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
 .fx>*{position:absolute;left:0;top:0;will-change:transform,opacity}
-.dmg{font-weight:800;font-size:28px;line-height:1}
-.banner{position:absolute;left:50%;top:40%;padding:10px 22px;font-weight:800;font-size:26px;white-space:nowrap}
+.dmg{font:var(--dw) 28px/1 var(--display);color:var(--dmg);-webkit-text-stroke:1px var(--dmg-line);paint-order:stroke}
 
-/* Fantasy pixel : fenêtre RPG rétro, cadre en pixels crénelés, police pixel lisible */
-.pixel{background:#0C0E2A;color:#F1EBD3;font-family:"DotGothic16",monospace}
-.pixel h2{font-family:"Jersey 10",monospace;font-weight:400;color:#FFD866;font-size:clamp(38px,5.5vw,56px);letter-spacing:.02em}
-.pixel .lead{color:#C9C6E6;font-size:17px}
-.pixel .label{font-family:"DotGothic16",monospace;font-weight:400}
-.pixel .win{border:12px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Crect x='1' y='0' width='7' height='9' fill='%2307081A'/%3E%3Crect x='0' y='1' width='9' height='7' fill='%2307081A'/%3E%3Crect x='1' y='1' width='7' height='7' fill='%23EDE6CF'/%3E%3Crect x='2' y='2' width='5' height='5' fill='%234A4FA3'/%3E%3Crect x='3' y='3' width='3' height='3' fill='%231E2366'/%3E%3C/svg%3E") 3 repeat;image-rendering:pixelated;background:linear-gradient(#262B78,#141742);background-clip:padding-box}
-.pixel .who{background:#07081A;color:#FFD866;border:3px solid #EDE6CF;font-family:"Jersey 10",monospace;font-weight:400;font-size:22px;line-height:1}
-.pixel .dlg p,.pixel .q h3,.pixel .opt{font-size:18px;letter-spacing:.02em}
-.pixel .foe{font-family:"Jersey 10",monospace;font-weight:400;font-size:24px;color:#FFD866}
-.pixel .opt{color:#F1EBD3}
-.pixel .opt[aria-pressed=true]{color:#FFD866;background:rgba(255,216,102,.1)}
-.pixel .cur{color:#FFD866}
-.pixel .btn{background:#FFD866;color:#07081A;box-shadow:0 0 0 3px #07081A,4px 4px 0 3px #07081A;font-family:"Jersey 10",monospace;font-weight:400;font-size:24px}
-.pixel .btn:active{box-shadow:0 0 0 3px #07081A,1px 1px 0 3px #07081A}
-.pixel .btn.alt{background:#4A4FA3;color:#F1EBD3}
-.pixel .btn svg{width:24px;height:24px;image-rendering:pixelated}
-.btn img{width:24px;height:24px;image-rendering:pixelated;object-fit:contain}
-.pixel .slots span{background:#141742;border:3px solid #EDE6CF;box-shadow:0 0 0 3px #07081A;width:48px;height:48px}
-.pixel .slots b{background:#07081A;color:#FFD866;border:2px solid #EDE6CF;font-family:"Jersey 10",monospace;font-weight:400;font-size:15px}
-.pixel .coins{font-family:"Jersey 10",monospace;font-weight:400;font-size:26px;color:#FFD866}
-.pixel .fb{color:#7CF29A;font-size:18px;font-weight:400}
-.pixel .fb.bad{color:#FF8FA3}
-.pixel .dmg,.pixel .banner{font-family:"Jersey 10",monospace;font-weight:400}
-.pixel .dmg{color:#FF4D6D;font-size:40px;text-shadow:3px 3px 0 #07081A}
-.pixel .banner{background:#07081A;color:#FFD866;border:4px solid #EDE6CF;font-size:40px}
-.pixel code,.pixel pre{background:#07081A;color:#EDE6CF}
-.pixel .qg{position:relative;padding:14px;overflow:hidden}
-.pixel .qg h3{margin:0 0 10px;font-family:"Jersey 10",monospace;font-weight:400;font-size:28px;color:#FFD866;line-height:1}
-.pixel .tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative;z-index:1}
-.pixel .tile{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;width:100%;min-height:76px;padding:10px;cursor:pointer;background:#141742;border:3px solid #4A4FA3;box-shadow:0 4px 0 #07081A;transition:transform .12s steps(2),border-color .12s steps(2)}
-.pixel .tile:hover,.pixel .tile:focus-visible{transform:translateY(-4px);border-color:#FFD866;box-shadow:0 8px 0 #07081A}
-.pixel .tile:active{transform:translateY(2px);box-shadow:0 2px 0 #07081A}
-.pixel .tile .ic{width:48px;height:48px}
-.pixel .tile .ic svg{width:48px;height:48px;display:block;image-rendering:pixelated}
-.pixel .tile strong{display:block;font-family:"Jersey 10",monospace;font-weight:400;font-size:24px;color:#F1EBD3;line-height:1}
-.pixel .tile small{display:block;font-size:13px;color:#C9C6E6;line-height:1.3;margin-top:2px}
-.pixel .tile .arrow{position:absolute;left:-14px;top:50%;margin-top:-10px;color:#FFD866;font-size:18px;opacity:0}
-.pixel .tile:hover .arrow,.pixel .tile:focus-visible .arrow{opacity:1}
-.pixel .new{position:absolute;top:-10px;right:-6px;background:#FF4D6D;color:#FFF6D8;font-family:"Jersey 10",monospace;font-size:16px;padding:0 6px;border:2px solid #07081A}
-.pixel .stars{position:absolute;inset:0;pointer-events:none}
-.pixel .stars i{position:absolute;width:3px;height:3px;background:#FFD866}
-.pixel .qg-out{margin:10px 0 0;min-height:22px;font-size:15px;color:#7CF29A}
+/* Kit pixel : grille 16, trait 3 px, aucune anticrénelure */
+.pixel{--band:#10122E;--band-ink:#F1EBD3;--band-muted:#C3BFDD;--surface:#1A1E4A;--elevated:#252A63;--ink:#F1EBD3;--muted:#C3BFDD;
+  --accent:#FFD866;--accent-ink:#10122E;--accent-soft:rgba(255,216,102,.14);--line:#E9E2C8;--line-strong:#5A60B0;--line-soft:#33397A;
+  --success:#8BD48F;--danger:#FF9AA6;--hp:#FF5C77;--track:rgba(255,255,255,.12);--radius:0px;--bw:3px;
+  --display:"Pixelify Sans",monospace;--dw:600;--hud-bg:rgba(16,18,46,.88);--hud-ink:#F1EBD3;--hud-muted:#C3BFDD;
+  --dmg:#FFD866;--dmg-line:#07081A;--code-bg:#07081A;--code-ink:#E9E2C8;--scene:#1A1E4A}
+.pixel .win{box-shadow:0 0 0 3px #07081A}
+.pixel .plate{box-shadow:0 0 0 3px #07081A}
+.pixel .hud,.pixel .foehud{box-shadow:inset 0 0 0 3px #07081A}
+.pixel .cta{box-shadow:0 3px 0 #07081A}
+.pixel .cta:active{transform:translateY(3px);box-shadow:none}
+.pixel .scene,.pixel img,.pixel .mrow .ic svg,.pixel .coins svg,.pixel .hearts svg{image-rendering:pixelated}
+.pixel .scene{box-shadow:0 0 0 3px #07081A;border:3px solid #E9E2C8}
+.pixel .mrow .ic svg{width:36px;height:36px}
+.pixel .opt .key{border-radius:0}
+.pixel .sheet{left:-19px;right:-19px;bottom:-19px;box-shadow:0 0 0 3px #07081A}
+.pixel .dmg{font-size:32px}
+.pixel .hearts span.off{opacity:1}
 
-/* Pirates : bois, cordage et parchemin */
-.pirate{background:linear-gradient(#0E4D6B,#0A3550);color:#F6E7C1}
-.pirate h2{font-family:"Pirata One",serif;font-weight:400;color:#F6D27A;font-size:clamp(34px,5vw,48px)}
-.pirate .lead{color:#CFE5EE}
-.pirate .win{background:linear-gradient(160deg,#F7E8C4,#E9D3A1);color:#3A2412;border:7px solid #7A4E2A;border-radius:10px;box-shadow:inset 0 0 0 2px #B98552,0 0 0 3px #3A2412,0 8px 0 #06263A}
-.pirate .who{background:#7A4E2A;color:#F6E7C1;border-radius:6px;border:2px solid #3A2412;font-family:"Pirata One",serif;font-weight:400;font-size:20px}
-.pirate .foe{font-family:"Pirata One",serif;font-weight:400;font-size:22px;color:#7A4E2A}
-.pirate .opt{color:#3A2412;border:2px dashed #B98552;border-radius:8px;font-weight:700}
-.pirate .opt[aria-pressed=true]{background:#F6D27A;border-style:solid;border-color:#7A4E2A}
-.pirate .cur{color:#9C2F2F}
-.pirate .pips i{border-radius:50%;background:#9C2F2F;box-shadow:0 0 0 2px #3A2412}
-.pirate .btn{background:#9C2F2F;color:#F6E7C1;border-radius:8px;border:3px solid #3A2412;font-family:"Pirata One",serif;font-weight:400;font-size:21px}
-.pirate .btn.alt{background:#7A4E2A}
-.pirate .slots span{background:#E9D3A1;color:#3A2412;border:3px solid #7A4E2A;border-radius:50%}
-.pirate .slots b{background:#3A2412;color:#F6E7C1;border-radius:6px}
-.pirate .coins i{background:radial-gradient(circle at 35% 35%,#FFE39A,#C9952E);border:2px solid #7A5512}
-.pirate .menu a{color:#3A2412;border-bottom:2px dashed #B98552}
-.pirate .menu a:hover,.pirate .menu a:focus-visible{background:#F6D27A}
-.pirate .fb{color:#1E6B3A}
-.pirate .fb.bad{color:#9C2F2F}
-.pirate .dmg{color:#9C2F2F;font-family:"Pirata One",serif;font-weight:400;font-size:36px;text-shadow:2px 2px 0 #F6E7C1}
-.pirate .banner{background:#7A4E2A;color:#F6E7C1;border:3px solid #3A2412;border-radius:10px;font-family:"Pirata One",serif;font-weight:400;font-size:34px}
-.pirate code,.pirate pre{background:#06263A;color:#F6E7C1}
+/* Kit pirate : parchemin, bord cuir, filet intérieur */
+.pirate{--band:#0F2230;--band-ink:#F1E3C2;--band-muted:#B5C3C9;--surface:#F1E3C2;--elevated:#FBF3DE;--ink:#2E1D0F;--muted:#6A5034;
+  --accent:#8E2A2A;--accent-ink:#FFF6E6;--accent-soft:rgba(142,42,42,.10);--line:#6B4424;--line-strong:#A27A52;--line-soft:#D8C49B;
+  --success:#2F6B45;--danger:#9C2F2F;--hp:#B03A3A;--track:rgba(0,0,0,.10);--radius:4px;--bw:2px;
+  --display:"IM Fell English SC",serif;--dw:400;--hud-bg:rgba(241,227,194,.94);--hud-ink:#2E1D0F;--hud-muted:#6A5034;
+  --dmg:#8E2A2A;--dmg-line:#FFF6E6;--code-bg:#08161F;--code-ink:#F1E3C2;--scene:#16394D}
+.pirate .win{box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.pirate .win::after{content:"";position:absolute;inset:4px;border:1px solid #B98552;border-radius:2px;pointer-events:none}
+.pirate .plate{font-size:17px}
+.pirate .hud,.pirate .foehud{border:2px solid #6B4424}
+.pirate .scene{border:2px solid #6B4424}
+.pirate .opt{border-width:1px}
+.pirate .sheet{box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.pirate .slot b{background:#2E1D0F;color:#F1E3C2}
+.pirate .cta:active{transform:translateY(1px);filter:brightness(.92)}
 
-/* Arc-en-ciel : nuages ronds, bordure arc-en-ciel */
-.rainbow{background:linear-gradient(180deg,#FFE3F1,#E4E9FF);color:#3B2A5C;font-family:"Baloo 2",sans-serif}
-.rainbow h2{font-family:"Baloo 2",sans-serif;font-weight:800;color:#C2358E}
-.rainbow .lead{color:#5A4A7A;font-family:Nunito,sans-serif}
-.rainbow .win{border:5px solid transparent;border-radius:26px;background:linear-gradient(#FFFFFF,#FFFFFF) padding-box,linear-gradient(90deg,#FF7A7A,#FFB347,#FFE066,#6EDC8C,#5CC8FF,#A78BFA) border-box;box-shadow:0 10px 0 rgba(194,53,142,.18)}
-.rainbow .who{background:#C2358E;color:#FFFFFF;border-radius:999px;font-family:"Baloo 2",sans-serif;font-size:17px}
-.rainbow .dlg p,.rainbow .q h3{font-family:Nunito,sans-serif}
-.rainbow .foe{color:#C2358E}
-.rainbow .opt{color:#3B2A5C;background:#F6F1FF;border-radius:999px;font-weight:700;font-family:Nunito,sans-serif}
-.rainbow .opt[aria-pressed=true]{background:#FFE066;box-shadow:inset 0 0 0 3px #C2358E}
-.rainbow .cur{color:#C2358E}
-.rainbow .pips i{border-radius:50%;background:#FF5FA2;box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #C2358E}
-.rainbow .btn{background:#C2358E;color:#FFFFFF;border-radius:999px;font-family:"Baloo 2",sans-serif;font-size:19px;box-shadow:0 5px 0 #8E1F67}
-.rainbow .btn:active{box-shadow:0 2px 0 #8E1F67}
-.rainbow .btn.alt{background:#A78BFA;box-shadow:0 5px 0 #6E54C4}
-.rainbow .slots span{background:#FFFFFF;border-radius:50%;color:#C2358E;box-shadow:inset 0 0 0 3px #F6C7E4}
-.rainbow .slots b{background:#C2358E;color:#FFFFFF;border-radius:999px}
-.rainbow .coins i{background:radial-gradient(circle at 35% 35%,#FFF6B0,#FFC93C);box-shadow:0 0 0 2px #F29E2E}
-.rainbow .menu a{color:#3B2A5C;border-radius:999px;background:#F6F1FF;font-family:Nunito,sans-serif}
-.rainbow .menu a:hover,.rainbow .menu a:focus-visible{background:#FFE066}
-.rainbow .fb{color:#1F8A4C}
-.rainbow .fb.bad{color:#C2358E}
-.rainbow .dmg{color:#C2358E;font-family:"Baloo 2",sans-serif;font-size:34px;text-shadow:0 3px 0 #FFFFFF}
-.rainbow .banner{background:#FFFFFF;color:#C2358E;border-radius:999px;box-shadow:0 0 0 5px #FFE066,0 10px 0 rgba(194,53,142,.25);font-family:"Baloo 2",sans-serif}
-.rainbow code,.rainbow pre{background:#FFFFFF;color:#3B2A5C}
+/* Kit arc-en-ciel : clair, arrondi, l'arc-en-ciel réduit à la plaque */
+.rainbow{--band:#FBEFF5;--band-ink:#35234F;--band-muted:#6B5A80;--surface:#FFFFFF;--elevated:#F6EEFF;--ink:#35234F;--muted:#6B5A80;
+  --accent:#B42F84;--accent-ink:#FFFFFF;--accent-soft:rgba(180,47,132,.08);--line:#E7CFE2;--line-strong:#D3B4CC;--line-soft:#F1E2EE;
+  --success:#23705A;--danger:#A8365A;--hp:#D6457F;--track:rgba(0,0,0,.08);--radius:14px;--bw:2px;
+  --display:"Fredoka",sans-serif;--dw:600;--hud-bg:rgba(255,255,255,.9);--hud-ink:#35234F;--hud-muted:#6B5A80;
+  --dmg:#B42F84;--dmg-line:#FFFFFF;--code-bg:#FFFFFF;--code-ink:#35234F;--scene:#F3DDF0}
+.rainbow .plate{overflow:visible;padding-top:4px;height:28px;top:-14px}
+.rainbow .plate::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:8px 8px 0 0;background:linear-gradient(90deg,#E5484D 0 17%,#F08A24 17% 33%,#E8C21B 33% 50%,#3DAA6A 50% 67%,#3A8DDE 67% 83%,#8A5CD6 83%)}
+.rainbow .win,.rainbow .sheet{box-shadow:0 12px 32px rgba(107,56,98,.12)}
+.rainbow .opt{border-width:2px;border-color:var(--line)}
+.rainbow .opt .key{border-radius:50%}
+.rainbow .slot b{background:#35234F;color:#FFFFFF}
+.rainbow .cta:active{transform:translateY(1px);filter:brightness(.92)}
+.rainbow details pre{box-shadow:inset 0 0 0 2px var(--line)}
 
-@media(max-width:900px){.kit{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){
-  .opt{transition:background .15s}
-  .pixel .tile .ic{animation:bob 1.2s steps(2) infinite}
-  .pixel .tile:nth-child(2) .ic{animation-delay:-.3s}
-  .pixel .tile:nth-child(3) .ic{animation-delay:-.6s}
-  .pixel .tile:nth-child(4) .ic{animation-delay:-.9s}
-  .pixel .tile .arrow{animation:blink .6s steps(1) infinite}
-  .pixel .new{animation:blink 1s steps(1) infinite}
-  .pixel .stars i{animation:twinkle 2.4s steps(3) infinite}
-  .pixel .opt[aria-pressed=true] .cur{animation:nudge .5s steps(2) infinite}
+  .opt,.mrow,.cta,.slot{transition:background-color .16s cubic-bezier(.2,.7,.2,1),opacity .16s,border-color .16s,transform .1s,filter .1s}
+  .gauge i{transition:width .4s cubic-bezier(.3,0,.2,1)}
+  .pixel .gauge i{transition-timing-function:steps(4)}
+  .dlg .more{transition:opacity .16s}
+  .mrow[aria-current=true] .cur{animation:nudge 1.2s cubic-bezier(.4,0,.6,1) infinite}
+  .pixel .mrow[aria-current=true] .cur{animation-timing-function:steps(2)}
+  .sheet{animation:rise .28s cubic-bezier(.2,.7,.2,1)}
+  .pixel .sheet{animation-timing-function:steps(4)}
+  .rainbow .sheet{animation-timing-function:cubic-bezier(.2,.8,.3,1.15)}
 }
-@keyframes bob{50%{transform:translateY(-4px)}}
-@keyframes blink{50%{opacity:0}}
-@keyframes twinkle{0%,100%{opacity:0}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .sheet{animation:fade .12s linear}
+  .cta:active{transform:none}
+}
 @keyframes nudge{50%{transform:translateX(3px)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 </style>
 </head>
 <body>
-<header class="band top"><div class="wrap">
-<h1>Styles de menu par univers</h1>
-<p>Chaque univers apporte son propre kit d'interface : cadre de fenêtre, dialogue, menu de réponses, boutons, barre d'état et menu du QG, avec ses animations. Les écrans restent les mêmes, seul l'habillage change. Essayez : cliquez une réponse puis « Valider » (bonne réponse 10 cm), tentez une mauvaise réponse, utilisez les jokers, survolez le menu du QG.</p>
-<nav aria-label="Univers"><a href="#pixel">Fantasy pixel</a><a href="#pirate">Pirates</a><a href="#rainbow">Arc-en-ciel</a></nav>
+<header class="top"><div class="wrap">
+<p class="logo">Flamel<span>Kits de menus</span></p>
+<nav aria-label="Univers"><ul class="tabs"><li><a href="#pixel">Fantasy rétro</a></li><li><a href="#pirate">Pirates</a></li><li><a href="#rainbow">Arc-en-ciel</a></li></ul></nav>
 </div></header>
+<div class="wrap intro"><p>Chaque univers habille les mêmes quatre pièces : <strong>dialogue, combat, barre d'état et menu du QG</strong>. Le décor, les couleurs et la police de titre changent, la structure jamais. Le combat est jouable : choisis une réponse (la bonne est 10 cm), essaie une erreur, utilise les jokers.</p></div>
 <main id="kits"></main>
-<footer class="band"><div class="wrap"><p class="note">Contenu d'exemple : noms des PNJ et des ennemis, question, nombre de pièces et gains sont illustratifs. Les PV suivent la spécification (5 cœurs, ennemi à 3 PV, 1 PV par coup). Chaque kit lit son univers dans public/worlds/worlds.js (fantasy-pixel, pirate, licorne) : nom du PNJ, ennemi, jokers et monnaie viennent des assets de Codex ; si l'univers manque, le kit garde son rendu intégré. Référence : spécification, § 4, § 6 et § 13 (champ ui), question ouverte Q39.</p></div></footer>
+<footer class="foot"><div class="wrap"><p>Contenu d'exemple : noms, question, pièces et gains sont illustratifs. PV selon la spécification : 5 cœurs, ennemi à 3 PV, 1 PV par coup. Chaque kit lit son univers dans public/worlds/worlds.js (fantasy-pixel, pirate, licorne) ; si l'univers manque, il garde son rendu intégré. Règles : docs/maquettes/design-system.md.</p></div></footer>
 <div class="fx" id="fx" aria-hidden="true"></div>
 <script src="../../public/worlds/worlds.js"></script>
 <script>
@@ -210,235 +259,273 @@ pre{overflow-x:auto;padding:12px;border-radius:8px;font:13px/1.5 ui-monospace,Co
     rows.forEach((row, y) => [...row].forEach((ch, x) => { if (PAL[ch]) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${PAL[ch]}"/>`; }));
     return `<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
   };
-  const ICON = {
+  const PIX = {
     coin: px(['..kkkk..', '.kyyyyk.', 'kyywyyok', 'kywyyyok', 'kyyyyyok', 'kyyyyook', '.kooook.', '..kkkk..']),
     book: px(['.kkkk..kkkk.', 'kwwwwkkwwwwk', 'kwllwkkwllwk', 'kwwwwkkwwwwk', 'kwllwkkwllwk', 'kwwwwkkwwwwk', 'kwllwkkwllwk', 'kwwwwkkwwwwk', 'kkkkkkkkkkkk', '.....kk.....']),
     bag: px(['....kkkk....', '...k....k...', '...k....k...', '..kkkkkkkk..', '.knnnnnnnnk.', 'knnnnnnnnnnk', 'knnnnyynnnnk', 'knnnyyyynnnk', 'knnnnyynnnnk', 'knnnnnnnnnnk', '.knnnnnnnnk.', '..kkkkkkkk..']),
     orb: px(['....kkkk....', '..kkppppkk..', '.kppwwppppk.', '.kpwwppppbk.', 'kppwppppppbk', 'kpppppppppbk', 'kppppppppbbk', '.kpppppbbbk.', '..kkppppkk..', '...kkkkkk...', '..knnnnnnk..', '.kkkkkkkkkk.']),
-    map: px(['kkkkkkkkkkkk', 'kccccccccgck', 'kcrccccgggck', 'kccrccccgcck', 'kcccrcccccck', 'kgcccrcccrck', 'kggccrrcrcck', 'kgcccccrcrck', 'kcccccccccck', 'kkkkkkkkkkkk']),
-    pip: px(['.kk.', 'krrk', 'krrk', '.kk.'])
+    map: px(['kkkkkkkkkkkk', 'kccccccccgck', 'kcrccccgggck', 'kccrccccgcck', 'kcccrcccccck', 'kgcccrcccrck', 'kggccrrcrcck', 'kgcccccrcrck', 'kcccccccccck', 'kkkkkkkkkkkk'])
   };
-  const PIXEL_HEART = (on) => `<svg viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="#07081A" d="M1 0h2v1h1V0h2v1h1v3H6v1H5v1H2V5H1V4H0V1h1z"/><path fill="${on ? '#FF4D6D' : '#3A3F7A'}" d="M1 1h2v1h1V1h2v2H5v1H4v1H3V4H2V3H1z"/></svg>`;
-  const ROUND_HEART = (on, fill, empty, line) => `<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M13 22S2 15 2 8a5.5 5.5 0 0 1 11-1 5.5 5.5 0 0 1 11 1c0 7-11 14-11 14z" fill="${on ? fill : empty}" stroke="${line}" stroke-width="2"/></svg>`;
+  // Pictos maison : grille de 24, trait 2 px, extrémités arrondies (kits non pixel).
+  const line = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${extra}<path d="${d}"/></svg>`;
+  const LINE_ICON = {
+    book: line('M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z'),
+    bag: line('M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2'),
+    orb: line('M8 20h8M10 16l-1 4M14 16l1 4', '<circle cx="12" cy="10" r="6"/>'),
+    map: line('M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14'),
+    shield: line('M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z'),
+    hint: line('M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z'),
+    fifty: line('M12 4v16', '<circle cx="12" cy="12" r="8"/>')
+  };
+  const CHEV = line('M9 6l6 6-6 6').replace('<svg', '<svg class="chev"');
+  const CHECK = line('M5 12l5 5 9-10');
+  const CROSS = line('M6 6l12 12M18 6L6 18');
+  const INFO = line('M12 11v5M12 8h.01', '<circle cx="12" cy="12" r="9"/>');
+  const PIXEL_HEART = (on) => `<svg viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="#07081A" d="M1 0h2v1h1V0h2v1h1v3H6v1H5v1H2V5H1V4H0V1h1z"/><path fill="${on ? '#FF5C77' : '#5A5F9C'}" d="M1 1h2v1h1V1h2v2H5v1H4v1H3V4H2V3H1z"/></svg>`;
+  const ROUND_HEART = (fill) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S3 15 3 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 2.5C21 15 12 21 12 21z" fill="${fill}"/></svg>`;
+  const ROUND_COIN = (fill, edge) => `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="${fill}" stroke="${edge}" stroke-width="1.5"/><circle cx="8" cy="8" r="3.5" fill="none" stroke="${edge}" stroke-width="1.2"/></svg>`;
+
   const KITS = [
-    { id: 'pixel', world: 'fantasy-pixel', title: 'Fantasy pixel, cadre de RPG rétro',
-      lead: "Fenêtres bleu nuit au cadre crénelé en pixels, police pixel lisible, icônes pixel art, curseur ▶ qui pointe le choix actif, animations en pas saccadés comme sur une console 16 bits.",
-      npc: 'Maître Orin', foe: 'Gobelin des calculs', heart: (on) => PIXEL_HEART(on), cursor: '▶', pixel: true,
-      parts: ['#FFD866', '#FF4D6D', '#7CF29A', '#5CC8FF', '#FFF6D8'], ease: 'steps(6)',
-      css: "--ui-frame: url(ui/frame.svg) 3 repeat; /* cadre 9x9 pixels, image-rendering: pixelated */\n--ui-bg: linear-gradient(#262B78, #141742);\n--ui-ink: #F1EBD3;\n--ui-accent: #FFD866;\n--ui-font-display: 'Jersey 10';\n--ui-font-body: 'DotGothic16';\n--ui-motion: steps(6);" },
-    { id: 'pirate', world: 'pirate', title: 'Pirates, bois et parchemin',
-      lead: "Panneaux de parchemin cerclés de bois, cartouche de nom façon planche clouée, choix en pointillés comme une carte au trésor, boutons rouge corsaire.",
-      npc: 'Vieux Loup', foe: 'Crabe grognon', heart: (on) => ROUND_HEART(on, '#C8323A', '#E9D3A1', '#3A2412'), cursor: '✕',
-      parts: ['#FFE39A', '#C9952E', '#F6E7C1', '#9C2F2F'], ease: 'cubic-bezier(.2,.7,.3,1)',
-      css: "--ui-bg: linear-gradient(160deg, #F7E8C4, #E9D3A1);\n--ui-border: 7px solid #7A4E2A;\n--ui-ink: #3A2412;\n--ui-accent: #9C2F2F;\n--ui-font-display: 'Pirata One';\n--ui-font-body: 'Nunito';" },
-    { id: 'rainbow', world: 'licorne', title: 'Arc-en-ciel, nuages et bordure arc-en-ciel',
-      lead: "Bulles blanches très arrondies avec une bordure arc-en-ciel, boutons en pastille qui s'enfoncent, couleurs douces et texte bien contrasté pour les plus jeunes.",
-      npc: 'Plume', foe: 'Nuage boudeur', heart: (on) => ROUND_HEART(on, '#FF5FA2', '#FFFFFF', '#C2358E'), cursor: '★',
-      parts: ['#FF7A7A', '#FFB347', '#FFE066', '#6EDC8C', '#5CC8FF', '#A78BFA'], ease: 'cubic-bezier(.2,.8,.3,1.2)',
-      css: "--ui-border: 5px solid; /* dégradé arc-en-ciel en border-box */\n--ui-bg: #FFFFFF;\n--ui-ink: #3B2A5C;\n--ui-accent: #C2358E;\n--ui-font-display: 'Baloo 2';\n--ui-font-body: 'Nunito';" }
+    { id: 'pixel', world: 'fantasy-pixel', title: 'Fantasy rétro',
+      lead: 'Fenêtre bleu nuit à double trait de 3 px, titres en Pixelify Sans, icônes sur grille de 16, mouvements en 4 pas.',
+      npc: 'Maître Orin', foe: 'Gobelin des calculs', hub: 'Quartier général', pixel: true,
+      heart: (on) => PIXEL_HEART(on), coin: () => PIX.coin,
+      css: '"ui": {\n  "background": "#10122E", "surface": "#1A1E4A", "elevated": "#252A63",\n  "ink": "#F1EBD3", "muted": "#C3BFDD",\n  "accent": "#FFD866", "accentInk": "#10122E",\n  "border": "#E9E2C8", "success": "#8BD48F", "danger": "#FF9AA6",\n  "radius": "0px", "borderWidth": "3px",\n  "fontFamily": "\'Atkinson Hyperlegible Next\', system-ui, sans-serif",\n  "fontDisplay": "\'Pixelify Sans\', monospace",\n  "frame": "ui/frame.svg"\n}' },
+    { id: 'pirate', world: 'pirate', title: 'Pirates',
+      lead: 'Parchemin bordé de cuir avec un filet intérieur, titres en IM Fell English SC, bouton rouge corsaire, choix séparés par des filets pleins.',
+      npc: 'Vieux Loup', foe: 'Crabe grognon', hub: 'Pont du navire',
+      heart: (on) => ROUND_HEART(on ? '#B03A3A' : '#6A5034'), coin: () => ROUND_COIN('#D9A845', '#6B4424'),
+      css: '"ui": {\n  "background": "#0F2230", "surface": "#F1E3C2", "elevated": "#FBF3DE",\n  "ink": "#2E1D0F", "muted": "#6A5034",\n  "accent": "#8E2A2A", "accentInk": "#FFF6E6",\n  "border": "#6B4424", "success": "#2F6B45", "danger": "#9C2F2F",\n  "radius": "4px", "borderWidth": "2px",\n  "fontFamily": "\'Atkinson Hyperlegible Next\', system-ui, sans-serif",\n  "fontDisplay": "\'IM Fell English SC\', serif"\n}' },
+    { id: 'rainbow', world: 'licorne', title: 'Arc-en-ciel',
+      lead: 'Fenêtres blanches très arrondies pour les plus jeunes, titres en Fredoka. L’arc-en-ciel se limite à une bande sur la plaque de nom.',
+      npc: 'Plume', foe: 'Nuage boudeur', hub: 'Maison des nuages',
+      heart: (on) => ROUND_HEART(on ? '#D6457F' : '#6B5A80'), coin: () => ROUND_COIN('#F2C94C', '#B07A12'),
+      css: '"ui": {\n  "background": "#FBEFF5", "surface": "#FFFFFF", "elevated": "#F6EEFF",\n  "ink": "#35234F", "muted": "#6B5A80",\n  "accent": "#B42F84", "accentInk": "#FFFFFF",\n  "border": "#E7CFE2", "success": "#23705A", "danger": "#A8365A",\n  "radius": "14px", "borderWidth": "2px",\n  "fontFamily": "\'Atkinson Hyperlegible Next\', system-ui, sans-serif",\n  "fontDisplay": "\'Fredoka\', sans-serif"\n}' }
   ];
-  const Q = { text: 'ABC est rectangle en A, avec AB = 6 cm et AC = 8 cm. Combien mesure BC ?', opts: ['7 cm', '10 cm', '12 cm', '14 cm'], good: 1 };
+  const Q = { text: 'ABC est rectangle en A, avec AB = 6 cm et AC = 8 cm. Combien mesure BC ?', opts: ['7 cm', '10 cm', '12 cm', '14 cm'], good: 1,
+    why: 'BC² = 36 + 64 = 100, donc BC = 10 cm.', hint: 'Additionne les carrés des deux petits côtés.' };
+  const TAUNT = '« Personne ne passe sans répondre ! »';
   const LINE = "Le grand côté d'un triangle rectangle, c'est l'hypoténuse. Son carré vaut la somme des carrés des deux autres côtés.";
-  const MENU = ['Leçons', 'Boutique', 'Conseillère', 'Carte'];
   const QG = [
-    { name: 'Leçons', sub: '3 maîtres t\'attendent', ic: 'book', isNew: true },
+    { name: 'Leçons', sub: '3 maîtres t’attendent', ic: 'book', isNew: true },
     { name: 'Boutique', sub: 'Jokers et potions', ic: 'bag' },
     { name: 'Conseillère', sub: 'Lis ton avenir', ic: 'orb' },
     { name: 'Carte', sub: '4 rencontres et le boss', ic: 'map' }
   ];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const clean = (s) => String(s).replace(/­/g, '');
+
   // Les kits prennent les noms et les sprites de leur univers dans public/worlds/worlds.js (assets de Codex).
   const WORLDS = Array.isArray(globalThis.FLAMEL_WORLDS) ? globalThis.FLAMEL_WORLDS : [];
   const assetUrl = (w, file) => new URL(`${w.id}/${file}`, globalThis.FLAMEL_ASSET_BASE).href;
   const img = (w, file) => `<img src="${esc(assetUrl(w, file))}" alt="" aria-hidden="true">`;
   KITS.forEach((k) => {
-    k.icons = k.pixel ? CODEX : {};
-    k.names = { shield: 'Bou\u00ADclier', hint: 'In\u00ADdice', fifty: '50/50' };
+    k.icons = k.pixel ? CODEX : { shield: LINE_ICON.shield, hint: LINE_ICON.hint, fifty: LINE_ICON.fifty };
+    k.names = { shield: 'Bouclier', hint: 'Indice', fifty: '50/50' };
     k.currency = 'pièces';
     k.source = null;
+    k.face = ''; k.sceneHub = ''; k.sceneFight = '';
     const w = WORLDS.find((entry) => entry.id === k.world);
     if (!w) return;
     k.source = w;
     k.npc = w.npcs[0].name;
     k.foe = w.zones[0].enemyName;
+    k.hub = w.vocab.hub || k.hub;
     k.currency = w.vocab.currency.toLowerCase();
     k.icons = { shield: img(w, w.items.shield.sprite), hint: img(w, w.items.hint.sprite), fifty: img(w, w.items.fiftyFifty.sprite), enemy: img(w, w.zones[0].enemy) };
     k.names = { shield: w.items.shield.name, hint: w.items.hint.name, fifty: w.items.fiftyFifty.name };
+    if (w.npcs[0].sprite) k.face = img(w, w.npcs[0].sprite);
+    if (w.hub) k.sceneHub = `url("${assetUrl(w, w.hub)}")`;
+    if (w.zones[0].bg) k.sceneFight = `url("${assetUrl(w, w.zones[0].bg)}")`;
   });
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fx = document.getElementById('fx');
   const host = document.getElementById('kits');
 
-  const slot = (k, key) => `<span data-j="${key}" title="${esc(k.names[key].replace(/\u00AD/g, ''))}">${k.icons[key] || esc(k.names[key])}<b>x1</b></span>`;
-  const qgPixel = () => `<div class="win qg"><div class="stars">${Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 37) % 100}%;top:${(i * 53) % 100}%;animation-delay:${-(i * 0.37).toFixed(2)}s"></i>`).join('')}</div>
-      <h3>Quartier général</h3>
-      <ul class="tiles">${QG.map((t) => `<li><button type="button" class="tile" data-name="${esc(t.name)}"><span class="arrow" aria-hidden="true">▶</span><span class="ic">${ICON[t.ic]}</span><span><strong>${esc(t.name)}</strong><small>${esc(t.sub)}</small></span>${t.isNew ? '<span class="new">NEW</span>' : ''}</button></li>`).join('')}</ul>
-      <p class="qg-out" aria-live="polite"></p></div>`;
-  const qgPlain = (k) => `<nav class="win menu" aria-label="Menu du QG"><ul>${MENU.map((m) => `<li><a href="#${k.id}">${esc(m)}</a></li>`).join('')}</ul></nav>`;
+  const slot = (k, key) => `<button type="button" class="slot" data-j="${key}" aria-label="${esc(clean(k.names[key]))}, 1 restant" title="${esc(clean(k.names[key]))}">${k.icons[key] || ''}<b aria-hidden="true">1</b></button>`;
+  const qgMenu = (k) => `<nav class="win qg" aria-label="Menu du QG"><h3 class="wtitle">${esc(k.hub)}</h3><ul class="rows">${QG.map((t, i) => `<li><button type="button" class="mrow" aria-current="${i === 0}"><span class="cur" aria-hidden="true">▸</span><span class="ic">${k.pixel ? PIX[t.ic] : LINE_ICON[t.ic]}</span><span class="txt"><strong>${esc(t.name)}</strong><small>${esc(t.sub)}</small></span>${t.isNew ? '<span class="dot" aria-hidden="true"></span><span class="sr">nouvelle notion</span>' : ''}${CHEV}</button></li>`).join('')}</ul></nav>`;
 
   host.innerHTML = KITS.map((k) => `
-  <section class="band ${k.id}" id="${k.id}"><div class="wrap kit">
-    <h2>${esc(k.title)}</h2>
-    <p class="lead">${esc(k.lead)}</p>
-    <p class="label src">${k.source ? `Assets : univers « ${esc(k.source.name)} » (public/worlds/${esc(k.source.id)})` : (WORLDS.length ? `Univers ${esc(k.world)} absent de public/worlds/worlds.js` : 'Assets des univers non chargés (public/worlds/worlds.js introuvable)') + ' : rendu intégré'}</p>
-    <div class="col">
-      <p class="label">Boîte de dialogue d'un PNJ (cliquez pour la rejouer)</p>
-      <div class="win dlg" tabindex="0"><span class="who">${esc(k.npc)}</span><p>${esc(LINE)}</p></div>
-      <p class="label">Combat : menu de réponses</p>
-      <div class="win q">
-        <div class="foe">${k.icons.enemy ? `<span class="spr">${k.icons.enemy}</span>` : ''}<span>${esc(k.foe)}</span><span class="pips" aria-label="PV de l'ennemi">${[0, 1, 2].map(() => `<i>${k.pixel ? ICON.pip : ''}</i>`).join('')}</span></div>
-        <h3>${esc(Q.text)}</h3>
-        <ul>${Q.opts.map((o, i) => `<li><button type="button" class="opt" data-i="${i}" aria-pressed="false"><span class="cur" aria-hidden="true">${k.cursor}</span>${esc(o)}</button></li>`).join('')}</ul>
-        <div class="row">
-          <button type="button" class="btn ok">Valider</button>
-          <button type="button" class="btn alt use" data-j="hint">${k.icons.hint || ''}${esc(k.names.hint)}</button>
-          <button type="button" class="btn alt use" data-j="fifty">${k.icons.fifty || ''}${esc(k.names.fifty)}</button>
-          <button type="button" class="btn alt use shieldbtn" data-j="shield" hidden>${k.icons.shield || ''}${esc(k.names.shield)}</button>
-          <button type="button" class="btn alt reset" hidden>Rejouer</button>
-        </div>
-        <p class="fb" aria-live="polite"></p>
-      </div>
+  <section class="band ${k.id}" id="${k.id}" aria-labelledby="${k.id}-t"><div class="wrap">
+    <div class="head">
+      <h2 id="${k.id}-t">${esc(k.title)}</h2>
+      <p>${esc(k.lead)}</p>
+      <p class="src">${k.source ? `Assets : univers « ${esc(k.source.name)} » (public/worlds/${esc(k.source.id)})` : (WORLDS.length ? `Univers ${esc(k.world)} absent de public/worlds/worlds.js` : 'Assets des univers non chargés (public/worlds/worlds.js introuvable)') + ', rendu intégré'}</p>
     </div>
-    <div class="col">
-      <p class="label">Barre d'état</p>
-      <div class="win hud">
-        <div class="hearts" aria-label="Cœurs"></div>
-        <div class="coins">${k.pixel ? ICON.coin : '<i aria-hidden="true"></i>'}<span class="n">42</span>&nbsp;${esc(k.currency)}</div>
-        <div class="slots" aria-label="Jokers">${slot(k, 'shield')}${slot(k, 'hint')}${slot(k, 'fifty')}</div>
+    <div class="kit">
+      <div class="col">
+        <p class="label">Dialogue d'un PNJ, touche pour compléter ou rejouer</p>
+        <div class="win dlg" tabindex="0" role="button" aria-label="Réplique de ${esc(k.npc)}"><span class="plate">${esc(k.npc)}</span>${k.face ? `<span class="face">${k.face}</span>` : ''}<p><span class="sr">${esc(LINE)}</span><span class="vis" aria-hidden="true">${esc(LINE)}</span></p><span class="more" aria-hidden="true">▼</span></div>
+        <p class="label">Combat</p>
+        <div>
+          <div class="scene" style="${k.sceneFight ? `--scene:${esc(k.sceneFight)} center/cover no-repeat,var(--band)` : ''}">
+            <span class="actor">${k.icons.enemy || (k.pixel ? CODEX.enemy : '<span class="ghost"></span>')}</span>
+            <div class="foehud"><span class="name">${esc(k.foe)}</span><div class="row"><span class="gauge"><i class="foehp" style="width:100%"></i></span><span class="val">3 sur 3</span></div></div>
+          </div>
+          <div class="win q">
+            <p class="taunt">${esc(TAUNT)}</p>
+            <h3 class="qtext">${esc(Q.text)}</h3>
+            <p class="hintline" hidden>${INFO.replace('<svg', '<svg width="20" height="20" style="flex:none"')}<span></span></p>
+            <ol class="opts">${Q.opts.map((o, i) => `<li><button type="button" class="opt" data-i="${i}"><span class="key" aria-hidden="true">${'ABCD'[i]}</span><span>${esc(o)}</span><span class="sr st"></span></button></li>`).join('')}</ol>
+            <div class="tray">
+              <div class="sheet" hidden role="status"><h4></h4><p></p><div class="acts"><button type="button" class="lnk" hidden></button><button type="button" class="cta"></button></div></div>
+              <div class="jokers" role="group" aria-label="Jokers">${slot(k, 'shield')}${slot(k, 'hint')}${slot(k, 'fifty')}<span class="cap">Jokers</span></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <p class="label">Menu du QG</p>
-      ${k.pixel ? qgPixel() : qgPlain(k)}
-      <details><summary>Réglages du thème (proposition pour le champ ui)</summary><pre><code>${esc(k.css)}</code></pre></details>
+      <div class="col">
+        <p class="label">Barre d'état, posée sur le décor</p>
+        <div class="scene tall" style="${k.sceneHub ? `--scene:${esc(k.sceneHub)} center/cover no-repeat,var(--band)` : ''}">
+          <div class="hud" role="group" aria-label="État du joueur">
+            <span class="lvl"><span>Nv 4</span><span class="gauge xp" role="img" aria-label="40 sur 100 XP"><i style="width:40%"></i></span></span>
+            <span class="hearts" role="img"></span>
+            <span class="coins" title="${esc(k.currency)}">${k.coin()}<span class="n">42</span><span class="sr">${esc(k.currency)}</span></span>
+          </div>
+        </div>
+        <p class="label">Menu du QG</p>
+        ${qgMenu(k)}
+        <details><summary>Jetons du thème (champ ui)</summary><pre><code>${esc(k.css)}</code></pre></details>
+      </div>
     </div>
   </div></section>`).join('');
 
   const center = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
-  const spawn = (cls, html, sec) => { const e = document.createElement('div'); if (cls) e.className = cls; e.innerHTML = html; const wrap = document.createElement('div'); wrap.className = sec.className.split(' ').find((c) => KITS.some((k) => k.id === c)); wrap.style.cssText = 'position:absolute;left:0;top:0;background:none'; wrap.appendChild(e); fx.appendChild(wrap); return { wrap, e }; };
-  const burst = (k, sec, at, n) => {
+  const floatText = (k, text, at) => {
     if (calm) return;
-    for (let i = 0; i < n; i++) {
-      const s = 6 + Math.round(Math.random() * 6), a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 90;
-      const { wrap, e } = spawn('', '', sec);
-      const shape = k.id === 'pixel' ? '0' : k.id === 'pirate' ? '50%' : '2px';
-      e.style.cssText = `width:${s}px;height:${s}px;background:${k.parts[i % k.parts.length]};border-radius:${shape};${k.id === 'rainbow' ? 'transform:rotate(45deg);' : ''}`;
-      wrap.animate([{ transform: `translate(${at.x}px,${at.y}px)`, opacity: 1 }, { transform: `translate(${at.x + Math.cos(a) * d}px,${at.y + Math.sin(a) * d + 30}px)`, opacity: 0 }], { duration: 700 + Math.random() * 300, easing: k.ease }).onfinish = () => wrap.remove();
-    }
+    const wrap = document.createElement('div'); wrap.className = k.id;
+    const e = document.createElement('div'); e.className = 'dmg'; e.textContent = text; wrap.appendChild(e); fx.appendChild(wrap);
+    wrap.animate([{ transform: `translate(${at.x - 12}px,${at.y - 14}px)`, opacity: 1 }, { transform: `translate(${at.x - 12}px,${at.y - 38}px)`, opacity: 1, offset: .6 }, { transform: `translate(${at.x - 12}px,${at.y - 38}px)`, opacity: 0 }], { duration: 600, easing: k.pixel ? 'steps(4)' : 'cubic-bezier(.2,.7,.2,1)' }).onfinish = () => wrap.remove();
   };
-  const floatText = (cls, text, sec, at, ease) => {
-    const { wrap } = spawn(cls, esc(text), sec);
-    const anim = wrap.animate([{ transform: `translate(${at.x - 20}px,${at.y}px) scale(.6)`, opacity: 0 }, { transform: `translate(${at.x - 20}px,${at.y - 30}px) scale(1.2)`, opacity: 1, offset: .3 }, { transform: `translate(${at.x - 20}px,${at.y - 70}px) scale(1)`, opacity: 0 }], { duration: calm ? 600 : 1000, easing: ease });
-    anim.onfinish = () => wrap.remove();
-  };
-  const banner = (text, sec, ease) => {
-    const { wrap, e } = spawn('banner', esc(text), sec);
-    wrap.style.cssText = 'position:absolute;inset:0;background:none';
-    e.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.1)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: .8 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 0 }], { duration: 1800, easing: ease }).onfinish = () => wrap.remove();
-  };
-  const shake = (el, ease) => { if (!calm) el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(0)' }], { duration: 360, easing: ease }); };
-  const pop = (el) => { if (!calm) el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 300 }); };
-  const flyCoins = (k, sec, from, coinsEl, count, done) => {
-    const to = center(coinsEl.querySelector('svg, i'));
-    if (calm) { done(); return; }
-    let left = count;
-    for (let i = 0; i < count; i++) {
-      const { wrap, e } = spawn('', k.pixel ? ICON.coin : '', sec);
-      e.style.cssText = k.pixel ? 'width:20px;height:20px' : `width:18px;height:18px;border-radius:50%;background:${k.parts[0]};box-shadow:0 0 0 2px ${k.parts[1]}`;
-      wrap.animate([{ transform: `translate(${from.x}px,${from.y}px)` }, { transform: `translate(${(from.x + to.x) / 2}px,${Math.min(from.y, to.y) - 80}px)`, offset: .5 }, { transform: `translate(${to.x - 9}px,${to.y - 9}px)` }], { duration: 700, delay: i * 90, easing: k.ease, fill: 'backwards' }).onfinish = () => { wrap.remove(); pop(coinsEl); if (--left === 0) done(); };
-    }
-  };
-  const type = (p, text) => {
-    if (calm) { p.textContent = text; return; }
-    clearInterval(p._t); p.textContent = ''; let i = 0;
-    p._t = setInterval(() => { p.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(p._t); }, 22);
+  const shake = (el) => { if (!calm) el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(0)' }], { duration: 240 }); };
+  const flash = (el, k) => { if (!calm) el.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(3)' }, { filter: 'brightness(1)' }], { duration: 160, iterations: 2, easing: k.pixel ? 'steps(2)' : 'linear' }); };
+  const pop = (el) => { if (!calm) el.animate([{ transform: 'scale(.8)' }, { transform: 'scale(1)' }], { duration: 200, easing: 'cubic-bezier(.2,.7,.2,1)' }); };
+  // Machine à écrire : la réplique entière occupe sa place dès le départ (partie à venir transparente),
+  // la fenêtre ne change pas de taille et le lecteur d'écran lit le texte complet.
+  const typeTo = (vis, text, i) => { vis.innerHTML = `${esc(text.slice(0, i))}<span class="rest">${esc(text.slice(i))}</span>`; };
+  const typer = (vis, text, done) => {
+    clearInterval(vis._t);
+    if (calm) { vis.textContent = text; done(); return; }
+    let i = 0; typeTo(vis, text, 0);
+    vis._t = setInterval(() => { typeTo(vis, text, ++i); if (i >= text.length) { clearInterval(vis._t); vis._t = 0; vis.textContent = text; done(); } }, 25);
   };
 
   KITS.forEach((k) => {
     const sec = document.getElementById(k.id);
-    const box = sec.querySelector('.q'), opts = [...box.querySelectorAll('.opt')], fb = box.querySelector('.fb');
+    const box = sec.querySelector('.q'), opts = [...box.querySelectorAll('.opt')];
+    const sheet = box.querySelector('.sheet'), sheetT = sheet.querySelector('h4'), sheetP = sheet.querySelector('p');
+    const cta = sheet.querySelector('.cta'), lnk = sheet.querySelector('.lnk');
+    const hintEl = box.querySelector('.hintline'), hintTxt = hintEl.querySelector('span');
     const heartsEl = sec.querySelector('.hearts'), coinsEl = sec.querySelector('.coins'), nEl = coinsEl.querySelector('.n');
-    const pips = [...box.querySelectorAll('.pips i')];
-    const shieldBtn = box.querySelector('.shieldbtn'), resetBtn = box.querySelector('.reset'), okBtn = box.querySelector('.ok');
-    const dlg = sec.querySelector('.dlg'), dlgP = dlg.querySelector('p');
-    let st;
-    const drawHearts = () => { heartsEl.innerHTML = Array.from({ length: 5 }, (_, i) => `<span>${k.heart(i < st.hearts)}</span>`).join(''); heartsEl.setAttribute('aria-label', st.hearts + ' cœurs sur 5'); };
+    const foeBar = sec.querySelector('.foehp'), foeVal = sec.querySelector('.foehud .val'), actor = sec.querySelector('.actor');
+    const slots = Object.fromEntries([...box.querySelectorAll('.slot')].map((s) => [s.dataset.j, s]));
+    const dlg = sec.querySelector('.dlg'), dlgP = dlg.querySelector('.vis');
+    let st, onCta = null, onLnk = null;
+
+    const drawHearts = () => { heartsEl.innerHTML = Array.from({ length: 5 }, (_, i) => `<span class="${i < st.hearts ? '' : 'off'}">${k.heart(i < st.hearts)}</span>`).join(''); heartsEl.setAttribute('aria-label', `${st.hearts} cœurs sur 5`); };
+    const drawFoe = () => { foeBar.style.width = (st.foe / 3 * 100) + '%'; foeVal.textContent = `${st.foe} sur 3`; };
     const setJoker = (key, left) => {
-      st.jokers[key] = left;
-      sec.querySelectorAll(`.slots [data-j="${key}"]`).forEach((s) => { s.classList.toggle('used', left === 0); s.querySelector('b').textContent = 'x' + left; });
-      box.querySelectorAll(`.use[data-j="${key}"]`).forEach((b) => { b.disabled = left === 0; });
+      st.jokers[key] = left; const s = slots[key];
+      s.setAttribute('aria-disabled', String(left === 0)); s.querySelector('b').textContent = left;
+      s.setAttribute('aria-label', `${clean(k.names[key])}, ${left ? '1 restant' : 'épuisé'}`);
+    };
+    const hideSheet = () => { sheet.hidden = true; onCta = onLnk = null; };
+    const showSheet = (tone, title, text, ctaLabel, ctaFn, lnkLabel, lnkFn) => {
+      sheet.className = 'sheet ' + tone; sheet.hidden = false;
+      sheetT.innerHTML = (tone === 'ok' ? CHECK : CROSS) + `<span>${esc(title)}</span>`; sheetP.textContent = text;
+      cta.textContent = ctaLabel; onCta = ctaFn;
+      lnk.hidden = !lnkLabel; lnk.textContent = lnkLabel || ''; onLnk = lnkFn || null;
+      cta.focus({ preventScroll: true });
+    };
+    const resetQuestion = () => {
+      st.locked = false; hideSheet(); hintEl.hidden = true; slots.fifty.classList.remove('on');
+      opts.forEach((o, i) => { o.className = 'opt'; o.removeAttribute('aria-disabled'); o.querySelector('.key').textContent = 'ABCD'[i]; o.querySelector('.st').textContent = ''; });
     };
     const reset = () => {
-      st = { pick: -1, hearts: 3, foe: 3, coins: 42, jokers: {}, pending: false };
-      drawHearts(); nEl.textContent = st.coins;
+      st = { hearts: 3, foe: 3, coins: 42, jokers: {}, locked: false };
+      drawHearts(); drawFoe(); nEl.textContent = st.coins;
       ['shield', 'hint', 'fifty'].forEach((j) => setJoker(j, 1));
-      pips.forEach((p) => p.classList.remove('off'));
-      opts.forEach((o) => { o.setAttribute('aria-pressed', 'false'); o.classList.remove('gone'); });
-      fb.textContent = ''; fb.classList.remove('bad'); shieldBtn.hidden = true; resetBtn.hidden = true; okBtn.disabled = false;
+      resetQuestion();
     };
     reset();
-    opts.forEach((b) => b.addEventListener('click', () => {
-      if (st.pending) return;
-      st.pick = +b.dataset.i; opts.forEach((o) => o.setAttribute('aria-pressed', String(o === b))); fb.textContent = ''; fb.classList.remove('bad');
-    }));
-    okBtn.addEventListener('click', () => {
-      if (st.pending || st.foe === 0) return;
-      if (st.pick < 0) { fb.textContent = 'Choisis une réponse.'; shake(box, k.ease); return; }
-      const optEl = opts[st.pick];
-      if (st.pick === Q.good) {
-        const pip = pips[st.foe - 1]; st.foe -= 1;
-        burst(k, sec, center(optEl), 18);
-        floatText('dmg', '-1', sec, center(pip), k.ease);
-        if (!calm) pip.animate([{ transform: 'scale(1.6)', opacity: 1 }, { transform: 'scale(1)', opacity: .2 }], { duration: 400, easing: k.ease });
-        pip.classList.add('off');
-        fb.classList.remove('bad'); fb.textContent = st.foe ? `Bonne réponse ! ${k.foe} perd 1 PV.` : `${k.foe} est vaincu !`;
-        flyCoins(k, sec, center(optEl), coinsEl, 3, () => { st.coins += 3; nEl.textContent = st.coins; });
-        if (st.foe === 0) { okBtn.disabled = true; resetBtn.hidden = false; setTimeout(() => { banner('Victoire !', sec, k.ease); burst(k, sec, center(box), 40); }, 500); }
-        st.pick = -1; opts.forEach((o) => o.setAttribute('aria-pressed', 'false'));
-      } else {
-        shake(box, k.ease);
-        fb.classList.add('bad');
-        if (st.jokers.shield > 0) {
-          st.pending = true; fb.textContent = 'Raté… Sacrifier le bouclier pour garder ton cœur ?'; shieldBtn.hidden = false;
-          const target = heartsEl.children[st.hearts - 1];
-          if (target && !calm) target.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 400, iterations: 2 });
-        } else loseHeart();
-      }
-    });
+
     const loseHeart = () => {
       const target = heartsEl.children[st.hearts - 1];
-      floatText('dmg', '-1', sec, center(target), k.ease);
-      st.hearts -= 1; drawHearts(); shake(heartsEl, k.ease);
-      fb.textContent = st.hearts ? 'Aïe, un cœur de moins. Réessaie !' : 'Plus de cœurs : retour au QG pour réviser.';
-      if (!st.hearts) { okBtn.disabled = true; resetBtn.hidden = false; }
-      st.pending = false; shieldBtn.hidden = true;
+      st.hearts -= 1; drawHearts();
+      const emptied = heartsEl.children[st.hearts]; if (emptied) pop(emptied);
+      if (target) floatText(k, '-1', center(target));
     };
-    shieldBtn.addEventListener('click', () => {
-      setJoker('shield', 0); st.pending = false; shieldBtn.hidden = true;
-      if (!calm) heartsEl.animate([{ boxShadow: `0 0 0 0 ${k.parts[0]}`, transform: 'scale(1)' }, { boxShadow: `0 0 0 14px transparent`, transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 700, easing: k.ease });
-      burst(k, sec, center(heartsEl), 14);
-      fb.classList.remove('bad'); fb.textContent = 'Le bouclier encaisse le coup : ton cœur est sauvé !';
+    const answer = (i) => {
+      if (st.locked) return;
+      st.locked = true;
+      const pick = opts[i], good = opts[Q.good];
+      opts.forEach((o) => { o.setAttribute('aria-disabled', 'true'); if (o !== pick && !o.classList.contains('gone')) o.classList.add('locked'); });
+      pick.classList.add('picked');
+      setTimeout(() => {
+        pick.classList.remove('picked');
+        if (i === Q.good) {
+          pick.classList.add('good'); pick.querySelector('.key').innerHTML = CHECK; pick.querySelector('.st').textContent = ', bonne réponse';
+          flash(actor, k);
+          setTimeout(() => { st.foe -= 1; drawFoe(); floatText(k, '-1', center(actor)); st.coins += 3; nEl.textContent = st.coins; pop(nEl); }, calm ? 0 : 320);
+          if (st.foe - 1 === 0) showSheet('ok', 'Victoire', `${clean(k.foe)} est vaincu. Tu gagnes 12 ${k.currency}.`, 'Rejouer', reset);
+          else showSheet('ok', 'Juste !', Q.why, 'Continuer', resetQuestion);
+        } else {
+          pick.classList.remove('locked'); pick.classList.add('bad'); pick.querySelector('.key').innerHTML = CROSS; pick.querySelector('.st').textContent = ', mauvaise réponse';
+          good.classList.remove('locked', 'gone'); good.classList.add('good'); good.querySelector('.key').innerHTML = CHECK; good.querySelector('.st').textContent = ', la bonne réponse';
+          shake(box);
+          const after = () => { if (st.hearts === 0) showSheet('ko', 'Plus de cœurs', 'Retour au QG pour réviser la notion.', 'Rejouer', reset); else resetQuestion(); };
+          if (st.jokers.shield > 0) {
+            showSheet('ko', 'Pas tout à fait', Q.why, `Utiliser ${clean(k.names.shield).toLowerCase().startsWith('bouclier') ? 'le bouclier' : '« ' + clean(k.names.shield) + ' »'}`,
+              () => { setJoker('shield', 0); pop(slots.shield); showSheet('ok', 'Cœur protégé', 'Le bouclier a encaissé le coup.', 'Continuer', resetQuestion); },
+              'Continuer sans', () => { loseHeart(); if (st.hearts === 0) after(); else resetQuestion(); });
+          } else {
+            loseHeart();
+            showSheet('ko', 'Pas tout à fait', Q.why, 'Continuer', after);
+          }
+        }
+      }, calm ? 0 : 160);
+    };
+    opts.forEach((b) => b.addEventListener('click', () => { if (b.getAttribute('aria-disabled') !== 'true') answer(+b.dataset.i); }));
+    cta.addEventListener('click', () => onCta && onCta());
+    lnk.addEventListener('click', () => onLnk && onLnk());
+    slots.shield.addEventListener('click', () => {
+      if (!st.jokers.shield) return;
+      hintEl.hidden = false; hintTxt.textContent = 'Le bouclier se propose après une erreur.';
     });
-    box.querySelector('.use[data-j="hint"]').addEventListener('click', () => {
-      if (!st.jokers.hint || st.pending) return;
-      setJoker('hint', 0); fb.classList.remove('bad'); type(fb, 'Indice : 6² + 8² = 36 + 64.');
-      pop(sec.querySelector('.slots [data-j="hint"]'));
+    slots.hint.addEventListener('click', () => {
+      if (!st.jokers.hint || st.locked) return;
+      setJoker('hint', 0); hintEl.hidden = false; hintTxt.textContent = Q.hint;
     });
-    box.querySelector('.use[data-j="fifty"]').addEventListener('click', () => {
-      if (!st.jokers.fifty || st.pending) return;
-      setJoker('fifty', 0);
-      [0, 3].forEach((i) => { const o = opts[i]; burst(k, sec, center(o), 8); if (calm) o.classList.add('gone'); else o.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.8)' }], { duration: 350, easing: k.ease }).onfinish = () => o.classList.add('gone'); if (st.pick === i) { st.pick = -1; o.setAttribute('aria-pressed', 'false'); } });
+    slots.fifty.addEventListener('click', () => {
+      if (!st.jokers.fifty || st.locked) return;
+      setJoker('fifty', 0); slots.fifty.classList.add('on');
+      [0, 3].forEach((i) => { const o = opts[i]; o.classList.add('gone'); o.setAttribute('aria-disabled', 'true'); o.querySelector('.st').textContent = ', écartée'; });
     });
-    resetBtn.addEventListener('click', reset);
-    const replay = () => type(dlgP, LINE);
-    dlg.addEventListener('click', replay);
-    dlg.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(); } });
-    const seen = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { replay(); seen.disconnect(); } }, { threshold: .6 });
+
+    // Dialogue : machine à écrire, un appui complète, le suivant rejoue.
+    const play = () => { dlg.classList.remove('done'); typer(dlgP, LINE, () => dlg.classList.add('done')); };
+    const tap = () => { if (dlgP._t) { clearInterval(dlgP._t); dlgP._t = 0; dlgP.textContent = LINE; dlg.classList.add('done'); } else play(); };
+    dlg.addEventListener('click', tap);
+    dlg.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); } });
+    dlg.classList.add('done');
+    const seen = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { play(); seen.disconnect(); } }, { threshold: .6 });
     seen.observe(dlg);
-    sec.querySelectorAll('.tile').forEach((t) => t.addEventListener('click', () => {
-      burst(k, sec, center(t.querySelector('.ic')), 16);
-      if (!calm) t.animate([{ filter: 'brightness(2)' }, { filter: 'brightness(1)' }], { duration: 300, easing: 'steps(3)' });
-      sec.querySelector('.qg-out').textContent = '▶ ' + t.dataset.name + ' sélectionné';
-    }));
+
+    // Menu du QG : une ligne active, flèches haut et bas.
+    const rows = [...sec.querySelectorAll('.mrow')];
+    rows.forEach((r, i) => {
+      r.addEventListener('click', () => rows.forEach((x) => x.setAttribute('aria-current', String(x === r))));
+      r.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+        if (d) { e.preventDefault(); rows[(i + d + rows.length) % rows.length].focus(); }
+      });
+    });
   });
+
+  // Onglets du cadre : souligne l'univers visible.
+  const tabs = [...document.querySelectorAll('.tabs a')];
+  const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) tabs.forEach((a) => a.setAttribute('aria-current', String(a.hash === '#' + e.target.id))); }), { rootMargin: '-40% 0px -55% 0px' });
+  KITS.forEach((k) => spy.observe(document.getElementById(k.id)));
 }
 </script>
 </body>
