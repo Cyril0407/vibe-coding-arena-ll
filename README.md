@@ -1,8 +1,6 @@
 <div align="center">
 
-# ⚗️ Flamel
-
-### Les quêtes du savoir
+<img src="docs/images/flamel-banniere.svg" alt="Flamel, les quêtes du savoir. Nicolas Flamel, l'alchimiste, tient une potion dorée." width="100%">
 
 *Nicolas Flamel cherchait à transformer le plomb en or.*
 *Nous transformons ton cours en aventure.*
@@ -127,4 +125,5 @@ Les règles de code sont dans [AGENTS.md](AGENTS.md), lues automatiquement par c
 
 Le journal de chantier, les décisions, l'architecture, la sécurité, le RGPD, les maquettes et le pitch sont rassemblés dans **[docs/README.md](docs/README.md)**.
 
+Nicolas Flamel, notre guide, a été dessiné par Fred.
 Tous les décors, personnages et noms sont créés par l'équipe.
