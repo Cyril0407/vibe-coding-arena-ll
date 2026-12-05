@@ -8,6 +8,11 @@
 
 Ce qui change pour eux, ce qu'ils doivent récupérer, issues fermées (`Closes #`).
 
+## Décisions
+
+Chaque choix de produit, de forme de données ou d'organisation pris dans cette pull request, avec sa raison et les options écartées. « Aucune » si rien.
+L'agent de Cyril les reporte dans `docs/decisions.md` à la fusion.
+
 ## Vérifications
 
 - [ ] `npm run lint && npm run typecheck && npm test && npm run build` passe en local

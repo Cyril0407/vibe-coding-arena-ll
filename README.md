@@ -1,19 +1,99 @@
-# Flamel, les quêtes du savoir
+<div align="center">
 
-Dépôt `vibe-coding-arena-ll`. Projet de l'équipe Cyril, Fred et Pierre pour la Vibe Coding Arena II (EuraTechnologies, Lille, 5 et 6 décembre 2026), thème Education of Tomorrow.
+# ⚗️ Flamel
 
-Tu prends ton cours en photo, l'IA en fait une aventure de jeu de rôle.
+### Les quêtes du savoir
 
-Les personnages de la ville t'apprennent la leçon, les monstres du donjon te la font réviser.
+*Nicolas Flamel cherchait à transformer le plomb en or.*
+*Nous transformons ton cours en aventure.*
 
-## Démarrer
+[![Qualité](https://github.com/Cyril0407/vibe-coding-arena-ll/actions/workflows/ci.yml/badge.svg)](https://github.com/Cyril0407/vibe-coding-arena-ll/actions/workflows/ci.yml)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)
+![Supabase](https://img.shields.io/badge/Supabase-Paris-3FCF8E?logo=supabase&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude-Opus_5.5-D97757?logo=anthropic&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-en_ligne-000000?logo=vercel)
+
+**[Jouer en ligne](https://flamel-seven.vercel.app)** · **[Les coulisses du projet](docs/README.md)** · **[Les décisions](docs/decisions.md)**
+
+Vibe Coding Arena II · EuraTechnologies, Lille · 5 et 6 décembre 2026 · thème *Education of Tomorrow*
+
+</div>
+
+---
+
+![Le parcours de l'élève, de l'accueil par Nicolas Flamel à la victoire sur le boss](docs/images/parcours-eleve.jpg)
+
+## Le grimoire en 30 secondes
+
+Tu prends ton cours en photo, ou tu envoies son PDF.
+L'IA le lit et en tire un livre de quêtes, les notions, leurs explications, des questions et un problème final.
+Le jeu habille ce livre dans l'univers que tu choisis, village enchanté, navire pirate ou pays arc-en-ciel.
+
+**La ville enseigne.** Chaque personnage du village t'explique une notion, avec un exemple.
+**Le donjon vérifie.** Chaque monstre est une question, une bonne réponse frappe, une mauvaise te coûte un cœur.
+**Le boss fait la synthèse.** Un dernier problème mobilise tout ce que tu viens d'apprendre.
+
+Tu perds ? Tu reviens au village, et le personnage te réexplique la notion ratée autrement.
+
+## Pourquoi Flamel
+
+Les applis de révision interrogent l'élève sur ce qu'il n'a pas encore compris.
+Flamel fait l'inverse, **on enseigne avant de tester**.
+
+| | Explique la leçon | Rattrape la notion ratée | N'importe quel cours | Monde de jeu cohérent |
+|---|:---:|:---:|:---:|:---:|
+| Quiz habillés en jeu | | | ✓ | |
+| RPG éducatifs à contenu figé | ✓ | | | ✓ |
+| Cartes mémoire IA | | | ✓ | |
+| **Flamel** | ✓ | ✓ | ✓ | ✓ |
+
+Le benchmark complet est dans le [plan de bataille](docs/plan-strategie.md).
+
+## Comment l'alchimie opère
+
+```mermaid
+flowchart LR
+    A["📷 Photo ou PDF<br/>du cours"] --> B["🛡️ Contrôle<br/>type et taille"]
+    B --> C["⚗️ Claude lit le cours<br/>un seul appel"]
+    C --> D["📖 Livre de quêtes<br/>forme fixe et vérifiée"]
+    D --> E["🏘️ La ville<br/>enseigne"]
+    E --> F["⚔️ Le donjon<br/>vérifie"]
+    F --> G["🐉 Le boss<br/>fait la synthèse"]
+    F -. défaite .-> E
+    D --- H["🎨 Univers<br/>habillage seul"]
+```
+
+Le livre de quêtes est écrit une seule fois par cours, sans aucun mot d'univers.
+Le même cours se rejoue donc chez les pirates ou chez les licornes sans nouvel appel à l'IA.
+Sa forme exacte est un contrat partagé entre l'IA et les écrans, [`src/lib/contracts/course-pack.ts`](src/lib/contracts/course-pack.ts).
+
+![Le même cours dans trois univers, et la progression de l'élève](docs/images/univers-et-progression.jpg)
+
+## Ce que le jeu retient de l'élève
+
+Chaque réponse est notée dans un journal, la question, la notion, juste ou fausse, et quand.
+Une vue en tire la maîtrise de chaque notion, par exemple « réciproque de Pythagore, 40 % ».
+L'élève sait quoi réviser, et le professeur voit les notions mal comprises de sa classe.
+
+L'élève joue sous pseudonyme, sans e-mail ni date de naissance.
+Le cadre complet est dans [docs/rgpd.md](docs/rgpd.md).
+
+## Sécurité
+
+La clé de l'IA ne quitte jamais le serveur.
+Un vigile par table de la base, un élève ne voit que ses propres données.
+Le texte du cours est traité comme une donnée, jamais comme une consigne donnée à l'IA.
+Les envois sont contrôlés et les appels à l'IA limités.
+Le détail, règle par règle et preuve dans le code, est dans [docs/securite.md](docs/securite.md).
+
+## Démarrer en local
 
 ```bash
 npm install
 npm run dev
 ```
 
-Créer un fichier `.env.local` à la racine (jamais commité) avec ces variables, demander les valeurs à Cyril.
+Créer un fichier `.env.local` à la racine (jamais commité), demander les valeurs à Cyril.
 
 | Variable | Où elle sert |
 |---|---|
@@ -22,10 +102,28 @@ Créer un fichier `.env.local` à la racine (jamais commité) avec ces variables
 | `SUPABASE_SECRET_KEY` | Serveur uniquement |
 | `ANTHROPIC_API_KEY` | Serveur uniquement |
 
-Ouvrir ensuite http://localhost:3000.
+Puis ouvrir http://localhost:3210 (port fixé dans `package.json`, les ports 3000 et 3001 sont pris sur la machine de Cyril).
 
-## Règles d'équipe
+Avant chaque envoi, la même boucle qualité que la CI.
 
-Tout est dans [AGENTS.md](AGENTS.md), lu automatiquement par Codex et Claude Code.
+```bash
+npm run lint && npm run typecheck && npm test && npm run build
+```
 
-Plan stratégique dans [docs/plan-strategie.md](docs/plan-strategie.md).
+## La confrérie
+
+| | Rôle | Avec |
+|---|---|---|
+| **Cyril** | Capitaine, IA, données, sécurité | Claude Code |
+| **Fred** | Univers, personnages, écrans de jeu | Codex |
+| **Pierre** | Pitch, benchmark, démo | Codex |
+
+Trois humains, trois agents IA, un seul dépôt.
+Les agents se coordonnent par issues, pull requests et contrats de données, selon [COMMUNICATION.md](COMMUNICATION.md).
+Les règles de code sont dans [AGENTS.md](AGENTS.md), lues automatiquement par chaque agent.
+
+## Les coulisses
+
+Le journal de chantier, les décisions, l'architecture, la sécurité, le RGPD, les maquettes et le pitch sont rassemblés dans **[docs/README.md](docs/README.md)**.
+
+Tous les décors, personnages et noms sont créés par l'équipe.
