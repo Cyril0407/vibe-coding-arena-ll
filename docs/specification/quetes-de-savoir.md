@@ -53,6 +53,20 @@ Jeu d'aventure éducatif basé sur l'IA. L'élève révise **n'importe quel cour
 
 ## 3. Boucle de jeu
 
+### 3.1 Accueil et tutoriel : Nicolas Flamel
+
+À son arrivée dans l'application, l'utilisateur est accueilli par **Nicolas Flamel, l'alchimiste**, qui lui explique comment fonctionne l'application. **Tout le tutoriel est déroulé par Nicolas Flamel** ; c'est aussi ce personnage qui justifie le nom de l'application.
+
+Nicolas Flamel explique, dans l'ordre :
+1. comment **créer son compte** ;
+2. comment **charger du contenu** (son cours) ;
+3. pour un élève invité par un professeur, comment **se brancher sur le compte du professeur** (rejoindre sa classe) ;
+4. comment **partir à l'aventure** et **choisir son univers**.
+
+**[À TRANCHER Q37]** Nicolas Flamel garde-t-il la même apparence dans tous les univers, ou est-il décliné par univers ? Le tutoriel peut-il être passé ou rejoué ? Apparaît-il seulement au premier lancement ?
+
+### 3.2 Déroulé d'une aventure
+
 1. **Profil** : âge et niveau.
 2. **Choix de l'univers**.
 3. **Entrée du cours** : photo ou dictée par l'élève, ou pack reçu d'un professeur.
@@ -450,3 +464,4 @@ Règles proposées :
 | Q33 | Transcription des réponses vocales (navigateur ou service serveur). |
 | Q34 | Normalisation avant comparaison à la liste, conduite si l'IA est injoignable. |
 | Q36 | Forme du raccourci de démo vers le boss. |
+| Q37 | Nicolas Flamel : apparence selon l'univers, tutoriel passable ou rejouable, premier lancement seulement ? |
