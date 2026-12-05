@@ -13,7 +13,7 @@
 ![Claude](https://img.shields.io/badge/Claude-Opus_5.5-D97757?logo=anthropic&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-en_ligne-000000?logo=vercel)
 
-**[Jouer en ligne](https://flamel-seven.vercel.app)** · **[Les coulisses du projet](docs/README.md)** · **[Les décisions](docs/decisions.md)**
+**[Jouer en ligne](https://flamel-seven.vercel.app)** · **[Les coulisses du projet](docs/README.md)** · **[Notre méthode](docs/methode.md)** · **[Les décisions](docs/decisions.md)**
 
 Vibe Coding Arena II · EuraTechnologies, Lille · 5 et 6 décembre 2026 · thème *Education of Tomorrow*
 
@@ -119,6 +119,7 @@ npm run lint && npm run typecheck && npm test && npm run build
 | **Pierre** | Pitch, benchmark, démo | Codex |
 
 Trois humains, trois agents IA, un seul dépôt.
+Les IA ne codent pas en roue libre, elles sont pilotées : rôles, règles écrites, contrats de données et contrôles automatiques à chaque étape, détaillés dans **[notre méthode](docs/methode.md)**.
 Les agents se coordonnent par issues, pull requests et contrats de données, selon [COMMUNICATION.md](COMMUNICATION.md).
 Les règles de code sont dans [AGENTS.md](AGENTS.md), lues automatiquement par chaque agent.
 

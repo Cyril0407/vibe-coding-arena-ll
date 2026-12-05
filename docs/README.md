@@ -7,6 +7,7 @@ Ce dossier est tenu à jour à chaque fusion sur `main`, il montre le travail de
 
 | Si tu veux | Lis |
 |---|---|
+| Voir comment trois IA sont pilotées et contrôlées | [Notre méthode](methode.md) |
 | Comprendre le projet en 5 minutes | [Le plan de bataille](plan-strategie.md) |
 | Suivre l'histoire du projet, session par session | [Le journal de chantier](journal.md) |
 | Savoir pourquoi c'est construit ainsi | [Les décisions](decisions.md), numérotées D-001 et suivantes |
