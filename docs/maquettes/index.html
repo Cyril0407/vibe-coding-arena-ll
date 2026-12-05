@@ -83,12 +83,6 @@ body:not([data-view=maquettes]) .world-strip,body:not([data-view=maquettes]) #na
 .view-head p{margin:0;max-width:60ch;color:var(--mute);font-size:15px;line-height:20px}
 
 /* Boutons et liens du cadre */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:1px solid var(--line-strong);border-radius:6px;background:transparent;color:var(--ink);font:600 16px/20px var(--text);text-decoration:none;cursor:pointer;transition:background-color .16s var(--ease)}
-.btn:hover{background:var(--elevated)}
-.btn:active{transform:translateY(1px)}
-.btn.primary{border-color:transparent;background:var(--gold);color:var(--gold-ink);font-weight:700}
-.btn.primary:hover{background:color-mix(in srgb,var(--gold) 92%,var(--ink))}
-.btn.primary:active{filter:brightness(.92)}
 .variants{display:grid;gap:8px;margin:0 0 24px}
 .variants-note{margin:0;color:var(--mute);font-size:14px;line-height:20px}
 .seg{display:inline-flex;flex-wrap:wrap;width:max-content;max-width:100%;padding:4px;gap:4px;border-radius:8px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
@@ -121,8 +115,6 @@ section.grp h2{padding-bottom:12px;font-size:20px;line-height:28px;box-shadow:in
 .focus .count{margin:0;color:var(--mute);font-size:13px;font-weight:600;line-height:18px}
 .focus .side h1{font-size:28px;line-height:36px}
 .focus .desc{margin:0;color:var(--mute);max-width:60ch}
-.focus .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.focus .hint{margin:0;color:var(--faint);font-size:13px;line-height:18px}
 kbd{display:inline-block;min-width:20px;padding:0 4px;border:1px solid var(--line-strong);border-radius:4px;color:var(--mute);font:600 13px/18px var(--text);text-align:center}
 .focus .main{display:flex;justify-content:center}
 .focus.fluid{grid-template-columns:minmax(0,1fr);gap:24px}
@@ -195,7 +187,6 @@ body[data-view=univers]>#view{flex:1;min-height:0;padding-block:24px}
   .top-bar .tabs{order:3;width:100%;overflow-x:auto;box-shadow:inset 0 1px 0 var(--line)}
   .top-bar .chip{min-height:44px}
   #view{padding-block:24px 32px}
-  .focus .hint{display:none}
   .view-head h1,.focus .side h1,.doc h1,.univers-heading h1{font-size:22px;line-height:28px}
   body[data-view=univers]>#view{padding-block:16px}
   .univers-board{gap:12px}
@@ -552,7 +543,6 @@ body[data-view=univers]>#view{flex:1;min-height:0;padding-block:24px}
 <script>
 const WORLD_LABELS = { 'fantasy-toon': 'Fantasy', 'fantasy-pixel': 'Fantasy rétro', pirate: 'Pirates', hantee: 'Maison hantée', zombies: 'Zombies', licorne: 'Arc-en-ciel', espace: 'Espace', 'post-apo': 'Post-apo', dinosaures: 'Dinosaures' };
 const ICONS = {
-  prev: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
   next: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
 };
 </script>
@@ -823,13 +813,10 @@ function overview() {
   });
 }
 function focus(s) {
-  const prev = SCREENS[(s.index - 1 + SCREENS.length) % SCREENS.length], next = SCREENS[(s.index + 1) % SCREENS.length];
   view.innerHTML = `<div class="focus${s.fluid ? ' fluid' : ''}"><div class="side">
       <p class="count">Écran ${s.index + 1} sur ${SCREENS.length} · ${s.group}</p><h1></h1><p class="desc"></p>
-      <div class="row"><a class="btn" href="#ecran-${prev.id}">${ICONS.prev}Précédent</a><a class="btn primary" href="#ecran-${next.id}">Suivant${ICONS.next}</a></div>
-      <p class="hint">Touches <kbd>←</kbd> et <kbd>→</kbd> pour passer d'un écran à l'autre.</p>
     </div><div class="main"><div class="stage"><div class="scr"></div></div></div></div>`;
-  view.querySelector('h1').textContent = s.title; view.querySelector('.side .desc').textContent = s.desc;
+  view.querySelector('h1').textContent = (s.variantOf ? SCREENS.find((x) => x.id === s.variantOf) : s).title; view.querySelector('.side .desc').textContent = s.desc;
   const variants = SCREEN_VARIANTS[s.variantOf || s.id];
   if (variants && variants.items.length > 1) {
     const box = document.createElement('div');
