@@ -38,7 +38,7 @@ Thème du concours, Education of Tomorrow. Plan complet dans `docs/plan-strategi
 
 `main` est la version en ligne sur Vercel. Personne n'y pousse directement.
 Une branche par pull request, jamais une branche par personne (décision D-024).
-Chaque sujet part de `main` à jour sur une branche neuve, `git fetch origin && git switch -c <type>/<sujet> origin/main`, par exemple `feat/ecran-combat` ou `docs/pitch-final`.
+Chaque sujet part de `main` à jour sur une branche neuve, `git fetch origin && git switch --no-track -c <type>/<sujet> origin/main`, par exemple `feat/ecran-combat` ou `docs/pitch-final`.
 La pull request fusionne seulement si les contrôles sont verts, et GitHub supprime sa branche à la fusion.
 Après une fusion, on ne reprend jamais l'ancienne branche, on en ouvre une nouvelle depuis `main`.
 

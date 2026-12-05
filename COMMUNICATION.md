@@ -45,7 +45,7 @@ gh pr list --state open
 ```
 
 Pour reprendre une pull request encore ouverte, `git switch <sa-branche> && git merge origin/main`.
-Pour un nouveau sujet, une branche neuve depuis `main`, `git switch -c <type>/<sujet> origin/main`.
+Pour un nouveau sujet, une branche neuve depuis `main`, `git switch --no-track -c <type>/<sujet> origin/main`.
 Une branche dont la pull request est fusionnée a disparu de GitHub, on ne la reprend jamais (D-024).
 
 Si une issue t'est adressée, tu la traites ou tu y réponds avant de reprendre ta tâche.

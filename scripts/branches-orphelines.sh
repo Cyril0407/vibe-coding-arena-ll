@@ -5,8 +5,9 @@
 set -euo pipefail
 
 repo="$(gh repo view --json nameWithOwner --jq .nameWithOwner)"
-ouvertes="$(gh pr list --repo "$repo" --state open --limit 200 --json headRefName --jq '.[].headRefName' | sort -u)"
-branches="$(gh api "repos/$repo/branches" --paginate --jq '.[].name' | grep -vx main | sort -u || true)"
+principale="$(gh repo view --json defaultBranchRef --jq .defaultBranchRef.name)"
+ouvertes="$(gh pr list --repo "$repo" --state open --limit 1000 --json headRefName --jq '.[].headRefName' | sort -u)"
+branches="$(gh api "repos/$repo/branches" --paginate --jq '.[].name' | grep -vx "$principale" | sort -u || true)"
 orphelines="$(comm -23 <(printf '%s\n' "$branches" | grep . || true) <(printf '%s\n' "$ouvertes" | grep . || true))"
 
 if [ -z "$orphelines" ]; then
