@@ -34,6 +34,8 @@
 Jeu d'aventure éducatif basé sur l'IA. L'élève révise **n'importe quel cours** : l'IA lit le cours et le transforme en aventure, jouable dans l'univers de son choix et adaptée à son âge et à son niveau. Une conseillère d'orientation (PNJ) propose ensuite des pistes de formation à partir des réussites, des goûts et du niveau du joueur.
 
 
+> **Point clé : un apprentissage illimité et extrêmement adaptatif.** Les domaines, les **compétences** et les **succès** sont **générés par l'IA** à partir de chaque cours scanné et de ce que chaque joueur a réellement appris. Rien n'est figé dans une liste : l'application s'adapte à chaque matière et à chaque apprenant, sans limite de contenu.
+
 **Tous les domaines d'apprentissage (arbitrage utilisateur, point clé du projet)** : l'application gère **absolument n'importe quelle matière**. Cela vaut pour les matières scolaires (mathématiques, SVT, histoire…) comme pour tout le reste : couture, cuisine, pêche, astronomie, aéronautique… Comme le cours est **scanné ou envoyé**, rien n'est codé matière par matière, et les **domaines d'apprentissage sont illimités**. Les compétences du joueur sont attribuées automatiquement à partir de **mots-clés** renseignés par l'IA (§ 7.1). C'est un argument central des présentations.
 
 ---
@@ -148,7 +150,8 @@ Trois jokers :
 
 - **XP** et **niveaux** du joueur.
 - **Inventaire** : jokers, reliques.
-- **Succès** : 5 dans la démo.
+- **Compétences** : **générées par l'IA** à partir des mots-clés des cours appris (§ 7.1), illimitées.
+- **Succès** : **générés par l'IA** pour chaque cours et chaque domaine, en plus de 5 succès communs à tous les cours (ceux de la démo).
 - Gains d'XP : **10 par bonne réponse**, **50 par ennemi vaincu**, **150 pour le boss**.
 - Passer au niveau suivant demande **100 XP × le niveau actuel**.
 - Les 5 succès :
@@ -157,6 +160,8 @@ Trois jokers :
   - **Persévérant** : gagner une aventure après une défaite ;
   - **Voyageur** : jouer dans 3 univers différents ;
   - **Maître des notions** : réussir toutes les notions d'un cours du premier coup.
+
+**Succès et compétences générés par l'IA (arbitrage utilisateur)** : en plus de ces 5 succès communs, l'IA crée des **succès propres à chaque cours et à chaque domaine**, à partir des mots-clés et de ce que le joueur a appris (par exemple « Premier point de croix » ou « Lecteur d'étoiles »). Compétences et succès sont donc **extrêmement adaptatifs et illimités** : ils suivent chaque matière et chaque apprenant.
 
 ---
 
@@ -217,7 +222,8 @@ Il contient :
 - en générant le pack, l'IA renseigne des **mots-clés** pour le cours et pour chaque notion : le domaine et ce qui est enseigné, par exemple « photosynthèse », « botanique » ou « point de croix » ;
 - ce qui a été **enseigné** (notion expliquée) et **appris** (notion réussie en combat) est enregistré en base avec ces mots-clés ;
 - pour attribuer les compétences, l'application regarde dans la base ce que l'utilisateur a appris et lui **associe automatiquement les mots-clés correspondants** ;
-- il n'existe **aucune liste fermée de matières** : un nouveau domaine apparaît dès qu'un cours de ce domaine est scanné.
+- il n'existe **aucune liste fermée de matières** : un nouveau domaine apparaît dès qu'un cours de ce domaine est scanné ;
+- les **compétences** et les **succès** sont **générés par l'IA** à partir de ces mots-clés (§ 5) : ils sont extrêmement adaptatifs et illimités.
 
 Aucun texte du pack ne contient de vocabulaire d'univers (pas de « coque », « navire »…) : l'habillage est appliqué à l'affichage.
 
