@@ -16,13 +16,13 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-# Règles d'équipe, Vibe Coding Arena II
+# Règles d'équipe, Flamel (Vibe Coding Arena II)
 
 Ce fichier est lu par toutes les IA de l'équipe (Codex, Claude Code, Cursor). `CLAUDE.md` le charge tel quel.
 
 ## Le projet
 
-Jeu de rôle éducatif. L'élève prend son cours en photo ou envoie un PDF, l'IA en fait une aventure.
+Flamel, « Les quêtes du savoir ». Jeu de rôle éducatif. L'élève prend son cours en photo ou envoie un PDF, l'IA en fait une aventure.
 La ville enseigne (les PNJ expliquent les notions), le donjon vérifie (combat par questions), le boss fait la synthèse.
 Thème du concours, Education of Tomorrow. Plan complet dans `docs/plan-strategie.md`.
 

@@ -1,6 +1,6 @@
-# Vibe Coding Arena II, plan de bataille
+# Flamel, plan de bataille (Vibe Coding Arena II)
 
-Version 1 du 2026-12-05 à 10h50, à valider par Cyril avant tout code.
+Version 1 du 2026-12-05, validée par Cyril. Nom Flamel retenu le même jour, accroche « Les quêtes du savoir ».
 
 Sources lues : notes Granola (présentation événement, débrief idées, brainstorm), page Notion du projet (encore vide), site vca.euratechnologies.com, benchmark web.
 
