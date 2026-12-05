@@ -3,6 +3,11 @@ import { isShortAnswerCorrect, type BattleAnswer, type BattleState } from "../..
 
 export { battleStateSchema, createBattleState, parseBattleState, type BattleAnswer, type BattleState } from "../../lib/contracts/battle-state";
 
+/** Typing stays in the input; save the full checkpoint on blur or a game action. */
+export function isCheckpointChange(patch: Partial<BattleState>): boolean {
+  return Object.keys(patch).some((key) => key !== "answer");
+}
+
 /** Old local games keep their resources and question; subsequent answers get an attempt identity. */
 export function resumeBattleState(saved: BattleState): BattleState & { attemptId: string } {
   return { ...saved, attemptId: saved.attemptId ?? crypto.randomUUID() };

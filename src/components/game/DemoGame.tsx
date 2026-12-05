@@ -28,7 +28,7 @@ import {
 import { BrowserSessionError, createBrowserCourseServices } from "@/lib/supabase/browser";
 import { worldThemeStyle } from "./world-theme";
 import { createBattleState, type BattleAnswer, type BattleState } from "./battle-state";
-import { readAdventureSave, writeAdventureSave, type AdventureSave } from "./adventure-save";
+import { nextSaveMessage, readAdventureSave, writeAdventureSave, type AdventureSave } from "./adventure-save";
 import { createAdventureCloudClient } from "./adventure-cloud-client";
 import type { EncounterResult } from "@/lib/contracts/adventure-progress";
 import styles from "./demo.module.css";
@@ -81,7 +81,6 @@ export function DemoGame({ worlds, initialWorldId }: {
   const revision = useRef(0);
   const cloudRevision = useRef(0);
   const latestSave = useRef<AdventureSave | null>(null);
-  const storageFailed = useRef(false);
   const battleCompleted = useRef(false);
   const requestId = useRef(0);
   const busyRef = useRef(false);
@@ -158,11 +157,8 @@ export function DemoGame({ worlds, initialWorldId }: {
       revision: ++revision.current, savedAt: new Date().toISOString(),
     };
     latestSave.current = saved;
-    if (!writeAdventureSave(saved) && !storageFailed.current) {
-      storageFailed.current = true;
-      // Announce a failed browser write without interrupting the encounter.
-      queueMicrotask(() => setSaveMessage("La sauvegarde sur cet appareil est indisponible. Garde cette page ouverte pour continuer ton aventure."));
-    }
+    const stored = writeAdventureSave(saved);
+    queueMicrotask(() => setSaveMessage((current) => nextSaveMessage(current, stored)));
     cloud?.enqueue(saved, (message) => {
       if (latestSave.current?.id === saved.id) setSaveMessage(message);
     });
@@ -197,7 +193,6 @@ export function DemoGame({ worlds, initialWorldId }: {
     revision.current = 1;
     cloudRevision.current = 0;
     latestSave.current = null;
-    storageFailed.current = false;
     setResume(null);
     setRemoteResume(null);
     setSaveMessage("");
@@ -216,10 +211,8 @@ export function DemoGame({ worlds, initialWorldId }: {
       revision: 1, cloudRevision: 0, savedAt: new Date().toISOString(),
     };
     latestSave.current = initialSave;
-    if (!writeAdventureSave(initialSave)) {
-      storageFailed.current = true;
-      setSaveMessage("La sauvegarde sur cet appareil est indisponible. Garde cette page ouverte pour continuer ton aventure.");
-    }
+    const stored = writeAdventureSave(initialSave);
+    setSaveMessage((current) => nextSaveMessage(current, stored));
     cloud?.enqueue(initialSave, (message) => {
       if (latestSave.current?.id === initialSave.id) setSaveMessage(message);
     });
@@ -325,10 +318,13 @@ export function DemoGame({ worlds, initialWorldId }: {
   function resumeAdventure(saved: AdventureSave) {
     requestId.current += 1;
     activeRequest.current?.abort();
+    busyRef.current = false;
+    setBusy(false);
+    setError(null);
+    setNotice("");
     revision.current = saved.revision;
     cloudRevision.current = saved.cloudRevision ?? 0;
     latestSave.current = saved;
-    storageFailed.current = false;
     setRun({ id: saved.id, packId: saved.packId, ownerId: saved.ownerId });
     setPack(saved.pack);
     setWorldId(saved.worldId);

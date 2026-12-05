@@ -1,8 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { pythagorasPack } from "../../lib/contracts/course-pack.example";
-import { createBattleAnswer, createBattleState, getReviewNotions, parseBattleState, resumeBattleState, type BattleState } from "./battle-state";
+import { createBattleAnswer, createBattleState, getReviewNotions, isCheckpointChange, parseBattleState, resumeBattleState, type BattleState } from "./battle-state";
 
 const questions = pythagorasPack.notions[0].questions;
+
+describe("gardien, sauvegarde pendant la saisie", () => {
+  it("saves game actions without rewriting a full checkpoint for every typed letter", () => {
+    expect(isCheckpointChange({ answer: "1" })).toBe(false);
+    expect(isCheckpointChange({ answer: "10 c" })).toBe(false);
+    expect(isCheckpointChange({ answer: "10 cm", result: true })).toBe(true);
+    expect(isCheckpointChange({ hint: true, hintsLeft: 1 })).toBe(true);
+    expect(isCheckpointChange(createBattleState())).toBe(true);
+  });
+});
 
 describe("battle answer evidence", () => {
   it("keeps retries in the same attempt and starts a different one when the encounter restarts", () => {

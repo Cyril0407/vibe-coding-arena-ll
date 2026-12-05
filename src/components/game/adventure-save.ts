@@ -3,6 +3,13 @@ import { parseAdventureSave, type AdventureSave } from "../../lib/contracts/adve
 
 export { parseAdventureSave, type AdventureSave } from "../../lib/contracts/adventure-progress";
 
+export const SAVE_FAILED_MESSAGE = "Ta progression ne peut pas être gardée sur cet appareil.";
+
+export function nextSaveMessage(current: string, saved: boolean): string {
+  if (!saved) return SAVE_FAILED_MESSAGE;
+  return current === SAVE_FAILED_MESSAGE ? "" : current;
+}
+
 const uuid = z.string().uuid();
 
 const SAVE_KEY_PREFIX = "flamel.adventure.v1.";
