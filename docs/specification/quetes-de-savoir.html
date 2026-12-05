@@ -95,7 +95,8 @@ tr:target td{background:var(--hl);color:var(--hlink)}
 <p>À son arrivée dans l&#x27;application, l&#x27;utilisateur est accueilli par <strong>Nicolas Flamel, l&#x27;alchimiste</strong>, qui lui explique comment fonctionne l&#x27;application. <strong>Tout le tutoriel est déroulé par Nicolas Flamel</strong> ; c&#x27;est aussi ce personnage qui justifie le nom de l&#x27;application.</p>
 <p>Nicolas Flamel explique, dans l&#x27;ordre :</p>
 <ol><li>comment <strong>créer son compte</strong>, <strong>choisir son pseudo (obligatoire)</strong> et, s&#x27;il le souhaite, <strong>choisir un avatar (facultatif)</strong> ;</li><li>comment <strong>charger du contenu</strong> (son cours) ;</li><li>pour un élève invité par un professeur, comment <strong>se brancher sur le compte du professeur</strong> (rejoindre sa classe) ;</li><li>comment <strong>partir à l&#x27;aventure</strong> et <strong>choisir son univers</strong>.</li></ol>
-<p>Nicolas Flamel garde <strong>la même apparence dans tous les univers</strong> : il incarne l&#x27;application, pas un univers. Le tutoriel s&#x27;affiche <strong>au premier lancement</strong> ; il peut être <strong>passé</strong> et <strong>rejoué</strong> depuis le menu.</p>
+<p>Nicolas Flamel garde <strong>la même apparence dans tous les univers</strong> : il incarne l&#x27;application, pas un univers.</p>
+<p><strong>Personnages transverses (arbitrage utilisateur, fait immuable du projet)</strong> : <strong>Nicolas Flamel</strong> et <strong>Sybille</strong>, la conseillère d&#x27;orientation (§ 10), sont communs à tous les univers. Ils gardent le même nom et la même apparence partout ; un univers ne les renomme pas et ne les redessine pas. Leurs assets vivent hors des dossiers d&#x27;univers. Le tutoriel s&#x27;affiche <strong>au premier lancement</strong> ; il peut être <strong>passé</strong> et <strong>rejoué</strong> depuis le menu.</p>
 <h3 id="32-déroulé-dune-aventure">3.2 Déroulé d&#x27;une aventure</h3>
 <ol><li><strong>Profil</strong> : choix obligatoire du pseudo, âge et niveau ; choix facultatif d&#x27;un avatar.</li><li><strong>Choix de l&#x27;univers</strong>.</li><li><strong>Entrée du cours</strong> : photo ou dictée par l&#x27;élève, ou pack reçu d&#x27;un professeur.</li><li><strong>QG</strong> : écran fixe avec PNJ cliquables :<ul><li>PNJ enseignants : expliquent les notions du cours ;</li><li>marchand de jokers ;</li><li>conseillère d&#x27;orientation.</li></ul></li><li><strong>Carte</strong> : ligne droite avec <strong>4 rencontres</strong>, puis le <strong>boss</strong>.</li><li><strong>Récompense</strong> : relique, XP, montée de niveau, succès.</li></ol>
 <p><strong>En cas de défaite</strong> : retour au QG ; les PNJ réexpliquent les notions ratées (remédiation, § 8.5). Après une défaite, les <strong>cœurs sont restaurés</strong> au retour au QG, et le joueur <strong>reprend à la rencontre perdue</strong> : les ennemis déjà battus restent vaincus.</p>
@@ -157,7 +158,7 @@ tr:target td{background:var(--hl);color:var(--hlink)}
 <h2 id="9-adaptation-à-lâge">9. Adaptation à l&#x27;âge</h2>
 <p>L&#x27;âge et le niveau sont ajoutés aux prompts et règlent : le <strong>ton</strong>, le <strong>vocabulaire</strong>, la <strong>difficulté</strong> et le <strong>type de questions</strong>.</p>
 <h2 id="10-conseillère-dorientation">10. Conseillère d&#x27;orientation</h2>
-<p>PNJ du QG. Propose des pistes selon les <strong>réussites</strong>, les <strong>goûts</strong> et le <strong>niveau actuel</strong> :</p>
+<p>Elle s&#x27;appelle <strong>Sybille</strong> dans tous les univers : c&#x27;est un personnage transverse, comme Nicolas Flamel (§ 3.1). PNJ du QG. Propose des pistes selon les <strong>réussites</strong>, les <strong>goûts</strong> et le <strong>niveau actuel</strong> :</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Situation</th><th>Pistes</th></tr></thead><tbody><tr><td data-l="Situation">Après le brevet</td><td data-l="Pistes">Bac et spécialités</td></tr><tr><td data-l="Situation">Après le bac</td><td data-l="Pistes">Licence, BTS, BUT</td></tr><tr><td data-l="Situation">Adulte diplômé</td><td data-l="Pistes">Formations en ligne, titres professionnels, formations CPF</td></tr></tbody></table></div>
 <p>Règles :</p>
 <ul><li>toujours <strong>plusieurs pistes</strong> ;</li><li>uniquement de <strong>vraies formations</strong>, issues de sources publiques (ONISEP, Parcoursup, Mon Compte Formation) ;</li><li>renvoie toujours vers le <strong>professeur principal</strong> ou le <strong>psy-EN</strong>.</li></ul>
@@ -259,8 +260,7 @@ tr:target td{background:var(--hl);color:var(--hlink)}
     &quot;background&quot;: &quot;hq.svg&quot;,
     &quot;npcs&quot;: [
       { &quot;id&quot;: &quot;teacher_1&quot;, &quot;role&quot;: &quot;teacher&quot;,   &quot;name&quot;: &quot;Vieux Loup&quot;, &quot;sprite&quot;: &quot;npc_teacher_1.svg&quot; },
-      { &quot;id&quot;: &quot;merchant&quot;,  &quot;role&quot;: &quot;merchant&quot;,  &quot;name&quot;: &quot;Mama Rhum&quot;,  &quot;sprite&quot;: &quot;npc_merchant.svg&quot; },
-      { &quot;id&quot;: &quot;counselor&quot;, &quot;role&quot;: &quot;counselor&quot;, &quot;name&quot;: &quot;Cap&#x27;taine Boussole&quot;, &quot;sprite&quot;: &quot;npc_counselor.svg&quot; }
+      { &quot;id&quot;: &quot;merchant&quot;,  &quot;role&quot;: &quot;merchant&quot;,  &quot;name&quot;: &quot;Mama Rhum&quot;,  &quot;sprite&quot;: &quot;npc_merchant.svg&quot; }
     ]
   },
   &quot;map&quot;: { &quot;background&quot;: &quot;map.svg&quot; },

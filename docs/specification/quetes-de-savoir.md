@@ -65,7 +65,9 @@ Nicolas Flamel explique, dans l'ordre :
 3. pour un élève invité par un professeur, comment **se brancher sur le compte du professeur** (rejoindre sa classe) ;
 4. comment **partir à l'aventure** et **choisir son univers**.
 
-Nicolas Flamel garde **la même apparence dans tous les univers** : il incarne l'application, pas un univers. Le tutoriel s'affiche **au premier lancement** ; il peut être **passé** et **rejoué** depuis le menu.
+Nicolas Flamel garde **la même apparence dans tous les univers** : il incarne l'application, pas un univers.
+
+**Personnages transverses (arbitrage utilisateur, fait immuable du projet)** : **Nicolas Flamel** et **Sybille**, la conseillère d'orientation (§ 10), sont communs à tous les univers. Ils gardent le même nom et la même apparence partout ; un univers ne les renomme pas et ne les redessine pas. Leurs assets vivent hors des dossiers d'univers. Le tutoriel s'affiche **au premier lancement** ; il peut être **passé** et **rejoué** depuis le menu.
 
 ### 3.2 Déroulé d'une aventure
 
@@ -268,7 +270,7 @@ L'âge et le niveau sont ajoutés aux prompts et règlent : le **ton**, le **voc
 
 ## 10. Conseillère d'orientation
 
-PNJ du QG. Propose des pistes selon les **réussites**, les **goûts** et le **niveau actuel** :
+Elle s'appelle **Sybille** dans tous les univers : c'est un personnage transverse, comme Nicolas Flamel (§ 3.1). PNJ du QG. Propose des pistes selon les **réussites**, les **goûts** et le **niveau actuel** :
 
 | Situation | Pistes |
 |---|---|
@@ -421,8 +423,7 @@ Règles proposées :
     "background": "hq.svg",
     "npcs": [
       { "id": "teacher_1", "role": "teacher",   "name": "Vieux Loup", "sprite": "npc_teacher_1.svg" },
-      { "id": "merchant",  "role": "merchant",  "name": "Mama Rhum",  "sprite": "npc_merchant.svg" },
-      { "id": "counselor", "role": "counselor", "name": "Cap'taine Boussole", "sprite": "npc_counselor.svg" }
+      { "id": "merchant",  "role": "merchant",  "name": "Mama Rhum",  "sprite": "npc_merchant.svg" }
     ]
   },
   "map": { "background": "map.svg" },
