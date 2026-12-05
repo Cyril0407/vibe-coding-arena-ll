@@ -43,7 +43,12 @@ function createSurface(width: number, height: number): Surface {
 
 async function shrinkOne(file: File, maxEdge: number, index: number): Promise<File> {
   if (!file.type.startsWith("image/")) return file;
-  const bitmap = await createImageBitmap(file);
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+  } catch {
+    throw new Error(`La photo ${index + 1} n'a pas pu être lue par le navigateur. Reprends-la avec l'appareil photo.`);
+  }
   try {
     const { width, height } = fitWithin(bitmap.width, bitmap.height, maxEdge);
     const surface = createSurface(width, height);
@@ -60,5 +65,8 @@ async function shrinkOne(file: File, maxEdge: number, index: number): Promise<Fi
 /** Rend les pages prêtes à l'envoi, dans le même ordre. Un PDF est rendu tel quel, le serveur contrôle sa taille. */
 export async function shrinkPhotos(files: File[]): Promise<File[]> {
   const maxEdge = edgeForPages(files.length);
-  return Promise.all(files.map((file, index) => shrinkOne(file, maxEdge, index)));
+  // Une photo à la fois, pour qu'un téléphone d'entrée de gamme ne sature pas sa mémoire avec 10 photos.
+  const pages: File[] = [];
+  for (const [index, file] of files.entries()) pages.push(await shrinkOne(file, maxEdge, index));
+  return pages;
 }

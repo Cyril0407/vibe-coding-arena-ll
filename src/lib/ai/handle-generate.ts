@@ -28,7 +28,7 @@ export type GenerateDeps = {
 
 export type GenerateResponse = {
   status: number;
-  body: { ok: true; packId: string; pack: CoursePack; cached: boolean } | { ok: false; code: string; message: string };
+  body: { ok: true; packId: string | null; pack: CoursePack; cached: boolean } | { ok: false; code: string; message: string };
   /** Jetons, coût et durée, pour le journal du serveur seulement, jamais envoyés au navigateur. */
   meta?: GenerationMeta;
 };
@@ -87,8 +87,15 @@ const packFingerprint = (pagesDigest: string, audience: Audience) =>
 async function reserveGeneration(deps: GenerateDeps, studentId: string): Promise<GenerateResponse | null> {
   const generationId = await deps.store.recordGeneration(studentId);
   const now = deps.now();
-  const today = await deps.store.countGenerations(null, new Date(now - DAY_MS));
-  const thisHour = await deps.store.countGenerations(studentId, new Date(now - HOUR_MS));
+  let today: number;
+  let thisHour: number;
+  try {
+    today = await deps.store.countGenerations(null, new Date(now - DAY_MS));
+    thisHour = await deps.store.countGenerations(studentId, new Date(now - HOUR_MS));
+  } catch (error) {
+    await deps.store.cancelGeneration(generationId);
+    throw error;
+  }
   if (today <= deps.limits.perAppPerDay && thisHour <= deps.limits.perStudentPerHour) return null;
 
   await deps.store.cancelGeneration(generationId);
@@ -126,6 +133,12 @@ export async function handleGenerate(
   const result = await deps.generate(read.pages, audience.data);
   if (!result.ok) return { ...GENERATION_ERRORS[result.reason], meta: result.meta };
 
-  const packId = await deps.store.savePack(studentId, fingerprint, result.pack);
+  // Le pack est payé : une panne de l'archivage ne doit pas le jeter, l'élève le reçoit quand même.
+  let packId: string | null = null;
+  try {
+    packId = await deps.store.savePack(studentId, fingerprint, result.pack);
+  } catch (error) {
+    console.error("course-packs, archivage du pack en échec", error instanceof Error ? error.message : "inconnue");
+  }
   return { status: 200, body: { ok: true, packId, pack: result.pack, cached: false }, meta: result.meta };
 }

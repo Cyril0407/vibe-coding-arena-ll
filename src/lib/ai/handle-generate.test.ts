@@ -14,7 +14,8 @@ type StoreOptions = { generationsLastHour?: number; generationsLastDay?: number;
 
 function fakeStore(options: StoreOptions = {}) {
   const packs = new Map<string, CoursePack>();
-  const events: string[] = [];
+  const events: { id: string; ownerId: string }[] = [];
+  let nextEvent = 0;
   const profile = { level: options.level ?? "3e" };
   return {
     packs,
@@ -28,11 +29,13 @@ function fakeStore(options: StoreOptions = {}) {
     countGenerations: async (ownerId: string | null) =>
       (ownerId === null ? (options.generationsLastDay ?? 0) : (options.generationsLastHour ?? 0)) + events.length,
     recordGeneration: async (ownerId: string) => {
-      events.push(ownerId);
-      return `event-${events.length}`;
+      nextEvent += 1;
+      events.push({ id: `event-${nextEvent}`, ownerId });
+      return `event-${nextEvent}`;
     },
-    cancelGeneration: async () => {
-      events.pop();
+    cancelGeneration: async (generationId: string) => {
+      const index = events.findIndex((event) => event.id === generationId);
+      if (index >= 0) events.splice(index, 1);
     },
     savePack: async (ownerId: string, fingerprint: string, pack: CoursePack) => {
       packs.set(`${ownerId}:${fingerprint}`, pack);
@@ -136,7 +139,7 @@ describe("handleGenerate", () => {
     expect(response.body).toMatchObject({ ok: true, packId: "pack-1", cached: false });
     expect(response.body).not.toHaveProperty("meta");
     expect(response.meta).toEqual(meta);
-    expect(store.events).toEqual([STUDENT]);
+    expect(store.events.map((event) => event.ownerId)).toEqual([STUDENT]);
     expect(store.packs.size).toBe(1);
     expect(generated[0]).toMatchObject({ audience: { age: 14, level: "3e" } });
   });
@@ -170,6 +173,27 @@ describe("handleGenerate", () => {
     store.profile.level = "4e";
     expect((await call(deps)).body).toMatchObject({ ok: true, cached: false });
     expect(generated).toHaveLength(2);
+  });
+
+  it("cancels the reservation when the counting fails, the student keeps the quota", async () => {
+    const store = fakeStore();
+    store.countGenerations = async () => {
+      throw new Error("base indisponible");
+    };
+    const { deps } = setup(store);
+    await expect(call(deps)).rejects.toThrow("base indisponible");
+    expect(store.events).toHaveLength(0);
+  });
+
+  it("still gives the paid pack to the student when archiving it fails", async () => {
+    const store = fakeStore();
+    store.savePack = async () => {
+      throw new Error("base indisponible");
+    };
+    const { deps } = setup(store);
+    const response = await call(deps);
+    expect(response.status).toBe(200);
+    expect(response.body).toMatchObject({ ok: true, packId: null, cached: false });
   });
 
   it("refuses every generation once the application reached 150 in the day", async () => {

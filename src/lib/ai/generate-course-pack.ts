@@ -106,7 +106,9 @@ export async function generateCoursePack(input: {
       messages.push(...correctionTurns(reply.text, parsed.message));
     }
     return finish({ ok: false, reason: "invalid_output" });
-  } catch {
+  } catch (error) {
+    const cause = error instanceof Error ? `${error.name}: ${error.message.slice(0, 200)}` : "inconnue";
+    console.error("generate-course-pack, appel à Claude en échec", cause);
     return finish({ ok: false, reason: "upstream_error" });
   }
 }

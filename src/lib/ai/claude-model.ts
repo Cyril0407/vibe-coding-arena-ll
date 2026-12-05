@@ -7,6 +7,8 @@ import { SYSTEM_PROMPT } from "./prompt";
 
 /** Décision D-011, un seul modèle pour lire le cours et écrire le pack. */
 export const COURSE_MODEL = "claude-opus-5-5";
+/** Le comptage d'un gros PDF a pris 32 s en essai, au-delà le cours est trop lourd de toute façon. */
+const COUNT_TIMEOUT_MS = 45_000;
 
 /** La forme du pack imposée à Claude. Longueurs et cohérence sont revérifiées ensuite par parseCoursePack. */
 const { schema } = zodOutputFormat(coursePackSchema);
@@ -29,7 +31,10 @@ export function finalText(content: Anthropic.Beta.BetaContentBlock[]): string {
 export function createClaudeModel(client = new Anthropic({ maxRetries: 0 })): CourseModel {
   return {
     async countTokens(messages) {
-      const count = await client.beta.messages.countTokens({ model: COURSE_MODEL, system: SYSTEM_PROMPT, messages });
+      const count = await client.beta.messages.countTokens(
+        { model: COURSE_MODEL, system: SYSTEM_PROMPT, messages },
+        { timeout: COUNT_TIMEOUT_MS, signal: AbortSignal.timeout(COUNT_TIMEOUT_MS) },
+      );
       return count.input_tokens;
     },
 
@@ -46,7 +51,8 @@ export function createClaudeModel(client = new Anthropic({ maxRetries: 0 })): Co
             system: SYSTEM_PROMPT,
             messages,
           },
-          { timeout: Math.max(timeoutMs, 1_000) },
+          // Le délai du SDK s'arrête aux en-têtes, le signal borne aussi la lecture du flux.
+          { timeout: Math.max(timeoutMs, 1_000), signal: AbortSignal.timeout(Math.max(timeoutMs, 1_000)) },
         )
         .finalMessage();
 
