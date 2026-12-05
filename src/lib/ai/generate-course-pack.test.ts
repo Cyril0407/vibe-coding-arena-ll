@@ -114,6 +114,6 @@ describe("generateCoursePack", () => {
     const model = scriptedModel([reply(trapped()), reply(pythagorasPack)]);
     const result = await generateCoursePack({ model, pages, audience });
     expect(result.meta).toMatchObject({ attempts: 2, inputTokens: 18_000, outputTokens: 8_000 });
-    expect(result.meta.costUsd).toBeCloseTo(0.232, 3);
+    expect(result.meta.costUsd).toBeCloseTo(0.116, 3);
   });
 });

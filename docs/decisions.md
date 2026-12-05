@@ -87,7 +87,7 @@ Un cours donne ainsi 12 questions au plus, une génération estimée à 25 à 35
 ## D-011, un seul appel à Claude par cours
 
 Date, 2026-12-05. Auteur, Cyril. Statut, validée.
-Claude Opus 5.5 lit directement la photo ou le PDF et renvoie le pack entier en sortie structurée, refusée si elle ne respecte pas le contrat.
+Claude lit directement la photo (Sonnet 5.5 depuis D-024) ou le PDF et renvoie le pack entier en sortie structurée, refusée si elle ne respecte pas le contrat.
 Le cours est passé dans un bloc délimité, avec l'instruction d'ignorer tout ordre qu'il contiendrait.
 Tout le reste du jeu, y compris la réexplication après une défaite, se joue sans nouvel appel.
 Écartés, une lecture du texte puis une génération en deux appels (double l'attente), une seconde passe de vérification des réponses (même raison, gardée pour après le concours), un modèle plus léger (questions moins justes).
@@ -190,3 +190,12 @@ Une erreur rend `{ ok: false, code, message }`, le message est en français et p
 L'élève est reconnu par une connexion anonyme Supabase, un identifiant tiré au hasard, sans e-mail ni nom.
 Claude ne reçoit que le cours et le niveau scolaire, jamais le pseudonyme, l'âge ni l'identifiant, d'après l'analyse juridique du 2026-12-05.
 Écartés, un travail en arrière-plan avec un écran qui revient demander l'état (une table et une route de plus pour un seul cas), le dépôt du fichier dans le stockage Supabase (le cours serait stocké, même quelques secondes), l'offre Vercel payante à 20 Mo (20 $ par mois), un compte de démonstration partagé (le jury partagerait la même limite).
+
+## D-024, Claude Sonnet 5.5 écrit les packs à la place d'Opus 5.5
+
+Date, 2026-12-05. Auteur, Cyril. Statut, validée.
+L'essentiel du coût d'un pack vient de ce que Claude écrit (explications, questions, boss), pas de la lecture des photos.
+Sonnet 5.5 coûte deux fois moins cher par jeton qu'Opus 5.5 (2 $ et 10 $ par million de jetons en entrée et en sortie, contre 4 $ et 20 $).
+Essais réels du 2026-12-05, 4 cours envoyés 2 fois chacun (photos de téléphone, image piégée, 3 photos, PDF de 2 pages). Les 8 packs sont sortis du premier coup, avec les mêmes notions qu'Opus, aucune trace du piège, et 42 questions relues dont toutes les bonnes réponses sont justes.
+Coût mesuré, 0,06 à 0,10 $ par pack au lieu de 0,12 à 0,20 $. Temps, 38 à 78 s, comparable à Opus.
+Écartés, des photos encore plus réduites (moins d'un centime gagné, risque de mal lire un texte dense) et une réflexion plus courte (10 % gagnés).
