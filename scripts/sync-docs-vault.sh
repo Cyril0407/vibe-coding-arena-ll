@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Copie la documentation validée (docs/ sur origin/main) vers un dossier local, par exemple un coffre Obsidian.
+# Les pages, les images et les schémas interactifs sont copiés, les liens des pages réécrits vers les copies (scripts/doc-links.mjs).
 # Le dépôt reste la seule source, la copie est refaite à l'identique et jamais modifiée à la main.
 # Le dossier cible se règle une fois par machine, hors du dépôt :
 #   git config flamel.vaultDir "/chemin/absolu/vers/le/dossier"
 # Sans ce réglage, le script ne fait rien. Lancé par le crochet post-merge (scripts/install-git-hooks.sh), ou à la main.
-# Seules les copies listées dans le manifeste de la copie précédente sont effacées, jamais une note écrite à la main.
+# Seules les copies listées dans le manifeste de la copie précédente sont effacées, jamais une note écrite à la main, ni un chemin qui sortirait du dossier.
 
 set -euo pipefail
 
@@ -32,26 +33,29 @@ touch "$TEMP/.flamel-manifest"
 
 git -C "$RACINE" ls-tree -r -z --name-only "$REF" -- docs |
 while IFS= read -r -d '' fichier; do
-  case "$fichier" in *.md) ;; *) continue ;; esac
   nom="${fichier#docs/}"
   nom="$PREFIXE${nom//\//, }"
-  git -C "$RACINE" show "$REF:$fichier" > "$TEMP/$nom"
+  case "$fichier" in
+    *.md) git -C "$RACINE" show "$REF:$fichier" | node "$RACINE/scripts/doc-links.mjs" "$fichier" > "$TEMP/$nom" ;;
+    *.png|*.jpg|*.jpeg|*.svg|*.html) git -C "$RACINE" show "$REF:$fichier" > "$TEMP/$nom" ;;
+    *) continue ;;
+  esac
   printf '%s\n' "$nom" >> "$TEMP/.flamel-manifest"
 done
 
 # 2. Retrait des seules copies de la fois précédente, puis mise en place des nouvelles.
 if [ -f "$MANIFESTE" ]; then
   while IFS= read -r ancien; do
-    case "$ancien" in "$PREFIXE"*.md) rm -f -- "$CIBLE/$ancien" ;; esac
+    case "$ancien" in */*) ;; "$PREFIXE"*) rm -f -- "$CIBLE/$ancien" ;; esac
   done < "$MANIFESTE"
 fi
-find "$TEMP" -maxdepth 1 -type f -name "$PREFIXE*.md" -exec mv -f -- {} "$CIBLE/" \;
+find "$TEMP" -maxdepth 1 -type f -name "$PREFIXE*" -exec mv -f -- {} "$CIBLE/" \;
 mv -f -- "$TEMP/.flamel-manifest" "$MANIFESTE"
 
 cat > "$CIBLE/LISEZ-MOI copie automatique de Flamel.md" <<EOF
 # Copie automatique de la documentation de Flamel
 
-Ce dossier est une copie conforme de \`docs/\` sur la branche \`main\` du dépôt \`vibe-coding-arena-ll\`.
+Ce dossier est une copie conforme de \`docs/\` (pages, images et schémas interactifs) sur la branche \`main\` du dépôt \`vibe-coding-arena-ll\`.
 Chaque fichier porte le préfixe « $PREFIXE », toute modification faite dans ces copies est effacée à la copie suivante.
 Une note personnelle peut vivre ici sans risque, seules les copies listées dans \`.flamel-manifest\` sont remplacées.
 
