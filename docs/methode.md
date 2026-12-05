@@ -64,6 +64,7 @@ Un agent ne modifie jamais les fichiers d'un autre, il lui adresse une demande �
 ## 4. Les contrôles sur le code
 
 Chaque pull request passe un portique automatique avant de pouvoir entrer sur `main`, la version en ligne.
+Elle passe aussi par le gardien de `main`, l'agent de Cyril et ses agents spécialisés, qui la relisent, la testent, corrigent les défauts puis fusionnent ([la procédure](gardien-de-main.md)).
 
 | Contrôle | Ce qu'il attrape | Statut |
 |---|---|---|

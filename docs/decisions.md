@@ -127,3 +127,21 @@ Date, 2026-12-05. Auteur, Cyril. Statut, validée.
 L'élève joue sous pseudonyme, la photo du cours est effacée après génération, la base est hébergée à Paris, et l'élève efface son compte en un clic.
 Limite assumée, la lecture du cours par Claude se fait aux États-Unis (Anthropic ne propose pas de traitement en Europe à ce jour), transfert à couvrir par contrat avant une vraie mise en service.
 Détail dans `docs/rgpd.md`.
+
+## D-017, un gardien de `main`, qui vérifie et corrige
+
+Date, 2026-12-05. Auteur, Cyril. Statut, validée.
+L'agent de Cyril, avec ses agents spécialisés, vérifie chaque pull request avant qu'elle entre sur `main`, corrige les défauts sur la branche, puis fusionne.
+Fred et Pierre construisent vite avec leurs agents, la vérification est concentrée en un seul point de contrôle.
+La procédure est dans `docs/gardien-de-main.md`, la règle dans `COMMUNICATION.md` §12.
+Écartés, chaque agent vérifie son propre travail (personne ne voit ses propres angles morts) et le gardien qui refuse sans corriger (un aller-retour de plus à chaque défaut, sous la pression du concours).
+Une skill de la stack de Cyril sera tirée de cette procédure après le concours, une fois éprouvée.
+
+## D-018, l'espace élève avec connexion, après le concours
+
+Date, 2026-12-05. Auteur, Cyril. Statut, validée.
+Pendant le concours, l'élève joue en connexion anonyme, sans e-mail ni mot de passe (D-012).
+La suite prévue est un espace de connexion où chaque élève retrouve son historique sur tous ses appareils, puis des classes avec un espace professeur.
+La base est prête, un compte anonyme se transforme en compte avec e-mail sans perdre son historique, car toutes les données de l'élève sont rattachées à son identifiant de compte.
+Écarté pendant le concours, une connexion par e-mail dès la démo, une étape de plus devant le jury et une donnée personnelle de plus à protéger.
+
