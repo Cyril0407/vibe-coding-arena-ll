@@ -29,7 +29,7 @@ Le jeu habille ce livre dans l'univers que tu choisis, village enchanté, navire
 
 **La ville enseigne.** Chaque personnage du village t'explique une notion, avec un exemple.
 **Le donjon vérifie.** Chaque monstre est une question, une bonne réponse frappe, une mauvaise te coûte un cœur.
-**Le boss fait la synthèse.** Un dernier problème mobilise tout ce que tu viens d'apprendre.
+**Le boss fait la synthèse.** Un dernier problème mobilise l'essentiel de ce que tu viens d'apprendre.
 
 Tu perds ? Tu reviens au village, et le personnage te réexplique la notion ratée autrement.
 
@@ -45,7 +45,7 @@ Flamel fait l'inverse, **on enseigne avant de tester**.
 | Cartes mémoire IA | | | ✓ | |
 | **Flamel** | ✓ | ✓ | ✓ | ✓ |
 
-Le benchmark complet est dans le [plan de bataille](docs/plan-strategie.md).
+Le benchmark est dans le [plan de bataille](docs/plan-strategie.md), §3.
 
 ## Comment l'alchimie opère
 
@@ -61,9 +61,9 @@ flowchart LR
     D --- H["🎨 Univers<br/>habillage seul"]
 ```
 
-Le livre de quêtes est écrit une seule fois par cours, sans aucun mot d'univers.
+Le livre de quêtes est écrit une seule fois par cours et par élève, sans aucun mot d'univers.
 Le même cours se rejoue donc chez les pirates ou chez les licornes sans nouvel appel à l'IA.
-Sa forme exacte est un contrat partagé entre l'IA et les écrans, [`src/lib/contracts/course-pack.ts`](src/lib/contracts/course-pack.ts).
+Sa forme exacte est un contrat partagé entre l'IA et les écrans, `src/lib/contracts/course-pack.ts` (pull request #7).
 
 ![Le même cours dans trois univers, et la progression de l'élève](docs/images/univers-et-progression.jpg)
 
@@ -71,7 +71,7 @@ Sa forme exacte est un contrat partagé entre l'IA et les écrans, [`src/lib/con
 
 Chaque réponse est notée dans un journal, la question, la notion, juste ou fausse, et quand.
 Une vue en tire la maîtrise de chaque notion, par exemple « réciproque de Pythagore, 40 % ».
-L'élève sait quoi réviser, et le professeur voit les notions mal comprises de sa classe.
+L'élève sait quoi réviser et, après le concours, le professeur verra les notions mal comprises de sa classe.
 
 L'élève joue sous pseudonyme, sans e-mail ni date de naissance.
 Le cadre complet est dans [docs/rgpd.md](docs/rgpd.md).
@@ -79,10 +79,10 @@ Le cadre complet est dans [docs/rgpd.md](docs/rgpd.md).
 ## Sécurité
 
 La clé de l'IA ne quitte jamais le serveur.
-Un vigile par table de la base, un élève ne voit que ses propres données.
+Un vigile par table de la base, un élève ne verra que ses propres données (règles écrites et testées, en cours d'intégration).
 Le texte du cours est traité comme une donnée, jamais comme une consigne donnée à l'IA.
-Les envois sont contrôlés et les appels à l'IA limités.
-Le détail, règle par règle et preuve dans le code, est dans [docs/securite.md](docs/securite.md).
+Les envois seront contrôlés et les appels à l'IA limités.
+Le détail, règle par règle avec son statut et sa preuve, est dans [docs/securite.md](docs/securite.md).
 
 ## Démarrer en local
 
@@ -100,12 +100,12 @@ Créer un fichier `.env.local` à la racine (jamais commité), demander les vale
 | `SUPABASE_SECRET_KEY` | Serveur uniquement |
 | `ANTHROPIC_API_KEY` | Serveur uniquement |
 
-Puis ouvrir http://localhost:3210 (port fixé dans `package.json`, les ports 3000 et 3001 sont pris sur la machine de Cyril).
+Puis ouvrir http://localhost:3210 (port fixé dans `package.json`).
 
 Avant chaque envoi, la même boucle qualité que la CI.
 
 ```bash
-npm run lint && npm run typecheck && npm test && npm run build
+npm run lint && npm run typecheck && npm test && npm run build && npm audit --omit=dev --audit-level=high
 ```
 
 ## La confrérie

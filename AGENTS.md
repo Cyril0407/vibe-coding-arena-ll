@@ -51,6 +51,7 @@ Pas de moteur de jeu. Ville en point-and-click avec calques en parallaxe CSS, co
 - `src/components/game/` écrans et composants de jeu (Fred)
 - `src/lib/ai/` appels IA et format de l'aventure (Cyril)
 - `src/lib/supabase/` accès base (Cyril)
+- `src/lib/upload/` contrôle des fichiers envoyés (Cyril)
 - `src/lib/contracts/` formes de données partagées entre IA et écrans (Cyril, voir COMMUNICATION.md)
 - `public/worlds/<nom-univers>/` assets graphiques par univers
 - `docs/` plan, pitch, notes

@@ -14,7 +14,7 @@ Il fallait la pièce qui les fait s'emboîter, comme deux briques de constructio
 
 Le contrat du pack de cours est écrit, testé et proposé en pull request (#7), avec un exemple complet sur le théorème de Pythagore.
 La branche de Fred a été relue en entier, ses 13 maquettes servent de plan, et une demande lui a été adressée (#6) pour brancher les écrans de démo sur l'exemple.
-Le dossier `docs/` devient la vitrine du projet, avec les décisions D-001 à D-016, l'architecture, la sécurité, le RGPD, ce journal et le lexique.
+Le dossier `docs/` devient la vitrine du projet, avec les décisions D-001 à D-018, l'architecture, la sécurité, le RGPD, ce journal et le lexique.
 Le README raconte désormais Flamel en 30 secondes, maquettes à l'appui.
 
 ### Pourquoi

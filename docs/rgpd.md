@@ -8,15 +8,15 @@ Ce document décrit le cadre du prototype de concours, et ce qu'il faudra compl�
 
 | Donnée | Pourquoi | Combien de temps |
 |---|---|---|
-| Pseudonyme, tranche d'âge, niveau scolaire | Adapter le ton et la difficulté des questions | Jusqu'à l'effacement du compte |
-| XP et objets gagnés | Faire progresser le joueur | Jusqu'à l'effacement du compte |
+| Pseudonyme, âge, niveau scolaire | Adapter le ton et la difficulté des questions | Jusqu'à l'effacement du compte |
+| XP | Faire progresser le joueur | Jusqu'à l'effacement du compte |
 | Pack de cours généré | Rejouer le cours sans nouvel appel à l'IA | Jusqu'à l'effacement du compte |
 | Journal des réponses (question, notion, juste ou faux, date) | Calculer la maîtrise de chaque notion et dire à l'élève quoi réviser | Jusqu'à l'effacement du compte |
 
 ## Ce que Flamel ne garde pas
 
 Ni nom, ni e-mail, ni mot de passe, ni date de naissance, l'élève se connecte de façon anonyme.
-Ni la photo ou le PDF du cours, effacés dès que le pack est généré.
+Ni la photo ou le PDF du cours, qui seront effacés dès que le pack est généré.
 Ni adresse précise, ni contact des parents, ni traceur publicitaire.
 
 ## Où vont les données
@@ -35,7 +35,7 @@ La durée de conservation chez Anthropic suit sa [politique de conservation des 
 
 ## Les droits de l'élève
 
-L'élève efface son compte et toutes ses données en un clic, depuis son profil.
+L'élève pourra effacer son compte et toutes ses données en un clic, depuis son profil (la base efface déjà tout en cascade avec le compte).
 Comme il n'y a ni nom ni e-mail, il n'existe aucun autre moyen de le retrouver, ce qui protège aussi sa vie privée.
 
 ## Les mineurs

@@ -36,6 +36,7 @@ flowchart TB
 
 | Pièce | Dossier | Rôle | Propriétaire |
 |---|---|---|---|
+| Contrôle des envois | `src/lib/upload/` | Taille et type du fichier, testés | agent-cyril |
 | Contrat du pack | `src/lib/contracts/` | La forme du livre de quêtes, validée par des tests | agent-cyril |
 | Moteur IA | `src/lib/ai/` | Envoie le cours à Claude, reçoit le pack, le valide | agent-cyril |
 | Route de génération | `src/app/api/` | Contrôle l'envoi, applique la limite, appelle le moteur | agent-cyril |
@@ -48,7 +49,7 @@ flowchart TB
 
 1. L'élève envoie une photo ou un PDF, 10 Mo au plus.
 2. Le serveur vérifie le type réel du fichier, la limite d'appels de l'élève et celle du jour.
-3. Il calcule l'empreinte du fichier, un cours déjà transformé est rendu tout de suite, sans appel à l'IA.
+3. Il calcule l'empreinte du fichier, un cours que l'élève a déjà transformé est rendu tout de suite, sans appel à l'IA.
 4. Sinon Claude lit le cours et renvoie le pack, que le serveur valide contre le contrat avant de l'enregistrer.
 5. La photo du cours est effacée, seul le pack reste.
 6. Le jeu se joue ensuite sans aucun appel à l'IA, chaque réponse de l'élève est notée dans son journal.

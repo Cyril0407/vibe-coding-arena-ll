@@ -44,10 +44,10 @@ Chaque agent a une zone de fichiers, les fichiers partagés ne sont modifiés qu
 Détail dans `COMMUNICATION.md`.
 Écartés, un fichier texte commun (personne ne le relit au bon moment) et les commentaires dans le code des autres (conflits et messages perdus).
 
-## D-006, des univers faits d'assets, tous créés par l'équipe
+## D-006, des univers faits d'assets, dessinés par l'équipe ou sous licence libre
 
 Date, 2026-12-05. Auteur, Fred. Statut, validée.
-Un univers est un fichier de réglages (noms, personnages, vocabulaire, palette) et un dossier d'images dans `public/worlds/<univers>/`.
+Un univers est un fichier de réglages `src/worlds/<univers>.json` (noms, personnages, vocabulaire, palette) et un dossier d'images `public/worlds/<univers>/`.
 Ajouter un univers ne demande aucun code.
 Les images sont dessinées par Fred ou prises dans des packs libres de droits (Kenney, Ninja Adventure), licence jointe dans le dossier de l'univers.
 Aucun sprite, nom, musique ou décor n'est repris d'un jeu existant.
@@ -78,7 +78,7 @@ La forme fait foi dans `src/lib/contracts/course-pack.ts`, validée par des test
 
 Date, 2026-12-05. Auteur, Cyril. Statut, validée.
 Chaque notion porte une question facile (QCM), une moyenne et une difficile (réponse courte), le boss 1 à 3 étapes.
-Un cours donne ainsi 12 questions au plus, générées en 25 à 35 secondes environ.
+Un cours donne ainsi 12 questions au plus, une génération estimée à 25 à 35 secondes, à mesurer sur le moteur.
 Écartés, 9 questions par notion comme dans la spécification (environ 40 questions, une minute et demie d'attente devant le jury) et 2 questions par notion (trop peu pour faire tomber un ennemi à 3 points de vie).
 
 ## D-011, un seul appel à Claude par cours
@@ -101,7 +101,7 @@ L'élève se connecte en anonyme, sans e-mail ni mot de passe, et chaque table a
 
 Date, 2026-12-05. Auteur, Cyril. Statut, validée.
 10 générations par heure et par élève, 150 par jour pour toute l'application, et le plafond de l'espace de travail Anthropic en dernier filet.
-Un cours déjà transformé est reconnu à son empreinte et rendu sans appel à l'IA, il ne compte pas.
+Un cours déjà transformé par le même élève est reconnu à son empreinte et rendu sans appel à l'IA, il ne compte pas.
 Les deux seuils se règlent dans les variables Vercel, sans toucher au code.
 Le calcul couvre 4 démos à 3 générations et environ 50 générations de tests de l'équipe.
 Écartés, une seule limite par élève (un robot qui crée des comptes viderait le budget) et une liste blanche pour l'équipe (une porte dérobée de plus).

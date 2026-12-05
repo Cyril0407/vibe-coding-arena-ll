@@ -11,7 +11,7 @@ L'humain est le chef de chantier : il fixe le plan, répartit les lots, et fait 
 Ce document décrit les artisans, le plan et les contrôles.
 
 Chaque contrôle porte un statut.
-« En place » veut dire vérifiable aujourd'hui dans le dépôt.
+« En place » veut dire vérifiable aujourd'hui, dans le dépôt ou dans la console du service cité.
 « Prévu » veut dire décidé, avec la pull request qui le mettra en place.
 
 ## 1. Les agents et leur rôle
@@ -28,6 +28,8 @@ L'agent de Cyril appelle aussi des agents spécialisés, chacun avec une seule m
 |---|---|---|
 | Relecteur de code | Relire une branche entière, signaler le code inutile, les raccourcis et les écarts aux règles | Avant chaque fusion d'une branche d'équipe |
 | Relecteur TypeScript | Vérifier le typage et la gestion des erreurs | Sur tout code applicatif |
+| Relecteur React | Vérifier les composants, leurs effets et leur rendu | Sur tout écran |
+| Auditeur d'accessibilité | Vérifier qu'un écran se lit au clavier, au lecteur d'écran et avec assez de contraste | Sur tout écran |
 | Relecteur base de données | Vérifier le schéma, les index et les règles d'accès | Sur chaque migration Supabase |
 | Ingénieur sécurité applicative | Chercher les failles classiques (injection, accès non autorisé, fuite de secret) | Sur la route IA, l'envoi de fichiers et les accès base |
 | Auditeur conformité | Confronter le traitement des données au RGPD | Sur `docs/rgpd.md` et chaque nouvelle donnée collectée |
@@ -43,8 +45,8 @@ Rien ne se code sans avoir été décidé et écrit.
 | Étape | Ce qu'on produit | Où | Statut |
 |---|---|---|---|
 | Stratégie | Le plan de bataille, le périmètre de démo et le planning | `docs/plan-strategie.md` | En place |
-| Maquettes | 13 écrans dessinés, triés en démo et « plus tard » avant tout code | Issue #6, D-014 | En place |
-| Contrat | La forme exacte des données échangées entre l'IA et les écrans, testée | `src/lib/contracts/` | En place (PR #7) |
+| Maquettes | 13 écrans dessinés, triés en démo et « plus tard » avant tout code | Issue #6, D-014 | Prévu (PR #13, tri à confirmer avec Fred) |
+| Contrat | La forme exacte des données échangées entre l'IA et les écrans, testée | `src/lib/contracts/` | Prévu (PR #7) |
 | Décision | Chaque choix avec sa raison et les options écartées | `docs/decisions.md` | En place |
 
 Le contrat est la pièce centrale.
@@ -94,12 +96,12 @@ Ils vérifient que l'exemple est accepté, qu'un identifiant en double, une noti
 
 | Contrôle | Ce qu'il vérifie | Statut |
 |---|---|---|
-| Aucun secret dans le dépôt | Les clés vivent dans Vercel, des vérifications automatiques sur le poste de Cyril bloquent toute commande qui afficherait un fichier de secrets | En place |
+| Aucun secret dans le dépôt | Les clés vivent dans Vercel, des vérifications automatiques sur le poste de Cyril bloquent toute commande qui afficherait un fichier de secrets | En place (`.gitignore`, poste de Cyril) |
 | Clé IA côté serveur | Aucun composant du navigateur ne voit la clé | Prévu |
-| Plafond de dépenses | L'espace Anthropic du projet a un plafond, même une fuite ne coûterait pas plus | En place |
+| Plafond de dépenses | L'espace Anthropic du projet a un plafond, même une fuite ne coûterait pas plus | En place (console Anthropic) |
 | Limite d'appels | Un test envoie 11 générations en une heure, la onzième doit être refusée | Prévu |
 | Cours piégé | Un test envoie un cours qui ordonne à l'IA d'ignorer ses règles, le pack rendu doit rester un cours normal | Prévu |
-| Fichier piégé | Un test envoie un faux PDF et un fichier de 11 Mo, les deux doivent être refusés | Prévu |
+| Fichier piégé | Un test envoie un faux PDF et un fichier de 11 Mo, les deux doivent être refusés | Taille testée, type réel prévu |
 | Revue sécurité | L'ingénieur sécurité relit la route IA et l'envoi de fichiers avant la démo | Prévu |
 
 Le détail des risques et de leurs parades est dans [securite.md](securite.md), le traitement des données des élèves dans [rgpd.md](rgpd.md).

@@ -11,7 +11,7 @@ Comme un contrôle technique, chaque pull request est inspectée point par point
 | 1. Lecture complète | Chaque fichier modifié, ligne par ligne, et la note de passation | Le gardien |
 | 2. Zone et fichiers partagés | Chaque agent reste dans sa zone, aucun fichier partagé modifié sans demande | `COMMUNICATION.md` §7 |
 | 3. Secrets | Aucune clé, aucun mot de passe, aucun chemin de machine | Recherche automatique dans le diff |
-| 4. Boucle qualité locale | Lint, types, tests, build, audit des dépendances | `npm run lint && npm run typecheck && npm test && npm run build` |
+| 4. Boucle qualité locale | Lint, types, tests, build, audit des dépendances | `npm run lint && npm run typecheck && npm test && npm run build && npm audit --omit=dev --audit-level=high` |
 | 5. Contrat et décisions | Le code lit ou produit exactement la forme du contrat, il respecte les décisions D-xxx | `src/lib/contracts/`, `docs/decisions.md` |
 | 6. Relecture spécialisée | Ce qu'une machine ne voit pas, code inutile, mauvaise idée, faille | Agents spécialisés, voir §2 |
 | 7. Essai réel | L'écran s'affiche et réagit, sur ordinateur et sur téléphone | Navigateur piloté, adresse de prévisualisation Vercel |

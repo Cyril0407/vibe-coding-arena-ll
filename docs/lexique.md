@@ -13,7 +13,7 @@ Ce lexique les traduit en français courant, avec une image pour chaque mot.
 
 **QG.** La ville d'où part l'aventure, où l'on apprend et où l'on revient après une défaite.
 
-**Boss.** Le dernier adversaire, un problème qui mobilise toutes les notions du cours.
+**Boss.** Le dernier adversaire, un problème qui mobilise plusieurs notions du cours.
 
 **Joker.** Une aide achetée au QG, par exemple l'indice ou le 50/50 qui retire deux mauvaises réponses.
 
