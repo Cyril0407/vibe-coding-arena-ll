@@ -155,6 +155,9 @@ def main(src, dst):
     md = Path(src).read_text(encoding="utf-8")
     title, toc, body, open_qs = convert(md)
     all_q = [int(n) for n in re.findall(r"\bQ(\d+)\b", md)]
+    # Une question tranchée disparaît du Markdown : la page déjà générée garde le plus grand numéro attribué.
+    if Path(dst).exists():
+        all_q += [int(n) for n in re.findall(r'title="Q(\d+) :', Path(dst).read_text(encoding="utf-8"))]
     total = max(all_q)
     done = total - len(open_qs)
     nav = "".join(f'<a href="#{a}">{esc(t)}</a>' for a, t in toc)
