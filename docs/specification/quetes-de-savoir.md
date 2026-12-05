@@ -14,10 +14,10 @@
 - **Contexte** : hackathon « Vibe Coding Arena 2 », 32 h, équipe de 3 personnes en vibe coding.
 - **Pitch** : « apprendre, s'orienter, se former ».
 - **Langue des échanges** : français.
-- **Langue de l'interface** : français. **[À TRANCHER Q1]** Le projet est-il déclaré mono-langue sans i18n, ce qui lève la règle « aucun texte utilisateur en dur » ?
+- **Langue de l'interface** : français uniquement, sans système de traduction (i18n) ; les textes affichés peuvent être écrits en dur (arbitrage utilisateur, conforme à `AGENTS.md`).
 - **Langue du code** : anglais (noms de code) ; textes affichés en français (règles d'équipe, `AGENTS.md` du dépôt).
-- **Langue des messages de commit** : **[À TRANCHER Q2]** (format conventionnel imposé par les règles d'équipe).
-- **Régime de discipline** : **[À TRANCHER Q3]** Règle d'arrêt uniforme, ou régime proportionné (zone stricte / zone souple) ?
+- **Langue des commentaires et des messages de commit** : français, avec les préfixes conventionnels (`feat:`, `fix:`, `docs:`…) imposés par les règles d'équipe (arbitrage utilisateur).
+- **Régime de discipline** : celui des règles d'équipe (`AGENTS.md`, `COMMUNICATION.md`) : jamais de push sur `main`, fusion seulement si les contrôles sont verts, pas de modification hors de sa zone sans demande (arbitrage utilisateur).
 - **Dérogation au process de dev (Git et arborescence)** : le projet vit dans le dépôt partagé de l'équipe ([Cyril0407/vibe-coding-arena-ll](https://github.com/Cyril0407/vibe-coding-arena-ll)), dont les règles (`AGENTS.md` et `COMMUNICATION.md` du dépôt) remplacent le § 8 et l'arborescence du § 1 du process : une branche par personne (`feat/ui-game` pour Fred), pull request vers `main` fusionnée seulement si la CI est verte, commits au format conventionnel, documents dans `docs/`, zones de fichiers par agent, coordination par issues GitHub et contrats de données dans `src/lib/contracts/`. Justification : dépôt commun à 3 personnes, déployé sur Vercel depuis `main`.
 - **Documents du projet** :
   - spécification : `docs/specification/quetes-de-savoir.md` (le présent document), version HTML générée à côté par `scripts/spec_to_html.py` ;
@@ -279,7 +279,7 @@ Règles :
 
 **Démo** : version légère, **3 pistes**, à partir d'un petit extrait de données préparé à l'avance.
 
-**[À TRANCHER Q22]** Comment sont recueillis les « goûts » du joueur ? Les pistes sont-elles choisies par l'IA dans l'extrait de données, ou par une règle fixe ?
+**Goûts et choix des pistes (arbitrage utilisateur)** : la conseillère demande au joueur **3 goûts au maximum**, choisis dans une liste fixe (sciences, art, nature, sport, technique, social…). L'IA choisit **3 pistes** dans l'extrait de données, en croisant ces goûts avec les notions réussies et le niveau actuel. Les goûts sont gardés dans le profil, rien d'autre.
 
 ---
 
@@ -314,7 +314,9 @@ Un pack déjà généré est embarqué pour jouer **hors ligne** si le réseau l
 
 ### 11.5 Tests
 
-**[À TRANCHER Q26]** Tests imposés : au minimum, validation des JSON de pack et d'univers contre leur schéma ?
+**Tests imposés (arbitrage utilisateur)** : ceux des règles d'équipe et de la CI (lint, typecheck, tests, build), plus :
+- validation des JSON de pack et d'univers contre leur schéma ;
+- tests unitaires de la logique de jeu : dégâts, pièces, XP, vérification des réponses.
 
 ---
 
@@ -469,14 +471,9 @@ Règles proposées :
 
 | # | Question |
 |---|---|
-| Q1 | Projet mono-langue français sans i18n (textes en dur autorisés) ? |
-| Q2 | Langue du code (identifiants, commentaires) et des messages de commit ? |
-| Q3 | Régime de discipline : arrêt uniforme, ou zones stricte / souple (lesquelles) ? |
 | Q19 | Stockage et attente des répliques de PNJ. |
 | Q20 | Modèle(s) Claude par étape. |
-| Q22 | Recueil des goûts et sélection des pistes de la conseillère. |
 | Q24 | Emplacement des valeurs du produit (fichier de config). |
-| Q26 | Tests imposés. |
 | Q29 | Production des assets d'un univers de prof (génération IA in-app, import, Codex puis import). |
 | Q30 | Assets obligatoires d'un univers, conduite si un asset manque. |
 | Q31 | Portée et validation d'un univers créé par un prof. |
