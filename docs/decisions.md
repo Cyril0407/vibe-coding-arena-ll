@@ -52,6 +52,9 @@ Ajouter un univers ne demande aucun code.
 Les images sont dessinées par Fred ou prises dans des packs libres de droits (Kenney, Ninja Adventure), licence jointe dans le dossier de l'univers.
 Aucun sprite, nom, musique ou décor n'est repris d'un jeu existant.
 Précision du 2026-12-05 après-midi, la règle d'origine « tous les assets sont créés par l'équipe » ne tenait pas compte des packs libres, elle est corrigée dans `AGENTS.md`.
+Précision du 2026-12-05 au soir, à la fusion de la PR #13.
+Un pack sous licence d'auteur (Patrick Winter, pixramen, reodesuxz) est accepté s'il autorise l'usage dans un jeu, et seules les images intégrées au jeu sont publiées, jamais le pack brut ni son archive. Un test du dépôt le vérifie.
+Aucun jeu existant n'est cité ni imité, ni dans les mots ni dans le design, même comme simple inspiration (décision de Cyril).
 
 ## D-007, un cours de secours pré-chargé
 
@@ -108,7 +111,7 @@ Le calcul couvre 4 démos à 3 générations et environ 50 générations de test
 
 ## D-014, le tri des maquettes avant le code
 
-Date, 2026-12-05. Auteur, Cyril. Statut, proposée, à confirmer avec Fred (issue #6).
+Date, 2026-12-05. Auteur, Cyril. Statut, validée par Cyril à la fusion de la PR #13, Fred dessine les maquettes et Cyril voit avec lui qui code les écrans React.
 Les écrans 1 à 9 des maquettes sont codés pour la démo, de l'accueil par Nicolas Flamel à la victoire, plus le même cours chez les pirates.
 Les écrans 10 à 13 (arc-en-ciel pour 9 ans, profil et succès, conseillère d'orientation, espace prof) sont montrés en image dans le pitch, sans être codés.
 Les boutons de l'écran 5 qui appellent l'IA en direct (autre exemple, question d'entraînement) attendent l'après-concours.
@@ -153,3 +156,25 @@ L'ordre des questions est imposé, facile en QCM, moyenne, difficile en réponse
 La sortie structurée de l'API Claude impose la forme mais pas les longueurs ni les règles de cohérence, le moteur IA revalide donc chaque pack et renvoie le message d'erreur au modèle pour correction.
 Écarté, le filtre des mots d'univers dans le contrat (« cœur » est légitime en biologie), la règle reste dans la consigne donnée au modèle.
 
+## D-020, le logo arc-en-ciel, livre et étoile
+
+Date, 2026-12-05. Auteur, Fred, adopté par Cyril. Statut, validée.
+Le logo montre un livre ouvert d'où monte un portail arc-en-ciel à trois bandes, une étoile au centre, et le nom « Flamel, les quêtes du savoir ».
+Il a été créé par Fred avec un outil de génération d'images, puis décliné en version claire, sombre et symbole seul.
+Les crédits sont dans `public/worlds/branding/CREDITS.md`, les consignes de génération dans `docs/branding/logo-consignes.txt`, hors du site publié.
+La consigne interdisait toute ressemblance avec le logo d'un jeu existant.
+Écarté, garder le titre en texte seul (moins mémorable devant le jury, et le logo était prêt).
+
+## D-021, un seul univers jouable en démo, le Manoir hanté
+
+Date, 2026-12-05. Auteur, Cyril. Statut, validée.
+La démonstration se joue dans l'univers Manoir hanté (`hantee`), les autres univers sont montrés dans la page de présentation de Fred et sur une slide.
+Tout l'effort de tests réels et de corrections se concentre sur ce parcours.
+Écartés, deux univers jouables (le même cours chez les pirates prévu par D-014, deux fois plus de parcours à fiabiliser en une journée) et les neuf univers (impossible à tester sérieusement avant le pitch).
+
+## D-022, les pages d'atelier restent hors de la production
+
+Date, 2026-12-05. Auteur, Cyril. Statut, validée.
+La planche des assets, le catalogue des packs et les fiches par univers servent à Fred pour travailler, le jury ne les voit pas.
+En production, leurs adresses renvoient vers la maquette (`next.config.ts`), elles restent ouvertes sur les prévisualisations Vercel et en local.
+Écarté, supprimer les fichiers (les scripts de Fred les régénèrent à chaque passage).
