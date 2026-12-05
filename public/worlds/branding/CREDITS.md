@@ -9,6 +9,6 @@ Le logo validé par Fred le 5 décembre 2026 représente un livre, un portail ar
 | `flamel-symbol-on-light.png` | Symbole seul, fond ivoire | 1254 × 1254 |
 | `flamel-symbol-on-dark.png` | Symbole seul, fond bleu nuit, livre et étoile ivoire | 1254 × 1254 |
 
-Ces PNG possèdent un fond opaque. Les versions sombres sont utilisées dans l'application ; les quatre déclinaisons sont comparables dans `index.html`. Les consignes de génération finales sont conservées dans `prompts.txt`.
+Ces PNG possèdent un fond opaque. Les versions sombres sont utilisées dans l'application ; les quatre déclinaisons sont comparables dans `index.html`. Les consignes de génération finales sont conservées dans `docs/branding/logo-consignes.txt` du dépôt (hors du site publié).
 
 Aucun asset de pack externe ni élément repris d'une franchise de jeu n'est incorporé.
