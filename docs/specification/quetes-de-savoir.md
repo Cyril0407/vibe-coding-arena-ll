@@ -80,9 +80,9 @@ Nicolas Flamel explique, dans l'ordre :
 6. **Récompense** : relique, XP, montée de niveau, succès.
 
 **En cas de défaite** : retour au QG ; les PNJ réexpliquent les notions ratées (remédiation, § 8.5).
-**[À TRANCHER Q6]** Après une défaite, la carte repart-elle de la première rencontre, ou de la rencontre perdue ? Les PV sont-ils restaurés ?
+Après une défaite, les **cœurs sont restaurés** au retour au QG, et le joueur **reprend à la rencontre perdue** : les ennemis déjà battus restent vaincus.
 
-**[À TRANCHER Q7]** Combien de PNJ enseignants au QG : un par notion, ou un nombre fixe qui se partage les notions ?
+Le QG compte **3 PNJ enseignants fixes**, qui se partagent les notions du cours (chacun en enseigne plusieurs si le cours a plus de 3 notions).
 
 ---
 
@@ -102,7 +102,8 @@ Nicolas Flamel explique, dans l'ordre :
 | Cœurs entre deux rencontres | non restaurés |
 
 - Pour tenir la démo en 3 minutes, les valeurs de combat restent inchangées : la démo montre **un seul combat, puis passe directement au boss** (§ 14).
-- **[À TRANCHER Q9]** Choix des questions d'une rencontre : une notion par rencontre ? Quelle difficulté selon la position sur la carte ?
+- La difficulté des questions monte le long de la carte : rencontres 1 et 2 **facile**, rencontre 3 **moyen**, rencontre 4 **difficile**. La sélection par âge (§ 7.2) décale ce barème (ex. pour les 8–10 ans, la difficulté plafonne à moyen).
+- Les notions sont **réparties entre les rencontres**, de sorte que chaque notion soit interrogée au moins une fois avant le boss.
 - Les questions **les plus faciles** sont des **QCM**. Certaines questions **libres** exigent une réponse **écrite ou vocale**.
 - Une réponse libre est jugée en **mixte** : elle est d'abord comparée à la **liste des réponses acceptées** de la question ; si elle n'y figure pas, elle est jugée par l'**IA**.
 - **[À TRANCHER Q34]** Normalisation appliquée avant la comparaison à la liste (casse, accents, articles, espaces, tolérance aux fautes ?), et conduite si l'IA est injoignable (pack de secours hors ligne).
@@ -118,7 +119,9 @@ Trois jokers :
 | Indice | Affiche l'indice de la question. |
 | 50/50 | Retire la moitié des mauvais choix d'un QCM. |
 
-- **[À TRANCHER Q11]** « 3 jokers » dans la démo : trois types, ou trois exemplaires au départ ? Le 50/50 est-il interdit en réponse courte ? Le bouclier se déclenche-t-il avant ou après la réponse ?
+- Au départ, le joueur a **1 joker de chaque type** (3 au total).
+- Le **50/50** ne s'utilise qu'en **QCM** ; en réponse libre, il est grisé.
+- Le **bouclier** ne s'active pas à l'avance : **après une mauvaise réponse**, le jeu propose de le sacrifier pour garder son cœur.
 - Les jokers s'**achètent avec l'argent du jeu**, les **pièces**, à la **boutique du QG**.
 - Quand le joueur **échoue trop**, il reçoit des **jokers rares et puissants**, pour le soutenir.
 - **[À TRANCHER Q12]** Façon de gagner des pièces, prix des jokers ; le nom « pièces » est-il le même dans tous les univers, ou suit-il le vocabulaire de l'univers (`vocabulary.coins`, ex. « doublons » chez les pirates) ?
@@ -199,7 +202,7 @@ L'adaptation est **mixte** :
 - la **difficulté** est réglée par **sélection** : l'âge et le niveau du joueur déterminent quelles questions du pack sont posées ;
 - le **ton et le vocabulaire** sont réglés par une **réécriture IA** des explications et des questions au lancement de l'aventure, sans changer les notions ni les réponses.
 
-**[À TRANCHER Q28]** Tranches d'âge de la réécriture ; mise en cache de la réécriture (par pack × tranche d'âge ?) ; les réponses réécrites repassent-elles par la vérification (§ 8) ?
+La réécriture se fait par **tranche d'âge** : **8–10, 11–14, 15–18, adulte**. Elle est **gardée en mémoire pour chaque couple pack × tranche d'âge**, et les réponses réécrites **repassent par la vérification** (§ 8).
 
 ### 7.3 Quantités
 
@@ -219,7 +222,7 @@ Le pack contient **3 questions par notion et par difficulté**, soit 9 questions
 
 Chaque pack porte une **difficulté du cours**, sur **3 niveaux explicites** : facile, moyen, difficile. Elle détermine notamment la forme du boss (§ 4.2).
 
-**[À TRANCHER Q27]** Qui fixe la difficulté du cours (IA, prof, IA corrigeable par le prof) ; quels niveaux donnent un boss en une question ou en étapes ; nombre d'étapes.
+La difficulté du cours est **fixée par l'IA à la génération** ; le **prof peut la corriger** à la relecture. Forme du boss : **facile** → une seule question ; **moyen** → problème en **2 étapes** ; **difficile** → problème en **3 étapes**.
 
 ---
 
@@ -459,10 +462,6 @@ Règles proposées :
 | Q3 | Régime de discipline : arrêt uniforme, ou zones stricte / souple (lesquelles) ? |
 | Q4 | Liste des niveaux du profil et bornes d'âge. |
 | Q5 | Le prof peut-il éditer le pack à la relecture ? |
-| Q6 | Après une défaite : point de reprise sur la carte, restauration des PV. |
-| Q7 | Nombre de PNJ enseignants au QG. |
-| Q9 | Choix des questions et des difficultés le long de la carte. |
-| Q11 | Jokers : nombre de départ, 50/50 en réponse courte, moment d'activation du bouclier. |
 | Q12 | Gain des pièces, prix des jokers, nom fixe ou selon l'univers. |
 | Q14 | XP, courbe de niveaux, liste des 5 succès. |
 | Q18 | Conduite si la seconde passe trouve une réponse fausse. |
@@ -474,8 +473,6 @@ Règles proposées :
 | Q24 | Emplacement des valeurs du produit (fichier de config). |
 | Q25 | Pack de secours : bascule manuelle ou automatique ? |
 | Q26 | Tests imposés. |
-| Q27 | Difficulté du cours : qui la fixe (IA à la génération, prof à la relecture ?), seuil entre boss en une question et boss en étapes, nombre d'étapes. |
-| Q28 | Réécriture d'âge : tranches d'âge, mise en cache, re-vérification des réponses réécrites. |
 | Q29 | Production des assets d'un univers de prof (génération IA in-app, import, Codex puis import). |
 | Q30 | Assets obligatoires d'un univers, conduite si un asset manque. |
 | Q31 | Portée et validation d'un univers créé par un prof. |
