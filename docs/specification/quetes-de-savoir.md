@@ -48,7 +48,7 @@ Jeu d'aventure éducatif basé sur l'IA. L'élève révise **n'importe quel cour
 - **Pseudo obligatoire** : l'élève doit choisir son pseudo avant de commencer l'aventure.
 - **Avatar facultatif** : l'élève peut choisir un avatar ou continuer sans en sélectionner.
 - Niveaux proposés (liste fermée) : CE2, CM1, CM2, 6e, 5e, 4e, 3e, 2nde, 1re, Terminale, Études supérieures, Adulte. L'âge va de **8 ans à adulte**. L'âge fixe la tranche de réécriture (§ 7.2) ; le niveau oriente les pistes de la conseillère (§ 10).
-- Univers préféré mémorisé dans le profil.
+- Dernier univers choisi mémorisé dans le profil ; l'utilisateur peut en changer à chaque connexion ou depuis le menu général (§ 3.1).
 
 ### 2.2 Professeur
 
@@ -64,11 +64,22 @@ Jeu d'aventure éducatif basé sur l'IA. L'élève révise **n'importe quel cour
 
 À son arrivée dans l'application, l'utilisateur est accueilli par **Nicolas Flamel, l'alchimiste**, qui lui explique comment fonctionne l'application. **Tout le tutoriel est déroulé par Nicolas Flamel** ; c'est aussi ce personnage qui justifie le nom de l'application.
 
+**Univers choisi en premier (décision de Fred, 5 décembre 2026)** : l'univers donne son décor, ses couleurs et son style à tous les écrans, Nicolas Flamel compris. Au premier lancement, l'ordre est donc :
+1. **accueil neutre**, aux couleurs de Flamel, sans décor d'univers, avec un bouton « Commencer » ;
+2. **choix de l'univers** sur des vignettes, avec une phrase d'explication (« Choisis le monde où tes cours deviendront des aventures ») ;
+3. **tutoriel** de Nicolas Flamel, déjà dans l'univers choisi ;
+4. **profil** (pseudo, âge, niveau, avatar facultatif), puis le **menu général**.
+
+**L'univers n'est jamais figé** :
+- **à chaque connexion**, l'accueil s'ouvre dans le dernier univers choisi et propose d'en **changer en un clic** ;
+- depuis le **menu général**, un bouton **« Changer d'univers »** permet d'en changer à tout moment ; tous les écrans sont aussitôt rhabillés ;
+- le changement d'univers ne fait rien perdre : cours, progression, compétences et succès suivent l'utilisateur d'un univers à l'autre.
+
 Nicolas Flamel explique, dans l'ordre :
 1. comment **créer son compte**, **choisir son pseudo (obligatoire)** et, s'il le souhaite, **choisir un avatar (facultatif)** ;
 2. comment **charger du contenu** (son cours) ;
 3. pour un élève invité par un professeur, comment **se brancher sur le compte du professeur** (rejoindre sa classe) ;
-4. comment **partir à l'aventure** et **choisir son univers**.
+4. comment **partir à l'aventure** et **changer d'univers** (à chaque connexion ou depuis le menu général).
 
 Nicolas Flamel garde **la même apparence dans tous les univers** : il incarne l'application, pas un univers.
 
@@ -76,8 +87,8 @@ Nicolas Flamel garde **la même apparence dans tous les univers** : il incarne l
 
 ### 3.2 Déroulé d'une aventure
 
-1. **Profil** : choix obligatoire du pseudo, âge et niveau ; choix facultatif d'un avatar.
-2. **Choix de l'univers**.
+1. **Univers** : celui choisi à la connexion, modifiable à tout moment depuis le menu général (§ 3.1).
+2. **Profil** : pseudo obligatoire, âge et niveau, avatar facultatif ; rempli une fois, au premier lancement.
 3. **Entrée du cours** : photo ou dictée par l'élève, ou pack reçu d'un professeur.
 4. **QG** : écran fixe avec PNJ cliquables :
    - PNJ enseignants : expliquent les notions du cours ;
