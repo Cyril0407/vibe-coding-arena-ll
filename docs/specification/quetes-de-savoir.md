@@ -456,14 +456,25 @@ Règles proposées :
 - Pack de secours hors ligne.
 - Un **raccourci** permet de passer directement au boss après le premier combat. Il s'active par un **paramètre d'URL** (`?demo=1`), qui affiche un bouton « Aller au boss » après le premier combat ; sans ce paramètre, rien ne change.
 
-**Scénario de démo (3 min)** :
+**Règles du jour J (brief officiel VCA II)** : en battle, 1 min pour le problème et la solution, puis **2 min de démo** ; en finale, **5 min de présentation et de démo**, puis 5 min de questions. Pas de PC sur scène : la présentation et la démo tournent sur une **URL publique** ouverte sur le poste de l'orga, et un lien qui ne fonctionne pas élimine l'équipe. Fin des développements dimanche à 15h.
+
+**Démo de battle (2 min, arbitrage utilisateur)** :
+1. L'accueil par Nicolas Flamel (§ 3.1), environ 10 s.
+2. Un cours est envoyé et l'IA trouve les notions, environ 30 s.
+3. Un PNJ explique une notion, environ 20 s.
+4. Un combat : une bonne réponse, puis une mauvaise sauvée par le bouclier, environ 40 s.
+5. Le boss (raccourci `?demo=1`) et la récompense, environ 20 s.
+
+**Démo de finale (5 min, présentation comprise, arbitrage utilisateur)** :
 1. L'accueil par Nicolas Flamel (§ 3.1).
-2. Photo en direct d'une page de manuel choisie par le jury.
+2. Photo en direct d'une page de manuel choisie par le jury, si une caméra est disponible sur le poste ; sinon, envoi d'un cours préparé.
 3. L'IA trouve les notions ; un PNJ explique une notion.
 4. Un combat : une bonne réponse, puis une mauvaise sauvée par le bouclier.
 5. Le même cours dans un autre univers, pour un enfant de 9 ans.
 6. Le boss, la récompense et la conseillère (élève, puis adulte avec CPF).
 7. Côté prof : générer et envoyer une aventure à une classe.
+
+**Secours (arbitrage utilisateur)** : une **vidéo de démo sous-titrée** (lue sans son) est intégrée à la page de présentation, et le **pack de secours** (§ 11.4) permet de jouer sans appel IA.
 
 ---
 
