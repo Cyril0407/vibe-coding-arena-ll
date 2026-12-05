@@ -873,7 +873,7 @@ function card(s) {
   return d;
 }
 function overview() {
-  view.innerHTML = `<div class="view-head"><h1>Parcours</h1><p>Les ${SCREENS.length} écrans d’un coup d’œil, de l’accueil à l’espace prof. Ouvrez un écran pour le parcourir en grand.</p></div>`;
+  view.innerHTML = `<div class="view-head"><h1>Parcours</h1><p>Les ${SCREENS.length} écrans d’un coup d’œil, de l’accueil à l’espace prof.<br>Ouvrez un écran pour le parcourir en grand.</p></div>`;
   [...new Set(SCREENS.map((s) => s.group))].forEach((g) => {
     const sec = document.createElement('section'); sec.className = 'grp';
     sec.innerHTML = '<h2></h2><div class="grid"></div>'; sec.querySelector('h2').textContent = g;
