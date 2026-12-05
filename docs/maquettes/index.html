@@ -147,7 +147,8 @@ kbd{display:inline-block;min-width:20px;padding:0 4px;border:1px solid var(--lin
 .doc .lead{font-size:17px;line-height:26px}
 .doc .note{color:var(--mute)}
 .showcase-worlds{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0}
-.showcase-worlds-label{margin:0 6px 0 0;color:var(--mute);font-size:14px;font-weight:600}
+.showcase-worlds-label{margin:0 8px 0 0;font:700 24px/1.3 var(--display);letter-spacing:.01em;background:linear-gradient(100deg,#B98A35 0%,#F0CF7E 30%,#FFF6D8 50%,#F0CF7E 70%,#B98A35 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tap-shimmer 3.6s linear infinite}
+@media (prefers-reduced-motion: reduce){.showcase-worlds-label{animation:none;background:none;color:#F0CF7E}}
 .world-pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px 4px 4px;border:0;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);font:600 14px/20px var(--text);cursor:pointer;transition:background-color .16s,color .16s,box-shadow .16s}
 .world-pill img{width:32px;height:32px;border-radius:50%;object-fit:cover}
 .world-pill.is-pixel img{image-rendering:pixelated}
