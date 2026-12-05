@@ -29,6 +29,7 @@ Les sources, règles détaillées et divergences entre documents figurent dans l
 | Première minute et démo | [4. Première battle](dossier-pitch-pierre.md#4-première-battle--faire-comprendre-et-montrer) |
 | Adapter les passages suivants | [5. Même jury](dossier-pitch-pierre.md#5-les-battles-suivantes-devant-le-même-jury) |
 | Préparer la finale | [6. Huit parties en cinq minutes](dossier-pitch-pierre.md#6-finale--huit-parties-en-cinq-minutes) |
+| Présenter l'équipe et son lien au thème, partie 7 du pitch | [Parcours, rôles, texte oral et diapositive](dossier-pitch-pierre.md#partie-7-du-pitch--léquipe-et-le-lien-avec-education-of-tomorrow) |
 | Sources, chiffres et hypothèses économiques | [7. Recherche business](dossier-pitch-pierre.md#7-la-recherche-business-corrigée) |
 | Répondre aux jurés | [8. Questions du jury](dossier-pitch-pierre.md#8-réponses-courtes-aux-questions-du-jury) |
 | Répétition et répartition du travail | [9. Préparation concrète](dossier-pitch-pierre.md#9-préparation-concrète-et-suite-dans-github) |
@@ -43,6 +44,8 @@ Avant le passage, vérifier sur la version exacte du MVP l'import du cours, les 
 Le cadrage sur les familles, le prix de 6,99 euros par mois et par enfant et le pilote de dix familles restent des **propositions à confirmer avec l'équipe**. Les coûts sont une simulation ; aucun résultat pédagogique ou commercial n'est présenté comme acquis.
 
 ## Liens d'équipe
+
+La partie 7 du pitch relie les contributions aux parcours des trois membres : **Pierre**, formé à l'insertion professionnelle, avec deux ans en mission locale avant l'entrepreneuriat ; **Fred**, auteur d'une dizaine de jeux de société publiés et game designer ; **Cyril**, consultant en IA auprès des entreprises et capitaine technique. Le dossier contient les biographies détaillées, les responsabilités dans Flamel et une version orale d'environ 20 secondes pour Education of Tomorrow.
 
 - [Issue #11 : apports de Fred pour Pierre](https://github.com/Cyril0407/vibe-coding-arena-ll/issues/11). Ses informations ont été reprises et recoupées ; l'issue n'est pas fermée par cette livraison.
 - [Règles de coordination](../../COMMUNICATION.md) : zone `docs/pitch/`, branche `docs/pitch`, livraison par PR et fusion par l'agent de Cyril.

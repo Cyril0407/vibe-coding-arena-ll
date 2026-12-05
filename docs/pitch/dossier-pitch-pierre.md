@@ -171,9 +171,31 @@ Le jury final doit comprendre Flamel sans avoir assisté aux battles. Le go-to-m
 | Marché | 25 s | Familles de collégiens et lycéens comme cible de départ proposée. 5,572 millions d'élèves dans le second degré public et privé sous contrat : population de référence, pas clients acquis. |
 | Positionnement | 25 s | Reconnaître les outils de révision existants. Défendre la cohérence du parcours cours-explication-entraînement dans un monde de jeu, sans revendiquer l'exclusivité. |
 | Business et lancement | 25 s | Offre à tester à 6,99 €/mois/enfant. Proposition : recruter dix familles par le réseau de l'équipe pour un premier essai, puis mesurer usage, compréhension, coût et intention de payer. |
-| Équipe | 20 s | Cyril : technique, IA et données ; Fred : univers et écrans ; Pierre : pitch et démonstration. Citer une réalisation réellement livrée par rôle. |
+| Équipe (partie 7) | 20 s | Relier les parcours au thème : Pierre, formé à l'insertion professionnelle et deux ans en mission locale ; Fred, auteur d'une dizaine de jeux de société publiés ; Cyril, consultant en IA auprès des entreprises. Accompagnement, conception de jeux et maîtrise technique se complètent dans Flamel. |
 | Closing | 15 s | « Flamel, transforme ton cours en aventure. Nous cherchons dix familles pour tester le parcours : venez en parler avec nous après le pitch. » Appel à retenir si l'équipe confirme ce pilote. |
 | Marge | 10 s | Réservée au passage entre support et démo. |
+
+### Partie 7 du pitch : l'équipe et le lien avec Education of Tomorrow
+
+**Trois expériences complémentaires : accompagner les parcours, concevoir des jeux et mettre l'IA au service de l'apprentissage.** Cette partie présente à la fois le rôle de chacun dans Flamel et la raison pour laquelle le thème nous concerne directement.
+
+**Pierre : accompagnement, positionnement et pitch.** Pierre a suivi une formation de conseiller en insertion professionnelle et a travaillé deux ans en mission locale avant de se lancer dans l'entrepreneuriat. Il sait conduire des entretiens pour comprendre les demandes d'une personne, l'aider à élaborer un projet professionnel et rapprocher ses aspirations et ses compétences des possibilités de formation et des besoins du marché du travail. Cette expérience nourrit la vision de l'accompagnement par Flamel et de l'orientation avec Sybille. Dans le projet, il prépare le positionnement, l'analyse des solutions concurrentes, le pitch, les supports, le scénario de démonstration et les réponses au jury.
+
+**Fred : conception de jeux, univers et interface.** Auteur et game designer, Fred a publié une dizaine de jeux de société chez des éditeurs, distribués dans le commerce. Il crée désormais aussi des jeux vidéo avec l'aide de l'IA, en vibe coding. Il apporte son expérience des règles, des défis et de la progression à la dimension ludique de Flamel, avec l'objectif de donner envie d'apprendre et de persévérer. Il prend en charge les univers visuels, les personnages, les décors, les écrans, les interactions et les animations du jeu.
+
+**Cyril : capitaine, technique et intelligence artificielle.** Consultant en IA, Cyril accompagne les entreprises dans la mise en œuvre de solutions d'intelligence artificielle. Il applique cette expertise à la lecture des cours et à la génération des contenus de Flamel. Capitaine et responsable technique du projet, il pilote l'architecture, le moteur IA, le serveur, les données, la sécurité, le déploiement et l'intégration du travail de l'équipe, en coordination avec Fred pour l'interface.
+
+**Notre lien avec le thème.** Education of Tomorrow nous réunit autour d'un même objectif : rendre l'apprentissage plus engageant et aider chacun à construire son parcours. Pierre apporte l'expérience de l'accompagnement humain, Fred celle de la conception de jeux et Cyril celle de l'intégration de l'IA. Ces compétences soutiennent la conception de Flamel ; l'orientation avec Sybille reste une extension à distinguer des fonctions effectivement démontrées.
+
+**Texte oral pour Pierre, environ 20 secondes, à chronométrer :**
+
+> « Notre équipe réunit trois expériences liées à l'éducation de demain. Formé à l'insertion professionnelle, j'ai travaillé deux ans en mission locale. Fred est auteur d'une dizaine de jeux de société publiés. Cyril accompagne les entreprises dans l'intégration de l'IA. Ensemble, nous associons accompagnement, conception de jeux et maîtrise technique. »
+
+**Texte court pour la diapositive :**
+
+- **Pierre : accompagnement et pitch.** Formation de conseiller en insertion professionnelle, deux ans en mission locale, puis entrepreneuriat.
+- **Fred : game design et interface.** Une dizaine de jeux de société publiés ; création de jeux vidéo avec l'IA.
+- **Cyril : capitaine, technique et IA.** Consultant en IA auprès des entreprises ; architecture, moteur IA et données de Flamel.
 
 ### Un support léger, pas huit pages de texte
 
@@ -214,6 +236,10 @@ Il manque notamment les paiements, le support, l'acquisition, les dépassements,
 Le consentement des moins de 15 ans dépend du traitement et de sa base juridique ; le cadre pédagogique dès la 4e concerne des usages scolaires encadrés. Ne pas en déduire une règle générale pour toute application familiale. Le raccordement GAR en deux à trois mois est un délai moyen de raccordement, pas un délai de vente. L'affirmation « IA uniquement via le GAR » n'a pas été confirmée par cet audit. Préparer ces sujets avant un pilote ; ne pas annoncer Flamel comme juridiquement validé. [B9–B11]
 
 ## 8. Réponses courtes aux questions du jury
+
+### Pourquoi votre équipe est-elle bien placée pour ce thème ?
+
+« Nous réunissons trois expériences utiles à Education of Tomorrow : l'accompagnement des projets professionnels, la conception de jeux publiés et l'intégration de l'IA en entreprise. Elles nous aident à partir des besoins des personnes, à construire une expérience engageante et à la rendre techniquement possible. Nous devons ensuite vérifier son utilité avec des utilisateurs. » Pour une question sur les parcours individuels, reprendre la partie 7 du pitch ci-dessus.
 
 ### Pourquoi Flamel plutôt qu'une IA généraliste ?
 
@@ -265,7 +291,7 @@ Nommer exactement les fonctions testées sur la version montrée, puis distingue
 
 ### Répartition proposée dans l'équipe
 
-Pierre porte le récit, le chrono, les sources et les réponses jury. Cyril confirme les fonctions intégrées, les appels IA et les limites techniques. Fred confirme les écrans disponibles, les transitions visuelles et la distinction maquette/produit. Cela prolonge les rôles déjà décrits dans le dépôt ; le choix final du périmètre reste celui de l'équipe.
+Pierre porte le récit, le chrono, les sources et les réponses jury ; son expérience en insertion professionnelle nourrit le volet accompagnement et orientation. Cyril confirme les fonctions intégrées, les appels IA et les limites techniques, à partir de son rôle de capitaine et de responsable technique. Fred confirme les écrans disponibles, les interactions et les transitions, en s'appuyant sur son expérience de game designer. Les parcours et leur lien avec Education of Tomorrow sont détaillés dans la partie 7 du pitch, au sein de la section 6 de ce dossier. Le choix final du périmètre reste celui de l'équipe.
 
 ### Documents livrés dans la zone de Pierre
 
@@ -293,6 +319,7 @@ Le cadrage de la première cible, le parcours réellement prêt à montrer, la p
 - **Lancement jour J**, 31 pages : thème p. 8–9 ; présentation par lien p. 22 ; battles et finale p. 24–28.
 - **Flamel, matière business pour le pitch**, 14 pages : contenu business et calculs à corriger selon la section 7. Le tableau complet des 17 concurrents auquel ce document renvoie n'a pas été fourni.
 - **Notes personnelles de Pierre**, texte joint : intention, storytelling, personnages, déroulé et attentes de mise au propre.
+- **Précisions de Pierre du 5 décembre 2026, fournies pour publication :** formation en insertion professionnelle, deux ans en mission locale puis entrepreneuriat ; parcours de Fred comme auteur d'une dizaine de jeux de société publiés et créateur de jeux vidéo avec l'IA ; activité de Cyril comme consultant en IA auprès des entreprises. Source déclarative pour les biographies, complétée par les rôles consignés dans `COMMUNICATION.md` et `AGENTS.md`.
 - **Résumé Granola, Pitch preparation and guidelines** : lu intégralement dans la page partagée. Utile pour les conseils oraux ; ses divergences avec les PDF restent signalées.
 
 Les consignes citées dans ces pièces décrivent le concours ou les propositions de l'équipe ; elles ne constituent pas une autorisation de publier, contacter l'organisation ou modifier un compte.
