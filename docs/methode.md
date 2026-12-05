@@ -72,7 +72,7 @@ Chaque pull request passe un portique automatique avant de pouvoir entrer sur `m
 | Tests automatiques | Un comportement qui ne fait plus ce qu'il doit | En place |
 | Build | Une application qui ne compile plus | En place |
 | Audit des dépendances | Une bibliothèque avec une faille connue grave | En place |
-| `main` protégée | Toute fusion sans ces 5 contrôles verts est refusée | En place |
+| `main` protégée | Toute fusion sans ces 5 contrôles verts est refusée, y compris pour le capitaine | En place |
 | Relecture par un agent spécialisé | Ce qu'une machine ne voit pas, code inutile, mauvaise idée, écart au plan | En place |
 | Tests de bout en bout | Le parcours complet de l'élève, joué par un robot navigateur sur l'adresse de prévisualisation | Prévu |
 
