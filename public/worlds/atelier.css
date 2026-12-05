@@ -178,7 +178,7 @@ body::before {
 /* Titres et surfaces de lecture. */
 #view { padding-block: 44px 72px; }
 .view-head { align-items: end; gap: 12px 32px; margin-bottom: 36px; }
-.view-head h1, .univers-heading h1, .focus .side h1, .doc h1 {
+.view-head h1, .focus .side h1, .doc h1 {
   font-family: var(--display);
   color: #f3ead7;
   font-size: clamp(30px, 3vw, 42px);
@@ -186,16 +186,23 @@ body::before {
   letter-spacing: -.025em;
   text-shadow: 0 3px 24px rgb(243 234 215 / 8%);
 }
-.view-head h1::after, .univers-heading h1::after, .focus .side h1::after {
+/* Un seul trait doré, parcouru d'un reflet : un ornement, pas un indicateur de pages. */
+.view-head h1::after, .focus .side h1::after {
   content: "";
   display: block;
-  width: 60px;
+  width: 72px;
   height: 3px;
-  margin-top: 16px;
+  margin-top: 14px;
   border-radius: 2px;
-  background: linear-gradient(90deg, #dfb86c 0 18px, transparent 18px 24px, #625946 24px);
+  background: linear-gradient(100deg, #a77a2c 0%, #e4bb73 35%, #fff3cf 50%, #e4bb73 65%, #a77a2c 100%);
+  background-size: 250% 100%;
+  animation: heading-shimmer 3.6s linear infinite;
 }
-.view-head p, .univers-heading p { max-width: 52ch; line-height: 1.55; }
+@keyframes heading-shimmer { from { background-position: 125% 0; } to { background-position: -125% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .view-head h1::after, .focus .side h1::after { animation: none; background: #e4bb73; }
+}
+.view-head p { max-width: 52ch; line-height: 1.55; }
 section.grp { gap: 24px; margin-bottom: 52px; }
 section.grp h2 {
   display: flex;
@@ -256,7 +263,6 @@ kbd { border-color: #414c66; background: #1a2234; border-radius: 4px; font-size:
 /* Choix d'univers : images généreuses, légendes posées, sélection visible. */
 body[data-view=univers] > #view { padding-block: 30px 32px; }
 .univers-board { gap: 24px; }
-.univers-heading { align-items: end; gap: 8px 32px; }
 .univers-grid { gap: 18px; }
 .univers-choice {
   position: relative;
@@ -334,7 +340,7 @@ body[data-view=univers] > #view { padding-block: 30px 32px; }
   .world-card strong { font-size: 13px; }
   #view { padding-block: 30px 48px; }
   .view-head { gap: 12px; margin-bottom: 28px; }
-  .view-head h1, .univers-heading h1, .doc h1 { font-size: 32px; }
+  .view-head h1, .doc h1 { font-size: 32px; }
   .view-head p { font-size: 14px; }
   section.grp h2 { font-size: 19px; }
   .grid { gap: 32px 24px; }
@@ -346,7 +352,6 @@ body[data-view=univers] > #view { padding-block: 30px 32px; }
   body[data-view=univers] { height: auto; min-height: 100svh; }
   body[data-view=univers] > #view { flex: auto; padding-block: 24px 32px; }
   .univers-board { height: auto; gap: 24px; }
-  .univers-heading p { display: block; max-width: 38ch; font-size: 13px; }
   .univers-grid { flex: none; gap: 14px; grid-template-rows: none; grid-auto-rows: auto; }
   .univers-choice { aspect-ratio: .95; }
   .univers-caption { min-height: 54px; padding: 8px 10px; }
@@ -371,8 +376,6 @@ body[data-view=univers] > #view { padding-block: 30px 32px; }
   .top-bar { min-height: 72px; }
   body[data-view=univers] > #view { padding-block: 22px; }
   .univers-board { gap: 18px; }
-  .univers-heading h1 { font-size: 30px; }
-  .univers-heading p { font-size: 13px; }
   .univers-grid { gap: 14px; }
   .univers-caption { min-height: 54px; padding-block: 7px; }
 }

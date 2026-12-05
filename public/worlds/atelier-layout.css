@@ -176,17 +176,19 @@
     margin-left: var(--atelier-sidebar);
     padding: 24px clamp(24px, 3vw, 48px);
   }
+  /* Texte et versions à gauche, écran à droite sur toute la hauteur de la fenêtre. */
   #view .focus {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 64px);
     max-width: 1400px;
     margin-inline: auto;
   }
   #view .focus:not(.fluid) {
     height: calc(100svh - 48px);
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
   }
-  #view .focus > .side { position: static; gap: 5px; max-width: none; padding: 0; }
+  #view .focus.fluid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #view .focus > .side { position: static; align-self: center; gap: 10px; max-width: none; padding: 0; }
   #view .focus .count { font-size: 12px; line-height: 18px; letter-spacing: .02em; }
   #view .focus .side h1 { font-size: 30px; line-height: 1.15; }
   #view .focus .side h1::after { content: none; }
