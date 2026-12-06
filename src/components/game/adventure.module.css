@@ -154,7 +154,8 @@
 
   .victoryScreen { width: min(100%, 720px); margin-inline: auto; padding: 48px 32px; }
   .victoryHeader { margin-top: 0; }
-  .victoryActions { flex-direction: row-reverse; justify-content: center; align-items: center; gap: 16px; margin-top: 0; }
+  .victoryHeader h1 { font-size: 30px; line-height: 36px; }
+  .victoryActions { flex-direction: row; justify-content: center; align-items: center; gap: 16px; margin-top: 0; }
   .victoryActions .primary { width: auto; min-width: 280px; }
 }
 

@@ -95,7 +95,7 @@
   .camera :global(.cam-status) { margin-top: 0; }
   .camera :global(.cam-pages) { flex-wrap: wrap; overflow-x: visible; }
   .camera :global(.cam-controls) { padding-inline: 0; }
-  .demoLink { justify-self: center; }
+  .demoLink { justify-self: center; align-self: start; }
   .camera, .page, .scan { min-height: auto; }
   .page { width: min(100%, 720px); margin-inline: auto; }
   .page :global(.fm-page-header), .page :global(.fm-page-body) { padding-inline: 32px; }
