@@ -1,4 +1,4 @@
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { createClient, type RealtimeChannel, type SupabaseClient } from "@supabase/supabase-js";
 import { shrinkPhotos } from "../upload/shrink-photo";
 
 /** Le personnage de l'élève, tel que la table profiles le range. */
@@ -42,6 +42,23 @@ function browserClient(): SupabaseClient {
     auth: { persistSession: true, autoRefreshToken: true, storageKey: "flamel.auth" },
   });
   return sharedClient;
+}
+
+/**
+ * Canal éphémère du relais de photos (src/lib/relay/photo-relay.ts) : diffusion seule, rien n'est écrit en base.
+ * withAck attend que le serveur Realtime ait reçu chaque message avant d'envoyer le suivant.
+ */
+/** Le relais n'existe que si le projet Supabase est configuré. */
+export function relayAvailable(): boolean {
+  return !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+}
+
+export function openRelayChannel(name: string, withAck = false): RealtimeChannel {
+  return browserClient().channel(name, { config: { broadcast: { self: false, ack: withAck } } });
+}
+
+export function closeRelayChannel(channel: RealtimeChannel): void {
+  void browserClient().removeChannel(channel);
 }
 
 export function createBrowserCourseServices(client?: SupabaseClient): BrowserCourseServices {

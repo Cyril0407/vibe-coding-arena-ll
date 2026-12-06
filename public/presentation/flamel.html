@@ -874,11 +874,12 @@ function build(node, ctx, out) {
   out.appendChild(el);
 }
 // Le téléphone de la présentation affiche la vraie appli (/demo) pour chaque écran qu'elle possède.
-// Le téléphone de l'élève, la prise de photo, la carte, l'erreur en combat et l'espace prof restent dessinés.
+// La prise de photo ouvre le vrai parcours (/demo?mode=full) : « Importer » envoie un vrai cours à l'IA.
+// Le téléphone de l'élève, la carte, l'erreur en combat et l'espace prof restent dessinés.
 // Hors du site (maquette ouverte en local), tous les écrans restent ceux de la maquette.
 const APP_SCREENS = {
   bienvenue: ['welcome'], main: ['worlds'], accueil: ['tutorial'], 'creation-profil': ['new-player'], menu: ['menu'],
-  scan: ['scan'], hub: ['village'], 'hub-licorne': ['village', 'licorne'], lecon: ['lesson'], combat: ['battle'],
+  photo: ['full'], scan: ['scan'], hub: ['village'], 'hub-licorne': ['village', 'licorne'], lecon: ['lesson'], combat: ['battle'],
   victoire: ['victory'], profil: ['player'], flamel: ['flamel'], orientation: ['orientation'], interet: ['orientation'], questionnaire: ['orientation'],
 };
 const APP_BASE = /^https?:$/.test(location.protocol) ? new URL('/demo', location.origin) : null;
@@ -886,7 +887,8 @@ function appUrl(s) {
   const target = APP_BASE && Object.hasOwn(APP_SCREENS, s.id) ? APP_SCREENS[s.id] : null;
   if (!target) return null;
   const url = new URL(APP_BASE);
-  url.searchParams.set('screen', target[0]);
+  if (target[0] === 'full') url.searchParams.set('mode', 'full');
+  else url.searchParams.set('screen', target[0]);
   url.searchParams.set('world', target[1] || document.getElementById('flamel-world-select')?.value || 'hantee');
   return url.href;
 }

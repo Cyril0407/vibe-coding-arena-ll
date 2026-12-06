@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { pythagorasPack } from "@/lib/contracts/course-pack.example";
 import type { WorldConfig } from "@/worlds";
@@ -21,6 +21,7 @@ import { WorldChoiceScreen } from "./WorldChoiceScreen";
 import { createBattleState, type BattleState } from "./battle-state";
 import { parseDemoScreen, screenNeedsPlayer, type DemoScreen } from "./demo-screens";
 import type { DemoPlayer } from "./player";
+import { useArrowForwarding, useScreenFocus } from "./use-presentation-frame";
 import { worldThemeStyle } from "./world-theme";
 import styles from "./demo.module.css";
 
@@ -49,33 +50,11 @@ export function ShortDemoGame({ worlds, initialWorldId, initialScreen }: {
   const [xp, setXp] = useState(startScreen === "victory" ? SAMPLE_VICTORY_XP : 0);
   const completed = useRef(false);
   const surface = useRef<HTMLDivElement>(null);
-  const leftStartScreen = useRef(false);
   const world = worlds.find((entry) => entry.id === worldId) ?? worlds[0];
   const notion = pythagorasPack.notions[notionIndex];
 
-  useEffect(() => {
-    // Dans le téléphone de la présentation, l'appli ne prend pas le focus de la page à son ouverture.
-    if (screen !== startScreen) leftStartScreen.current = true;
-    if (!leftStartScreen.current && window.self !== window.top) return;
-    window.scrollTo({ top: 0, behavior: "instant" });
-    const heading = surface.current?.querySelector<HTMLElement>("h1");
-    if (heading) {
-      heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
-    }
-  }, [screen, startScreen]);
-
-  useEffect(() => {
-    if (window.self === window.top) return;
-    // Dans le téléphone de la présentation, les flèches gauche et droite continuent de changer d'écran.
-    function forwardArrow(event: KeyboardEvent) {
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      if (event.target instanceof Element && event.target.closest("input, select, textarea, [contenteditable=true]")) return;
-      window.parent.postMessage({ type: "flamel-arrow", key: event.key }, window.location.origin);
-    }
-    window.addEventListener("keydown", forwardArrow);
-    return () => window.removeEventListener("keydown", forwardArrow);
-  }, []);
+  useScreenFocus(screen, surface);
+  useArrowForwarding();
 
   if (!world) return <p>Aucun univers prêt à jouer.</p>;
   const nickname = player?.nickname ?? SAMPLE_PLAYER.nickname;

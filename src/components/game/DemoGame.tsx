@@ -32,6 +32,7 @@ import { worldThemeStyle } from "./world-theme";
 import { createBattleState, type BattleAnswer, type BattleState } from "./battle-state";
 import { nextSaveMessage, readAdventureSave, writeAdventureSave, type AdventureSave } from "./adventure-save";
 import { createAdventureCloudClient } from "./adventure-cloud-client";
+import { useArrowForwarding, useScreenFocus } from "./use-presentation-frame";
 import type { EncounterResult } from "@/lib/contracts/adventure-progress";
 import styles from "./demo.module.css";
 
@@ -172,15 +173,8 @@ export function DemoGame({ worlds, initialWorldId }: {
     return () => { requestId.current += 1; activeRequest.current?.abort(); };
   }, []);
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-    surface.current?.scrollTo({ top: 0 });
-    const title = surface.current?.querySelector<HTMLElement>("h1");
-    if (title) {
-      title.tabIndex = -1;
-      title.focus({ preventScroll: true });
-    }
-  }, [screen]);
+  useScreenFocus(screen, surface);
+  useArrowForwarding();
 
   if (!world) return <p>Aucun univers prêt à jouer.</p>;
 
@@ -296,6 +290,10 @@ export function DemoGame({ worlds, initialWorldId }: {
     finishResult(result, false);
     setNotice("Cours de démonstration");
     if (result.ok) setScreen("scan");
+  }
+
+  function addRelayedPage(file: File) {
+    setPages((current) => current.length >= 10 ? current : [...current, file]);
   }
 
   function submitPages() {
@@ -437,7 +435,7 @@ export function DemoGame({ worlds, initialWorldId }: {
         {error && <ErrorNotice error={error} onReconnect={() => void generate(profile, true)} onProfile={() => { setError(null); setHasProfile(false); setScreen("profile"); }} onRetry={submitPages} onDemo={playDemo} />}
         {screen === "photo" && resume && <section className={styles.resume} aria-label="Aventure sauvegardée"><p><strong>{resume.pack.title}</strong><br />{resume.screen === "victory" ? `Aventure terminée · ${resume.xp} XP` : `${resume.xp} XP · ${resume.completed} notion${resume.completed > 1 ? "s" : ""} terminée${resume.completed > 1 ? "s" : ""}`}</p>{resume.screen !== "victory" && <button className="fm-btn fm-btn-primary" onClick={() => resumeAdventure(resume)}>{remoteResume ? "Reprendre la partie de cet appareil" : "Reprendre mon aventure"}</button>}</section>}
         {screen === "photo" && remoteResume && <section className={styles.resume} aria-label="Autre sauvegarde en ligne"><p><strong>{remoteResume.pack.title}</strong><br />{remoteResume.screen === "victory" ? `Aventure terminée · ${remoteResume.xp} XP` : `${remoteResume.xp} XP enregistrés en ligne`}</p>{remoteResume.screen !== "victory" && <button className="fm-btn fm-btn-primary" onClick={() => resumeAdventure(remoteResume)}>Reprendre la partie en ligne</button>}</section>}
-        {screen === "photo" && <PhotoScreen pages={pages} onPagesChange={setPages} onSubmit={submitPages} onDemo={playDemo} demoMode={!isLive} busy={busy} />}
+        {screen === "photo" && <PhotoScreen pages={pages} onPagesChange={setPages} onSubmit={submitPages} onDemo={playDemo} demoMode={!isLive} busy={busy} relay={isLive ? { worldId, onPhoto: addRelayedPage } : undefined} />}
         {screen === "profile" && <ProfileScreen initialProfile={profile} onSubmit={saveProfile} onBack={() => setScreen("photo")} busy={busy} />}
         {screen === "object" && objectOffer && <ObjectQuestion objectName={objectNameOf(objectOffer.pack) ?? ""} onAccept={() => { setObjectOffer(null); finishResult(objectOffer, false, true); setScreen("scan"); }} onRefuse={() => { setObjectOffer(null); setScreen("photo"); }} />}
         {screen === "scan" && <ScanScreen key={generationKey} pack={pack} hubName={world.vocab.hub} onContinue={() => setScreen("village")} onBack={cancelGeneration} notice={notice} />}
