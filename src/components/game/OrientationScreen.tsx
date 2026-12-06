@@ -12,11 +12,11 @@ import styles from "./orientation.module.css";
 
 interface OrientationScreenProps {
   world: WorldConfig;
-  onRestartDemo: () => void;
+  onMenu: () => void;
   onNewCourse: () => void;
 }
 
-export function OrientationScreen({ world, onRestartDemo, onNewCourse }: OrientationScreenProps) {
+export function OrientationScreen({ world, onMenu, onNewCourse }: OrientationScreenProps) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<(OrientationInterest | undefined)[]>([]);
   const [finished, setFinished] = useState(false);
@@ -111,7 +111,7 @@ export function OrientationScreen({ world, onRestartDemo, onNewCourse }: Orienta
       )}
 
       <footer className={styles.footer}>
-        <button type="button" className={finished ? styles.primary : styles.textButton} onClick={onRestartDemo}>Rejouer la démo</button>
+        <button type="button" className={finished ? styles.primary : styles.textButton} onClick={onMenu}>Retour au menu</button>
         <button type="button" className={styles.textButton} onClick={onNewCourse}>Essayer avec mon cours</button>
       </footer>
     </div>

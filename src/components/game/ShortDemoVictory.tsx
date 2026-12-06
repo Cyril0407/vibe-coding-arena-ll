@@ -5,11 +5,12 @@ import { worldAsset, type WorldConfig } from "@/worlds";
 import styles from "./adventure.module.css";
 import demoStyles from "./short-demo.module.css";
 
-export function ShortDemoVictory({ world, notion, xp, onOrientation }: {
+export function ShortDemoVictory({ world, notion, xp, onOrientation, onMenu }: {
   world: WorldConfig;
   notion: Notion;
   xp: number;
   onOrientation: () => void;
+  onMenu: () => void;
 }) {
   const relic = world.items.relics[0];
   return (
@@ -32,6 +33,7 @@ export function ShortDemoVictory({ world, notion, xp, onOrientation }: {
       <div className={styles.victoryActions}>
         <p>Et si tes envies devenaient des pistes pour demain ?</p>
         <button type="button" className={`fm-btn fm-btn-primary ${styles.primary}`} onClick={onOrientation}>Découvrir les quiz d’orientation avec Sybille</button>
+        <button type="button" className={`fm-btn ${styles.secondary}`} onClick={onMenu}>Retour au menu</button>
       </div>
     </section>
   );
