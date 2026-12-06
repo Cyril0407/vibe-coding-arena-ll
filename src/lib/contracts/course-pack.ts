@@ -49,7 +49,7 @@ export const TEXT_LIMITS = {
   answer: 120,
 } as const;
 
-const INVISIBLE_OR_CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F​-‏‪-‮⁠-⁩﻿]/u;
+const INVISIBLE_OR_CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/u;
 const LINK = /(https?:\/\/|www\.|javascript:|data:|\]\()/iu;
 const HTML_TAG = /<\/?(script|iframe|img|svg|style|object|embed|link|meta|form|input|a)\b[^<>]*>/iu;
 const ID_FORMAT = /^[a-z0-9_-]+$/u;

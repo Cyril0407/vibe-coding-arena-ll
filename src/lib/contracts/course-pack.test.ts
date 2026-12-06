@@ -142,8 +142,8 @@ describe("coursePackSchema, the texts shown to the student", () => {
     ["a markdown link", "Voir [ici](exemple)"],
     ["an HTML tag", 'Regarde <img src="x" onerror="y">'],
     ["a script tag", "<script>alert(1)</script>"],
-    ["a right to left override", "Texte ‮ inversé"],
-    ["a zero width space", "Texte​caché"],
+    ["a right to left override", "Texte \u202E inversé"],
+    ["a zero width space", "Texte\u200Bcaché"],
   ])("rejects %s", (_, value) => {
     expect(accepts(withExplanation(value))).toBe(false);
   });
