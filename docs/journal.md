@@ -3,6 +3,13 @@
 Une entrée par session de travail, la plus récente en haut.
 Chaque entrée raconte l'image du moment, ce qui a été fait, pourquoi, et ce qui a été corrigé en route.
 
+## 2026-12-06, les écrans de l’application et les liens de démonstration (D-030)
+
+La PR #49 livre les écrans de l’application et inclut le parcours court de la PR #46, fermée comme remplacée.
+La documentation distingue désormais l’accueil de démonstration et le parcours `mode=full` avec son cours ; elle précise le profil et le quiz conservés uniquement en mémoire de la page.
+La largeur du quiz est bornée à 720 px sur PC, sans changer sa disposition téléphone.
+Ces corrections reprennent le travail du commit `221a062`, adapté au nouvel accueil de la PR #49, pour permettre le nettoyage de l’ancienne branche de démo courte.
+
 ## 2026-12-06, la démo s’élargit sur PC (D-029)
 
 La PR #35 adapte les scènes, les leçons et la prise de photo aux écrans de PC, à partir de 1024 px, sans modifier la logique de jeu.

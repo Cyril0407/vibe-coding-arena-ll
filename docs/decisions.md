@@ -246,3 +246,12 @@ Date, 2026-12-06. Auteur, Cyril. Statut, validée pour la livraison de la PR #35
 À partir de 1024 px, la démo utilise la largeur de l’écran : scène et commandes se placent côte à côte, les pages de texte restent bornées pour la lecture.
 Les scènes existantes sont agrandies avec CSS `zoom`, qui réserve leur place dans la mise en page. Sous ce seuil, la disposition téléphone est conservée.
 Écartés, une détection d’appareil en JavaScript et le dessin de nouveaux décors pour le PC, sans nécessité pour la démonstration.
+
+## D-030, l’application de démonstration et le parcours avec son cours
+
+Date, 2026-12-06. Auteur, demande de Fred. Statut, validée à la livraison de la PR #49, qui inclut la PR #46.
+`/demo` présente les écrans de l’application : accueil, choix d’univers, tutoriel, profil de démonstration, menu, cours préparé, Flamel, Sybille et progression illustrée.
+Le cours de Pythagore permet de montrer une leçon, un seul combat et sa récompense. Les quatre réponses d’orientation et le profil restent en mémoire de la page, sans compte, stockage ni appel IA dans ce parcours.
+Les pistes de Sybille sont des exemples à explorer selon les envies, sans attribution de niveau ni décision d’orientation. Les écrans accessibles directement utilisent un profil d’exemple.
+Le parcours photo, génération et aventure jusqu’au boss reste accessible sur `/demo?mode=full` et depuis les boutons pour essayer son cours. L’application de démonstration ne remplace pas les sauvegardes des élèves.
+Écarté, imposer l’attente de génération avant chaque présentation des écrans au jury.
