@@ -12,17 +12,19 @@ interface LessonScreenProps {
   total?: number;
   initialAlternative?: boolean;
   onPractice?: () => void;
+  practiceLabel?: string;
+  backLabel?: string;
   onBack: () => void;
 }
 
-export function LessonScreen({ notion, world, index, total, initialAlternative = false, onPractice, onBack }: LessonScreenProps) {
+export function LessonScreen({ notion, world, index, total, initialAlternative = false, onPractice, practiceLabel, backLabel, onBack }: LessonScreenProps) {
   const [alternative, setAlternative] = useState(initialAlternative);
   const worldNpc = world.npcs[index];
   const npc = worldNpc ? { name: worldNpc.name, sprite: worldAsset(world, worldNpc.sprite) } : getCharacter("sybille", world);
   return (
     <div className={`flamel-screen ${styles.screen} ${styles.padded}`} data-screen-id="lecon" data-world-id={world.id} data-world-style={world.style}>
       <header className={styles.topbar}>
-        <button className={`fm-icon-btn ${styles.iconButton}`} aria-label={`Retour : ${world.vocab.hub}`} onClick={onBack}>‹</button>
+        <button className={`fm-icon-btn ${styles.iconButton}`} aria-label={backLabel ?? `Retour : ${world.vocab.hub}`} onClick={onBack}>‹</button>
         <strong className="fm-display">{world.vocab.hub}</strong>
         <span className={styles.small}>Notion {index + 1}{total ? ` sur ${total}` : ""}</span>
       </header>
@@ -43,8 +45,8 @@ export function LessonScreen({ notion, world, index, total, initialAlternative =
       </section>
       <div className={styles.lessonActions}>
         <button className={`fm-btn ${styles.secondary}`} onClick={() => setAlternative(!alternative)}>{alternative ? "Revenir à l’explication" : "Explique autrement"}</button>
-        <button className={`fm-btn fm-btn-primary ${styles.primary}`} onClick={onPractice ?? onBack}>{onPractice ? "J’ai compris, réessayer la rencontre" : "J’ai compris, retour aux habitants"}</button>
-        {onPractice && <button className={styles.linkButton} onClick={onBack}>Retour aux habitants</button>}
+        <button className={`fm-btn fm-btn-primary ${styles.primary}`} onClick={onPractice ?? onBack}>{onPractice ? practiceLabel ?? "J’ai compris, réessayer la rencontre" : "J’ai compris, retour aux habitants"}</button>
+        {onPractice && <button className={styles.linkButton} onClick={onBack}>{backLabel ?? "Retour aux habitants"}</button>}
       </div>
     </div>
   );
