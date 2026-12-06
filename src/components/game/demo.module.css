@@ -38,6 +38,15 @@
 .resume p { margin: 0 0 12px; }
 .resume button { min-height: 48px; padding: 10px 16px; }
 .newCourse { display: block; min-height: 48px; margin: 4px auto 16px; padding: 8px 16px; color: var(--fm-muted); background: transparent; border: 0; text-decoration: underline; text-underline-offset: 4px; }
+/* Écran de PC : le cadre s'élargit, la barre du haut garde le sélecteur d'univers à droite. */
+@media (min-width: 1024px) {
+  .shell { width: 100%; box-shadow: none; }
+  .topbar { padding: 12px 32px; }
+  .topbar :global(.fm-brand-logo) { width: 64px; }
+  .worldPicker { flex: none; width: 280px; margin-left: auto; }
+  .mode { padding: 8px 32px; font-size: 13px; }
+  .error, .resume { width: min(100% - 48px, 720px); margin: 16px auto; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .shell *, .shell *::before, .shell *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .shell *,.shell *::before, .shell *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

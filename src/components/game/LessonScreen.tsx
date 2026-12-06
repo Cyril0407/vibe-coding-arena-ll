@@ -20,7 +20,7 @@ export function LessonScreen({ notion, world, index, total, initialAlternative =
   const worldNpc = world.npcs[index];
   const npc = worldNpc ? { name: worldNpc.name, sprite: worldAsset(world, worldNpc.sprite) } : getCharacter("sybille", world);
   return (
-    <div className={`flamel-screen ${styles.screen} ${styles.padded}`} data-screen-id="lecon" data-world-id={world.id} data-world-style={world.style}>
+    <div className={`flamel-screen ${styles.screen} ${styles.padded} ${styles.lessonScreen}`} data-screen-id="lecon" data-world-id={world.id} data-world-style={world.style}>
       <header className={styles.topbar}>
         <button className={`fm-icon-btn ${styles.iconButton}`} aria-label={`Retour : ${world.vocab.hub}`} onClick={onBack}>‹</button>
         <strong className="fm-display">{world.vocab.hub}</strong>
