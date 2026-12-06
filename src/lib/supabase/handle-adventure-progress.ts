@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { parseAdventureSave, type AdventureSave } from "../contracts/adventure-progress";
-import { isShortAnswerCorrect } from "../contracts/battle-state";
+import { isShortAnswerCorrect, LEGACY_MAX_CHANCES } from "../contracts/battle-state";
 import type { CoursePack } from "../contracts/course-pack";
 
 export type ProgressWriteResult =
@@ -33,6 +33,8 @@ export function calculateAdventureXp(save: AdventureSave): number | null {
   if (!save.encounters) return null;
   const stages = [...save.pack.notions.map((notion) => notion.questions), save.pack.boss.steps];
   const owners = [...save.pack.notions.map((notion) => notion.id), "boss"];
+  // Historical encounters had five chances. Allow both healing jokers, but never an unlimited attempt.
+  const chanceBudgets = stages.map((questions) => LEGACY_MAX_CHANCES + 1 + (questions.some((question) => question.type === "short") ? 1 : 0));
   const locations = new Map(stages.flatMap((questions, stage) => questions.map((question) => [question.id, { stage, question }] as const)));
   const attempts = new Map<string, { stage: number; solved: Set<string>; mistakes: number }>();
   for (const answer of save.answers) {
@@ -45,7 +47,7 @@ export function calculateAdventureXp(save: AdventureSave): number | null {
       attempt = { stage, solved: new Set(), mistakes: 0 };
       attempts.set(answer.attemptId, attempt);
     }
-    if (attempt.stage !== stage || attempt.solved.has(question.id)) return null;
+    if (attempt.stage !== stage || attempt.solved.has(question.id) || attempt.mistakes >= chanceBudgets[stage]) return null;
     let correct: boolean;
     if (question.type === "mcq") {
       if (answer.selected === null || answer.selected >= question.choices.length || answer.answer !== "") return null;
@@ -65,7 +67,8 @@ export function calculateAdventureXp(save: AdventureSave): number | null {
   let xp = 0;
   for (const [index, encounter] of encounters.entries()) {
     const attempt = attempts.get(encounter.attemptId);
-    if (encounter.stage !== index || !attempt || attempt.stage !== index || attempt.solved.size !== stages[index].length) return null;
+    if (encounter.stage !== index || !attempt || attempt.stage !== index || attempt.solved.size !== stages[index].length
+      || attempt.mistakes >= chanceBudgets[index]) return null;
     xp += Math.max(10, stages[index].length * 20 - attempt.mistakes * 5);
   }
   return xp;

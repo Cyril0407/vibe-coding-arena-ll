@@ -13,6 +13,13 @@ alter table public.answers
 
 create index adventures_profile_updated_idx on public.adventures (profile_id, updated_at desc);
 
+-- Les anciens droits par colonne survivent à REVOKE INSERT/UPDATE sur la table.
+-- Le navigateur conserve la lecture RLS ; tout journal et toute issue passent maintenant par le serveur.
+revoke insert, update on public.adventures from authenticated;
+revoke insert (profile_id, pack_id, world), update (status, finished_at) on public.adventures from authenticated;
+revoke insert on public.answers from authenticated;
+revoke insert (adventure_id, profile_id, notion_id, question_id, is_correct) on public.answers from authenticated;
+
 -- Service seulement : l'API vérifie le jeton, le pack propriétaire et toutes les réponses avant cet appel.
 -- Le verrou inclut la création pour que deux premières sauvegardes concurrentes ne doublent jamais l'XP.
 create function public.save_adventure_progress(

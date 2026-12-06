@@ -83,6 +83,34 @@ begin
   end;
   if not blocked then raise exception 'ÉCHEC navigateur modifie earned_xp'; end if;
   reset role;
-  raise notice 'PROGRESSION OK : retry, CAS, journal immuable, delta XP, propriété, RLS et RPC serveur';
+
+  -- Les anciennes permissions par colonne ne doivent pas contourner l'API, même chez soi.
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  select count(*) into n from public.adventures where id = adventure;
+  if n <> 1 then raise exception 'ÉCHEC A ne lit plus son aventure'; end if;
+  select count(*) into n from public.answers where adventure_id = adventure;
+  if n <> 2 then raise exception 'ÉCHEC A ne lit plus son journal'; end if;
+  blocked := false;
+  begin
+    insert into public.adventures (profile_id, pack_id, world) values (a, pack_a, 'hantee');
+  exception when insufficient_privilege then blocked := true;
+  end;
+  if not blocked then raise exception 'ÉCHEC navigateur crée une aventure hors API'; end if;
+  blocked := false;
+  begin
+    insert into public.answers (adventure_id, profile_id, notion_id, question_id, is_correct)
+      values (adventure, a, 'n1', 'n1_q1', true);
+  exception when insufficient_privilege then blocked := true;
+  end;
+  if not blocked then raise exception 'ÉCHEC navigateur falsifie son journal'; end if;
+  blocked := false;
+  begin
+    update public.adventures set status = 'won', finished_at = now() where id = adventure;
+  exception when insufficient_privilege then blocked := true;
+  end;
+  if not blocked then raise exception 'ÉCHEC navigateur falsifie sa victoire'; end if;
+  reset role;
+  raise notice 'PROGRESSION OK : retry, CAS, journal immuable, delta XP, propriété, lecture RLS et écritures serveur seules';
 end $$;
 rollback;

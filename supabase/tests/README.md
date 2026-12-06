@@ -14,6 +14,8 @@ Un message commençant par « ÉCHEC » désigne la règle qui a cédé.
 ## Progression des aventures
 
 Après la migration `20261206001000_progression_aventures.sql`, lancer `progression_aventures.sql` avec le rôle administrateur du projet.
-Le script vérifie les conflits de versions, le renvoi d'une sauvegarde sans double crédit d'XP, le journal immuable, l'isolation des élèves et l'accès serveur seul au RPC.
+Le script vérifie les conflits de versions, le renvoi d'une sauvegarde sans double crédit d'XP, le journal immuable, l'isolation des élèves et l'accès serveur seul au RPC et aux écritures du journal. Les anciens grants par colonne sont testés avec l'élève propriétaire, qui doit conserver la lecture et perdre les écritures directes.
 Il termine par `ROLLBACK` : aucune donnée de test n'est conservée. Le résultat attendu est le message `PROGRESSION OK`.
 Ce nouveau script n'a pas encore été exécuté sur la base de Flamel.
+
+Après cette migration, `rls_controle_positif.sql` fait écrire la partie par `service_role`, puis vérifie la lecture et la modification du profil avec le rôle `authenticated`. Sa version mise à jour n'a pas encore été exécutée sur la base de Flamel.

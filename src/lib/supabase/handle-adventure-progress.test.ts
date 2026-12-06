@@ -97,6 +97,20 @@ describe("verified adventure scoring", () => {
     expect(saved.answers.at(-1)?.questionId).toBe("boss_s1");
   });
 
+  it("rejects submissions after every possible historical chance has been spent", () => {
+    const completed = save();
+    finishStage(completed, 0, 100);
+    expect(calculateAdventureXp(completed)).toBeNull();
+
+    const abandoned = save();
+    abandoned.answers = answersFor(0, crypto.randomUUID(), 100).slice(0, 100);
+    expect(calculateAdventureXp(abandoned)).toBeNull();
+
+    const legacy = save();
+    finishStage(legacy, 0, 4);
+    expect(calculateAdventureXp(legacy)).toBe(40);
+  });
+
   it("credits the explicitly completed retry, keeping abandoned attempts in the journal", () => {
     const saved = save();
     const abandoned = answersFor(0, crypto.randomUUID(), 3).slice(0, 3);
