@@ -121,6 +121,50 @@
   .mapNode strong { max-width: 120px; }
 }
 
+/* Écran de PC : la scène dessinée pour le téléphone est agrandie d'un bloc (zoom), décor et personnages gardent
+   leurs proportions ; le panneau de jeu se pose à côté au lieu de dessous. */
+@media (min-width: 1024px) {
+  .screen { --scene-zoom: 1.5; --map-zoom: 1.2; min-height: auto; }
+  .screen h1 { font-size: 26px; line-height: 34px; }
+
+  .villageScreen { flex-direction: row; align-items: flex-start; justify-content: center; gap: 32px; padding: 32px; }
+  .villageScreen .hubScene { width: 390px; height: 390px; zoom: var(--scene-zoom); border-radius: var(--fm-radius); }
+  .villageScreen .hubPanel { flex: 1; max-width: 560px; margin: 0; }
+  .villageScreen .panelHeader h1 { font-size: 22px; line-height: 28px; }
+  .villageScreen .hubActions { padding-inline: 0; }
+
+  .lessonScreen { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto auto 1fr; align-content: start; gap: 24px 32px; width: min(100%, 1200px); margin-inline: auto; padding-inline: 32px; }
+  .lessonScreen .topbar { grid-column: 1 / -1; margin-inline: -32px; padding-inline: 24px; }
+  .lessonScreen .lessonIntro { grid-column: 1; padding-top: 24px; }
+  .lessonScreen .lessonContent { grid-column: 2; grid-row: 2 / -1; align-self: start; margin-top: 24px; padding: 24px; }
+  .lessonScreen .lessonContent p { font-size: 18px; line-height: 30px; }
+  .lessonScreen .lessonActions { grid-column: 1; margin-top: 0; }
+
+  .mapScreen { display: grid; grid-template-columns: auto minmax(0, 480px); grid-template-rows: auto 1fr 1fr; justify-content: center; gap: 24px 48px; padding: 0 32px 32px; }
+  .mapScreen .topbar { grid-column: 1 / -1; margin: 0 -32px; padding-inline: 24px; }
+  .mapScreen .mapStage { grid-row: 2 / span 2; width: 354px; zoom: var(--map-zoom); }
+  .mapScreen .mapInfo { grid-column: 2; align-self: end; margin-top: 0; gap: 16px; }
+  .mapScreen > .primary { grid-column: 2; grid-row: 3; align-self: start; }
+
+  .battleScreen { flex-direction: row; align-items: flex-start; justify-content: center; gap: 32px; padding: 32px; }
+  .battleScreen .battleScene { width: 390px; height: 320px; zoom: var(--scene-zoom); overflow: hidden; border-radius: var(--fm-radius); }
+  .battleScreen .combatPanel { flex: 1; max-width: 600px; min-height: 480px; margin: 0; padding: 24px; }
+  .battleScreen .question { font-size: 24px !important; line-height: 32px !important; }
+  .battleScreen .feedback { margin-inline: -24px; padding-inline: 28px 24px; }
+
+  .victoryScreen { width: min(100%, 720px); margin-inline: auto; padding: 48px 32px; }
+  .victoryHeader { margin-top: 0; }
+  .victoryHeader h1 { font-size: 30px; line-height: 36px; }
+  .victoryActions { flex-direction: row; justify-content: center; align-items: center; gap: 16px; margin-top: 0; }
+  .victoryActions .primary { width: auto; min-width: 280px; }
+}
+
+/* Grand écran (1920 × 1080 et plus) : la scène grandit encore. */
+@media (min-width: 1440px) and (min-height: 960px) {
+  .screen { --scene-zoom: 2; --map-zoom: 1.85; }
+  .villageScreen .hubPanel, .battleScreen .combatPanel { max-width: 640px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .screen *, .screen *::before, .screen *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

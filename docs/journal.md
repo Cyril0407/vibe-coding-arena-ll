@@ -3,6 +3,13 @@
 Une entrée par session de travail, la plus récente en haut.
 Chaque entrée raconte l'image du moment, ce qui a été fait, pourquoi, et ce qui a été corrigé en route.
 
+## 2026-12-06, la démo s’élargit sur PC (D-029)
+
+La PR #35 adapte les scènes, les leçons et la prise de photo aux écrans de PC, à partir de 1024 px, sans modifier la logique de jeu.
+Cyril a comparé neuf écrans téléphone avant et après, sans différence de pixels, et inspecté les vues 1280 × 800 et 1920 × 1080.
+La livraison reçoit une relecture indépendante du CSS, du contexte React et de l’accessibilité ; aucun défaut bloquant n’a été relevé.
+La synchronisation avec les derniers changements de `main` conserve le menu à portraits et les assets du logo.
+
 ## 2026-12-06, matin, l'échappement HTML confié à une bibliothèque
 
 La PR #43 supprime `scripts/html-escape.js`, l'échappement maison que Regis classait en alerte critique.

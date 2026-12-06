@@ -239,3 +239,10 @@ L’action principale ouvre la démo jouable ; les aperçus et les univers perme
 Les règles détaillées, la chaîne IA, les choix techniques et les fonctions prévues restent dans la spécification ; son §3.4 fixe le rôle de cette page de découverte.
 Le planning, la répartition des tâches, les réponses au jury et le scénario de démonstration restent dans les documents de l’équipe.
 Écarté, présenter le résumé interne du projet comme une page d’accueil, car le visiteur doit comprendre l’expérience et pouvoir l’essayer.
+
+## D-029, la démo s’adapte aux écrans de PC
+
+Date, 2026-12-06. Auteur, Cyril. Statut, validée pour la livraison de la PR #35.
+À partir de 1024 px, la démo utilise la largeur de l’écran : scène et commandes se placent côte à côte, les pages de texte restent bornées pour la lecture.
+Les scènes existantes sont agrandies avec CSS `zoom`, qui réserve leur place dans la mise en page. Sous ce seuil, la disposition téléphone est conservée.
+Écartés, une détection d’appareil en JavaScript et le dessin de nouveaux décors pour le PC, sans nécessité pour la démonstration.
