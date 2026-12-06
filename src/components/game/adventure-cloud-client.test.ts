@@ -121,6 +121,18 @@ describe("cloud adventure writer", () => {
     client.dispose();
   });
 
+  it("stays silent while the online save is not set up, the device keeps the adventure", async () => {
+    const fetcher = vi.fn<typeof fetch>().mockImplementation(async () => Response.json({ ok: false, code: "save_unavailable", message: "La sauvegarde en ligne est indisponible." }, { status: 503 }));
+    const onStatus = vi.fn();
+    const client = createAdventureCloudClient({ getAccessToken: async () => "token", fetch: fetcher });
+    client.enqueue(checkpoint(), onStatus);
+    const finishing = client.flush();
+    await vi.advanceTimersByTimeAsync(1200);
+    await finishing;
+    expect(onStatus).not.toHaveBeenCalled();
+    client.dispose();
+  });
+
   it("retains an uncertain save after bounded retries before submitting newer progress", async () => {
     const fetcher = vi.fn<typeof fetch>().mockRejectedValue(new Error("offline"));
     const onStatus = vi.fn();
