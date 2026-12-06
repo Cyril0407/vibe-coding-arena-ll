@@ -43,3 +43,17 @@ describe("rewriteLinks", () => {
     expect(rewriteLinks(page, "docs/README.md")).toBe(page);
   });
 });
+
+describe("rewriteLinks face à un texte piégé", () => {
+  it("traite 50 000 crochets ouvrants sans ralentir", () => {
+    const trap = "[".repeat(50_000) + "(x)";
+    const start = performance.now();
+    expect(rewriteLinks(trap, "docs/page.md")).toBe(trap);
+    expect(performance.now() - start).toBeLessThan(500);
+  });
+
+  it("réécrit encore un lien précédé de crochets isolés", () => {
+    expect(rewriteLinks("[[note] [voir](schemas/README.md)", "docs/page.md")).toBe("[[note] [voir](Flamel%20-%20schemas,%20README.md)");
+  });
+});
+

@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import type { WorldConfig } from "../src/worlds/index";
 import { pngDimensions } from "./world-image.js";
 import { worldConfigFiles } from "./world-configs.js";
+import { escapeHtml as escape } from "./html-escape.js";
 import { inspectWorld } from "./world-validation.ts";
 import type { WorldReport } from "./world-validation.ts";
 import { parseAvailableWorlds } from "../src/worlds/config.ts";
@@ -13,7 +14,6 @@ import { getCharacter, sharedCharacters } from "../src/worlds/characters.ts";
 /** Regenerate every file derived from src/worlds/*.json, including the app registry. */
 export async function buildWorlds(root = resolve(fileURLToPath(new URL("..", import.meta.url)))): Promise<void> {
 const output = join(root, "public/worlds");
-const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const files = worldConfigFiles(join(root, "src/worlds"), []);
 const reports = await Promise.all(files.map((file) => inspectWorld(root, file)));
 const invalidReady = reports.filter((report) => report.status === "ready" && report.issues.length > 0);
