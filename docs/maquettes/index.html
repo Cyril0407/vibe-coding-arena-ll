@@ -593,7 +593,7 @@ pre{margin:16px 0 0;padding:16px;overflow-x:auto;border:1px solid var(--line);bo
     <p>Essaie Flamel avec ton propre cours ou découvre une aventure déjà préparée.</p>
     <div class="welcome-actions">
       <a class="welcome-button welcome-button-primary" href="/demo">Jouer la démo <span aria-hidden="true">→</span></a>
-      <a class="welcome-button" href="#parcours">Explorer tous les aperçus</a>
+      <a class="welcome-button" href="#parcours">Voir tout le parcours</a>
     </div>
   </div>
 </article>
@@ -932,7 +932,7 @@ function mount(s, host) {
 }
 
 const nav = document.getElementById('nav'), navMain = document.getElementById('nav-main'), view = document.getElementById('view');
-navMain.innerHTML = '<a class="chip" href="#presentation">Découvrir</a><a class="chip" href="#parcours">Les aperçus</a><a class="chip" href="#ecrans">Écrans</a>';
+navMain.innerHTML = '<a class="chip" href="#presentation">Découvrir</a><a class="chip" href="#parcours">Parcours</a><a class="chip" href="#ecrans">Écrans</a>';
 // Sommaire de la présentation, repris dans la colonne de gauche.
 const toc = document.getElementById('nav-toc');
 toc.innerHTML = '<p class="side-label">Sommaire</p>' + [...document.getElementById('resume').content.querySelectorAll('.toc a')].map((a) => a.outerHTML).join('');
