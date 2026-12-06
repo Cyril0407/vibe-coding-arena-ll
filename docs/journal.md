@@ -24,6 +24,13 @@ Cyril a comparé neuf écrans téléphone avant et après, sans différence de p
 La livraison reçoit une relecture indépendante du CSS, du contexte React et de l’accessibilité ; aucun défaut bloquant n’a été relevé.
 La synchronisation avec les derniers changements de `main` conserve le menu à portraits et les assets du logo.
 
+### Corrigé en route
+
+Une ligne existante de `demo.module.css` avait perdu une espace, le gardien l'a rétablie telle quelle.
+Sur PC, les boutons de victoire s'affichaient dans l'ordre inverse du clavier, ils suivent maintenant l'ordre du code.
+Sur PC, le titre « Aventure accomplie ! » passait de 30 à 26 px, il garde ses 30 px.
+Sur PC, le lien vers le cours de démonstration flottait au milieu d'un grand vide, il reste sous les commandes.
+
 ## 2026-12-06, matin, l'échappement HTML confié à une bibliothèque
 
 La PR #43 supprime `scripts/html-escape.js`, l'échappement maison que Regis classait en alerte critique.
