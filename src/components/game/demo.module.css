@@ -11,6 +11,7 @@
   box-shadow: 0 0 80px #0005;
 }
 .shell :global(button), .shell :global(select), .shell :global(input) { font: inherit; }
+.shell:global(.flamel-screen) { overflow: clip visible; }
 .shell :global(button) { cursor: pointer; }
 .shell :global(button:disabled) { cursor: default; opacity: .5; }
 .error :global(.fm-btn) {
@@ -28,9 +29,9 @@
 .topbar :global(.fm-brand-logo) { width: 52px; }
 .menuButton { margin-left: auto; min-height: 44px; padding: 8px 16px; border: 1px solid var(--fm-border); border-radius: var(--fm-radius); background: var(--fm-elevated); color: var(--fm-ink); font-weight: 600; }
 .worldPicker { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.worldPicker label { font-size: 12px; color: var(--fm-muted); }
 .worldPicker select { width: 100%; min-height: 44px; padding: 5px 8px; border: 1px solid var(--fm-border); border-radius: var(--fm-radius); color: var(--fm-ink); background: var(--fm-elevated); font-size: 14px; }
 .mode { margin: 0; padding: 6px 16px; text-align: center; background: var(--fm-elevated); color: var(--fm-muted); font-size: 12px; }
+.saveWarning { margin: 8px 12px; padding: 10px 12px; border: 1px solid var(--fm-accent); border-radius: var(--fm-radius); background: var(--fm-surface); font-size: 14px; }
 .surface { min-width: 0; }
 .error { margin: 12px; padding: 16px; border: 2px solid var(--fm-danger); border-radius: var(--fm-radius); background: var(--fm-surface); }
 .error p { margin: 0 0 12px; }

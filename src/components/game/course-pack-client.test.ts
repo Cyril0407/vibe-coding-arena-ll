@@ -6,6 +6,7 @@ import {
   demoCourseResult,
   resultNotice,
   getCoursePackClient,
+  isLiveCourseMode,
   getErrorAction,
   liveClient,
   mockClient,
@@ -52,10 +53,23 @@ describe("mock course client", () => {
   });
 
   it("selects mock by default and requires live to be explicit", () => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", undefined);
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", undefined);
     vi.stubEnv("NEXT_PUBLIC_COURSE_PACK_CLIENT", undefined);
     expect(getCoursePackClient()).toBe(mockClient);
     vi.stubEnv("NEXT_PUBLIC_COURSE_PACK_CLIENT", "live");
     expect(getCoursePackClient()).toBe(liveClient);
+  });
+
+  it("uses real courses when Supabase is configured, unless a rehearsal explicitly asks for mock", () => {
+    vi.stubEnv("NEXT_PUBLIC_COURSE_PACK_CLIENT", undefined);
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://example.supabase.co");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "public-test-key");
+    expect(isLiveCourseMode()).toBe(true);
+    expect(getCoursePackClient()).toBe(liveClient);
+    vi.stubEnv("NEXT_PUBLIC_COURSE_PACK_CLIENT", "mock");
+    expect(isLiveCourseMode()).toBe(false);
+    expect(getCoursePackClient()).toBe(mockClient);
   });
 });
 

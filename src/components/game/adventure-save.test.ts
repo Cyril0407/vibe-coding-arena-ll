@@ -50,12 +50,14 @@ describe("adventure checkpoint", () => {
     saved.battle = {
       ...createBattleState(),
       questionIndex: 2,
+      queue: [2],
       hearts: 1,
       mistakes: 5,
       result: false,
       answer: "11,5 m",
       hint: true,
       hintsLeft: 1,
+      hinted: [2],
       shieldLeft: false,
       shieldUsed: true,
       fiftyLeft: false,
@@ -70,10 +72,34 @@ describe("adventure checkpoint", () => {
     saved.completed = saved.pack.notions.length;
     saved.screen = "lesson";
     saved.review = true;
+    saved.battle = createBattleState(saved.pack.boss.steps.length);
     saved.answers = [{ eventId, questionId: saved.pack.boss.steps[0].id, notionId: "boss", correct: false }];
     expect(parseAdventureSave(saved)?.answers[0].notionId).toBe("boss");
     saved.answers[0].notionId = saved.pack.boss.notionIds[0];
     expect(parseAdventureSave(saved)).toBeNull();
+  });
+
+  it("migrates an old five-chance checkpoint with unknown spent hints without losing resources", () => {
+    const rows = memoryStorage();
+    const saved = checkpoint();
+    const legacy = { ...createBattleState(), questionIndex: 1, hearts: 4, hintsLeft: 0 };
+    delete legacy.queue;
+    delete legacy.maxChances;
+    delete legacy.hinted;
+    saved.battle = legacy;
+    rows.set("flamel.adventure.v1.demo", JSON.stringify(saved));
+    const resumed = readAdventureSave(null);
+    expect(resumed?.battle).toMatchObject({ questionIndex: 1, queue: [1, 2], hearts: 4, maxChances: 5, hinted: [], hintsLeft: 0, legacyHintsSpent: 2 });
+    expect(writeAdventureSave(resumed!)).toBe(true);
+    expect(readAdventureSave(null)).toEqual(resumed);
+  });
+
+  it("round-trips the rotating pool, persistent hints and displayed choice order", () => {
+    memoryStorage();
+    const saved = checkpoint();
+    saved.battle = { ...createBattleState(), queue: [1, 2, 0], questionIndex: 1, hearts: 2, mistakes: 1, hinted: [0], hintsLeft: 1, choiceOrder: [3, 2, 0, 1] };
+    expect(writeAdventureSave(saved)).toBe(true);
+    expect(readAdventureSave(null)).toEqual(saved);
   });
 
   it("refuses an edited course or identifiers from another course", () => {

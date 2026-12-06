@@ -19,7 +19,6 @@
 .camera :global(.cam-chip::before) { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #5fc48a; box-shadow: 0 0 8px #5fc48a; }
 .camera :global(.cam-status) { margin: 10px 16px 0; text-align: center; font-size: 14px; line-height: 20px; color: #d9d3c4; }
 .camera :global(.cam-pages) { display: flex; gap: 8px; min-height: 88px; margin: 10px 16px 0; padding: 0; align-items: center; overflow-x: auto; scrollbar-width: thin; list-style: none; }
-.camera :global(.cam-pages-empty) { font-size: 13px; color: #b7b1a5; }
 .camera :global(.cam-controls) { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 10px 16px; }
 .camera :global(.cam-side) { display: flex; flex-direction: column; align-items: center; gap: 2px; justify-self: start; min-height: 44px; padding: 6px 4px; border: 0; border-radius: 12px; background: transparent; color: inherit; font: 600 13px/18px var(--fm-font, system-ui); cursor: pointer; }
 .camera :global(.cam-side svg) { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -30,7 +29,6 @@
 .camera :global(.cam-send) { justify-self: end; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--fm-accent, #e4bb73); color: var(--fm-accent-ink, #17120a); font: 700 14px/18px var(--fm-font, system-ui); text-align: center; text-decoration: none; cursor: pointer; }
 .camera :global(.cam-send.is-off) { background: rgb(255 255 255 / 12%); color: #b7b1a5; }
 .camera button:disabled { opacity: .5; cursor: default; }
-.viewfinderLabel { position: absolute; bottom: 14px; left: 12px; right: 12px; text-align: center; font-size: 12px; line-height: 18px; color: #d9d3c4; }
 .hiddenInput { display: none; }
 .privacy, .help { margin: 8px 16px 0; color: #b7b1a5; text-align: center; font-size: 12px; line-height: 18px; }
 .help { padding: 8px; background: #24211d; border-radius: 6px; }
@@ -40,6 +38,7 @@
 .pageName { display: block; margin-top: 4px; color: #d9d3c4; font-size: 11px; }
 .removePage { position: absolute; top: 0; right: -4px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: white; font: 700 24px/44px system-ui; text-shadow: 0 1px 5px #000; cursor: pointer; }
 .demoLink { align-self: center; min-height: 44px; margin: 0 12px 4px; padding: 6px; border: 0; background: transparent; color: #d9d3c4; font: inherit; font-size: 13px; line-height: 20px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.camera .demoPrimary { width: auto; margin: 0 16px 16px; text-align: center; }
 .page { display: flex; flex-direction: column; width: 100%; min-height: calc(100svh - 104px); background: var(--fm-background); color: var(--fm-ink); font: 16px/24px var(--fm-font, system-ui); padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
 .page :global(.fm-page-header) { flex: none; padding: 12px 20px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 -1px 0 var(--fm-border); }
 .page :global(.fm-page-header h1) { margin: 0; font-size: 22px; line-height: 28px; }
@@ -60,8 +59,6 @@
 .scanHeader h1 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; text-wrap: balance; }
 .scanBack { display: grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
 .scanBody { flex: 1; min-height: 0; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 20px; }
-.scanSource { display: flex; flex-direction: column; gap: 4px; padding-block: 12px; border-bottom: 1px solid var(--fm-border); font-weight: 600; }
-.scanSource span { color: var(--fm-muted); font-size: 13px; font-weight: 400; }
 .scanPreview { position: relative; min-height: 184px; border-radius: var(--fm-radius); background: var(--fm-elevated); display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .scanPaper { display: flex; flex-direction: column; gap: 8px; width: min(232px, 82%); margin: 24px; padding: 12px 16px; background: #f4f1e8; color: #2b2a33; font-size: 13px; line-height: 18px; }
 .scanPaper div { height: 4px; background: #d9d3c4; }
@@ -81,7 +78,9 @@
 .waiting { margin: 0; }
 .notice { margin: 0; padding: 12px; background: var(--fm-elevated); border: 1px solid var(--fm-border); border-radius: var(--fm-radius); font-size: 14px; line-height: 21px; }
 .scanFooter { flex: none; display: flex; flex-direction: column; gap: 8px; padding: 16px 20px calc(24px + env(safe-area-inset-bottom)); box-shadow: inset 0 1px 0 var(--fm-border); }
-.textLink { align-self: center; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.loading { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 24px; min-height: 100svh; padding: 32px 24px; background: var(--fm-background, #171a30); color: var(--fm-ink, #f4f1e8); font: 16px/24px var(--fm-font, system-ui, sans-serif); text-align: center; }
+.loading p { margin: 0; }
+.loading :global(.fm-brand-logo) { width: 120px; max-width: 100%; height: auto; }
 @keyframes scan-read { from { top: 16px; } to { top: calc(100% - 16px); } }
 @keyframes scan-pulse { 50% { opacity: .45; } }
 @keyframes notion-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

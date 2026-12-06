@@ -1,77 +1,113 @@
-import { z } from "zod";
 import type { CoursePack, Notion, Question } from "../../lib/contracts/course-pack";
-import { isShortAnswerCorrect } from "./answer-matching";
+import { battleChanceLimit, isShortAnswerCorrect, MAX_HINTS, migrateBattleState, type BattleAnswer, type BattleState } from "../../lib/contracts/battle-state";
 
-export const battleStateSchema = z.object({
-  questionIndex: z.number().int().min(0),
-  hearts: z.number().int().min(0).max(5),
-  mistakes: z.number().int().min(0),
-  result: z.boolean().nullable(),
-  selected: z.number().int().min(0).max(3).nullable(),
-  answer: z.string().max(120),
-  hint: z.boolean(),
-  hintsLeft: z.number().int().min(0).max(2),
-  shieldLeft: z.boolean(),
-  shieldUsed: z.boolean(),
-  fiftyLeft: z.boolean(),
-  hiddenChoices: z.array(z.number().int().min(0).max(3)).max(2),
-});
+export { battleChanceLimit, battleStateSchema, createBattleState, MAX_CHANCES, MAX_HINTS, parseBattleState, type BattleAnswer, type BattleState } from "../../lib/contracts/battle-state";
 
-export type BattleState = z.infer<typeof battleStateSchema>;
-
-export interface BattleAnswer {
-  eventId: string;
-  questionId: string;
-  /** A boss step can cover several notions; the pack does not identify one notion per step. */
-  notionId: string;
-  correct: boolean;
+/** Old local games keep their resources and question; subsequent answers get an attempt identity. */
+export function resumeBattleState(saved: BattleState, questionCount = 3): BattleState & { attemptId: string } {
+  return { ...migrateBattleState(saved, questionCount), attemptId: saved.attemptId ?? crypto.randomUUID() };
 }
 
-export function createBattleState(): BattleState {
+/** Feedback stays on the current question until the player chooses to continue. */
+function advanceQueue(state: BattleState, questionCount: number, rotateOnError: boolean): BattleState | null {
+  if (state.result === null || state.hearts === 0) return state;
+  const current = migrateBattleState(state, questionCount);
+  const pending = current.queue!;
+  if (state.result && pending.length === 1) return null;
+  const rest = pending.slice(1);
+  const queue = state.result ? rest : rotateOnError ? [...rest, pending[0]] : pending;
+  const questionIndex = queue[0];
   return {
-    questionIndex: 0,
-    hearts: 5,
-    mistakes: 0,
-    result: null,
-    selected: null,
-    answer: "",
-    hint: false,
-    hintsLeft: 2,
-    shieldLeft: true,
-    shieldUsed: false,
-    fiftyLeft: true,
-    hiddenChoices: [],
+    ...current, queue, questionIndex,
+    result: null, selected: null, answer: "", hint: current.hinted?.includes(questionIndex) ?? false,
+    hiddenChoices: [], shieldUsed: false, choiceOrder: undefined,
   };
 }
 
-/** Typing a short answer stays on screen; only a real game move is worth a full checkpoint. */
-export function isCheckpointChange(patch: Partial<BattleState>): boolean {
-  return Object.keys(patch).some((key) => key !== "answer");
+export function answerBattleQuestion(state: BattleState, question: Question, selected: number | null = null): BattleState {
+  if (state.result !== null || state.hearts === 0) return state;
+  if (question.type === "mcq" && (selected === null || !Number.isInteger(selected)
+    || selected < 0 || selected >= question.choices.length || state.hiddenChoices.includes(selected))) return state;
+  if (question.type === "short" && !state.answer.trim()) return state;
+  const correct = question.type === "mcq" ? selected === question.answerIndex : isShortAnswerCorrect(state.answer, question.acceptedAnswers);
+  return {
+    ...state, selected: question.type === "mcq" ? selected : null, result: correct,
+    hearts: correct ? state.hearts : state.hearts - 1,
+    mistakes: state.mistakes + (correct ? 0 : 1),
+  };
 }
 
-/** A checkpoint is browser data, so it must still fit the question being resumed. */
-export function parseBattleState(value: unknown, questions: readonly Question[]): BattleState | null {
-  const parsed = battleStateSchema.safeParse(value);
-  if (!parsed.success) return null;
-  const state = parsed.data;
-  const question = questions[state.questionIndex];
-  if (!question) return null;
-  if (state.hearts === 0 && state.result !== false) return null;
-  if (state.shieldUsed && (state.shieldLeft || state.result !== false)) return null;
-  if (state.hint && state.hintsLeft === 2) return null;
-  if (new Set(state.hiddenChoices).size !== state.hiddenChoices.length) return null;
-  if (state.hiddenChoices.length > 0 && state.fiftyLeft) return null;
-  if (question.type === "short") {
-    if (state.selected !== null || state.hiddenChoices.length > 0) return null;
-    if (state.result !== null && (!state.answer.trim() || isShortAnswerCorrect(state.answer, question.acceptedAnswers) !== state.result)) return null;
-  } else {
-    if (state.selected !== null && state.selected >= question.choices.length) return null;
-    if (state.hiddenChoices.some((index) => index >= question.choices.length || index === question.answerIndex)) return null;
-    if (state.result !== null && (state.selected === null || (state.selected === question.answerIndex) !== state.result)) return null;
-    if (state.selected !== null && state.hiddenChoices.includes(state.selected)) return null;
+function shuffledIndices(indices: readonly number[], random: () => number): number[] {
+  const shuffled = [...indices];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const sample = random();
+    const picked = Number.isFinite(sample) ? Math.min(index, Math.max(0, Math.floor(sample * (index + 1)))) : 0;
+    [shuffled[index], shuffled[picked]] = [shuffled[picked], shuffled[index]];
   }
-  if (state.result === null && state.selected !== null) return null;
-  return state;
+  return shuffled;
+}
+
+export function nextBattleQuestion(state: BattleState, questions: readonly Question[], options: { rotateOnError?: boolean; random?: () => number } = {}): BattleState | null {
+  const next = advanceQueue(state, questions.length, options.rotateOnError ?? true);
+  if (next === null || next === state) return next;
+  const question = questions[next.questionIndex];
+  if (question.type !== "mcq") return next;
+  const original = question.choices.map((_, index) => index);
+  const choiceOrder = shuffledIndices(original, options.random ?? Math.random);
+  const previous = next.questionIndex === state.questionIndex ? state.choiceOrder ?? original : original;
+  if (choiceOrder.every((index, position) => index === previous[position])) choiceOrder.push(choiceOrder.shift()!);
+  return { ...next, choiceOrder };
+}
+
+export function applyHint(state: BattleState): BattleState {
+  if (state.result === true || state.hearts === 0 || state.hint) return state;
+  const hinted = state.hinted ?? [];
+  if (hinted.includes(state.questionIndex)) return { ...state, hint: true };
+  if (state.hintsLeft === 0) return state;
+  const legacyHintsSpent = state.legacyHintsSpent ?? (state.hinted === undefined ? MAX_HINTS - state.hintsLeft : 0);
+  return {
+    ...state, hint: true, hinted: [...hinted, state.questionIndex], hintsLeft: state.hintsLeft - 1,
+    ...(legacyHintsSpent > 0 ? { legacyHintsSpent } : {}),
+  };
+}
+
+/** The healing joker can recover the final chance before the encounter is restarted. */
+export function applyExtraChance(state: BattleState): BattleState {
+  if (!state.shieldLeft || state.hearts >= battleChanceLimit(state)) return state;
+  return { ...state, hearts: state.hearts + 1, shieldLeft: false, shieldUsed: true };
+}
+
+export function applyFiftyFifty(state: BattleState, question: Question, random: () => number = Math.random): BattleState {
+  if (!state.fiftyLeft) return state;
+  if (question.type === "short") {
+    if (state.hearts >= battleChanceLimit(state)) return state;
+    return { ...state, hearts: state.hearts + 1, fiftyLeft: false };
+  }
+  if (state.result !== null || state.hearts === 0) return state;
+  const wrongChoices = question.choices.map((_, index) => index).filter((index) => index !== question.answerIndex);
+  return { ...state, hiddenChoices: shuffledIndices(wrongChoices, random).slice(0, 2), fiftyLeft: false };
+}
+
+export function battleXp(questionCount: number, mistakes: number): number {
+  return Math.max(10, questionCount * 20 - mistakes * 5);
+}
+
+export function battleSuccesses(state: BattleState, questionCount: number): number {
+  const remaining = state.queue?.length ?? state.pendingQuestions?.length ?? questionCount - state.questionIndex;
+  return questionCount - remaining + (state.result === true ? 1 : 0);
+}
+
+/** Preserve what was entered so the server can grade it independently. */
+export function createBattleAnswer(question: Question, notionId: string, state: BattleState & { attemptId: string }, selected: number | null = null): BattleAnswer {
+  return {
+    eventId: crypto.randomUUID(),
+    attemptId: state.attemptId,
+    questionId: question.id,
+    notionId,
+    selected: question.type === "mcq" ? selected : null,
+    answer: question.type === "short" ? state.answer : "",
+    correct: question.type === "mcq" ? selected === question.answerIndex : isShortAnswerCorrect(state.answer, question.acceptedAnswers),
+  };
 }
 
 /** Boss questions have no per-step notion mapping: offer the notions actually used by that boss. */

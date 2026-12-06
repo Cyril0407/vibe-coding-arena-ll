@@ -168,11 +168,16 @@ Créer un fichier `.env.local` à la racine (jamais commité), demander les vale
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Navigateur et serveur |
 | `SUPABASE_SECRET_KEY` | Serveur uniquement |
 | `ANTHROPIC_API_KEY` | Serveur uniquement |
-| `NEXT_PUBLIC_COURSE_PACK_CLIENT` | Navigateur, facultative, `live` pour envoyer le cours à la vraie IA, sinon la démo joue le cours de démonstration |
+| `NEXT_PUBLIC_COURSE_PACK_CLIENT` | Facultative : `mock` pour répéter sans réseau, `live` pour forcer le vrai cours. Sans valeur, le vrai cours est utilisé quand les deux variables publiques Supabase sont configurées. |
 | `FLAMEL_GENERATIONS_PER_HOUR` | Serveur, facultative, générations par heure et par élève (10 par défaut) |
 | `FLAMEL_GENERATIONS_PER_DAY` | Serveur, facultative, générations par jour pour toute l'application (150 par défaut) |
 
 Puis ouvrir http://localhost:3210/demo (port fixé dans `package.json`).
+
+La sauvegarde en ligne demande aussi la migration `supabase/migrations/20261206001000_progression_aventures.sql`.
+Elle conserve les aventures, les réponses et l'XP dans une transaction serveur ; le navigateur ne peut pas modifier directement l'XP.
+Le contrôle SQL à lancer ensuite est `supabase/tests/progression_aventures.sql` (il annule ses données de test).
+Le cours Pythagore et les cours non archivés restent sauvegardés sur l'appareil. Une panne de synchronisation laisse aussi la reprise locale disponible.
 
 Avant chaque envoi, la même boucle qualité que la CI.
 

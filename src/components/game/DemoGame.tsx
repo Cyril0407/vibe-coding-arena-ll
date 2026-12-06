@@ -17,6 +17,7 @@ import { VillageScreen } from "./VillageScreen";
 import {
   demoCourseResult,
   getCoursePackClient,
+  isLiveCourseMode,
   resultNotice,
   submitWithFallback,
   type CoursePackResult,
@@ -30,13 +31,15 @@ import { BrowserSessionError, createBrowserCourseServices } from "@/lib/supabase
 import { worldThemeStyle } from "./world-theme";
 import { createBattleState, type BattleAnswer, type BattleState } from "./battle-state";
 import { nextSaveMessage, readAdventureSave, writeAdventureSave, type AdventureSave } from "./adventure-save";
+import { createAdventureCloudClient } from "./adventure-cloud-client";
+import type { EncounterResult } from "@/lib/contracts/adventure-progress";
 import styles from "./demo.module.css";
 
 type Screen = "photo" | "profile" | "scan" | "object" | "village" | "lesson" | "map" | "battle" | "victory";
 const DEFAULT_PROFILE: PlayerProfile = { pseudonym: "Lina", age: 14, level: "3e" };
 const SIGN_IN_FAILED = "La connexion n’a pas abouti. Reconnecte-toi pour envoyer tes pages.";
 const PROFILE_FAILED = "Ton personnage n’a pas pu être enregistré. Vérifie-le et réessaie.";
-const isLive = process.env.NEXT_PUBLIC_COURSE_PACK_CLIENT === "live";
+const isLive = isLiveCourseMode();
 
 /** Local cache namespace only. The server verifies the token before granting access to data. */
 function sessionOwner(token: string | null): string | null {
@@ -70,13 +73,16 @@ export function DemoGame({ worlds, initialWorldId }: {
   const [battle, setBattle] = useState<BattleState | null>(null);
   const [battleKey, setBattleKey] = useState(0);
   const [answers, setAnswers] = useState<BattleAnswer[]>([]);
+  const [encounters, setEncounters] = useState<EncounterResult[] | undefined>([]);
   const [run, setRun] = useState<Pick<AdventureSave, "id" | "packId" | "ownerId"> | null>(null);
   const [resume, setResume] = useState<AdventureSave | null>(null);
+  const [remoteResume, setRemoteResume] = useState<AdventureSave | null>(null);
   const [saveMessage, setSaveMessage] = useState("");
   const [generationKey, setGenerationKey] = useState(0);
   const [objectOffer, setObjectOffer] = useState<Extract<CoursePackResult, { ok: true }> | null>(null);
   const ownerId = useRef<string | null>(null);
   const revision = useRef(0);
+  const cloudRevision = useRef(0);
   const latestSave = useRef<AdventureSave | null>(null);
   const battleCompleted = useRef(false);
   const requestId = useRef(0);
@@ -86,41 +92,88 @@ export function DemoGame({ worlds, initialWorldId }: {
   const surface = useRef<HTMLDivElement>(null);
   // En mode live, la session et le personnage passent par le module navigateur de Cyril (#26).
   const [services] = useState(() => (isLive ? createBrowserCourseServices() : undefined));
+  const [cloud] = useState(() => services ? createAdventureCloudClient({
+    getAccessToken: services.getAccessToken,
+  }) : undefined);
   const world = worlds.find((entry) => entry.id === worldId) ?? worlds[0];
+  const saveProblem = saveMessage !== "Progression sauvegardée en ligne." ? saveMessage : "";
+
+  useEffect(() => cloud?.subscribeSaved((snapshot, serverRevision) => {
+      const current = latestSave.current;
+      if (!current || current.id !== snapshot.id) return;
+      cloudRevision.current = serverRevision;
+      const saved = { ...current, cloudRevision: serverRevision };
+      latestSave.current = saved;
+      writeAdventureSave(saved);
+      if (current.revision === snapshot.revision) setSaveMessage("Progression sauvegardée en ligne.");
+  }), [cloud]);
 
   useEffect(() => {
     let active = true;
+    const loadingRequest = requestId.current;
     async function loadSavedAdventure() {
       const token = await services?.getAccessToken().catch(() => null);
       const owner = sessionOwner(token ?? null);
-      if (!active) return;
+      if (!active || loadingRequest !== requestId.current) return;
       ownerId.current = owner;
       const personal = owner ? readAdventureSave(owner) : null;
       const demo = readAdventureSave(null);
       const saved = personal && (!demo || personal.savedAt >= demo.savedAt) ? personal : demo;
       if (saved && worlds.some((entry) => entry.id === saved.worldId)) setResume(saved);
+      if (!cloud || !owner) return;
+      const remote = await cloud.load();
+      if (!active || loadingRequest !== requestId.current) return;
+      if (!remote.ok) {
+        setSaveMessage("La sauvegarde en ligne est momentanément indisponible. Tu peux reprendre la partie de cet appareil.");
+        return;
+      }
+      const online = remote.save;
+      if (!online || online.ownerId !== owner || !worlds.some((entry) => entry.id === online.worldId)) return;
+      const conflict = personal && personal.id === online.id
+        && (personal.cloudRevision ?? 0) < remote.cloudRevision;
+      if (conflict) {
+        setResume(personal);
+        setRemoteResume(online);
+        setSaveMessage("Une autre version existe en ligne. Choisis la partie que tu souhaites reprendre.");
+      } else if (!saved || online.savedAt >= saved.savedAt) setResume(online);
     }
     void loadSavedAdventure();
     return () => { active = false; };
-  }, [services, worlds]);
+  }, [services, cloud, worlds]);
+
+  useEffect(() => {
+    const retry = () => { void cloud?.flush(); };
+    window.addEventListener("online", retry);
+    window.addEventListener("pagehide", retry);
+    return () => {
+      window.removeEventListener("online", retry);
+      window.removeEventListener("pagehide", retry);
+      // Local storage has the latest state even if the browser closes before this request finishes.
+      void cloud?.flush();
+    };
+  }, [cloud]);
 
   useEffect(() => {
     if (!pack || !run || screen === "photo" || screen === "profile" || screen === "scan" || screen === "object") return;
     const saved: AdventureSave = {
       version: 1, ...run, pack, worldId, screen, notionIndex, review,
-      completed, xp, learned, battle, answers,
+      completed, xp, learned, battle, answers, encounters, cloudRevision: cloudRevision.current,
       revision: ++revision.current, savedAt: new Date().toISOString(),
     };
     latestSave.current = saved;
     const stored = writeAdventureSave(saved);
-    setSaveMessage((current) => nextSaveMessage(current, stored));
-  }, [pack, run, worldId, screen, notionIndex, review, completed, xp, learned, battle, answers]);
+    queueMicrotask(() => setSaveMessage((current) => nextSaveMessage(current, stored)));
+    cloud?.enqueue(saved, (message) => {
+      if (latestSave.current?.id === saved.id) setSaveMessage(message);
+    });
+  }, [pack, run, worldId, screen, notionIndex, review, completed, xp, learned, battle, answers, encounters, cloud]);
 
   useEffect(() => {
     return () => { requestId.current += 1; activeRequest.current?.abort(); };
   }, []);
 
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
     surface.current?.scrollTo({ top: 0 });
     const title = surface.current?.querySelector<HTMLElement>("h1");
     if (title) {
@@ -145,17 +198,33 @@ export function DemoGame({ worlds, initialWorldId }: {
     }
     setPack(result.pack);
     const demo = result.packId === "demo-pythagoras";
-    setRun({ id: crypto.randomUUID(), packId: result.packId, ownerId: demo ? null : ownerId.current });
-    revision.current = 0;
-    latestSave.current = null;
-    setResume(null);
+    const newRun = { id: crypto.randomUUID(), packId: result.packId, ownerId: demo ? null : ownerId.current };
+    setRun(newRun);
+    revision.current = 1;
+    cloudRevision.current = 0;
     setSaveMessage("");
     setCompleted(0);
+    setNotionIndex(0);
     setXp(0);
     setLearned([]);
     setReview(false);
     setBattle(null);
     setAnswers([]);
+    setEncounters([]);
+    // Keep an already generated course even if the page closes during its introduction.
+    const initialSave: AdventureSave = {
+      version: 1, ...newRun, pack: result.pack, worldId, screen: "village", notionIndex: 0,
+      review: false, completed: 0, xp: 0, learned: [], battle: null, answers: [], encounters: [],
+      revision: 1, cloudRevision: 0, savedAt: new Date().toISOString(),
+    };
+    latestSave.current = initialSave;
+    const stored = writeAdventureSave(initialSave);
+    setResume(initialSave);
+    setRemoteResume(null);
+    setSaveMessage((current) => nextSaveMessage(current, stored));
+    cloud?.enqueue(initialSave, (message) => {
+      if (latestSave.current?.id === initialSave.id) setSaveMessage(message);
+    });
     setNotice(resultNotice(result, usedFallback, isLive));
   }
 
@@ -212,6 +281,7 @@ export function DemoGame({ worlds, initialWorldId }: {
     busyRef.current = false;
     setBusy(false);
     setPack(null);
+    setResume(latestSave.current ?? resume);
     setScreen("photo");
   }
 
@@ -224,12 +294,16 @@ export function DemoGame({ worlds, initialWorldId }: {
     setError(null);
     const result = demoCourseResult({ age: profile.age, level: profile.level });
     finishResult(result, false);
-    setNotice("Cours de démonstration · Pythagore. Tes pages restent disponibles au retour.");
+    setNotice("Cours de démonstration");
     if (result.ok) setScreen("scan");
   }
 
   function submitPages() {
     if (!pages.length || busy) return;
+    if (!isLive) {
+      playDemo();
+      return;
+    }
     setError(null);
     const saved = hasProfile ? profile : readDemoProfile();
     if (saved) {
@@ -263,6 +337,7 @@ export function DemoGame({ worlds, initialWorldId }: {
     setError(null);
     setNotice("");
     revision.current = saved.revision;
+    cloudRevision.current = saved.cloudRevision ?? 0;
     latestSave.current = saved;
     setRun({ id: saved.id, packId: saved.packId, ownerId: saved.ownerId });
     setPack(saved.pack);
@@ -274,15 +349,21 @@ export function DemoGame({ worlds, initialWorldId }: {
     setLearned(saved.learned);
     setBattle(saved.battle);
     setAnswers(saved.answers);
+    setEncounters(saved.encounters);
     setBattleKey((value) => value + 1);
     setScreen(saved.screen);
     setResume(null);
-    setSaveMessage("Aventure reprise sur cet appareil.");
+    setRemoteResume(null);
+    setSaveMessage(saved.ownerId && !saved.encounters
+      ? "Cette ancienne partie reste sur cet appareil. Relance une aventure pour activer la sauvegarde en ligne."
+      : "");
     battleCompleted.current = false;
   }
 
   function startBattle() {
-    setBattle(createBattleState());
+    if (!pack) return;
+    const questions = completed < pack.notions.length ? pack.notions[completed].questions : pack.boss.steps;
+    setBattle(createBattleState(questions.length));
     setBattleKey((value) => value + 1);
     setReview(false);
     battleCompleted.current = false;
@@ -299,10 +380,21 @@ export function DemoGame({ worlds, initialWorldId }: {
     setScreen("lesson");
   }
 
-  function completeBattle(earnedXp: number) {
+  function returnToBattle() {
+    if (!battle || battle.hearts === 0) {
+      startBattle();
+      return;
+    }
+    setReview(false);
+    setBattleKey((value) => value + 1);
+    setScreen("battle");
+  }
+
+  function completeBattle(earnedXp: number, attemptId: string) {
     if (!pack || battleCompleted.current) return;
     battleCompleted.current = true;
     setXp((value) => value + earnedXp);
+    setEncounters((results) => results ? [...results, { stage: completed, attemptId }] : undefined);
     setBattle(null);
     if (completed >= pack.notions.length) setScreen("victory");
     else {
@@ -315,41 +407,47 @@ export function DemoGame({ worlds, initialWorldId }: {
     if (!run) return;
     setRun({ ...run, id: crypto.randomUUID() });
     revision.current = 0;
+    cloudRevision.current = 0;
     setCompleted(0);
+    setNotionIndex(0);
+    setLearned([]);
     setXp(0);
     setAnswers([]);
+    setEncounters([]);
     setBattle(null);
     setReview(false);
+    battleCompleted.current = false;
+    setSaveMessage("");
     setScreen("village");
   }
 
   return (
     <main id="view" className={`${styles.shell} flamel-screen`} style={worldThemeStyle(world)} data-world-id={world.id} data-world-style={world.style}>
-      <header className={styles.topbar}>
+      {screen === "photo" && <header className={styles.topbar}>
         <FlamelBrand />
         <div className={styles.worldPicker}>
-          <label htmlFor="demo-world">Ton univers</label>
-          <select id="demo-world" value={world.id} disabled={busy || screen === "battle"} onChange={(event) => setWorldId(event.target.value)}>
+          <select id="demo-world" aria-label="Ton univers" value={world.id} disabled={busy} onChange={(event) => setWorldId(event.target.value)}>
             {worlds.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}
           </select>
         </div>
-      </header>
-      <p className={styles.mode}>{isLive ? "Ton cours, ton aventure" : "Mode démonstration · cours Pythagore, sans compte"}</p>
-      {saveMessage && <p className={styles.mode} role="status">{saveMessage}</p>}
+      </header>}
+      {screen === "photo" && !isLive && <p className={styles.mode}>Démo : cours Pythagore</p>}
+      {saveProblem && <p className={styles.saveWarning} role="status">{saveProblem}</p>}
       <div className={styles.surface} ref={surface} aria-busy={busy}>
-        {error && <ErrorNotice error={error} onPhoto={() => { setError(null); setScreen("photo"); }} onReconnect={() => void generate(profile, true)} onProfile={() => { setError(null); setHasProfile(false); setScreen("profile"); }} onRetry={submitPages} onDemo={playDemo} />}
-        {screen === "photo" && resume && <section className={styles.resume} aria-label="Aventure sauvegardée"><p><strong>{resume.pack.title}</strong><br />{resume.xp} XP · {resume.completed} notion{resume.completed > 1 ? "s" : ""} terminée{resume.completed > 1 ? "s" : ""}</p><button className="fm-btn fm-btn-primary" onClick={() => resumeAdventure(resume)}>Reprendre mon aventure</button></section>}
-        {screen === "photo" && <PhotoScreen pages={pages} onPagesChange={setPages} onSubmit={submitPages} onDemo={playDemo} busy={busy} />}
+        {error && <ErrorNotice error={error} onReconnect={() => void generate(profile, true)} onProfile={() => { setError(null); setHasProfile(false); setScreen("profile"); }} onRetry={submitPages} onDemo={playDemo} />}
+        {screen === "photo" && resume && <section className={styles.resume} aria-label="Aventure sauvegardée"><p><strong>{resume.pack.title}</strong><br />{resume.screen === "victory" ? `Aventure terminée · ${resume.xp} XP` : `${resume.xp} XP · ${resume.completed} notion${resume.completed > 1 ? "s" : ""} terminée${resume.completed > 1 ? "s" : ""}`}</p>{resume.screen !== "victory" && <button className="fm-btn fm-btn-primary" onClick={() => resumeAdventure(resume)}>{remoteResume ? "Reprendre la partie de cet appareil" : "Reprendre mon aventure"}</button>}</section>}
+        {screen === "photo" && remoteResume && <section className={styles.resume} aria-label="Autre sauvegarde en ligne"><p><strong>{remoteResume.pack.title}</strong><br />{remoteResume.screen === "victory" ? `Aventure terminée · ${remoteResume.xp} XP` : `${remoteResume.xp} XP enregistrés en ligne`}</p>{remoteResume.screen !== "victory" && <button className="fm-btn fm-btn-primary" onClick={() => resumeAdventure(remoteResume)}>Reprendre la partie en ligne</button>}</section>}
+        {screen === "photo" && <PhotoScreen pages={pages} onPagesChange={setPages} onSubmit={submitPages} onDemo={playDemo} demoMode={!isLive} busy={busy} />}
         {screen === "profile" && <ProfileScreen initialProfile={profile} onSubmit={saveProfile} onBack={() => setScreen("photo")} busy={busy} />}
         {screen === "object" && objectOffer && <ObjectQuestion objectName={objectNameOf(objectOffer.pack) ?? ""} onAccept={() => { setObjectOffer(null); finishResult(objectOffer, false, true); setScreen("scan"); }} onRefuse={() => { setObjectOffer(null); setScreen("photo"); }} />}
-        {screen === "scan" && <ScanScreen key={generationKey} pack={pack} onContinue={() => setScreen("village")} onBack={cancelGeneration} notice={notice} />}
+        {screen === "scan" && <ScanScreen key={generationKey} pack={pack} hubName={world.vocab.hub} onContinue={() => setScreen("village")} onBack={cancelGeneration} notice={notice} />}
         {pack && screen === "village" && <VillageScreen pack={pack} world={world} learned={learned} onLesson={(index) => { setNotionIndex(index); setReview(false); setLearned((ids) => ids.includes(pack.notions[index].id) ? ids : [...ids, pack.notions[index].id]); setScreen("lesson"); }} onAdventure={() => setScreen("map")} />}
-        {pack && screen === "lesson" && <LessonScreen key={`${pack.notions[notionIndex].id}:${review}`} notion={pack.notions[notionIndex]} world={world} index={notionIndex} total={pack.notions.length} initialAlternative={review} onPractice={review ? startBattle : undefined} onBack={() => { setReview(false); setScreen("village"); }} />}
-        {pack && screen === "map" && <AdventureMap pack={pack} world={world} completed={completed} onStart={startBattle} onVillage={() => setScreen("village")} />}
-        {pack && screen === "battle" && <BattleScreen key={`${completed}:${battleKey}`} pack={pack} world={world} notionIndex={completed < pack.notions.length ? completed : null} initialState={battle ?? createBattleState()} onStateChange={setBattle} onAnswer={(answer) => setAnswers((events) => [...events, answer])} onComplete={completeBattle} onRetreat={reviewNotion} />}
+        {pack && screen === "lesson" && <LessonScreen key={`${pack.notions[notionIndex].id}:${review}`} notion={pack.notions[notionIndex]} world={world} index={notionIndex} total={pack.notions.length} initialAlternative={review} onPractice={review ? returnToBattle : undefined} practiceLabel={battle && battle.hearts > 0 ? "Reprendre la rencontre" : "Recommencer la rencontre"} onBack={() => { setReview(false); setScreen("village"); }} />}
+        {pack && screen === "map" && <AdventureMap pack={pack} world={world} completed={completed} onStart={battle ? returnToBattle : startBattle} onVillage={() => setScreen("village")} />}
+        {pack && screen === "battle" && <BattleScreen key={`${completed}:${battleKey}`} pack={pack} world={world} notionIndex={completed < pack.notions.length ? completed : null} initialState={battle ?? createBattleState(completed < pack.notions.length ? pack.notions[completed].questions.length : pack.boss.steps.length)} onStateChange={setBattle} onAnswer={(answer) => setAnswers((events) => [...events, answer])} onComplete={completeBattle} onRetreat={reviewNotion} />}
         {pack && screen === "victory" && <VictoryScreen pack={pack} world={world} xp={xp} onReplay={replay} onNewCourse={newCourse} />}
       </div>
-      {pack && screen !== "photo" && screen !== "profile" && screen !== "scan" && screen !== "battle" && <button type="button" className={styles.newCourse} onClick={newCourse}>Revenir à mes pages</button>}
+      {pack && screen === "village" && <button type="button" className={styles.newCourse} onClick={newCourse}>Changer de cours</button>}
     </main>
   );
 }

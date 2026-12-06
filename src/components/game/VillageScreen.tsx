@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react";
 import type { CoursePack } from "@/lib/contracts/course-pack";
 import { getCharacter, worldAsset, type WorldConfig } from "@/worlds";
+import { teacherFor } from "@/worlds/teachers";
 import styles from "./adventure.module.css";
 
 interface VillageScreenProps {
@@ -14,9 +15,14 @@ interface VillageScreenProps {
 }
 
 export function VillageScreen({ pack, world, onLesson, onAdventure, learned = [] }: VillageScreenProps) {
-  const residents = pack.notions.map((_, index) => {
-    const npc = world.npcs[index];
-    return npc ? { name: npc.name, sprite: worldAsset(world, npc.sprite) } : getCharacter("sybille", world);
+  const flamel = getCharacter("flamel", world);
+  const residents = pack.notions.map((_, index) => teacherFor(world, index));
+  const sceneResidents = new Map<string, { npc: ReturnType<typeof teacherFor>; indices: number[] }>();
+  residents.forEach((npc, index) => {
+    const key = JSON.stringify([npc.name, npc.sprite]);
+    const group = sceneResidents.get(key);
+    if (group) group.indices.push(index);
+    else sceneResidents.set(key, { npc, indices: [index] });
   });
   const stageStyle = {
     "--hub-width": `${world.layout.hubSize[0] * world.layout.scale}px`,
@@ -29,20 +35,22 @@ export function VillageScreen({ pack, world, onLesson, onAdventure, learned = []
         <div className={`fm-hub-stage ${styles.hubStage}`} style={stageStyle}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="fm-hub-bg" src={worldAsset(world, world.hub)} alt={world.vocab.hub} />
-          {pack.notions.map((notion, index) => {
-            const npc = residents[index];
-            const position = world.layout.hub[index % world.layout.hub.length];
+          {[...sceneResidents].map(([key, { npc, indices }]) => {
+            const nextNotion = indices.find((index) => !learned.includes(pack.notions[index].id)) ?? indices[0];
+            const allLearned = indices.every((index) => learned.includes(pack.notions[index].id));
+            const titles = indices.map((index) => pack.notions[index].title).join(", ");
+            const position = world.layout.hub[indices[0] % world.layout.hub.length];
             return (
               <button
                 className={`fm-resident ${styles.resident}`}
-                key={notion.id}
-                onClick={() => onLesson(index)}
-                aria-label={`${npc.name} : ${notion.title}`}
+                key={key}
+                onClick={() => onLesson(nextNotion)}
+                aria-label={`${npc.name} : ${titles}. ${allLearned ? "Toutes les notions ont été vues" : "Découvrir la prochaine notion"}`}
                 style={{ "--actor-x": `${position[0] * world.layout.scale}px`, "--actor-y": `${position[1] * world.layout.scale}px`, "--actor-width": `${world.layout.sprite[0] * world.layout.scale}px`, "--actor-height": `${world.layout.sprite[1] * world.layout.scale}px` } as CSSProperties}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={npc.sprite} alt="" />
-                <span className="fm-resident-name">Notion {index + 1}</span>
+                <span className="fm-resident-name">{npc.shortName}{allLearned ? " ✓" : ""}</span>
               </button>
             );
           })}
@@ -54,17 +62,18 @@ export function VillageScreen({ pack, world, onLesson, onAdventure, learned = []
             style={{ "--actor-x": `${world.layout.player[0] * world.layout.scale}px`, "--actor-y": `${world.layout.player[1] * world.layout.scale}px`, "--actor-width": `${world.layout.sprite[0] * world.layout.scale}px`, "--actor-height": `${world.layout.sprite[1] * world.layout.scale}px` } as CSSProperties}
           />
         </div>
-        <div className={styles.hubStatus}>
-          <span className="fm-display">{pack.subject}</span>
-          <span>{pack.notions.length} notions à explorer</span>
-        </div>
       </div>
 
       <div className={`fm-hub-panel ${styles.hubPanel}`}>
         <section className={`fm-window ${styles.window}`} aria-labelledby="hub-title">
+          <div className={styles.hubGuide}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={flamel.sprite} alt="" />
+            <div><strong>{flamel.name}</strong><p>Écoute les habitants, puis pars à l’aventure.</p></div>
+          </div>
           <header className={styles.panelHeader}>
             <h1 className="fm-display" id="hub-title">{world.vocab.hub}</h1>
-            <span className={styles.muted}>{learned.length} sur {pack.notions.length}</span>
+            <p>{pack.title}</p>
           </header>
           {pack.notions.map((notion, index) => {
             const npc = residents[index];
@@ -72,16 +81,16 @@ export function VillageScreen({ pack, world, onLesson, onAdventure, learned = []
               <button className={`fm-row ${styles.notionRow}`} key={notion.id} onClick={() => onLesson(index)}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img className="fm-avatar" src={npc.sprite} alt="" />
-                <span className={styles.rowCopy}><strong>{npc.name}</strong><span>{notion.title}</span></span>
-                <span className={styles.notionMark} aria-label={learned.includes(notion.id) ? "Notion consultée" : "Nouvelle notion"}>{learned.includes(notion.id) ? "✓" : "•"}</span>
+                <span className={styles.rowCopy}><strong>{notion.title}</strong><span>{npc.name}</span></span>
+                {learned.includes(notion.id) && <span className={styles.notionMark} aria-hidden="true">✓</span>}
+                <span className={styles.srOnly}>{learned.includes(notion.id) ? "Déjà vue" : "Nouvelle"}</span>
                 <span aria-hidden="true">›</span>
               </button>
             );
           })}
         </section>
         <div className={styles.hubActions}>
-          <p className={styles.muted}>{pack.title}</p>
-          <button className={`fm-btn fm-btn-primary ${styles.primary}`} onClick={onAdventure}>{world.vocab.adventureStart}</button>
+          <button className={`fm-btn fm-btn-primary ${styles.primary}`} onClick={onAdventure}>Partir à l’aventure</button>
         </div>
       </div>
     </div>

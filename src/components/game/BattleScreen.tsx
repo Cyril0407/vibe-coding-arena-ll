@@ -1,17 +1,20 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { CoursePack } from "@/lib/contracts/course-pack";
 import { worldAsset, type WorldConfig } from "@/worlds";
-import { isShortAnswerCorrect } from "./answer-matching";
-import { createBattleState, getReviewNotions, isCheckpointChange, type BattleAnswer, type BattleState } from "./battle-state";
-import styles from "./adventure.module.css";
+import {
+  answerBattleQuestion, applyExtraChance, applyFiftyFifty, applyHint, battleChanceLimit,
+  battleSuccesses, battleXp, createBattleAnswer, createBattleState, getReviewNotions,
+  nextBattleQuestion, resumeBattleState, type BattleAnswer, type BattleState,
+} from "./battle-state";
+import styles from "./battle.module.css";
 
 interface BattleScreenProps {
   pack: CoursePack;
   world: WorldConfig;
   notionIndex: number | null;
-  onComplete: (earnedXp: number) => void;
+  onComplete: (earnedXp: number, attemptId: string) => void;
   onRetreat: (notionId: string) => void;
   initialState?: BattleState;
   onStateChange?: (state: BattleState) => void;
@@ -19,23 +22,38 @@ interface BattleScreenProps {
 }
 
 export function BattleScreen({ pack, world, notionIndex, onComplete, onRetreat, initialState, onStateChange, onAnswer }: BattleScreenProps) {
-  const [battle, setBattle] = useState<BattleState>(() => initialState ?? createBattleState());
-  const [choosingReview, setChoosingReview] = useState(false);
-  const { questionIndex, hearts, mistakes, result, selected, answer, hint, hintsLeft, shieldLeft, shieldUsed, fiftyLeft, hiddenChoices } = battle;
   const boss = notionIndex === null;
   const notion = notionIndex === null ? null : pack.notions[notionIndex];
   const questions = notion?.questions ?? pack.boss.steps;
+  const [battle, setBattle] = useState(() => resumeBattleState(initialState ?? createBattleState(questions.length), questions.length));
+  const [choosingReview, setChoosingReview] = useState(false);
+  const questionHeading = useRef<HTMLHeadingElement>(null);
+  const feedbackAction = useRef<HTMLButtonElement>(null);
+  const { questionIndex, hearts, mistakes, result, selected, answer, hint, hintsLeft, shieldLeft, shieldUsed, fiftyLeft, hiddenChoices } = battle;
   const question = questions[questionIndex];
   const zone = world.zones[(notionIndex ?? 0) % world.zones.length];
   const enemyName = boss ? world.boss.name : zone.enemyName;
-  const remaining = questions.length - questionIndex - (result === true ? 1 : 0);
+  const successes = battleSuccesses(battle, questions.length);
+  const remaining = questions.length - successes;
+  const chanceLimit = battleChanceLimit(battle);
+  const complete = remaining === 0;
   const defeated = hearts === 0;
   const reviewNotions = getReviewNotions(pack, notionIndex);
+  const order = question.type === "mcq" ? battle.choiceOrder ?? question.choices.map((_, index) => index) : [];
+  const feedback = result === null ? "" : result
+    ? complete ? `${enemyName} est vaincu !` : `Touché ! Plus que ${remaining} réussite${remaining > 1 ? "s" : ""}.`
+    : defeated ? "Une pause pour mieux comprendre." : `Pas tout à fait. −1 chance, il t’en reste ${hearts} sur ${chanceLimit}. Cette question reviendra.`;
 
-  function updateBattle(patch: Partial<BattleState>) {
-    const next = { ...battle, ...patch };
-    setBattle(next);
-    if (isCheckpointChange(patch)) onStateChange?.(next);
+  useEffect(() => {
+    if (result === null) questionHeading.current?.focus();
+    else feedbackAction.current?.focus();
+  }, [questionIndex, result]);
+
+  function updateBattle(next: BattleState) {
+    if (next === battle) return;
+    const updated = { ...next, attemptId: next.attemptId ?? battle.attemptId };
+    setBattle(updated);
+    onStateChange?.(updated);
   }
 
   function reviewLesson() {
@@ -43,129 +61,106 @@ export function BattleScreen({ pack, world, notionIndex, onComplete, onRetreat, 
     else setChoosingReview(true);
   }
 
-  function checkAnswer(correct: boolean, choice: number | null = null) {
-    if (result !== null || defeated) return;
-    updateBattle({
-      selected: choice,
-      result: correct,
-      hearts: correct ? hearts : Math.max(0, hearts - 1),
-      mistakes: mistakes + (correct ? 0 : 1),
-    });
-    onAnswer?.({ eventId: crypto.randomUUID(), questionId: question.id, notionId: notion?.id ?? "boss", correct });
+  function checkAnswer(choice: number | null = null) {
+    const next = answerBattleQuestion(battle, question, choice);
+    if (next === battle) return;
+    onAnswer?.(createBattleAnswer(question, notion?.id ?? "boss", battle, choice));
+    updateBattle(next);
   }
 
   function submitAnswer(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (question.type === "short" && answer.trim()) checkAnswer(isShortAnswerCorrect(answer, question.acceptedAnswers));
+    if (question.type === "short") checkAnswer();
   }
 
   function nextQuestion() {
-    if (result === true && questionIndex === questions.length - 1) {
-      onComplete(Math.max(10, questions.length * 20 - mistakes * 5));
-      return;
-    }
-    updateBattle({ questionIndex: questionIndex + (result === true ? 1 : 0), result: null, selected: null, answer: "", hint: false, hiddenChoices: [], shieldUsed: false });
+    const next = nextBattleQuestion(battle, questions, { rotateOnError: !boss });
+    if (next === null) onComplete(battleXp(questions.length, mistakes), battle.attemptId);
+    else updateBattle(next);
   }
 
   function restart() {
-    updateBattle(createBattleState());
+    updateBattle(createBattleState(questions.length));
     setChoosingReview(false);
   }
 
-  function protect() {
-    if (!shieldLeft || result !== false) return;
-    updateBattle({ hearts: Math.min(5, hearts + 1), shieldLeft: false, shieldUsed: true });
-  }
-
-  function revealHint() {
-    if (hint || hintsLeft === 0 || result !== null) return;
-    updateBattle({ hint: true, hintsLeft: hintsLeft - 1 });
-  }
-
-  function useFiftyFifty() {
-    if (question.type !== "mcq" || !fiftyLeft || result !== null) return;
-    updateBattle({ hiddenChoices: question.choices.map((_, index) => index).filter((index) => index !== question.answerIndex).slice(0, 2), fiftyLeft: false });
-  }
-
   return (
-    <div className={`flamel-screen ${styles.screen} ${styles.battleScreen}`} data-screen-id="combat" data-world-id={world.id} data-world-style={world.style}>
-      <div className={styles.battleScene}>
-        <div className="fm-battle-stage">
+    <div className={`flamel-screen ${styles.screen}`} data-screen-id="combat" data-world-id={world.id} data-world-style={world.style}>
+      <div className={styles.scene}>
+        <div className={`fm-battle-stage ${styles.stage}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="fm-battle-bg" src={worldAsset(world, boss ? world.boss.bg : zone.bg)} alt="Décor de la rencontre" />
+          <img className="fm-battle-bg" src={worldAsset(world, boss ? world.boss.bg : zone.bg)} alt="" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={`fm-enemy${boss ? " fm-boss" : ""}`} src={worldAsset(world, boss ? world.boss.sprite : zone.enemy)} alt={enemyName} />
+          <img className={`fm-enemy${boss ? " fm-boss" : ""}`} src={worldAsset(world, boss ? world.boss.sprite : zone.enemy)} alt="" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="fm-player-back" src={worldAsset(world, world.player.back)} alt="Ton personnage face à la rencontre" />
+          <img className="fm-player-back" src={worldAsset(world, world.player.back)} alt="" />
+          <div className={styles.enemyHud}>
+            <strong>{enemyName}</strong>
+            <progress max={questions.length} value={remaining} aria-label="Résistance de l’adversaire" aria-valuetext={`Encore ${remaining} réussite${remaining > 1 ? "s" : ""} sur ${questions.length}`} />
+          </div>
         </div>
-        <div className={`fm-window fm-enemy-hud ${styles.enemyHud}`}>
-          <div className={styles.hudLine}><strong className="fm-display">{enemyName}</strong><span>{remaining} sur {questions.length} PV</span></div>
-          <progress className={styles.enemyProgress} max={questions.length} value={remaining} aria-label="Points de vie de l’adversaire" />
-          <div className={`${styles.hudLine} ${styles.healthLine}`}><span>{world.vocab.hp}</span><span className={styles.hearts} role="img" aria-label={`${world.vocab.hp} : ${hearts} sur 5`}>{[0, 1, 2, 3, 4].map((index) => <span key={index} data-empty={index >= hearts} aria-hidden="true">♥</span>)}</span></div>
-        </div>
+        {boss && <details className={styles.bossContext} open><summary>Le défi</summary><p>{pack.boss.intro}</p></details>}
       </div>
 
-      <section className={`fm-window fm-combat-panel ${styles.combatPanel}`} aria-labelledby="combat-question">
-        <div className={styles.questionMeta}><span>{boss ? "Boss · " : ""}{questionIndex + 1} sur {questions.length}</span><button className={styles.linkButton} onClick={reviewLesson}>Revoir la leçon</button></div>
-        {boss && questionIndex === 0 && <p className={styles.bossIntro}>{pack.boss.intro}</p>}
-        <p className={styles.small}>{notion?.title ?? pack.boss.title}</p>
-        <h1 id="combat-question" className={styles.question}>{question.prompt}</h1>
+      <section className={`fm-window fm-combat-panel ${styles.panel}`} aria-labelledby="combat-question">
+        <div className={styles.scoreboard} aria-label="Objectif du combat">
+          <div role="group" aria-label={`Chances : ${hearts} sur ${chanceLimit}`}>
+            <span>Chances</span><strong>{hearts}/{chanceLimit}</strong>
+            <span className={styles.hearts} aria-hidden="true">{Array.from({ length: chanceLimit }, (_, index) => <span key={index} data-empty={index >= hearts}>{index >= hearts ? "♡" : "♥"}</span>)}</span>
+          </div>
+          <div role="group" aria-label={`Réussites : ${successes} sur ${questions.length}`}>
+            <span>Réussites</span><strong>{successes}/{questions.length}</strong>
+            <span className={styles.successDots} aria-hidden="true">{Array.from({ length: questions.length }, (_, index) => index < successes ? "●" : "○").join(" ")}</span>
+          </div>
+        </div>
+        <h1 id="combat-question" className={styles.question} ref={questionHeading} tabIndex={-1}>{question.prompt}</h1>
+        {hint && <p className={styles.hint}>Indice : {question.hint}</p>}
 
         {question.type === "mcq" ? (
           <div className={styles.choices} role="group" aria-labelledby="combat-question">
-            {question.choices.map((choice, index) => {
-              const state = result === null ? "idle" : index === question.answerIndex ? "right" : index === selected ? "wrong" : "locked";
-              return <button key={index} className={`fm-answer ${styles.answer}`} data-answer-state={state} disabled={result !== null || hiddenChoices.includes(index)} onClick={() => checkAnswer(index === question.answerIndex, index)}><span className={styles.answerBadge} aria-hidden="true">{state === "right" ? "✓" : state === "wrong" ? "×" : "ABCD"[index]}</span><span>{hiddenChoices.includes(index) ? "Choix écarté" : choice}</span>{state === "right" && <span className={styles.srOnly}>, bonne réponse</span>}{state === "wrong" && <span className={styles.srOnly}>, mauvaise réponse</span>}</button>;
+            {order.map((originalIndex, position) => {
+              const hidden = hiddenChoices.includes(originalIndex);
+              const state = result === null ? "idle" : originalIndex === selected ? result ? "right" : "wrong" : "locked";
+              const letter = "ABCD"[position];
+              return <button key={originalIndex} className={`fm-answer ${styles.answer}`} data-answer-state={state} data-hidden={hidden} aria-label={hidden ? `Choix ${letter} écarté` : undefined} disabled={result !== null || hidden} onClick={() => checkAnswer(originalIndex)}><span className={styles.answerBadge} aria-hidden="true">{state === "right" ? "✓" : state === "wrong" ? "×" : letter}</span><span>{hidden ? "" : question.choices[originalIndex]}</span>{state === "right" && <span className={styles.srOnly}>, bonne réponse</span>}{state === "wrong" && <span className={styles.srOnly}>, mauvaise réponse</span>}</button>;
             })}
           </div>
         ) : (
           <form onSubmit={submitAnswer} className={styles.shortForm}>
-            <label htmlFor="short-answer" className={styles.small}>Ta réponse</label>
-            <input id="short-answer" className={styles.shortInput} value={answer} onChange={(event) => updateBattle({ answer: event.target.value })} onBlur={() => onStateChange?.(battle)} disabled={result !== null} maxLength={120} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="send" />
-            <button type="submit" className={`fm-btn fm-btn-primary ${styles.primary}`} disabled={!answer.trim() || result !== null}>Valider ma réponse</button>
+            <label htmlFor="short-answer" className={styles.srOnly}>Ta réponse</label>
+            <input id="short-answer" className={styles.shortInput} placeholder="Écris ta réponse" value={answer} onChange={(event) => setBattle({ ...battle, answer: event.target.value })} onBlur={() => onStateChange?.(battle)} disabled={result !== null} maxLength={120} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="send" />
+            <button type="submit" className={styles.primary} disabled={!answer.trim() || result !== null}>Valider</button>
           </form>
         )}
 
-        {hint && <p className={styles.hint} role="status">{question.hint}</p>}
-
+        <p className={styles.srOnly} role="status" aria-live="polite" aria-atomic="true">{feedback}{shieldUsed ? ` ${world.items.shield.name} : +1 chance récupérée.` : ""}</p>
         {result !== null && (
-          <div className={`fm-feedback ${styles.feedback}`} data-correct={result} role="status" aria-live="polite">
-            <strong className={result ? "fm-text-success" : "fm-text-danger"}>{result ? "Juste !" : defeated ? "Une pause pour mieux comprendre" : "Pas tout à fait"}</strong>
-            <p>{result ? `${world.vocab.damage} réussie !` : question.explanationIfWrong}</p>
-            {shieldUsed && <p className={styles.small}>Ton bouclier a protégé un cœur.</p>}
-            {result === false && shieldLeft && <button className={`fm-btn ${styles.secondary}`} onClick={protect}>Utiliser {world.items.shield.name}</button>}
-            {defeated ? <div className={styles.feedbackActions}><button className={`fm-btn fm-btn-primary ${styles.primary}`} onClick={reviewLesson}>Comprendre autrement</button><button className={styles.linkButton} onClick={restart}>Recommencer la rencontre</button></div> : <button className={`fm-btn fm-btn-primary ${styles.primary}`} onClick={nextQuestion}>{result ? questionIndex === questions.length - 1 ? "Rencontre terminée" : "Question suivante" : "Réessayer la question"}</button>}
+          <div className={styles.feedback} data-correct={result}>
+            <strong>{result ? "Juste !" : defeated ? "Une pause pour mieux comprendre" : "Pas tout à fait"}</strong>
+            <p>{defeated ? question.explanationIfWrong : result ? feedback : `−1 chance, il t’en reste ${hearts} sur ${chanceLimit}. Cette question reviendra.`}</p>
+            {complete && <details className={styles.corrections}><summary>Les corrections de la rencontre</summary><ul>{questions.map((item) => <li key={item.id}><strong>{item.prompt}</strong><p>{item.explanationIfWrong}</p></li>)}</ul></details>}
+            {defeated ? <div className={styles.feedbackActions}><button ref={feedbackAction} className={styles.primary} onClick={reviewLesson}>Revoir la leçon</button><button className={styles.linkButton} onClick={restart}>Recommencer la rencontre</button></div> : <button ref={feedbackAction} className={styles.primary} onClick={nextQuestion}>{complete ? "Voir ma récompense" : "Question suivante"}</button>}
           </div>
         )}
 
-        {choosingReview && (
-          <section className={styles.hint} aria-labelledby="review-notion-title">
-            <h2 id="review-notion-title" className={styles.small}>Ce boss mobilise plusieurs notions. Laquelle veux-tu revoir ?</h2>
-            <div className={styles.feedbackActions}>
-              {reviewNotions.map((reviewNotion) => <button key={reviewNotion.id} className={`fm-btn ${styles.secondary}`} onClick={() => onRetreat(reviewNotion.id)}>{reviewNotion.title}</button>)}
-              <button className={styles.linkButton} onClick={() => setChoosingReview(false)}>Rester dans la rencontre</button>
-            </div>
-          </section>
-        )}
-
         <div className={styles.jokers} role="group" aria-label="Jokers">
-          <span className={styles.small}>Jokers</span>
-          <button className={`fm-slot fm-joker ${styles.slot}`} title={`${world.items.shield.name} : protège un cœur après une erreur`} aria-label={`${world.items.shield.name}, ${shieldLeft ? 1 : 0} restant, utilisable après une erreur`} disabled={!shieldLeft || result !== false} onClick={protect}>
+          <button className={styles.joker} aria-label={`Indice, ${hintsLeft} restant${hintsLeft > 1 ? "s" : ""}, ${world.items.hint.name}`} disabled={hint || hintsLeft === 0 || result === true || defeated} onClick={() => updateBattle(applyHint(battle))}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={worldAsset(world, world.items.shield.sprite)} alt="" />
-            <span className="fm-slot-count">{shieldLeft ? 1 : 0}</span>
+            <img src={worldAsset(world, world.items.hint.sprite)} alt="" /><span>Indice ×{hintsLeft}</span>
           </button>
-          <button className={`fm-slot fm-joker ${styles.slot}`} title={world.items.hint.name} aria-label={`Indice, ${hintsLeft} restants`} disabled={hintsLeft === 0 || hint || result !== null} onClick={revealHint}>
+          <button className={styles.joker} aria-label={`${question.type === "short" ? "+1 chance" : "50/50"}, ${fiftyLeft ? 1 : 0} restant, ${world.items.fiftyFifty.name}${question.type === "short" ? ", remplace le 50/50 pour cette réponse courte" : ""}`} disabled={!fiftyLeft || complete || (question.type === "short" ? hearts === chanceLimit : result !== null || defeated)} onClick={() => updateBattle(applyFiftyFifty(battle, question))}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={worldAsset(world, world.items.hint.sprite)} alt="" />
-            <span className="fm-slot-count">{hintsLeft}</span>
+            <img src={worldAsset(world, world.items.fiftyFifty.sprite)} alt="" /><span>{question.type === "short" ? "+1 chance" : "50/50"} ×{fiftyLeft ? 1 : 0}</span>
           </button>
-          <button className={`fm-slot fm-joker ${styles.slot}`} title={world.items.fiftyFifty.name} aria-label={`Joker 50/50, ${fiftyLeft ? 1 : 0} restant`} disabled={!fiftyLeft || question.type !== "mcq" || result !== null} onClick={useFiftyFifty}>
+          <button className={styles.joker} aria-label={`+1 chance, ${shieldLeft ? 1 : 0} restant, ${world.items.shield.name}`} disabled={!shieldLeft || hearts === chanceLimit || complete} onClick={() => updateBattle(applyExtraChance(battle))}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={worldAsset(world, world.items.fiftyFifty.sprite)} alt="" />
-            <span className="fm-slot-count">{fiftyLeft ? 1 : 0}</span>
+            <img src={worldAsset(world, world.items.shield.sprite)} alt="" /><span>+1 chance ×{shieldLeft ? 1 : 0}</span>
           </button>
         </div>
+        {shieldUsed && <p className={styles.small}>{world.items.shield.name} : +1 chance récupérée.</p>}
+        {!defeated && <button className={styles.linkButton} onClick={reviewLesson}>Revoir la leçon</button>}
+
+        {choosingReview && <section className={styles.review} aria-labelledby="review-notion-title"><h2 id="review-notion-title">Quelle notion veux-tu revoir ?</h2><div className={styles.feedbackActions}>{reviewNotions.map((reviewNotion) => <button key={reviewNotion.id} className={styles.secondary} onClick={() => onRetreat(reviewNotion.id)}>{reviewNotion.title}</button>)}<button className={styles.linkButton} onClick={() => setChoosingReview(false)}>Rester dans la rencontre</button></div></section>}
       </section>
     </div>
   );
