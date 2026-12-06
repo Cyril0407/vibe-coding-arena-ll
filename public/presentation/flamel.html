@@ -125,11 +125,13 @@ section.grp h2{padding-bottom:12px;font-size:20px;line-height:28px;box-shadow:in
 .focus .desc{margin:0;color:var(--mute);max-width:60ch}
 kbd{display:inline-block;min-width:20px;padding:0 4px;border:1px solid var(--line-strong);border-radius:4px;color:var(--mute);font:600 13px/18px var(--text);text-align:center}
 .focus .main{display:flex;justify-content:center}
-.welcome-diaporama{margin-top:48px;padding-top:32px;border-top:1px solid rgba(255,255,255,.12)}
-.diaporama{width:min(1200px,94vw);height:min(820px,90vh);padding:0;border:0;border-radius:16px;background:#111;overflow:visible}
-.diaporama::backdrop{background:rgba(5,6,12,.78)}
-.diaporama iframe{display:block;width:100%;height:100%;border:0;border-radius:16px}
-.diaporama-close{position:absolute;top:-18px;right:-18px;width:44px;height:44px;border:0;border-radius:50%;background:#f4f1e8;color:#16130f;font:700 26px/44px system-ui;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.welcome-diaporama{margin-top:-64px;padding-top:32px;border-top:1px solid rgba(255,255,255,.12)}
+.diaporama{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000}
+.diaporama::backdrop{background:#000}
+.diaporama img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain}
+.diaporama-count{position:absolute;right:20px;bottom:14px;margin:0;color:rgba(255,255,255,.55);font:600 14px system-ui}
+.diaporama-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:700 26px/44px system-ui;cursor:pointer;opacity:.6}
+.diaporama-close:hover,.diaporama-close:focus-visible{opacity:1}
 .relay-qr{display:flex;align-items:center;gap:20px;max-width:460px;margin-top:28px;padding:16px;border-radius:18px;background:#f4f1e8;color:#2b2a33;font:600 16px/23px system-ui,sans-serif;box-shadow:0 18px 40px rgba(0,0,0,.4)}
 .relay-qr svg{flex:none;width:200px;height:200px}
 .relay-qr p{margin:0}
@@ -608,19 +610,36 @@ pre{margin:16px 0 0;padding:16px;overflow-x:auto;border:1px solid var(--line);bo
 </article>
 </template>
 <dialog class="diaporama" id="diaporama" aria-label="Diaporama de Flamel">
+  <img alt="" data-count="9">
+  <p class="diaporama-count" aria-live="polite"></p>
   <button type="button" class="diaporama-close" aria-label="Fermer le diaporama">×</button>
-  <iframe title="Diaporama de Flamel" data-src="/presentation/flamel-diaporama.pdf"></iframe>
 </dialog>
 <script>
-// Diaporama de Pierre en fenêtre flottante : bouton ×, Échap ou clic à l'extérieur pour revenir à la page.
+// Diaporama de Pierre en plein écran : ← → pour changer de diapositive, Échap, × ou clic hors de la diapositive pour revenir.
 (() => {
   const dialog = document.getElementById('diaporama');
-  const frame = dialog.querySelector('iframe');
+  const img = dialog.querySelector('img');
+  const count = Number(img.dataset.count);
+  const label = dialog.querySelector('.diaporama-count');
+  let page = 1;
+  const show = (next) => {
+    page = Math.min(count, Math.max(1, next));
+    img.src = `/presentation/diaporama/diapo-${page}.webp`;
+    img.alt = `Diapositive ${page} sur ${count}`;
+    label.textContent = `${page} / ${count}`;
+    if (page < count) new Image().src = `/presentation/diaporama/diapo-${page + 1}.webp`;
+  };
   document.addEventListener('click', (e) => {
     if (!e.target.closest('[data-diaporama]')) return;
-    if (!frame.src) frame.src = frame.dataset.src;
+    show(1);
     dialog.showModal();
   });
+  document.addEventListener('keydown', (e) => {
+    if (!dialog.open || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    show(page + (e.key === 'ArrowRight' ? 1 : -1));
+  }, true);
   dialog.querySelector('.diaporama-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 })();
