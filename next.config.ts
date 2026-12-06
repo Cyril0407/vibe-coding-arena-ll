@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: securityHeaders },
       // La présentation (page d'accueil, même origine) affiche l'appli de démo dans son téléphone.
       // Seul /demo s'ouvre dans un cadre, et uniquement depuis le site lui-même.
+      // Le diaporama s'ouvre dans une fenêtre flottante de la présentation.
+      { source: "/presentation/flamel-diaporama.pdf", headers: [
+        { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+      ] },
       { source: "/demo", headers: [
         { key: "X-Frame-Options", value: "SAMEORIGIN" },
         { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
