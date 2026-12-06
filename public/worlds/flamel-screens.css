@@ -29,9 +29,9 @@
   white-space: pre-line;
   color: transparent;
   -webkit-text-stroke: 1.5px #ffe7a8;
-  text-shadow: none;
+  /* Halo en ombre de texte plutôt qu'en filtre : il se dessine avec les lettres, sans calque flouté à recalculer à chaque image. */
+  text-shadow: 0 0 4px #ffd36e, 0 0 10px rgb(255 190 80 / 80%), 0 0 18px rgb(255 170 60 / 45%);
   pointer-events: none;
-  filter: drop-shadow(0 0 3px #ffd36e) drop-shadow(0 0 8px rgb(255 190 80 / 70%));
   -webkit-mask: linear-gradient(100deg, transparent 46%, #000 49.5%, #000 50.5%, transparent 54%) 75% 0 / 400% 100% no-repeat;
   mask: linear-gradient(100deg, transparent 46%, #000 49.5%, #000 50.5%, transparent 54%) 75% 0 / 400% 100% no-repeat;
 }
