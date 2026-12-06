@@ -116,7 +116,8 @@ export function createAdventureCloudClient(deps: AdventureCloudDependencies) {
         deps.onSaved?.(attempt.save, response.result.cloudRevision, response.result.profileXp);
         for (const listener of [...savedListeners]) listener(attempt.save, response.result.cloudRevision, response.result.profileXp);
       } else {
-        status(attempt.onStatus, response.result.message);
+        // Sans base de sauvegarde en ligne, la partie reste sur l'appareil : inutile d'inquiéter l'élève.
+        if (response.result.code !== "save_unavailable") status(attempt.onStatus, response.result.message);
         if (response.retryable) {
           uncertain.set(key, attempt);
           deferred.add(key);

@@ -24,9 +24,27 @@ function captureLink(origin: string, code: string, worldId: string): string {
   return url.href;
 }
 
-function QrCode({ text }: { text: string }) {
+/** Le QR code en tracé SVG : une case par module sombre. */
+function qrShape(text: string): { size: number; path: string } {
   const { data, size } = encode(text, { ecc: "M", border: 2 });
-  const path = data.flatMap((row, y) => row.map((dark, x) => (dark ? `M${x} ${y}h1v1h-1z` : ""))).join("");
+  return { size, path: data.flatMap((row, y) => row.map((dark, x) => (dark ? `M${x} ${y}h1v1h-1z` : ""))).join("") };
+}
+
+/** Message vers la présentation, qui affiche le QR code à gauche du téléphone. */
+export interface PresentationRelayMessage {
+  type: "flamel-relay";
+  qr: { size: number; path: string; link: string; message: string } | null;
+}
+
+function tellPresentation(qr: PresentationRelayMessage["qr"]) {
+  const message: PresentationRelayMessage = { type: "flamel-relay", qr };
+  window.parent.postMessage(message, window.location.origin);
+}
+
+const isFramed = () => window.self !== window.top;
+
+function QrCode({ text }: { text: string }) {
+  const { size, path } = qrShape(text);
   return <svg className={styles.qr} data-link={text} viewBox={`0 0 ${size} ${size}`} role="img" aria-label="QR code à scanner avec le téléphone" shapeRendering="crispEdges"><rect width={size} height={size} fill="#fff" /><path d={path} fill="#16130f" /></svg>;
 }
 
@@ -41,6 +59,8 @@ export function PhoneRelay({ worldId, compact, onPhoto, onSubmit }: {
   const [state, setState] = useState<RelayState>(() => relayAvailable() ? "waiting" : "offline");
   const origin = useSyncExternalStore(noSubscription, () => window.location.origin, () => "");
   const link = origin ? captureLink(origin, code, worldId) : "";
+  // Dans la présentation, le QR code s'affiche hors du téléphone, à sa gauche.
+  const framed = useSyncExternalStore(noSubscription, isFramed, () => false);
   const latest = useRef({ onPhoto, onSubmit });
   useEffect(() => { latest.current = { onPhoto, onSubmit }; }, [onPhoto, onSubmit]);
 
@@ -69,11 +89,21 @@ export function PhoneRelay({ worldId, compact, onPhoto, onSubmit }: {
     return () => closeRelayChannel(channel);
   }, [code]);
 
+  const message = state === "offline" ? MESSAGES.offline : compact && state !== "receiving" ? "Une autre page ? Reprends une photo." : MESSAGES[state];
+
+  useEffect(() => {
+    if (!framed || !link) return;
+    tellPresentation(state === "offline" ? null : { ...qrShape(link), link, message });
+  }, [framed, link, message, state]);
+
+  useEffect(() => () => { if (isFramed()) tellPresentation(null); }, []);
+
+  if (framed) return null;
   if (state === "offline") return <p className={styles.relayNote} role="status">{MESSAGES.offline}</p>;
   return (
     <div className={compact ? `${styles.relay} ${styles.relayCompact}` : styles.relay} aria-live="polite">
       {link && <QrCode text={link} />}
-      <p>{compact && state !== "receiving" ? "Une autre page ? Reprends une photo." : MESSAGES[state]}</p>
+      <p>{message}</p>
     </div>
   );
 }
