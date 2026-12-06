@@ -28,24 +28,24 @@ const fail = (status: number, code: string, message: string): ProgressResponse =
 const INVALID = () => fail(422, "invalid_progress", "Cette progression n’a pas pu être vérifiée. Ta sauvegarde sur cet appareil reste disponible.");
 const SIGN_IN = () => fail(401, "not_signed_in", "Ta session a expiré. Reconnecte-toi pour sauvegarder ton aventure.");
 
-/** Scores come from ordered, verified submissions, never the XP total sent by the browser. */
+/** Scores come from verified successes across each finite pool, never browser XP totals. */
 export function calculateAdventureXp(save: AdventureSave): number | null {
   if (!save.encounters) return null;
   const stages = [...save.pack.notions.map((notion) => notion.questions), save.pack.boss.steps];
   const owners = [...save.pack.notions.map((notion) => notion.id), "boss"];
-  const locations = new Map(stages.flatMap((questions, stage) => questions.map((question) => [question.id, stage] as const)));
-  const attempts = new Map<string, { stage: number; next: number; mistakes: number }>();
+  const locations = new Map(stages.flatMap((questions, stage) => questions.map((question) => [question.id, { stage, question }] as const)));
+  const attempts = new Map<string, { stage: number; solved: Set<string>; mistakes: number }>();
   for (const answer of save.answers) {
     if (!answer.attemptId || answer.selected === undefined || answer.answer === undefined) return null;
-    const stage = locations.get(answer.questionId);
-    if (stage === undefined || owners[stage] !== answer.notionId) return null;
+    const location = locations.get(answer.questionId);
+    if (!location || owners[location.stage] !== answer.notionId) return null;
+    const { stage, question } = location;
     let attempt = attempts.get(answer.attemptId);
     if (!attempt) {
-      attempt = { stage, next: 0, mistakes: 0 };
+      attempt = { stage, solved: new Set(), mistakes: 0 };
       attempts.set(answer.attemptId, attempt);
     }
-    const question = stages[stage][attempt.next];
-    if (attempt.stage !== stage || !question || question.id !== answer.questionId) return null;
+    if (attempt.stage !== stage || attempt.solved.has(question.id)) return null;
     let correct: boolean;
     if (question.type === "mcq") {
       if (answer.selected === null || answer.selected >= question.choices.length || answer.answer !== "") return null;
@@ -55,7 +55,7 @@ export function calculateAdventureXp(save: AdventureSave): number | null {
       correct = isShortAnswerCorrect(answer.answer, question.acceptedAnswers);
     }
     if (answer.correct !== correct) return null;
-    if (correct) attempt.next += 1;
+    if (correct) attempt.solved.add(question.id);
     else attempt.mistakes += 1;
   }
   const encounters = save.encounters;
@@ -65,7 +65,7 @@ export function calculateAdventureXp(save: AdventureSave): number | null {
   let xp = 0;
   for (const [index, encounter] of encounters.entries()) {
     const attempt = attempts.get(encounter.attemptId);
-    if (encounter.stage !== index || !attempt || attempt.stage !== index || attempt.next !== stages[index].length) return null;
+    if (encounter.stage !== index || !attempt || attempt.stage !== index || attempt.solved.size !== stages[index].length) return null;
     xp += Math.max(10, stages[index].length * 20 - attempt.mistakes * 5);
   }
   return xp;

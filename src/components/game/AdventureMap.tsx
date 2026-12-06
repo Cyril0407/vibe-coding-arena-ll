@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { MAX_CHANCES } from "@/lib/contracts/battle-state";
 import type { CoursePack } from "@/lib/contracts/course-pack";
 import { worldAsset, type WorldConfig } from "@/worlds";
 import styles from "./adventure.module.css";
@@ -16,11 +17,13 @@ interface AdventureMapProps {
 export function AdventureMap({ pack, world, completed, onStart, onVillage }: AdventureMapProps) {
   const nodes = [...pack.notions.map((notion) => notion.title), pack.boss.title];
   const current = Math.min(completed, nodes.length - 1);
+  const isBossEncounter = current === nodes.length - 1;
+  const questionCount = isBossEncounter ? pack.boss.steps.length : pack.notions[current].questions.length;
   return (
     <div className={`flamel-screen ${styles.screen} ${styles.mapScreen}`} data-screen-id="carte" data-world-id={world.id} data-world-style={world.style}>
       <header className={styles.topbar}>
         <button className={styles.iconButton} aria-label={`Retour : ${world.vocab.hub}`} onClick={onVillage}>‹</button>
-        <h1>{world.name}</h1>
+        <h1>{isBossEncounter ? "Affronte le boss" : "Relève le défi"}</h1>
       </header>
       <div className={`fm-map-stage ${styles.mapStage}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -41,17 +44,15 @@ export function AdventureMap({ pack, world, completed, onStart, onVillage }: Adv
               onClick={onStart}
             >
               <span aria-hidden="true">{index < current ? "✓" : isBoss ? "★" : index + 1}</span>
-              <strong>{index === current || isBoss ? title : `Notion ${index + 1}`}</strong>
+              {state !== "locked" && <strong>{title}</strong>}
             </button>
           );
         })}
       </div>
       <div className={styles.mapInfo}>
-        <strong>Étape {current + 1} sur {nodes.length}{current === nodes.length - 1 ? " · Le boss" : " · Une notion, trois questions"}</strong>
-        <p className={styles.muted}>{nodes[current]}</p>
-        <p className={styles.small}>Dans ton sac : {world.items.shield.name}, deux indices et un joker 50/50.</p>
+        <strong>{isBossEncounter ? "Synthèse" : nodes[current]} : {questionCount} réussite{questionCount > 1 ? "s" : ""}, {MAX_CHANCES} chances.</strong>
       </div>
-      <button className={`fm-btn fm-btn-primary ${styles.primary}`} onClick={onStart}>Lancer la rencontre</button>
+      <button className={`fm-btn fm-btn-primary ${styles.primary}`} onClick={onStart}>{isBossEncounter ? `Affronter ${world.boss.name}` : `Combattre : ${nodes[current]}`}</button>
     </div>
   );
 }

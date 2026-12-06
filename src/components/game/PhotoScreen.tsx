@@ -9,6 +9,7 @@ interface PhotoScreenProps {
   onSubmit: () => void;
   onDemo: () => void;
   busy?: boolean;
+  demoMode?: boolean;
 }
 
 function PageThumbnail({ file, index, onRemove }: { file: File; index: number; onRemove: () => void }) {
@@ -31,7 +32,7 @@ function PageThumbnail({ file, index, onRemove }: { file: File; index: number; o
   );
 }
 
-export function PhotoScreen({ pages, onPagesChange, onSubmit, onDemo, busy = false }: PhotoScreenProps) {
+export function PhotoScreen({ pages, onPagesChange, onSubmit, onDemo, busy = false, demoMode = false }: PhotoScreenProps) {
   const camera = useRef<HTMLInputElement>(null);
   const importer = useRef<HTMLInputElement>(null);
   const [error, setError] = useState("");
@@ -61,39 +62,38 @@ export function PhotoScreen({ pages, onPagesChange, onSubmit, onDemo, busy = fal
 
   const full = pages.length >= 10 || pages.some((file) => file.type === "application/pdf" || /\.pdf$/i.test(file.name));
   const status = pages.length === 0
-    ? "Cadre la page entière, bien à plat et bien éclairée."
-    : full ? "Ton cours est prêt à être envoyé."
-      : `${pages.length} ${pages.length > 1 ? "pages prêtes" : "page prête"}. Ajoute la suivante ou envoie.`;
+    ? "Cadre toute la page, bien éclairée."
+    : full ? "Prêt à envoyer." : "";
 
   return (
     <section className={`flamel-screen cam ${styles.camera}`} data-screen-id="photo" aria-labelledby="capture-title">
       <header className="cam-top">
         <span className="cam-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3" /></svg></span>
         <h1 id="capture-title">Photographie ton cours</h1>
-        <button type="button" className="cam-icon" aria-label="Conseils pour la photo" aria-expanded={showHelp} onClick={() => setShowHelp(!showHelp)}>?</button>
+        <button type="button" className="cam-icon" aria-label="Conseils pour la photo" aria-expanded={showHelp} aria-controls="capture-help" onClick={() => setShowHelp(!showHelp)}>?</button>
       </header>
       <input ref={camera} className={styles.hiddenInput} type="file" accept="image/*,application/pdf" capture="environment" multiple onChange={addPages} aria-label="Prendre les pages en photo" disabled={busy || full} />
       <input ref={importer} className={styles.hiddenInput} type="file" accept="image/*,application/pdf" multiple onChange={addPages} aria-label="Importer les pages du cours" disabled={busy || full} />
       <div className="cam-view" aria-hidden="true">
         <div className="cam-paper"><b>Ton prochain savoir</b><div className="line" /><div className="line" /><div className="line short" /><svg viewBox="0 0 92 62"><path d="M20 6h37l15 15v35H20zM57 6v15h15M30 31h30M30 39h30M30 47h20" /></svg><div className="line" /><div className="line short" /></div>
         <div className="cam-frame"><i /><i /><i /><i /></div>
-        <span className="cam-chip">Photo ou PDF · {pages.length}/10</span>
-        <span className={styles.viewfinderLabel}>Ouvre l’appareil avec le déclencheur</span>
+        {pages.length > 0 && <span className="cam-chip">{pages.length}/10</span>}
       </div>
-      <p className="cam-status" aria-live="polite">{status}</p>
-      {showHelp && <p className={styles.help}>Place le cours à plat, éclaire toute la page et évite les reflets. L’appareil de ton téléphone s’ouvre avec le bouton rond.</p>}
-      <p className={styles.privacy}>Photographie seulement ton cours, sans ton nom ni de visage.</p>
+      {status && <p className="cam-status" aria-live="polite">{status}</p>}
+      {showHelp && <p id="capture-help" className={styles.help}>Cadre la page entière, à plat, bien éclairée et sans reflets. Le bouton rond ouvre l’appareil photo. Choisis jusqu’à 10 photos ou un seul PDF, 4 Mo au total.</p>}
+      {pages.length === 0 && <p className={styles.privacy}>Pas de nom ni de visage sur la photo.</p>}
       {error && <p role="alert" className={styles.captureError}>{error}</p>}
-      <ul className="cam-pages" aria-label="Pages prises">
+      {pages.length > 0 && <ul className="cam-pages" aria-label="Pages prises">
         {pages.map((file, index) => <PageThumbnail key={`${file.name}-${file.lastModified}-${index}`} file={file} index={index} onRemove={() => { setError(""); onPagesChange(pages.filter((_, pageIndex) => pageIndex !== index)); }} />)}
-        {pages.length === 0 && <li className="cam-pages-empty">Tes pages s’afficheront ici, 10 au plus.</li>}
-      </ul>
+      </ul>}
       <div className="cam-controls">
         <button type="button" className="cam-side" onClick={() => importer.current?.click()} disabled={busy || full}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4" /></svg>Importer<small>Photo ou PDF</small></button>
         <button type="button" className="cam-shutter" aria-label="Prendre la photo de la page" onClick={() => camera.current?.click()} disabled={busy || full} />
-        <button type="button" className={`cam-send ${pages.length === 0 ? "is-off" : ""}`} disabled={pages.length === 0 || busy} onClick={onSubmit}>Envoyer{pages.length > 1 ? ` ${pages.length} pages` : ""}</button>
+        {!demoMode && <button type="button" className={`cam-send ${pages.length === 0 ? "is-off" : ""}`} disabled={pages.length === 0 || busy} onClick={onSubmit}>Envoyer{pages.length > 1 ? ` ${pages.length} pages` : ""}</button>}
       </div>
-      <button type="button" className={styles.demoLink} onClick={onDemo} disabled={busy}>Essayer le cours de démonstration</button>
+      {demoMode
+        ? <button type="button" className={`${styles.primary} ${styles.demoPrimary}`} onClick={onDemo} disabled={busy}>Essayer avec le cours de démonstration</button>
+        : <button type="button" className={styles.demoLink} onClick={onDemo} disabled={busy}>Essayer le cours de démonstration</button>}
     </section>
   );
 }

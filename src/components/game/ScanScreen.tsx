@@ -9,11 +9,12 @@ interface ScanScreenProps {
   onContinue: () => void;
   onBack: () => void;
   notice?: string;
+  hubName?: string;
 }
 
-const stages = ["Je lis tes pages", "Je trouve les notions", "Je prépare le village"];
+const stages = ["Lecture du cours", "Notions repérées", "Préparation du QG"];
 
-export function ScanScreen({ pack, onContinue, onBack, notice }: ScanScreenProps) {
+export function ScanScreen({ pack, onContinue, onBack, notice, hubName = "QG" }: ScanScreenProps) {
   const [stage, setStage] = useState(0);
   const [revealed, setRevealed] = useState(0);
 
@@ -34,10 +35,9 @@ export function ScanScreen({ pack, onContinue, onBack, notice }: ScanScreenProps
     <section className={`flamel-screen ${styles.scan}`} data-screen-id="scan" aria-labelledby="scan-title">
       <header className={styles.scanHeader}>
         <button type="button" className={`fm-icon-btn ${styles.scanBack}`} onClick={onBack} aria-label="Retour à la prise de photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
-        <h1 id="scan-title" className="fm-display">Nouveau cours</h1>
+        <h1 id="scan-title" className="fm-display">{ready ? "Ton aventure est prête" : "Ton aventure se prépare"}</h1>
       </header>
       <div className={styles.scanBody}>
-        <div className={styles.scanSource}>Photo ou PDF <span>Ton cours devient une aventure</span></div>
         <div className={styles.scanPreview} aria-hidden="true">
           <div className={`fm-paper ${styles.scanPaper}`}><strong>{pack?.title ?? "Ton cours"}</strong><span>{pack?.subject ?? "Lecture des pages en cours…"}</span><div /><div /><div /></div>
           <div className={styles.scanCorners} />
@@ -51,21 +51,19 @@ export function ScanScreen({ pack, onContinue, onBack, notice }: ScanScreenProps
             return (
               <li key={label} data-state={done ? "done" : active ? "active" : "waiting"}>
                 <span className={styles.stepMarker} aria-hidden="true">{done ? "✓" : index + 1}</span>
-                <div><strong>{label}</strong>{active && <span className={styles.stepDetail}>En cours…</span>}
+                <div><strong>{label}</strong>
                   {index === 0 && pack && <span className={styles.stepDetail}>{pack.subject} · {pack.audience.level}</span>}
                   {index === 1 && pack && <div className={styles.notionList} aria-live="polite">{pack.notions.slice(0, revealed).map((notion) => <span key={notion.id}>{notion.title}</span>)}</div>}
-                  {index === 2 && ready && <span className={styles.stepDetail}>{pack.notions.length} habitants, {pack.notions.reduce((count, notion) => count + notion.questions.length, 0)} questions et un boss final.</span>}
                 </div>
               </li>
             );
           })}
         </ol>
-        {!pack && <p className={styles.waiting}>Cela prend environ une minute par page. Flamel prépare ton aventure.</p>}
+        {!pack && <p className={styles.waiting}>Environ 1 min par page.</p>}
       </div>
-      <footer className={styles.scanFooter}>
-        <button type="button" className={`fm-link ${styles.textLink}`} onClick={onBack}>Reprendre la photo</button>
-        <button type="button" className={`fm-btn fm-btn-primary ${styles.primary}`} disabled={!ready} onClick={onContinue}>{ready ? "Rejoindre le QG" : "Préparation de l’aventure…"}</button>
-      </footer>
+      {ready && <footer className={styles.scanFooter}>
+        <button type="button" className={`fm-btn fm-btn-primary ${styles.primary}`} onClick={onContinue}>Entrer : {hubName}</button>
+      </footer>}
     </section>
   );
 }

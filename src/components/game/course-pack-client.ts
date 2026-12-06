@@ -34,7 +34,7 @@ export function generationFailed(): CoursePackResult {
   return {
     ok: false,
     code: "generation_failed",
-    message: "L’IA n’a pas pu préparer ce cours. Réessaie ou joue avec le cours de démonstration.",
+    message: "Flamel n’a pas pu préparer ce cours.",
   };
 }
 
@@ -146,7 +146,7 @@ export const liveClient: CoursePackClient = {
     return {
       ok: false,
       code: "generation_failed",
-      message: "La connexion au service de cours n’est pas encore disponible. Joue avec le cours de démonstration.",
+      message: "Le service de cours n’est pas disponible.",
     };
   },
 };

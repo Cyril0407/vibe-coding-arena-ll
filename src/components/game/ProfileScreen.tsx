@@ -22,6 +22,7 @@ const levels = ["Primaire", "6e", "5e", "4e", "3e", "2nde", "1re", "Terminale", 
 
 export function ProfileScreen({ initialProfile, onSubmit, onBack, busy = false, error }: ProfileScreenProps) {
   const [profile, setProfile] = useState(initialProfile);
+  const pseudonymInvalid = !isValidPseudonym(profile.pseudonym);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,10 +37,10 @@ export function ProfileScreen({ initialProfile, onSubmit, onBack, busy = false, 
         <h1 id="profile-title">Ton profil</h1>
       </header>
       <div className="fm-page-body">
-        <p>Comment souhaites-tu commencer ton aventure ?</p>
         <form id="flamel-profile" className={styles.profileForm} onSubmit={submit}>
-          <label className="fm-field-label" htmlFor="profile-nickname">Pseudo (obligatoire, {PSEUDONYM_MIN} à {PSEUDONYM_MAX} caractères)</label>
-          <input className="fm-field" id="profile-nickname" name="nickname" value={profile.pseudonym} onChange={(event) => setProfile({ ...profile, pseudonym: event.target.value })} required minLength={PSEUDONYM_MIN} maxLength={PSEUDONYM_MAX} autoComplete="nickname" disabled={busy} />
+          <label className="fm-field-label" htmlFor="profile-nickname">Pseudo</label>
+          <input className="fm-field" id="profile-nickname" name="nickname" value={profile.pseudonym} onChange={(event) => setProfile({ ...profile, pseudonym: event.target.value })} aria-invalid={pseudonymInvalid} aria-describedby={pseudonymInvalid ? "profile-nickname-help" : undefined} required minLength={PSEUDONYM_MIN} maxLength={PSEUDONYM_MAX} autoComplete="nickname" disabled={busy} />
+          {pseudonymInvalid && <p id="profile-nickname-help" className={styles.formError}>Choisis un pseudo de {PSEUDONYM_MIN} à {PSEUDONYM_MAX} caractères.</p>}
           <label className="fm-field-label" htmlFor="profile-age">Âge</label>
           <select className="fm-field" id="profile-age" name="age" value={profile.age} onChange={(event) => setProfile({ ...profile, age: Number(event.target.value) })} required disabled={busy}>
             {Array.from({ length: 94 }, (_, index) => index + 6).map((age) => <option key={age} value={age}>{age} ans</option>)}
@@ -51,7 +52,7 @@ export function ProfileScreen({ initialProfile, onSubmit, onBack, busy = false, 
           </select>
           <p className="fm-small">Ton âge et ton niveau aident Flamel à adapter ses explications.</p>
           {error && <p className={styles.formError} role="alert">{error}</p>}
-          <button type="submit" className={`fm-action ${styles.primary}`} disabled={busy || !isValidPseudonym(profile.pseudonym)}>{busy ? "Préparation du profil…" : "Préparer mon aventure"}</button>
+          <button type="submit" className={`fm-action ${styles.primary}`} disabled={busy || pseudonymInvalid}>{busy ? "Préparation du profil…" : "Préparer mon aventure"}</button>
         </form>
       </div>
     </section>

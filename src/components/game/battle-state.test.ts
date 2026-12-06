@@ -1,18 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { pythagorasPack } from "../../lib/contracts/course-pack.example";
-import { createBattleAnswer, createBattleState, getReviewNotions, isCheckpointChange, parseBattleState, resumeBattleState, type BattleState } from "./battle-state";
+import { answerBattleQuestion, applyExtraChance, applyFiftyFifty, applyHint, battleChanceLimit, battleSuccesses, battleXp, createBattleAnswer, createBattleState, getReviewNotions, MAX_CHANCES, nextBattleQuestion, parseBattleState, resumeBattleState, type BattleState } from "./battle-state";
 
 const questions = pythagorasPack.notions[0].questions;
 
-describe("gardien, sauvegarde pendant la saisie", () => {
-  it("saves game actions without rewriting a full checkpoint for every typed letter", () => {
-    expect(isCheckpointChange({ answer: "1" })).toBe(false);
-    expect(isCheckpointChange({ answer: "10 c" })).toBe(false);
-    expect(isCheckpointChange({ answer: "10 cm", result: true })).toBe(true);
-    expect(isCheckpointChange({ hint: true, hintsLeft: 1 })).toBe(true);
-    expect(isCheckpointChange(createBattleState())).toBe(true);
-  });
-});
+function legacyBattle(overrides: Partial<BattleState> = {}): BattleState {
+  const state = { ...createBattleState(), ...overrides };
+  delete state.queue;
+  delete state.maxChances;
+  delete state.hinted;
+  return state;
+}
 
 describe("battle answer evidence", () => {
   it("keeps retries in the same attempt and starts a different one when the encounter restarts", () => {
@@ -47,7 +45,7 @@ describe("battle answer evidence", () => {
   });
 
   it("retains legacy progress instead of silently restarting an old local encounter", () => {
-    const legacy: BattleState = createBattleState();
+    const legacy = legacyBattle();
     delete legacy.attemptId;
     legacy.questionIndex = 2;
     legacy.hearts = 1;
@@ -81,7 +79,7 @@ describe("battle checkpoint", () => {
   it("round-trips an answered question and consumed jokers without restoring resources", () => {
     const state = {
       ...createBattleState(),
-      hearts: 4,
+      hearts: 2,
       mistakes: 2,
       result: false,
       selected: questions[0].type === "mcq" ? (questions[0].answerIndex + 1) % 4 : null,
@@ -89,6 +87,7 @@ describe("battle checkpoint", () => {
       shieldUsed: true,
       hint: true,
       hintsLeft: 1,
+      hinted: [0],
     };
     expect(parseBattleState(JSON.parse(JSON.stringify(state)), questions)).toEqual(state);
   });
@@ -117,9 +116,137 @@ describe("battle checkpoint", () => {
 
   it("keeps an unfinished typed answer and refuses MCQ controls on that question", () => {
     const questionIndex = questions.findIndex((question) => question.type === "short");
-    const state = { ...createBattleState(), questionIndex, answer: "10 cm" };
+    const state = { ...createBattleState(), questionIndex, queue: [questionIndex], answer: "10 cm" };
     expect(parseBattleState(state, questions)).toEqual(state);
     expect(parseBattleState({ ...state, selected: 1 }, questions)).toBeNull();
     expect(parseBattleState({ ...state, result: true, answer: "réponse inventée" }, questions)).toBeNull();
+  });
+});
+
+describe("finite battle question pool", () => {
+  it("defers a missed question, keeps solved questions out of the rotation and finishes only after all succeed", () => {
+    let state = applyHint(createBattleState(3));
+    state = answerBattleQuestion(state, questions[0], 0);
+    state = nextBattleQuestion(state, questions, { random: () => 0 })!;
+    expect(state).toMatchObject({ questionIndex: 1, queue: [1, 2, 0], result: null, hint: false, hiddenChoices: [], hintsLeft: 1 });
+    expect(battleSuccesses(state, 3)).toBe(0);
+    state = nextBattleQuestion(answerBattleQuestion(state, questions[1], 2), questions)!;
+    expect(state.queue).toEqual([2, 0]);
+    expect(battleSuccesses(state, 3)).toBe(1);
+    state = nextBattleQuestion(answerBattleQuestion({ ...state, answer: "EG" }, questions[2]), questions)!;
+    expect(state).toMatchObject({ queue: [0], hint: true, hintsLeft: 1 });
+    const hintedAgain = applyHint(state);
+    expect(hintedAgain.hintsLeft).toBe(1);
+    const won = answerBattleQuestion(hintedAgain, questions[0], 1);
+    expect(battleSuccesses(won, 3)).toBe(3);
+    expect(nextBattleQuestion(won, questions)).toBeNull();
+    expect(battleXp(3, won.mistakes)).toBe(55);
+  });
+
+  it("keeps a single question and shuffles choices while keeping original answer indices", () => {
+    const state = answerBattleQuestion(createBattleState(1), questions[0], 0);
+    const next = nextBattleQuestion(state, [questions[0]], { random: () => .999 })!;
+    expect(next).toMatchObject({ questionIndex: 0, queue: [0], result: null });
+    expect(next.choiceOrder).not.toEqual([0, 1, 2, 3]);
+    expect([...next.choiceOrder!].sort((left, right) => left - right)).toEqual([0, 1, 2, 3]);
+    expect(answerBattleQuestion(next, questions[0], 1)).toMatchObject({ selected: 1, result: true });
+    expect(battleSuccesses(state, 1)).toBe(0);
+  });
+
+  it("keeps boss steps in order after an error and shuffles the retried MCQ", () => {
+    const boss = pythagorasPack.boss.steps;
+    const failed = answerBattleQuestion(createBattleState(boss.length), boss[0], 0);
+    const next = nextBattleQuestion(failed, boss, { rotateOnError: false, random: () => 0 })!;
+    expect(next).toMatchObject({ questionIndex: 0, queue: [0, 1], hearts: 2 });
+    expect(next.choiceOrder).not.toEqual([0, 1, 2, 3]);
+    const answered = answerBattleQuestion(next, boss[0], 2);
+    expect(nextBattleQuestion(answered, boss, { rotateOnError: false })).toMatchObject({ questionIndex: 1, queue: [1] });
+  });
+
+  it("retains old feedback, five-chance budget and consumed hints without inventing past hinted questions", () => {
+    const state = legacyBattle({ questionIndex: 1, result: false, hearts: 4, mistakes: 3, hintsLeft: 0, shieldLeft: false });
+    const migrated = resumeBattleState(state, 3);
+    expect(migrated).toMatchObject({ ...state, queue: [1, 2], maxChances: 5, hinted: [], legacyHintsSpent: 2 });
+    expect(nextBattleQuestion(migrated, questions)).toMatchObject({ queue: [2, 1], questionIndex: 2, hearts: 4, hintsLeft: 0, shieldLeft: false });
+    expect(battleChanceLimit(migrated)).toBe(5);
+  });
+
+  it("does not skip an unanswered question or move past a defeat", () => {
+    const unanswered = createBattleState(3);
+    expect(nextBattleQuestion(unanswered, questions)).toBe(unanswered);
+    const defeated = { ...unanswered, hearts: 0, result: false };
+    expect(nextBattleQuestion(defeated, questions)).toBe(defeated);
+  });
+});
+
+describe("healing joker", () => {
+  it("restores exactly one chance once, including the last lost chance", () => {
+    const state = { ...createBattleState(3), hearts: 0, result: false, mistakes: 5 };
+    const healed = applyExtraChance(state);
+    expect(healed).toMatchObject({ hearts: 1, shieldLeft: false, shieldUsed: true, mistakes: 5 });
+    expect(applyExtraChance(healed)).toBe(healed);
+    expect(nextBattleQuestion(healed, questions)).toMatchObject({ queue: [1, 2, 0], shieldUsed: false, shieldLeft: false });
+  });
+
+  it("does not consume the joker at full health and can heal before answering", () => {
+    const full = createBattleState(3);
+    expect(MAX_CHANCES).toBe(3);
+    expect(applyExtraChance(full)).toBe(full);
+    expect(applyExtraChance({ ...full, hearts: 2 })).toMatchObject({ hearts: 3, result: null, shieldLeft: false, shieldUsed: true });
+    expect(applyExtraChance(legacyBattle({ hearts: 4 }))).toMatchObject({ hearts: 5 });
+  });
+});
+
+describe("answer and joker guards", () => {
+  it("spends only one chance per submitted answer and refuses blank or hidden answers", () => {
+    const initial = createBattleState();
+    const failed = answerBattleQuestion(initial, questions[0], 0);
+    expect(failed).toMatchObject({ hearts: 2, mistakes: 1, result: false });
+    expect(answerBattleQuestion(failed, questions[0], 1)).toBe(failed);
+    expect(answerBattleQuestion(initial, questions[0], null)).toBe(initial);
+    const hidden = { ...initial, hiddenChoices: [0], fiftyLeft: false };
+    expect(answerBattleQuestion(hidden, questions[0], 0)).toBe(hidden);
+    expect(answerBattleQuestion(initial, questions[2])).toBe(initial);
+    expect(answerBattleQuestion({ ...initial, questionIndex: 2, queue: [2], answer: " [EG] " }, questions[2])).toMatchObject({ result: true, selected: null, hearts: 3 });
+  });
+
+  it("lets a missed question receive a persistent hint without spending twice", () => {
+    const failed = answerBattleQuestion(createBattleState(), questions[0], 0);
+    const hinted = applyHint(failed);
+    expect(hinted).toMatchObject({ hint: true, hinted: [0], hintsLeft: 1 });
+    expect(applyHint(hinted)).toBe(hinted);
+    const next = nextBattleQuestion(hinted, questions)!;
+    const lastHint = applyHint(next);
+    expect(lastHint).toMatchObject({ hinted: [0, 1], hintsLeft: 0 });
+    expect(applyHint({ ...lastHint, questionIndex: 2, queue: [2, 0, 1], hint: false })).toMatchObject({ hintsLeft: 0, hint: false });
+  });
+
+  it("randomly removes two distinct wrong original choices once, independently of display order", () => {
+    const initial = { ...createBattleState(), choiceOrder: [3, 1, 0, 2] };
+    const first = applyFiftyFifty(initial, questions[0], () => 0);
+    const second = applyFiftyFifty(initial, questions[0], () => .999);
+    expect(first.hiddenChoices).toHaveLength(2);
+    expect(new Set(first.hiddenChoices).size).toBe(2);
+    expect(first.hiddenChoices).not.toContain(1);
+    expect(first.hiddenChoices).not.toEqual(second.hiddenChoices);
+    expect(first.choiceOrder).toEqual(initial.choiceOrder);
+    expect(applyFiftyFifty(first, questions[0])).toBe(first);
+    const failed = answerBattleQuestion(initial, questions[0], 0);
+    expect(applyFiftyFifty(failed, questions[0])).toBe(failed);
+  });
+
+  it("turns the 50/50 into a capped extra chance on short answers without spending the healing joker", () => {
+    const full = { ...createBattleState(), questionIndex: 2, queue: [2] };
+    expect(applyFiftyFifty(full, questions[2])).toBe(full);
+    const healed = applyFiftyFifty({ ...full, hearts: 2 }, questions[2]);
+    expect(healed).toMatchObject({ hearts: 3, fiftyLeft: false, shieldLeft: true, hiddenChoices: [] });
+    expect(applyFiftyFifty(healed, questions[2])).toBe(healed);
+    expect(applyFiftyFifty({ ...full, hearts: 0, result: false }, questions[2])).toMatchObject({ hearts: 1, fiftyLeft: false });
+  });
+
+  it("keeps the XP formula and its floor", () => {
+    expect(battleXp(3, 0)).toBe(60);
+    expect(battleXp(3, 2)).toBe(50);
+    expect(battleXp(1, 8)).toBe(10);
   });
 });

@@ -1,8 +1,10 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import type { CoursePack } from "@/lib/contracts/course-pack";
 import { worldAsset, type WorldConfig } from "@/worlds";
 import styles from "./adventure.module.css";
+import victoryStyles from "./victory.module.css";
 
 interface VictoryScreenProps {
   pack: CoursePack;
@@ -13,12 +15,21 @@ interface VictoryScreenProps {
 }
 
 export function VictoryScreen({ pack, world, xp, onReplay, onNewCourse }: VictoryScreenProps) {
+  const [confirmReplay, setConfirmReplay] = useState(false);
+  const replayButton = useRef<HTMLButtonElement>(null);
+  const cancelButton = useRef<HTMLButtonElement>(null);
+  const wasConfirming = useRef(false);
   const relic = world.items.relics[world.items.relics.length - 1];
-  const questions = pack.notions.reduce((total, notion) => total + notion.questions.length, 0) + pack.boss.steps.length;
+
+  useEffect(() => {
+    if (confirmReplay) cancelButton.current?.focus();
+    else if (wasConfirming.current) replayButton.current?.focus();
+    wasConfirming.current = confirmReplay;
+  }, [confirmReplay]);
+
   return (
     <div className={`flamel-screen ${styles.screen} ${styles.victoryScreen}`} data-screen-id="victoire" data-world-id={world.id} data-world-style={world.style}>
       <header className={`fm-reveal ${styles.victoryHeader}`}>
-        <span className={styles.muted}>Défi accompli : {world.boss.name}</span>
         <h1 className="fm-display fm-text-accent">Aventure accomplie !</h1>
         <p>{pack.title}</p>
         <div className={`fm-medal ${styles.medal}`}>
@@ -27,20 +38,29 @@ export function VictoryScreen({ pack, world, xp, onReplay, onNewCourse }: Victor
         </div>
       </header>
       <section className={`fm-window fm-reward-panel fm-reveal ${styles.window}`} aria-label="Récompenses">
-        <dl className={styles.rewardStats}>
+        <dl className={`${styles.rewardStats} ${victoryStyles.stats}`}>
           <div><dt>XP gagnée</dt><dd>+{xp}</dd></div>
-          <div><dt>Notions parcourues</dt><dd>{pack.notions.length}</dd></div>
-          <div><dt>Questions résolues</dt><dd>{questions}</dd></div>
         </dl>
-        <div className={styles.rewardCopy}><strong>Relique : {relic.name}</strong><p className={styles.muted}>{relic.description}</p></div>
+        <div className={styles.rewardCopy}><strong>Tu remportes : {relic.name}</strong></div>
       </section>
-      <details className={`fm-window fm-details fm-reveal ${styles.window} ${styles.details}`}>
-        <summary>Les notions de ton aventure <span aria-hidden="true">⌄</span></summary>
+      <section className={`fm-window fm-reveal ${styles.window} ${victoryStyles.learned}`} aria-labelledby="learned-title">
+        <h2 id="learned-title">Ce que tu as appris</h2>
         <ul>{pack.notions.map((notion) => <li key={notion.id}>{notion.title}</li>)}</ul>
-      </details>
+      </section>
       <div className={styles.victoryActions}>
-        <button className={`fm-link ${styles.linkButton}`} onClick={onReplay}>Revoir les habitants</button>
-        <button className={`fm-btn fm-btn-primary ${styles.primary}`} onClick={onNewCourse}>Photographier un autre cours</button>
+        {confirmReplay ? (
+          <section className={`${styles.window} ${victoryStyles.confirmation}`} aria-labelledby="replay-title">
+            <p id="replay-title"><strong>Rejouer cette aventure ?</strong></p>
+            <p>Ta progression dans cette aventure sera remise à zéro.</p>
+            <button className={`fm-btn fm-btn-primary ${styles.primary}`} onClick={onReplay}>Rejouer l’aventure</button>
+            <button ref={cancelButton} className={`fm-btn ${styles.secondary}`} onClick={() => setConfirmReplay(false)}>Annuler</button>
+          </section>
+        ) : (
+          <>
+            <button ref={replayButton} className={`fm-link ${styles.linkButton}`} onClick={() => setConfirmReplay(true)}>Rejouer l’aventure</button>
+            <button className={`fm-btn fm-btn-primary ${styles.primary}`} onClick={onNewCourse}>Photographier un autre cours</button>
+          </>
+        )}
       </div>
     </div>
   );

@@ -43,6 +43,13 @@ function finishStage(saved: AdventureSave, stage: number, mistakes = 0) {
   saved.battle = null;
 }
 
+function finishRotatedStage(saved: AdventureSave, stage: number) {
+  finishStage(saved, stage, 1);
+  const start = saved.answers.findIndex((answer) => answer.attemptId === saved.encounters?.[stage].attemptId);
+  const [wrong, firstCorrect, ...remaining] = saved.answers.splice(start);
+  saved.answers.push(wrong, ...remaining, firstCorrect);
+}
+
 function fakeDatabase() {
   const rows = new Map<string, { checkpoint: AdventureSave; revision: number }>();
   let profileXp = 0;
@@ -74,6 +81,22 @@ function fakeDatabase() {
 }
 
 describe("verified adventure scoring", () => {
+  it("credits a missed question after the other questions in its finite pool", () => {
+    const saved = save();
+    finishRotatedStage(saved, 0);
+    expect(saved.answers.map((answer) => answer.questionId)).toEqual(["n1_q1", "n1_q2", "n1_q3", "n1_q1"]);
+    expect(calculateAdventureXp(saved)).toBe(55);
+    saved.answers.pop();
+    expect(calculateAdventureXp(saved)).toBeNull();
+  });
+
+  it("validates every notion and the boss after rotation, counting each mistake once", () => {
+    const saved = save();
+    for (let stage = 0; stage <= saved.pack.notions.length; stage += 1) finishRotatedStage(saved, stage);
+    expect(calculateAdventureXp(saved)).toBe(200);
+    expect(saved.answers.at(-1)?.questionId).toBe("boss_s1");
+  });
+
   it("credits the explicitly completed retry, keeping abandoned attempts in the journal", () => {
     const saved = save();
     const abandoned = answersFor(0, crypto.randomUUID(), 3).slice(0, 3);
@@ -82,6 +105,33 @@ describe("verified adventure scoring", () => {
     expect(calculateAdventureXp(saved)).toBe(50);
     saved.encounters![0].attemptId = abandoned[0].attemptId!;
     expect(calculateAdventureXp(saved)).toBeNull();
+  });
+
+  it.each([true, false])("rejects answering an already solved question again, even when the new grade is %s", (correct) => {
+    const saved = save();
+    finishStage(saved, 0);
+    const original = saved.answers[0];
+    const duplicate = correct ? { ...original, eventId: crypto.randomUUID() }
+      : { ...answersFor(0, original.attemptId, 1)[0] };
+    saved.answers.splice(1, 0, duplicate);
+    expect(calculateAdventureXp(saved)).toBeNull();
+  });
+
+  it("does not combine successes from different attempts or stages", () => {
+    const split = save();
+    finishRotatedStage(split, 0);
+    split.answers.at(-1)!.attemptId = crypto.randomUUID();
+    expect(calculateAdventureXp(split)).toBeNull();
+
+    const mixed = save();
+    finishStage(mixed, 0);
+    mixed.answers.splice(1, 0, answersFor(1, mixed.answers[0].attemptId)[0]);
+    expect(calculateAdventureXp(mixed)).toBeNull();
+
+    const wrongOwner = save();
+    finishRotatedStage(wrongOwner, 0);
+    wrongOwner.answers[1].notionId = wrongOwner.pack.notions[1].id;
+    expect(calculateAdventureXp(wrongOwner)).toBeNull();
   });
 
   it("rejects skipping questions, forged correctness and missing submission evidence", () => {
@@ -125,6 +175,32 @@ describe("verified adventure scoring", () => {
 });
 
 describe("adventure persistence handlers", () => {
+  it("saves and restores the server score for rotated questions without trusting browser XP", async () => {
+    const db = fakeDatabase();
+    const saved = save();
+    for (let stage = 0; stage <= saved.pack.notions.length; stage += 1) finishRotatedStage(saved, stage);
+    saved.xp = 999_999;
+    const response = await handleSaveAdventure("owner-token", { save: saved, expectedRevision: 0 }, db.deps);
+    expect(response.status).toBe(200);
+    expect(response.body).toMatchObject({ ok: true, profileXp: 200, save: { xp: 200, screen: "victory" } });
+    const restored = await handleReadAdventure("owner-token", saved.id, db.deps);
+    expect(restored.body).toMatchObject({ ok: true, save: { xp: 200, answers: saved.answers } });
+  });
+
+  it("resumes the rotated queue with its chances and jokers before the encounter is won", async () => {
+    const db = fakeDatabase();
+    const saved = save();
+    const battle = createBattleState(3);
+    const correct = answersFor(0, battle.attemptId);
+    saved.screen = "battle";
+    saved.answers = [answersFor(0, battle.attemptId, 1)[0], correct[1]];
+    saved.battle = { ...battle, maxChances: 5, questionIndex: 2, queue: [2, 0], hearts: 4, mistakes: 1, hintsLeft: 1, legacyHintsSpent: 1, fiftyLeft: false };
+    const response = await handleSaveAdventure("owner-token", { save: saved, expectedRevision: 0 }, db.deps);
+    expect(response.status).toBe(200);
+    const restored = await handleReadAdventure("owner-token", saved.id, db.deps);
+    expect(restored.body).toMatchObject({ ok: true, save: { xp: 0, battle: saved.battle, answers: saved.answers } });
+  });
+
   it("uses the owned archived course and server score instead of the browser pack and XP", async () => {
     const db = fakeDatabase();
     const saved = save();
@@ -168,7 +244,7 @@ describe("adventure persistence handlers", () => {
     const db = fakeDatabase();
     const saved = save();
     saved.screen = "battle";
-    saved.battle = { ...createBattleState(), hearts: 3, mistakes: 2, hintsLeft: 0, fiftyLeft: false };
+    saved.battle = { ...createBattleState(), maxChances: 5, hearts: 3, mistakes: 2, hintsLeft: 0, legacyHintsSpent: 2, fiftyLeft: false };
     await handleSaveAdventure("owner-token", { save: saved, expectedRevision: 0 }, db.deps);
     const response = await handleReadAdventure("owner-token", undefined, db.deps);
     expect(response.body).toMatchObject({ ok: true, cloudRevision: 1, save: { cloudRevision: 1, battle: saved.battle } });
