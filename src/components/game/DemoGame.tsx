@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { CoursePack } from "@/lib/contracts/course-pack";
+import { objectNameOf, type CoursePack } from "@/lib/contracts/course-pack";
 import type { WorldConfig } from "@/worlds";
 import { AdventureMap } from "./AdventureMap";
 import { BattleScreen } from "./BattleScreen";
 import { ErrorNotice } from "./ErrorNotice";
 import { FlamelBrand } from "./FlamelBrand";
 import { LessonScreen } from "./LessonScreen";
+import { ObjectQuestion } from "./ObjectQuestion";
 import { PhotoScreen } from "./PhotoScreen";
 import { ProfileScreen } from "./ProfileScreen";
 import { ScanScreen } from "./ScanScreen";
@@ -16,6 +17,7 @@ import { VillageScreen } from "./VillageScreen";
 import {
   demoCourseResult,
   getCoursePackClient,
+  resultNotice,
   submitWithFallback,
   type CoursePackResult,
 } from "./course-pack-client";
@@ -30,7 +32,7 @@ import { createBattleState, type BattleAnswer, type BattleState } from "./battle
 import { nextSaveMessage, readAdventureSave, writeAdventureSave, type AdventureSave } from "./adventure-save";
 import styles from "./demo.module.css";
 
-type Screen = "photo" | "profile" | "scan" | "village" | "lesson" | "map" | "battle" | "victory";
+type Screen = "photo" | "profile" | "scan" | "object" | "village" | "lesson" | "map" | "battle" | "victory";
 const DEFAULT_PROFILE: PlayerProfile = { pseudonym: "Lina", age: 14, level: "3e" };
 const SIGN_IN_FAILED = "La connexion n’a pas abouti. Reconnecte-toi pour envoyer tes pages.";
 const PROFILE_FAILED = "Ton personnage n’a pas pu être enregistré. Vérifie-le et réessaie.";
@@ -72,6 +74,7 @@ export function DemoGame({ worlds, initialWorldId }: {
   const [resume, setResume] = useState<AdventureSave | null>(null);
   const [saveMessage, setSaveMessage] = useState("");
   const [generationKey, setGenerationKey] = useState(0);
+  const [objectOffer, setObjectOffer] = useState<Extract<CoursePackResult, { ok: true }> | null>(null);
   const ownerId = useRef<string | null>(null);
   const revision = useRef(0);
   const latestSave = useRef<AdventureSave | null>(null);
@@ -102,7 +105,7 @@ export function DemoGame({ worlds, initialWorldId }: {
   }, [services, worlds]);
 
   useEffect(() => {
-    if (!pack || !run || screen === "photo" || screen === "profile" || screen === "scan") return;
+    if (!pack || !run || screen === "photo" || screen === "profile" || screen === "scan" || screen === "object") return;
     const saved: AdventureSave = {
       version: 1, ...run, pack, worldId, screen, notionIndex, review,
       completed, xp, learned, battle, answers,
@@ -128,11 +131,16 @@ export function DemoGame({ worlds, initialWorldId }: {
 
   if (!world) return <p>Aucun univers prêt à jouer.</p>;
 
-  function finishResult(result: CoursePackResult, usedFallback: boolean) {
+  function finishResult(result: CoursePackResult, usedFallback: boolean, objectAccepted = false) {
     if (!result.ok) {
       if (result.code === "profile_missing") liveProfileReady.current = false;
       setError(result);
       setScreen("photo");
+      return;
+    }
+    if (!objectAccepted && objectNameOf(result.pack)) {
+      setObjectOffer(result);
+      setScreen("object");
       return;
     }
     setPack(result.pack);
@@ -148,7 +156,7 @@ export function DemoGame({ worlds, initialWorldId }: {
     setReview(false);
     setBattle(null);
     setAnswers([]);
-    setNotice(usedFallback ? "L’attente a dépassé deux minutes : l’aventure continue avec le cours de démonstration Pythagore." : !isLive ? "Cours de démonstration · Pythagore" : result.cached ? "Ton cours était déjà prêt." : "");
+    setNotice(resultNotice(result, usedFallback, isLive));
   }
 
   async function generate(currentProfile = profile, reconnect = false) {
@@ -333,6 +341,7 @@ export function DemoGame({ worlds, initialWorldId }: {
         {screen === "photo" && resume && <section className={styles.resume} aria-label="Aventure sauvegardée"><p><strong>{resume.pack.title}</strong><br />{resume.xp} XP · {resume.completed} notion{resume.completed > 1 ? "s" : ""} terminée{resume.completed > 1 ? "s" : ""}</p><button className="fm-btn fm-btn-primary" onClick={() => resumeAdventure(resume)}>Reprendre mon aventure</button></section>}
         {screen === "photo" && <PhotoScreen pages={pages} onPagesChange={setPages} onSubmit={submitPages} onDemo={playDemo} busy={busy} />}
         {screen === "profile" && <ProfileScreen initialProfile={profile} onSubmit={saveProfile} onBack={() => setScreen("photo")} busy={busy} />}
+        {screen === "object" && objectOffer && <ObjectQuestion objectName={objectNameOf(objectOffer.pack) ?? ""} onAccept={() => { setObjectOffer(null); finishResult(objectOffer, false, true); setScreen("scan"); }} onRefuse={() => { setObjectOffer(null); setScreen("photo"); }} />}
         {screen === "scan" && <ScanScreen key={generationKey} pack={pack} onContinue={() => setScreen("village")} onBack={cancelGeneration} notice={notice} />}
         {pack && screen === "village" && <VillageScreen pack={pack} world={world} learned={learned} onLesson={(index) => { setNotionIndex(index); setReview(false); setLearned((ids) => ids.includes(pack.notions[index].id) ? ids : [...ids, pack.notions[index].id]); setScreen("lesson"); }} onAdventure={() => setScreen("map")} />}
         {pack && screen === "lesson" && <LessonScreen key={`${pack.notions[notionIndex].id}:${review}`} notion={pack.notions[notionIndex]} world={world} index={notionIndex} total={pack.notions.length} initialAlternative={review} onPractice={review ? startBattle : undefined} onBack={() => { setReview(false); setScreen("village"); }} />}

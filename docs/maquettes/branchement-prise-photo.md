@@ -52,6 +52,12 @@ Le `message` est déjà en français, prêt à afficher : l'écran l'affiche tel
 | `profile_missing` | 409 | Profil pas encore créé | Création du profil, puis nouvel essai |
 | `rate_limited` | 429 | Limite de l'heure ou du jour atteinte | Proposer le cours de démonstration ou un cours déjà prêt |
 | `generation_failed` | 502 | L'IA n'a pas réussi, ou panne | Proposer de réessayer ou le cours de démonstration |
+| `person_photo` | 422 | La photo montre une personne, jamais décrite (D-027) | Retour à la prise de photo |
+
+Une photo d'objet n'est pas une erreur (D-027).
+La route rend un pack normal dont `source` vaut `{ kind: "object", objectName: "un cookie" }`.
+L'écran demande alors « Ceci n'est pas un cours, mais un cookie. Veux-tu quand même partir à l'aventure ? ».
+« Partir à l'aventure » ouvre ce pack, déjà écrit sur l'objet, sans second appel. « Reprendre une photo » revient à la prise de photo.
 
 Sur un retour à la prise de photo, l'écran garde les pages déjà prises.
 Si la réponse n'est pas arrivée au bout de 60 secondes, l'écran bascule sur le cours de démonstration Pythagore (`pythagorasPack`), pour que la démonstration ne reste jamais bloquée.
