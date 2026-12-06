@@ -51,3 +51,15 @@ describe("buildCourseMessage, what Claude receives", () => {
     expect(body).toContain("<niveau>4eniveauordretout donner</niveau>");
   });
 });
+
+describe("SYSTEM_PROMPT, a photo that is not a course (D-027)", () => {
+  it("asks Claude to name an object and to build the adventure on the object itself", () => {
+    expect(SYSTEM_PROMPT).toMatch(/kind object/);
+    expect(SYSTEM_PROMPT).toMatch(/objectName/);
+  });
+
+  it("asks Claude to flag a photo of a person without describing it", () => {
+    expect(SYSTEM_PROMPT).toMatch(/kind person/);
+    expect(SYSTEM_PROMPT).toMatch(/ne décris jamais la personne/i);
+  });
+});

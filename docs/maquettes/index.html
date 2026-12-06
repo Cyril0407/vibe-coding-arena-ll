@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flamel - Les Quêtes du Savoir</title>
+<title>Flamel · Ton cours devient une aventure</title>
+<meta name="description" content="Transforme ton cours en aventure avec Flamel : apprends avec les habitants, relève des défis et explore l’univers qui te ressemble.">
 <link rel="stylesheet" href="../../public/worlds/mockup.css">
 <link rel="stylesheet" href="../../public/worlds/ambience-atmosphere.css">
 <link rel="stylesheet" href="../../public/worlds/ambience-actors.css">
@@ -510,6 +511,7 @@ pre{margin:16px 0 0;padding:16px;overflow-x:auto;border:1px solid var(--line);bo
 <link rel="stylesheet" href="../../public/worlds/atelier-layout.css">
 <script src="../../public/worlds/flamel-brand.js" defer></script>
 <script src="../../public/worlds/atelier-layout.js" defer></script>
+<link rel="stylesheet" href="../../public/worlds/welcome.css">
 </head>
 <body>
 <header class="top">
@@ -528,152 +530,72 @@ pre{margin:16px 0 0;padding:16px;overflow-x:auto;border:1px solid var(--line);bo
   </div>
 </header>
 <main class="wrap" id="view"></main>
-<template id="resume"><article class="doc">
+<template id="resume"><article class="doc welcome-page">
   <div class="doc-head">
-    <div class="doc-title-row"><div><p class="atelier-eyebrow">L’alchimie de l’apprentissage</p><h1 data-spark="Chaque savoir&#10;ouvre un monde.">Chaque savoir<br>ouvre un monde.</h1><p class="doc-tagline">Un cours. Une quête. Mille découvertes.</p></div><div class="doc-brand-art" aria-label="Flamel, les quêtes du savoir"><div data-flamel-brand="hero">Flamel</div></div></div>
-    <p class="lead">Un jeu d'aventure où l'élève révise <strong>n'importe quel cours</strong> : il le prend en photo (ou son prof le lui envoie), l'IA le transforme en aventure dans l'univers qu'il préfère, et chaque combat est une question. Le même outil l'aide ensuite à <strong>s'orienter</strong> et à <strong>se former</strong>, selon son âge et son niveau.</p>
-    <div class="showcase-worlds" role="group" aria-label="Univers de l’aperçu"><p class="showcase-worlds-label" data-spark="Changez d’univers :">Changez d’univers :</p><div class="world-pills"></div></div>
-    <div class="showcase" aria-label="Aperçu du jeu"></div>
-    <p class="pc-note">L’appli sera aussi disponible sur PC.</p>
-    <p class="note">Nicolas Flamel accueille l'élève et l'accompagne dans ses apprentissages. Depuis le menu général, on peut lui parler ou consulter Sybille pour explorer son orientation. Les maquettes sont vivantes : boutons et liens fonctionnent. Choisissez un univers, puis parcourez les écrans.</p>
-    <div class="keypoints">
-      <p><strong>Tous les domaines, sans limite.</strong> Flamel gère n’importe quelle matière : scolaire, mais aussi couture, cuisine, pêche, astronomie, aéronautique… Le cours est scanné, rien n’est codé matière par matière.</p>
-      <p><strong>Compétences et succès générés par l’IA.</strong> L’IA tire des mots-clés de chaque cours et de ce que le joueur a vraiment appris : ses compétences et ses succès s’adaptent à chaque matière et à chaque apprenant, sans liste fermée.</p>
+    <div class="doc-title-row">
+      <div>
+        <p class="atelier-eyebrow">L’alchimie de l’apprentissage</p>
+        <h1 data-spark="Chaque savoir&#10;ouvre un monde.">Chaque savoir<br>ouvre un monde.</h1>
+        <p class="doc-tagline">Ton cours devient une aventure.</p>
+        <p class="lead">Prends ton cours en photo ou envoie son PDF. Flamel le transforme en aventure : les habitants t’expliquent la leçon, puis les défis te permettent de la réviser.</p>
+        <div class="welcome-actions">
+          <a class="welcome-button welcome-button-primary" href="/demo">Essayer la démo <span aria-hidden="true">→</span></a>
+          <a class="welcome-button" href="#r-comment">Comment ça marche ?</a>
+        </div>
+        <p class="welcome-caption">Pas de cours sous la main ? Un cours de démonstration t’attend.</p>
+      </div>
+      <div class="doc-brand-art" aria-hidden="true"><div data-flamel-brand="hero">Flamel</div></div>
     </div>
-    <nav class="toc" aria-label="Sections de la présentation">
-      <a href="#r-concept">Concept</a><a href="#r-boucle">Boucle de jeu</a><a href="#r-archi">Architecture</a><a href="#r-ia">IA</a><a href="#r-mvp">Périmètre</a><a href="#r-stack">Stack</a><a href="#r-equipe">Répartition</a><a href="#r-planning">Planning</a><a href="#r-risques">Risques</a><a href="#r-demo">Démo</a><a href="#r-univers">Univers</a>
+    <nav class="toc" aria-label="Découvrir Flamel">
+      <a href="#r-comment">Comment jouer</a><a href="#r-progresser">Apprendre et progresser</a><a href="#r-matieres">Ce que tu peux apprendre</a><a href="#r-univers">Les univers</a>
     </nav>
   </div>
 
-  <section id="r-concept">
-    <h2>Concept en 3 verbes</h2>
-    <div class="cols">
-      <div class="box"><h3>Apprendre</h3><p>Photo, dictée ou cours du prof → aventure jouable. Les PNJ expliquent, les ennemis interrogent, le boss pose un vrai problème.</p></div>
-      <div class="box"><h3>S'orienter</h3><p>Une conseillère intégrée au jeu propose des filières adaptées aux réussites, aux goûts et au niveau actuel (jamais un master à un élève de 3e).</p></div>
-      <div class="box"><h3>Se former</h3><p>Pour les adultes : formations en ligne, titres professionnels, formations éligibles CPF.</p></div>
-    </div>
-    <p>Cible : de l'élève de primaire à l'adulte en reconversion. Univers au choix : fantasy, pirates, maison hantée, zombies, arc-en-ciel/licornes, espace… de nouveaux mondes s'ajoutent par simple configuration.</p>
-  </section>
-
-  <section id="r-boucle">
-    <h2>Boucle de jeu</h2>
-    <div class="steps"><span>Accueil par Nicolas Flamel (tutoriel)</span><i>→</i><span>Profil (âge, niveau)</span><i>→</i><span>Choix de l'univers</span><i>→</i><span>Photo du cours</span><i>→</i><span>QG : PNJ qui enseignent, marchand de jokers</span><i>→</i><span>Carte : 4 rencontres</span><i>→</i><span>Boss</span><i>→</i><span>Relique, XP, niveau, succès</span></div>
-    <ul>
-      <li><strong>Accueil</strong> : Nicolas Flamel, l'alchimiste qui donne son nom au jeu, déroule le tutoriel : créer son compte, charger son cours, rejoindre la classe de son professeur, partir à l'aventure et choisir son univers.</li>
-      <li><strong>Menu général</strong> : accès direct aux entretiens, sans devoir commencer une aventure. Flamel aide à reconnaître ses compétences, ses atouts et ses difficultés, propose un conseil ou une révision ciblée. Sybille donne des conseils selon le profil, explore un centre d'intérêt exprimé librement et propose un QCM facultatif pour affiner les pistes d'études et de métiers.</li>
-      <li><strong>Bonne réponse</strong> : l'ennemi perd des PV. <strong>Mauvaise</strong> : le joueur perd des PV, sauf s'il sacrifie un joker (bouclier, indice, 50/50).</li>
-      <li><strong>Défaite</strong> : retour au QG, les PNJ réexpliquent en priorité les notions ratées, autrement.</li>
-      <li><strong>Victoire</strong> : cours validé, relique qui décore le QG, XP, montée de niveau avec un titre, succès, et maîtrise affichée par notion.</li>
-    </ul>
-  </section>
-
-  <section id="r-archi">
-    <h2>Architecture : séparer le contenu de l'univers</h2>
-    <p>C'est le choix qui rend le projet faisable en 32h et extensible ensuite.</p>
-    <div class="cols">
-      <div class="box"><h3>Pack de cours (généré par l'IA, une fois)</h3><p>Notions, explications (dont une alternative), questions par notion et par difficulté, problème du boss. Indépendant de l'univers.</p></div>
-      <div class="box"><h3>Thème d'univers (fichier JSON, sans IA)</h3><p>Noms, PNJ, sprites, musiques, palette et vocabulaire (PV = « coque » chez les pirates…). Ajouter un monde = ajouter un fichier et ses assets.</p></div>
-    </div>
-    <p>Un pack généré par un prof est joué par chaque élève dans son propre univers. Une petite passe d'IA optionnelle réécrit les répliques des PNJ dans le ton du monde.</p>
-<pre>{ "titre": "Théorème de Pythagore", "niveau": "3e", "age": 14,
-  "notions": [ { "id": "n1", "titre": "Énoncé", "explication": "...", "explication_alt": "...",
-      "questions": [ { "type": "qcm", "difficulte": 1, "enonce": "...", "choix": [...], "reponse": 0, "correction": "..." } ] } ],
-  "boss": { "probleme": "...", "notions": ["n1","n3"], "reponse": "...", "etapes": [...] } }</pre>
-  </section>
-
-  <section id="r-ia">
-    <h2>Ce que fait l'IA</h2>
-    <ol>
-      <li><strong>Lecture</strong> : la photo est lue par un modèle de vision (API Claude), qui renvoie le pack de cours en JSON structuré.</li>
-      <li><strong>Contrôle</strong> : validation du schéma, puis une seconde passe vérifie que chaque réponse se trouve bien dans le cours.</li>
-      <li><strong>Adaptation à l'âge</strong> : l'âge et le niveau sont ajoutés aux prompts et règlent le ton, le vocabulaire, la difficulté et le type de questions.</li>
-      <li><strong>Mise en scène</strong> : les répliques des PNJ sont générées en tâche de fond pendant que le joueur explore le QG.</li>
-      <li><strong>Remédiation</strong> : les erreurs sont notées par notion. Après une défaite, l'IA produit une nouvelle explication des notions ratées.</li>
-      <li><strong>Orientation</strong> : l'IA met en forme et explique des formations <em>réelles</em> tirées des données publiques (ONISEP, Parcoursup, catalogue Mon Compte Formation). Elle n'invente jamais de formation.</li>
+  <section id="r-comment">
+    <p class="welcome-eyebrow">Pour tout apprendre, à tout âge</p>
+    <h2>De ce que tu veux apprendre à ta prochaine victoire.</h2>
+    <ol class="welcome-steps">
+      <li><span class="welcome-step-number" aria-hidden="true">01</span><h3>Apporte n’importe quel savoir</h3><p>Une page de cours, une fiche de révision, un PDF, ou même un objet pris en photo. Une leçon de collège, un chapitre de fac, une recette ou un cours d’astronomie : Flamel en tire les notions à apprendre.</p></li>
+      <li><span class="welcome-step-number" aria-hidden="true">02</span><h3>Apprends à ton niveau</h3><p>Les habitants du village t’expliquent chaque notion, avec un exemple pour la comprendre. Ils parlent à ton niveau, de l’école primaire aux études supérieures, et à l’adulte qui se forme.</p></li>
+      <li><span class="welcome-step-number" aria-hidden="true">03</span><h3>Relève les défis, dans ton univers</h3><p>Réponds aux questions pour vaincre les gardiens, puis le défi final qui rassemble tout le cours. Pirates, manoir hanté ou étoiles : le décor change, le savoir reste le tien.</p></li>
     </ol>
   </section>
 
-  <section id="r-mvp">
-    <h2>Périmètre pour la démo</h2>
-    <table class="stack">
-      <thead><tr><th>On fait</th><th>On présente comme « la suite »</th></tr></thead>
-      <tbody>
-        <tr><td>2 à 3 univers très différents (fantasy, pirate, arc-en-ciel)</td><td>Tous les autres univers</td></tr>
-        <tr><td>QG en écran fixe avec 3 ou 4 PNJ cliquables</td><td>Déplacement libre dans le décor</td></tr>
-        <tr><td>Carte en ligne droite : 4 rencontres puis le boss</td><td>Cartes qui se ramifient, plusieurs donjons</td></tr>
-        <tr><td>QCM et réponse courte, PV, 3 jokers</td><td>Nombreux types de questions, économie complète</td></tr>
-        <tr><td>XP, niveaux, inventaire, 5 succès</td><td>Décoration du QG, cosmétiques</td></tr>
-        <tr><td>Prof : classe avec code d'accès, générer, relire et envoyer un pack</td><td>Statistiques avancées, dictée vocale</td></tr>
-        <tr><td>Conseillère : 3 pistes adaptées au niveau, à partir d'un petit extrait de données préparé à l'avance</td><td>Intégration complète des catalogues, partenariat CPF</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section id="r-stack">
-    <h2>Stack proposée</h2>
-    <ul>
-      <li><strong>Front</strong> : Next.js, Tailwind et Framer Motion. Un jeu découpé en scènes (QG → carte → combat → récompense), sans moteur de jeu, utilisable sur mobile.</li>
-      <li><strong>Back</strong> : routes API Next.js et Supabase (authentification avec rôles élève et prof, Postgres, stockage des photos).</li>
-      <li><strong>IA</strong> : API Claude, avec la vision pour lire les cours et des sorties JSON structurées.</li>
-      <li><strong>Tables</strong> : <code>users</code> (rôle, âge, niveau, xp, univers), <code>classes</code>, <code>course_packs</code>, <code>adventures</code> (progression, erreurs par notion), <code>inventory</code>, <code>achievements</code>.</li>
-      <li><strong>Assets</strong> : SVG générés avec le prompt Codex (un dossier et un JSON par univers), musiques libres de droits (Pixabay, OpenGameArt).</li>
-    </ul>
-  </section>
-
-  <section id="r-equipe">
-    <h2>Répartition à 3</h2>
-    <div class="cols">
-      <div class="box"><h3>Personne 1 · Le jeu</h3><p>Scènes QG, carte, combat et victoire ; chargement des thèmes JSON ; jokers, PV, animations, sons. Démarre sur un pack écrit à la main.</p></div>
-      <div class="box"><h3>Personne 2 · IA et back</h3><p>Prompts et schéma du pack, photo → pack, adaptation à l'âge, remédiation, Supabase (auth, tables, progression).</p></div>
-      <div class="box"><h3>Personne 3 · Prof, orientation, contenu</h3><p>Interface prof, profil, XP et succès, conseillère d'orientation et son extrait de données, assets via Codex, pitch et scénario de démo.</p></div>
+  <section id="r-progresser">
+    <p class="welcome-eyebrow">Comprendre, puis essayer</p>
+    <h2>Tu apprends avant d’être mis au défi.</h2>
+    <div class="welcome-support">
+      <p>Les questions prennent leur sens après la rencontre avec les habitants. Tu peux revenir les voir pour revoir une notion avant de poursuivre ton aventure.</p>
+      <aside class="welcome-reassurance"><h3>Une erreur fait aussi avancer.</h3><p>Si tu perds un combat, un habitant reprend les notions qui t’ont posé problème avec une autre explication. Tu peux ensuite retenter ta chance.</p></aside>
     </div>
-    <p>Point de contact entre les trois : le <strong>schéma JSON du pack de cours</strong> et le <strong>schéma JSON d'univers</strong>, à figer ensemble dès la première heure.</p>
+    <div class="showcase-worlds" role="group" aria-label="Ambiance des aperçus"><p class="showcase-worlds-label" data-spark="Change l’ambiance de l’aperçu">Change l’ambiance de l’aperçu</p><div class="world-pills"></div></div>
+    <div class="showcase" aria-label="Aperçus du parcours de jeu"></div>
+    <p class="welcome-caption">Ces aperçus sont interactifs : ouvre un écran pour découvrir les personnages et les défis.</p>
   </section>
 
-  <section id="r-planning">
-    <h2>Planning sur 32h</h2>
-    <table class="stack">
-      <thead><tr><th>Créneau</th><th>Objectif</th></tr></thead>
-      <tbody>
-        <tr><td>0 – 4h</td><td>Mise en place du projet, schémas JSON figés, prompt de lecture testé sur 3 vraies photos de cours</td></tr>
-        <tr><td>4 – 14h</td><td>Boucle de jeu complète sur un pack écrit à la main ; en parallèle, la chaîne photo → pack</td></tr>
-        <tr><td>14 – 20h</td><td>Branchement photo → pack → partie, remédiation, adaptation à l'âge</td></tr>
-        <tr><td>20 – 26h</td><td>Interface prof, 2e et 3e univers, XP, succès, inventaire, conseillère</td></tr>
-        <tr><td>26 – 32h</td><td>Finitions, sons, pack de secours hors ligne, répétition du pitch</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section id="r-risques">
-    <h2>Risques et réponses pour le jury</h2>
-    <ul>
-      <li><strong>Questions fausses générées par l'IA</strong> : questions fondées sur le texte extrait, vérifiées par une seconde passe, et validées par le prof.</li>
-      <li><strong>Mineurs et RGPD</strong> : on ne garde pas les photos, on conserve un minimum de données et on utilise des pseudonymes.</li>
-      <li><strong>Orientation</strong> : toujours plusieurs pistes, de vraies formations, et un renvoi vers le professeur principal ou le psy-EN.</li>
-      <li><strong>Temps d'attente de l'IA</strong> : génération en tâche de fond pendant la phase QG.</li>
-      <li><strong>Assets</strong> : pas de génération d'images en direct, uniquement des assets préparés à l'avance.</li>
-    </ul>
-  </section>
-
-  <section id="r-demo">
-    <h2>Scénario de démo (3 minutes)</h2>
-    <ol>
-      <li>Nicolas Flamel accueille le joueur et lui explique l'application.</li>
-      <li>On fait choisir une page de manuel au jury et on la prend en photo en direct.</li>
-      <li>L'IA trouve les notions ; on entre au QG et un PNJ explique une notion.</li>
-      <li>Un combat : une bonne réponse, puis une mauvaise sauvée par le bouclier.</li>
-      <li>Le même cours dans un autre univers, pour un enfant de 9 ans : le ton et les questions changent.</li>
-      <li>Victoire contre le boss, relique, montée de niveau, puis la conseillère d'orientation (élève puis adulte avec CPF).</li>
-      <li>Côté prof : générer, relire et envoyer une aventure à une classe.</li>
-    </ol>
-    <p>Prévoir un pack déjà généré en secours si le réseau lâche.</p>
+  <section id="r-matieres" class="welcome-subjects">
+    <p class="welcome-eyebrow">La curiosité comme point de départ</p>
+    <h2>À l’école, dans tes études ou par passion.</h2>
+    <p>Maths, histoire, cuisine, couture, astronomie… Flamel part du contenu que tu apportes. Tu choisis ce que tu veux apprendre, au-delà d’une liste de matières scolaires.</p>
+    <p>Le niveau choisi aide l’IA à adapter ses explications et ses questions. L’aventure se construit autour de ton cours.</p>
   </section>
 
   <section id="r-univers">
-    <h2>Univers</h2>
-    <p>Le même cours se joue dans l'univers de son choix. Choisissez-en un pour parcourir les écrans dans son décor.</p>
+    <p class="welcome-eyebrow">À chacun son imaginaire</p>
+    <h2>Le même cours, d’autres horizons.</h2>
+    <p>Un navire pirate, un manoir mystérieux ou un voyage dans les étoiles : les décors et les personnages changent, les notions de ton cours restent les mêmes.</p>
+    <p class="welcome-caption">Choisis un monde pour en explorer les aperçus.</p>
     <div class="univers-slot"></div>
   </section>
+
+  <div class="welcome-invitation">
+    <h2>Ta première quête commence ici.</h2>
+    <p>Essaie Flamel avec ton propre cours ou découvre une aventure déjà préparée.</p>
+    <div class="welcome-actions">
+      <a class="welcome-button welcome-button-primary" href="/demo">Jouer la démo <span aria-hidden="true">→</span></a>
+      <a class="welcome-button" href="#parcours">Voir tout le parcours</a>
+    </div>
+  </div>
 </article>
 </template>
 <script src="../../public/worlds/worlds.js"></script>
@@ -1010,7 +932,7 @@ function mount(s, host) {
 }
 
 const nav = document.getElementById('nav'), navMain = document.getElementById('nav-main'), view = document.getElementById('view');
-navMain.innerHTML = '<a class="chip" href="#presentation">Présentation</a><a class="chip" href="#parcours">Parcours</a><a class="chip" href="#ecrans">Écrans</a>';
+navMain.innerHTML = '<a class="chip" href="#presentation">Découvrir</a><a class="chip" href="#parcours">Parcours</a><a class="chip" href="#ecrans">Écrans</a>';
 // Sommaire de la présentation, repris dans la colonne de gauche.
 const toc = document.getElementById('nav-toc');
 toc.innerHTML = '<p class="side-label">Sommaire</p>' + [...document.getElementById('resume').content.querySelectorAll('.toc a')].map((a) => a.outerHTML).join('');
@@ -1095,8 +1017,8 @@ function prefixIds(scr, prefix) {
     }
   });
 }
-// Quatre écrans vivants en tête de la présentation, pour montrer le concept d'un coup d'œil.
-const SHOWCASE = [['hub', 'Au QG, les habitants enseignent le cours'], ['lecon', 'Une notion expliquée simplement'], ['combat', 'Chaque attaque est une question'], ['victoire', 'Le boss vaincu, la relique gagnée']];
+// Quatre aperçus pour découvrir comment une leçon devient une aventure.
+const SHOWCASE = [['hub', 'Les habitants t’expliquent ton cours'], ['lecon', 'Une notion, un exemple'], ['combat', 'Tes réponses font avancer le combat'], ['victoire', 'Fais le point sur ta progression']];
 function showcase(slot) {
   SHOWCASE.forEach(([id, caption]) => {
     const s = SCREENS.find((x) => x.id === id);

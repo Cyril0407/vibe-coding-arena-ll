@@ -1,12 +1,13 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { pythagorasPack } from "../contracts/course-pack.example";
-import type { CoursePack } from "../contracts/course-pack";
+import { COURSE_PACK_SCHEMA_VERSION, type CoursePack } from "../contracts/course-pack";
 import { handleGenerate, type GenerateDeps } from "./handle-generate";
 import type { GenerationResult } from "./generate-course-pack";
 
 const MB = 1024 * 1024;
 const STUDENT = "11111111-1111-1111-1111-111111111111";
-const meta = { attempts: 1, inputTokens: 9000, outputTokens: 4000, costUsd: 0.116, durationMs: 1 };
+const meta = { model: "claude-sonnet-5-5", attempts: 1, inputTokens: 9000, outputTokens: 4000, costUsd: 0.116, durationMs: 1 };
 
 const pdfFile = (body = "%PDF-1.7 un cours de maths") => new File([body], "cours.pdf", { type: "application/pdf" });
 
@@ -211,5 +212,35 @@ describe("handleGenerate", () => {
     expect(response.status).toBe(502);
     expect(store.packs.size).toBe(0);
     expect(store.events).toHaveLength(1);
+  });
+  it("refuses a photo of a person with a fixed message that describes nothing, and saves nothing (D-027)", async () => {
+    const failed: GenerationResult = { ok: false, reason: "person", meta };
+    const { deps, store } = setup(fakeStore(), failed);
+    const response = await call(deps);
+    expect(response.status).toBe(422);
+    expect(response.body).toEqual({
+      ok: false,
+      code: "person_photo",
+      message: "Flamel ne transforme pas les photos de personnes. Photographie ton cours.",
+    });
+    expect(store.packs.size).toBe(0);
+    expect(store.events).toHaveLength(1);
+  });
+
+  it("never serves a pack saved before D-027 for the same photo, it was made without the person check", async () => {
+    const bytes = new Uint8Array(await pdfFile().arrayBuffer());
+    const pagesDigest = createHash("sha256").update(createHash("sha256").update(bytes).digest()).digest("hex");
+    const before = createHash("sha256").update(JSON.stringify([COURSE_PACK_SCHEMA_VERSION, 14, "3e", pagesDigest])).digest("hex");
+    const { deps, store, generated } = setup();
+    store.packs.set(`${STUDENT}:${before}`, pythagorasPack);
+    expect((await call(deps)).body).toMatchObject({ ok: true, cached: false });
+    expect(generated).toHaveLength(1);
+  });
+
+  it("gives an object pack to the student with its source, the screen asks before the adventure (D-027)", async () => {
+    const objectPack = { ...pythagorasPack, source: { kind: "object" as const, objectName: "un cookie" } };
+    const { deps } = setup(fakeStore(), { ok: true, pack: objectPack, meta });
+    const response = await call(deps);
+    expect(response.body).toMatchObject({ ok: true, pack: { source: { kind: "object", objectName: "un cookie" } } });
   });
 });
