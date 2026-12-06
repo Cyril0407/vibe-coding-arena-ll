@@ -4,7 +4,26 @@
 
 **Education of Tomorrow · Version relue du 6 décembre 2026**
 
-Ce dossier rassemble le travail de Pierre pour les battles et le jury final : message, scripts, conduite de démonstration, recherche business corrigée et réponses aux questions. Il sert à préparer et répéter le passage ; le support projeté reste à construire.
+Ce dossier rassemble le travail de Pierre pour les battles et le jury final : message, scripts, conduite de démonstration, recherche business corrigée et réponses aux questions. Le diaporama et l'antisèche ci-dessous sont les supports courants pour présenter et répéter le pitch.
+
+## Diaporama et antisèche — version 6
+
+Livraison du 6 décembre 2026, après les dernières corrections de Pierre. Le diaporama contient une couverture et huit parties, avec peu de texte à projeter. Les notes du PowerPoint contiennent les repères oraux, une version courte de l'introduction et les sources.
+
+| Support | Ouvrir ou télécharger |
+| --- | --- |
+| Diaporama complet, 9 slides | [PDF](slides/Flamel-diaporama-pitch-v6.pdf) |
+| Diaporama modifiable et notes du présentateur | [PowerPoint](slides/Flamel-diaporama-pitch-v6.pptx) |
+| Repères des 8 parties, une page | [Antisèche PDF](slides/Flamel-antiseche-pitch-v6.pdf) |
+| Aperçu de la comparaison avec Mimo, OpenClassrooms et StudyQuest | [Image PNG](slides/Flamel-positionnement-v6.png) |
+
+Ces supports reprennent le récit de Pierre en Mission Locale, la motivation pour réviser, les collégiens et lycéens, les familles et la présentation de l'équipe. Le marché inclut le collège et le lycée ; l'offre à 6,99 euros par mois et par enfant reste une hypothèse à tester. La comparaison présente les choix de Flamel sans affirmer que StudyQuest ne propose pas d'explications.
+
+Pour ce passage, utiliser les notes du PowerPoint et l'antisèche de cette version. Le dossier détaillé ci-dessous reste une documentation de préparation ; il conserve ses étapes et ses audits datés. Les sources PDF fournies par Pierre et ses notes privées ne font pas partie de cette livraison.
+
+![Slide de positionnement : les approches de Mimo, OpenClassrooms et StudyQuest face aux choix de Flamel.](slides/Flamel-positionnement-v6.png)
+
+## Dossier détaillé de préparation
 
 - [Lire le dossier complet en Markdown](dossier-pitch-pierre.md), source modifiable.
 - [Lire le dossier en PDF](dossier-pitch-pierre.pdf), version de lecture.
