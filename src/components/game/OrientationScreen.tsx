@@ -28,6 +28,7 @@ export function OrientationScreen({ world, onMenu, onNewCourse }: OrientationScr
   const isLast = step === orientationQuestions.length - 1;
 
   useEffect(() => {
+    if (window.self !== window.top && !document.hasFocus()) return;
     heading.current?.focus();
   }, [step, finished]);
 
