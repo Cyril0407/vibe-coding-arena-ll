@@ -4,6 +4,7 @@ import {
   createLiveClient,
   createMockClient,
   demoCourseResult,
+  resultNotice,
   getCoursePackClient,
   getErrorAction,
   liveClient,
@@ -84,6 +85,14 @@ describe("response validation and error actions", () => {
     const person = success();
     expect(validateCoursePackResult({ ...person, pack: { ...person.pack, source: { kind: "person" } } }))
       .toMatchObject({ ok: false, code: "generation_failed" });
+  });
+
+  it("tells a student who sends the same object again that the adventure, not the course, was ready (D-027)", () => {
+    const course = { ...success(), ok: true as const };
+    const object = { ...course, pack: { ...course.pack, source: { kind: "object" as const, objectName: "un cookie" } } };
+    expect(resultNotice(object, false, true)).toBe("Ton aventure était déjà prête.");
+    expect(resultNotice(course, false, true)).toBe("Ton cours était déjà prêt.");
+    expect(resultNotice({ ...course, cached: false }, false, true)).toBe("");
   });
 
   it("rejects an invalid pack as generation_failed", () => {

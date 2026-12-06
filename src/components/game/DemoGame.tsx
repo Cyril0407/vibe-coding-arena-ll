@@ -17,6 +17,7 @@ import { VillageScreen } from "./VillageScreen";
 import {
   demoCourseResult,
   getCoursePackClient,
+  resultNotice,
   submitWithFallback,
   type CoursePackResult,
 } from "./course-pack-client";
@@ -155,7 +156,7 @@ export function DemoGame({ worlds, initialWorldId }: {
     setReview(false);
     setBattle(null);
     setAnswers([]);
-    setNotice(usedFallback ? "L’attente a dépassé deux minutes : l’aventure continue avec le cours de démonstration Pythagore." : !isLive ? "Cours de démonstration · Pythagore" : result.cached ? "Ton cours était déjà prêt." : "");
+    setNotice(resultNotice(result, usedFallback, isLive));
   }
 
   async function generate(currentProfile = profile, reconnect = false) {
