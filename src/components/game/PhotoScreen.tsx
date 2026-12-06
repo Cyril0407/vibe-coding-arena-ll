@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent } from "react";
+import { PhoneRelay } from "./PhoneRelay";
 import styles from "./capture.module.css";
 
 interface PhotoScreenProps {
@@ -10,11 +11,31 @@ interface PhotoScreenProps {
   onDemo: () => void;
   busy?: boolean;
   demoMode?: boolean;
+  /** Mode réel : un QR code relie un téléphone à cet écran, sur grand écran ou dans la présentation. */
+  relay?: { worldId: string; onPhoto: (file: File) => void };
+}
+
+const isPdfFile = (file: File) => file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+
+const noSubscription = () => () => {};
+/** Ordinateur ou téléphone de la présentation : le QR code y a du sens, pas sur le téléphone de l'élève. */
+const isLargeScreen = () => window.self !== window.top || window.matchMedia("(pointer: fine)").matches;
+
+/** La dernière page prise, en grand dans le viseur. */
+function LastPage({ file }: { file: File }) {
+  const view = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!view.current) return;
+    const url = URL.createObjectURL(file);
+    view.current.style.backgroundImage = `url("${url}")`;
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+  return <span ref={view} className={styles.lastPage} />;
 }
 
 function PageThumbnail({ file, index, onRemove }: { file: File; index: number; onRemove: () => void }) {
   const preview = useRef<HTMLSpanElement>(null);
-  const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+  const isPdf = isPdfFile(file);
 
   useEffect(() => {
     if (isPdf || !preview.current) return;
@@ -32,18 +53,19 @@ function PageThumbnail({ file, index, onRemove }: { file: File; index: number; o
   );
 }
 
-export function PhotoScreen({ pages, onPagesChange, onSubmit, onDemo, busy = false, demoMode = false }: PhotoScreenProps) {
+export function PhotoScreen({ pages, onPagesChange, onSubmit, onDemo, busy = false, demoMode = false, relay }: PhotoScreenProps) {
   const camera = useRef<HTMLInputElement>(null);
   const importer = useRef<HTMLInputElement>(null);
   const [error, setError] = useState("");
   const [showHelp, setShowHelp] = useState(false);
+  const largeScreen = useSyncExternalStore(noSubscription, isLargeScreen, () => false);
 
   function addPages(event: ChangeEvent<HTMLInputElement>) {
     const selected = Array.from(event.currentTarget.files ?? []);
     event.currentTarget.value = "";
     if (selected.length === 0) return;
     const next = [...pages, ...selected];
-    const pdfs = next.filter((file) => file.type === "application/pdf" || /\.pdf$/i.test(file.name));
+    const pdfs = next.filter(isPdfFile);
     if (next.some((file) => file.size === 0)) {
       setError("Cette page est vide. Essaie une autre photo ou un autre fichier.");
     } else if (pdfs.length > 0 && next.length > 1) {
@@ -60,7 +82,8 @@ export function PhotoScreen({ pages, onPagesChange, onSubmit, onDemo, busy = fal
     }
   }
 
-  const full = pages.length >= 10 || pages.some((file) => file.type === "application/pdf" || /\.pdf$/i.test(file.name));
+  const lastPage = pages.at(-1);
+  const full = pages.length >= 10 || pages.some(isPdfFile);
   const status = pages.length === 0
     ? "Cadre toute la page, bien éclairée."
     : full ? "Prêt à envoyer." : "";
@@ -77,8 +100,10 @@ export function PhotoScreen({ pages, onPagesChange, onSubmit, onDemo, busy = fal
       <div className="cam-view" aria-hidden="true">
         <div className="cam-paper"><b>Ton prochain savoir</b><div className="line" /><div className="line" /><div className="line short" /><svg viewBox="0 0 92 62"><path d="M20 6h37l15 15v35H20zM57 6v15h15M30 31h30M30 39h30M30 47h20" /></svg><div className="line" /><div className="line short" /></div>
         <div className="cam-frame"><i /><i /><i /><i /></div>
+        {lastPage && !isPdfFile(lastPage) && <LastPage file={lastPage} />}
         {pages.length > 0 && <span className="cam-chip">{pages.length}/10</span>}
       </div>
+      {relay && largeScreen && !busy && !full && <PhoneRelay worldId={relay.worldId} compact={pages.length > 0} onPhoto={relay.onPhoto} onSubmit={onSubmit} />}
       {status && <p className="cam-status" aria-live="polite">{status}</p>}
       {showHelp && <p id="capture-help" className={styles.help}>Cadre la page entière, à plat, bien éclairée et sans reflets. Le bouton rond ouvre l’appareil photo. Choisis jusqu’à 10 photos ou un seul PDF, 4 Mo au total.</p>}
       {pages.length === 0 && <p className={styles.privacy}>Pas de nom ni de visage sur la photo.</p>}
