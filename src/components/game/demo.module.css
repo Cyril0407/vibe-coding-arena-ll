@@ -1,0 +1,53 @@
+.shell {
+  width: min(100%, 390px);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  background: var(--fm-background);
+  color: var(--fm-ink);
+  font: 16px/1.5 var(--fm-font);
+  overflow-wrap: anywhere;
+  isolation: isolate;
+  box-shadow: 0 0 80px #0005;
+}
+.shell :global(button), .shell :global(select), .shell :global(input) { font: inherit; }
+.shell :global(button) { cursor: pointer; }
+.shell :global(button:disabled) { cursor: default; opacity: .5; }
+.error :global(.fm-btn) {
+  min-height: 48px;
+  padding: 10px 16px;
+  border: var(--fm-border-width) solid var(--fm-border);
+  border-radius: var(--fm-radius);
+  background: var(--fm-accent);
+  color: var(--fm-accent-ink);
+  font-weight: 700;
+}
+.shell :global(h1), .shell :global(h2), .shell :global(p) { overflow-wrap: anywhere; }
+.shell :global(h1:focus) { outline: none; }
+.topbar { display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: var(--fm-surface); border-bottom: 1px solid var(--fm-border); }
+.topbar :global(.fm-brand-logo) { width: 52px; }
+.menuButton { margin-left: auto; min-height: 44px; padding: 8px 16px; border: 1px solid var(--fm-border); border-radius: var(--fm-radius); background: var(--fm-elevated); color: var(--fm-ink); font-weight: 600; }
+.worldPicker { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.worldPicker label { font-size: 12px; color: var(--fm-muted); }
+.worldPicker select { width: 100%; min-height: 44px; padding: 5px 8px; border: 1px solid var(--fm-border); border-radius: var(--fm-radius); color: var(--fm-ink); background: var(--fm-elevated); font-size: 14px; }
+.mode { margin: 0; padding: 6px 16px; text-align: center; background: var(--fm-elevated); color: var(--fm-muted); font-size: 12px; }
+.surface { min-width: 0; }
+.error { margin: 12px; padding: 16px; border: 2px solid var(--fm-danger); border-radius: var(--fm-radius); background: var(--fm-surface); }
+.error p { margin: 0 0 12px; }
+.actions { display: flex; flex-direction: column; gap: 8px; }
+.resume { margin: 12px; padding: 16px; border: 1px solid var(--fm-border); border-radius: var(--fm-radius); background: var(--fm-surface); }
+.resume p { margin: 0 0 12px; }
+.resume button { min-height: 48px; padding: 10px 16px; }
+.newCourse { display: block; min-height: 48px; margin: 4px auto 16px; padding: 8px 16px; color: var(--fm-muted); background: transparent; border: 0; text-decoration: underline; text-underline-offset: 4px; }
+/* Écran de PC : le cadre s'élargit, la barre du haut garde le sélecteur d'univers à droite. */
+@media (min-width: 1024px) {
+  .shell { width: 100%; box-shadow: none; }
+  .topbar { padding: 12px 32px; }
+  .topbar :global(.fm-brand-logo) { width: 64px; }
+  .worldPicker { flex: none; width: 280px; margin-left: auto; }
+  .mode { padding: 8px 32px; font-size: 13px; }
+  .error, .resume { width: min(100% - 48px, 720px); margin: 16px auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell *, .shell *::before, .shell *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

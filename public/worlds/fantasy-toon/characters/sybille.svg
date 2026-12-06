@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="-32 -60 64 64" role="img" aria-label="Sybille, cartographe des royaumes">
+  <g stroke="#2E2A3A" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="0" cy="1" rx="21" ry="2.8" fill="#000000" opacity=".15" stroke="none"/>
+    <path d="M-11-10-13-3H-2V-10M3-10V-3H14L12-10" fill="#765769"/>
+    <path d="M-11-26Q0-30 11-26L16-7Q0-1-16-7Z" fill="#5B9B89"/>
+    <path d="M-12-25-18-17-14-10-8-24M12-25 18-17 14-10 8-24" fill="#497563"/>
+    <path d="M-8-26-2-21-6-10-11-22M8-26 2-21 6-10 11-22" fill="#D7AB67"/>
+    <path d="M-7-11H8" fill="none" stroke="#E7BB65"/>
+    <path d="M-13-24 11-9" fill="none" stroke="#7F5E48" stroke-width="3.5"/>
+    <ellipse cx="0" cy="-37" rx="19" ry="19" fill="#5D4C67"/>
+    <ellipse cx="-16" cy="-34" rx="3" ry="4.6" fill="#DDA583"/>
+    <ellipse cx="16" cy="-34" rx="3" ry="4.6" fill="#DDA583"/>
+    <ellipse cx="0" cy="-36" rx="16" ry="16" fill="#DDA583"/>
+    <path d="M-15-41Q-12-52 2-51Q13-51 16-43Q7-41 0-47Q-5-40-15-41Z" fill="#5D4C67"/>
+    <path d="M-15-45Q-8-53 6-50Q-6-49-9-42Z" fill="#8C7186" stroke="none"/>
+    <ellipse cx="-6" cy="-35" rx="2" ry="2.8" fill="#2E2A3A" stroke="none"/>
+    <ellipse cx="6" cy="-35" rx="2" ry="2.8" fill="#2E2A3A" stroke="none"/>
+    <path d="M-3-27Q0-24 3-27" fill="none" stroke-width="1.7"/>
+    <ellipse cx="-10" cy="-29" rx="2.5" ry="1.6" fill="#F095A0" stroke="none"/>
+    <ellipse cx="10" cy="-29" rx="2.5" ry="1.6" fill="#F095A0" stroke="none"/>
+    <path d="M-16-30Q-20-20-13-18M16-30Q20-20 13-18" fill="none" stroke="#5D4C67" stroke-width="4"/>
+    <circle cx="-15" cy="-28" r="2" fill="#FFC94A" stroke-width="1.5"/>
+    <circle cx="15" cy="-28" r="2" fill="#FFC94A" stroke-width="1.5"/>
+    <path d="M8-18 17-20 25-16 23-3 15-6 7-5Z" fill="#FFF3D6" stroke-width="2"/>
+    <path d="M17-19 15-7M10-11 13-13 18-10 22-13" fill="none" stroke="#69A6A1" stroke-width="1.5"/>
+    <path d="m20-16 1 3 2-1" fill="none" stroke="#C28C55" stroke-width="1.2"/>
+    <ellipse cx="8" cy="-10" rx="2.5" ry="3.5" fill="#DDA583" stroke-width="2"/>
+    <path d="M-23-8-20-23Q-14-24-17-17Z" fill="#F6D6AA" stroke-width="1.8"/>
+    <path d="m-23-8 5-11" fill="none" stroke="#7F5E48" stroke-width="1.5"/>
+    <ellipse cx="-17" cy="-14" rx="3" ry="4" fill="#DDA583" stroke-width="2"/>
+  </g>
+</svg>

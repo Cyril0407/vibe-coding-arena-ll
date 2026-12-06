@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
-import { getCharacter, sharedCharacters } from "../src/characters/index";
+import { getCharacter, sharedCharacters } from "../src/worlds/characters";
 import { allWorlds } from "../src/worlds/registry.generated";
 
 const mockup = readFileSync(new URL("../public/worlds/mockup.js", import.meta.url), "utf8");
@@ -36,7 +36,7 @@ describe("personnages transverses dans les maquettes générées", () => {
     expect(orientation).toMatchObject({ advisorName: "Sybille", advisorUrl, pistes: [{ desc: "Sybille te les détaillera." }] });
   });
 
-  it.each(allWorlds)("adapte le portrait d’accueil de Nicolas Flamel au style de $id", (world) => {
+  it.each(allWorlds)("adapte le portrait d’accueil de Nicolas Flamel à l’univers $id", (world) => {
     const flamel = getCharacter("flamel", world);
     const accueil = render(world.id, "accueil");
     expect(accueil).toMatchObject({ flamelName: "Nicolas Flamel", flamelUrl: new URL(`..${flamel.sprite}`, assetBase).href });

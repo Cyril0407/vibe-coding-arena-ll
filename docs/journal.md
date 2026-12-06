@@ -3,6 +3,87 @@
 Une entrée par session de travail, la plus récente en haut.
 Chaque entrée raconte l'image du moment, ce qui a été fait, pourquoi, et ce qui a été corrigé en route.
 
+## 2026-12-06, la démo s’élargit sur PC (D-029)
+
+La PR #35 adapte les scènes, les leçons et la prise de photo aux écrans de PC, à partir de 1024 px, sans modifier la logique de jeu.
+Cyril a comparé neuf écrans téléphone avant et après, sans différence de pixels, et inspecté les vues 1280 × 800 et 1920 × 1080.
+La livraison reçoit une relecture indépendante du CSS, du contexte React et de l’accessibilité ; aucun défaut bloquant n’a été relevé.
+La synchronisation avec les derniers changements de `main` conserve le menu à portraits et les assets du logo.
+
+## 2026-12-06, matin, l'échappement HTML confié à une bibliothèque
+
+La PR #43 supprime `scripts/html-escape.js`, l'échappement maison que Regis classait en alerte critique.
+Les pages d'aperçu des univers utilisent maintenant `escape-html` 1.0.3, la bibliothèque d'Express, en dépendance de développement.
+Le gardien a régénéré `preview.html` et `maquette.html` avant et après, les fichiers sont identiques au caractère près.
+Lint, types, 346 tests, build et audit des dépendances sont verts, un relecteur indépendant n'a rien trouvé de bloquant.
+Deux faiblesses plus anciennes restent à traiter à part, une source de pack d'images acceptée sans `https://` dans `src/worlds/config.ts` et des couleurs insérées sans échappement dans `scripts/build-world-preview.ts`.
+La note Regis ne bouge qu'après un nouvel audit lancé depuis le portail.
+
+## 2026-12-06, l’accueil explique l’aventure (D-028)
+
+La PR #40 remplace le résumé interne par une page de découverte : promesse courte, bouton vers la démo, trois étapes et aperçus interactifs des univers.
+Les détails de conception restent dans la spécification et le plan stratégique, avec les fonctions professeur et orientation prévues.
+Le rendu a été essayé sur ordinateur et téléphone, le changement d’univers et l’accès à la démo fonctionnent.
+Lint, types, 346 tests et build ont été exécutés ; la CI vérifie aussi l’audit des dépendances.
+Un ancien style de liste empêchait les trois étapes de se disposer en colonnes sur ordinateur ; il a été corrigé sans modifier les écrans de jeu.
+
+## 2026-12-06, nuit, la photo qui n'est pas un cours (D-027)
+
+### L'image
+
+Un juré peut photographier son goûter au lieu d'un cours.
+Avant, un cookie donnait une aventure de mathématiques sans rapport, désormais Claude dit ce que montre la photo, comme un bibliothécaire qui regarde d'abord si on lui tend un livre, un objet ou une personne.
+
+### Fait
+
+La PR #37 ajoute au pack un champ `source`, cours, objet nommé ou personne.
+Un objet devient une aventure sur l'objet, après une question à l'élève, sans second appel.
+Une photo de personne est refusée au premier tour avec un message fixe, rien n'est enregistré, l'essai compte dans le quota.
+
+### Corrigé en route
+
+Le contrat commun refuse maintenant tout pack de personne, au cache, à la reprise d'une sauvegarde et à l'écran, au lieu d'un seul contrôle dans le navigateur.
+L'empreinte qui sert à resservir un cours déjà transformé change avec D-027, un pack rangé avant le refus des photos de personne n'est plus resservi.
+Un élève qui renvoie la même photo d'objet lit « Ton aventure était déjà prête » au lieu de « Ton cours était déjà prêt ».
+La photo d'un objet n'a pas encore été envoyée au vrai modèle, l'essai est prévu avec l'équipe le 6 décembre au matin.
+
+## 2026-12-06, nuit, l'audit de Regis corrigé et verrouillé
+
+### L'image
+
+Regis, l'outil d'analyse de code d'un sponsor, a relu le dépôt comme un contrôleur technique relit une voiture, avec 9 remarques.
+La PR #36 en corrige 8 et pose un contrôle automatique pour qu'elles ne reviennent pas, la neuvième (la maquette de `docs/maquettes/`) attend l'avis de Fred.
+
+### Fait
+
+Les tris de fichiers suivent un ordre fixe et écrit, les expressions régulières ambiguës ou lentes sont réécrites, l'échappement HTML des pages d'aperçu passe par une seule fonction.
+Les caractères invisibles de la barrière anti-injection sont écrits en codes d'échappement, elle refuse exactement les mêmes caractères qu'avant, vérifié sur tout Unicode.
+`npm run lint` refuse désormais tout caractère invisible écrit en clair et lance 3 règles SonarJS sur ces défauts.
+
+### Corrigé en route
+
+Le nouveau contrôle contenait lui-même les caractères qu'il refuse, la CI était rouge alors que le contrôle passait en local.
+Il ne lisait que les fichiers déjà commités, il lit maintenant aussi les nouveaux fichiers, et un test vérifie qu'il ne se signale plus lui-même.
+
+## 2026-12-06, nuit, l'écran de jeu branché sur la vraie IA
+
+### L'image
+
+Jusqu'ici, la démo jouait un cours enregistré d'avance, comme une maquette de magasin avec des boîtes vides.
+Avec la PR #19, l'élève photographie son propre cours et joue l'aventure que Claude en tire, de la photo jusqu'au boss.
+
+### Fait
+
+L'écran de jeu de Fred passe en mode réel quand `NEXT_PUBLIC_COURSE_PACK_CLIENT=live` est posé dans Vercel, en production et en prévisualisation.
+Cyril a joué une partie complète en mode réel sur son téléphone, un pack prêt en 25 s pour 0,068 $.
+Le benchmark économique de Fred sort du dépôt public sur décision de Cyril, une copie reste dans son coffre.
+
+### Corrigé en route
+
+Reprendre une aventure après un envoi raté laissait le message d'erreur affiché par-dessus le jeu, il est maintenant effacé.
+Chaque lettre tapée dans une réponse réécrivait toute la sauvegarde dans le navigateur, la sauvegarde se fait désormais à la sortie du champ et à chaque coup de jeu. Essai réel, 11 lettres tapées, aucune écriture, une seule à la sortie du champ, brouillon gardé.
+Un navigateur qui refuse de garder la progression le disait en silence, l'élève voit maintenant « Ta progression ne peut pas être gardée sur cet appareil ».
+
 ## 2026-12-05, fin de soirée, le ménage des branches
 
 ### L'image

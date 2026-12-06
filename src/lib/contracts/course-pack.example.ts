@@ -10,6 +10,7 @@ export const pythagorasPack: CoursePack = {
   subject: "Mathématiques",
   courseDifficulty: "medium",
   audience: { age: 13, level: "4e" },
+  source: { kind: "course" },
   notions: [
     {
       id: "n1",

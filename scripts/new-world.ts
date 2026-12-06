@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { byCodeUnit } from "./world-configs.js";
 
 type WorldStyle = "pixel" | "toon";
 type JsonRecord = Record<string, unknown>;
@@ -89,7 +90,7 @@ export function createWorld({ root, id, style, from }: NewWorldOptions): NewWorl
     .flatMap(assetReferences)
     .map((reference) => childPath(templateDirectory, reference)));
   const config = makeDraft(template, id, style);
-  const replacementFiles = [...new Set(assetReferences(config))].sort();
+  const replacementFiles = [...new Set(assetReferences(config))].sort(byCodeUnit);
   for (const reference of replacementFiles) childPath(templateDirectory, reference);
   const pack = template.assetPack;
   if (pack !== undefined) {

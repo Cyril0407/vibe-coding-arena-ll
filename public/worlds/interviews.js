@@ -3,6 +3,14 @@
   const back = (file, label = 'Menu général') => `<a class="fm-back" href="${file}.dc.html"><span aria-hidden="true">‹</span> ${label}</a>`;
   const action = (file, label, secondary = false) => `<a class="fm-action${secondary ? ' fm-action-secondary' : ''}" href="${file}.dc.html">${label}</a>`;
   const row = (file, title, detail) => `<a class="fm-choice fm-row" href="${file}.dc.html"><span><strong>${title}</strong><small>${detail}</small></span><span aria-hidden="true">›</span></a>`;
+  // Menu général : les deux guides en portrait aux couleurs de l'univers, puis des liens courts avec une icône.
+  const guide = (file, id, detail) => `<a class="fm-menu-guide" href="${file}.dc.html"><img src="{{${id}Url}}" alt=""><strong>{{${id}Name}}</strong><small>${detail}</small></a>`;
+  const MENU_ICONS = {
+    map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+    profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+    replay: '<path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/>'
+  };
+  const iconRow = (file, icon, title) => `<a class="fm-choice fm-row fm-menu-link" href="${file}.dc.html"><span class="fm-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MENU_ICONS[icon]}</svg></span><strong>${title}</strong><span aria-hidden="true">›</span></a>`;
   const person = (id, text) => `<div class="fm-person-dialogue"><img class="fm-person" src="{{${id}Url}}" alt="{{${id}Name}}"><p class="fm-speech fm-window">${text}</p></div>`;
   const page = (title, body, footer = '', returnFile = 'Menu', returnLabel = 'Menu général') => `<div class="fm-page" style="background:var(--fm-background)"><header class="fm-page-header">${back(returnFile, returnLabel)}<h1>${title}</h1></header><main class="fm-page-body">${body}</main>${footer ? `<footer class="fm-page-footer">${footer}</footer>` : ''}</div>`;
   const simple = '\nclass Component extends DCLogic { renderVals() { return {}; } }\n';
@@ -37,7 +45,7 @@
   const menu = {
     file: 'Menu', id: 'menu', title: 'Menu général', group: 'Parcours élève',
     desc: 'Point d’entrée permanent : réviser, reprendre une aventure, faire le point avec Flamel ou consulter Sybille sans avoir à terminer une aventure.',
-    tpl: page('Bonjour {{displayName}}', `<p class="fm-small">Qu’aimerais-tu explorer aujourd’hui ?</p><div class="fm-menu-world fm-window"><img src="{{worldIcon}}" alt=""><div><span class="fm-small">Ton univers</span><h2>{{worldName}}</h2><a class="fm-text-link" href="Main.dc.html">Changer d’univers</a></div></div>${action('Scan', 'Réviser un cours')}<nav aria-label="Menu général">${row('Flamel', 'Parler à Flamel', 'Mes compétences, mes atouts, mes révisions')}${row('Orientation', 'Consulter Sybille', 'Mes envies, mes études, mon orientation')}${row('Hub', 'Reprendre mon aventure', 'Retrouver le QG et ses habitants')}${row('Profil', 'Mon profil et ma progression', 'Cours, inventaire et succès')}${row('Accueil', 'Rejouer le tutoriel', 'Les conseils de Nicolas Flamel')}</nav><p class="fm-small">Flamel et Sybille sont là à tout moment, quel que soit ton univers.</p>`, '', 'Bienvenue', 'Accueil'),
+    tpl: page('Bonjour {{displayName}}', `<div class="fm-menu-world fm-window"><img src="{{worldIcon}}" alt=""><div><h2>{{worldName}}</h2><a class="fm-text-link" href="Main.dc.html">Changer d’univers</a></div></div>${action('Scan', 'Réviser un cours')}<div class="fm-menu-guides">${guide('Flamel', 'flamel', 'Mes progrès')}${guide('Orientation', 'advisor', 'Mon orientation')}</div><nav class="fm-menu-links" aria-label="Menu général">${iconRow('Hub', 'map', 'Reprendre l’aventure')}${iconRow('Profil', 'profile', 'Mon profil')}${iconRow('Accueil', 'replay', 'Revoir le tutoriel')}</nav>`, '', 'Bienvenue', 'Accueil'),
     code: simple
   };
 

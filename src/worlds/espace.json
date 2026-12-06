@@ -59,7 +59,7 @@
       390
     ]
   },
-  "description": "Un équipage curieux, des cailloux têtus et un croiseur qui a surtout besoin qu’on lui explique calmement.",
+  "description": "Aux commandes du Petit-Orbite, révise tes notions pour tirer au laser, protéger ton bouclier et défier les vaisseaux de la galaxie.",
   "palette": {
     "bg": "#182847",
     "accent": "#80D9D4",
@@ -91,8 +91,8 @@
   },
   "vocab": {
     "hub": "Le salon du Petit-Orbite",
-    "hp": "Oxygène",
-    "damage": "Impulsion",
+    "hp": "Bouclier",
+    "damage": "Tir laser",
     "currency": "Poussières d’étoile",
     "boss": "Le croiseur Grand-Bougon",
     "adventureStart": "Décoller vers les notions"
@@ -126,28 +126,28 @@
   ],
   "zones": [
     {
-      "name": "La station des Grandes Questions",
+      "name": "L’orbite des Grandes Questions",
       "bg": "bg-zone-1.svg",
       "enemy": "enemy-1.svg",
-      "enemyName": "Bip, drone distrait"
+      "enemyName": "Bip, l’intercepteur distrait"
     },
     {
       "name": "La ceinture des Cailloux Rieurs",
       "bg": "bg-zone-2.svg",
       "enemy": "enemy-2.svg",
-      "enemyName": "Oups, l’alien curieux"
+      "enemyName": "Oups, la soucoupe curieuse"
     },
     {
-      "name": "La lune Givrée",
+      "name": "L’orbite de la lune Givrée",
       "bg": "bg-zone-3.svg",
       "enemy": "enemy-3.svg",
-      "enemyName": "Capitaine Bric-à-Brac"
+      "enemyName": "La frégate Bric-à-Brac"
     },
     {
       "name": "Le secteur des Longs Détours",
       "bg": "bg-zone-4.svg",
       "enemy": "enemy-4.svg",
-      "enemyName": "Météore Ronchon"
+      "enemyName": "Le chasseur Ronchon"
     }
   ],
   "boss": {

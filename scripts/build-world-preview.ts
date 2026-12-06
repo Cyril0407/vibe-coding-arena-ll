@@ -5,15 +5,15 @@ import assert from "node:assert/strict";
 import type { WorldConfig } from "../src/worlds/index";
 import { pngDimensions } from "./world-image.js";
 import { worldConfigFiles } from "./world-configs.js";
+import escape from "escape-html";
 import { inspectWorld } from "./world-validation.ts";
 import type { WorldReport } from "./world-validation.ts";
 import { parseAvailableWorlds } from "../src/worlds/config.ts";
-import { getCharacter, sharedCharacters } from "../src/characters/index.ts";
+import { getCharacter, sharedCharacters } from "../src/worlds/characters.ts";
 
 /** Regenerate every file derived from src/worlds/*.json, including the app registry. */
 export async function buildWorlds(root = resolve(fileURLToPath(new URL("..", import.meta.url)))): Promise<void> {
 const output = join(root, "public/worlds");
-const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const files = worldConfigFiles(join(root, "src/worlds"), []);
 const reports = await Promise.all(files.map((file) => inspectWorld(root, file)));
 const invalidReady = reports.filter((report) => report.status === "ready" && report.issues.length > 0);
@@ -128,9 +128,9 @@ function worldSection(world: WorldConfig, index: number): string {
     <div class="world-title"><div><p class="eyebrow">MONDE 0${index + 1} / ${pixels ? "JRPG 16 BITS" : "TOON CHUBBY"}</p><h2>${escape(world.name)}</h2><p class="world-description">${escape(world.description)}</p></div><span class="style-badge">${world.assetPack ? "Pack CC0 · zoom ×4" : pixels ? "Palette 24 couleurs · zoom ×4" : "Traits ronds · aplats lumineux"}</span></div>
     ${worldHealth(reports.find((report) => report.id === world.id)!)}
     <div class="world-intro"><div class="hub-viewport"><div class="hub-scene">${image(world, world.hub, world.vocab.hub).replace("<img ", '<img class="hub-bg" ')}${residents}<span class="resident resident-player" style="${residentStyle(layout.player)}">${world.player.front.endsWith(".svg") ? svg(world, world.player.front) : image(world, world.player.front, "L'aventurière")}</span></div></div>
-      <div class="world-notes"><p class="eyebrow">BIENVENUE AU QG</p><h3>${escape(world.vocab.hub)}</h3><p>Trois habitants de cet univers, Sybille et votre aventurière. Nicolas Flamel et Sybille vous accompagnent dans tous les mondes : leurs visages restent reconnaissables, leur style graphique s’adapte.</p><div class="palette" aria-label="Palette de l'univers">${swatches.map((color) => `<span style="background:${color}" title="${color}"></span>`).join("")}</div>${outfit}<a class="text-link" href="maquette.html?world=${encodeURIComponent(world.id)}${world.status === "draft" ? "&amp;drafts=1" : ""}#ecran-hub">Jouer dans cet univers ↗</a><a class="text-link" href="#${world.id}-assets">Explorer les ${scenes.length + characters.length + shared.length + encounters.length + items.length + extras.length} assets <span aria-hidden="true">↓</span></a></div>
+      <div class="world-notes"><p class="eyebrow">BIENVENUE AU QG</p><h3>${escape(world.vocab.hub)}</h3><p>Trois habitants de cet univers, Sybille et votre aventurière. Nicolas Flamel et Sybille gardent leurs visages familiers ; leurs tenues et accessoires sont propres à ce monde, dans son style graphique.</p><div class="palette" aria-label="Palette de l'univers">${swatches.map((color) => `<span style="background:${color}" title="${color}"></span>`).join("")}</div>${outfit}<a class="text-link" href="maquette.html?world=${encodeURIComponent(world.id)}${world.status === "draft" ? "&amp;drafts=1" : ""}#ecran-hub">Jouer dans cet univers ↗</a><a class="text-link" href="#${world.id}-assets">Explorer les ${scenes.length + characters.length + shared.length + encounters.length + items.length + extras.length} assets <span aria-hidden="true">↓</span></a></div>
     </div>
-    <div id="${world.id}-assets">${group("Les lieux de l'aventure", "scenery", scenes)}${group("Les habitants & le joueur", "characters", characters)}${group("Les personnages communs à tous les univers", "characters", shared)}${group("Les rencontres", "encounters", encounters)}${group("Jokers & petits trésors", "items", items)}${group("La boîte à outils", "extras", extras)}</div>
+    <div id="${world.id}-assets">${group("Les lieux de l'aventure", "scenery", scenes)}${group("Les habitants & le joueur", "characters", characters)}${group("Flamel & Sybille · les tenues de ce monde", "characters", shared)}${group("Les rencontres", "encounters", encounters)}${group("Jokers & petits trésors", "items", items)}${group("La boîte à outils", "extras", extras)}</div>
   </section>`;
 }
 
@@ -156,7 +156,7 @@ const registry = `// Fichier généré, ne pas modifier.\n// Source : src/worlds
 writeFileSync(join(root, "src/worlds/registry.generated.ts"), registry);
 const worldData = JSON.stringify(worlds, null, 2).replaceAll("<", "\\u003c");
 const characterData = JSON.stringify(sharedCharacters, null, 2).replaceAll("<", "\\u003c");
-writeFileSync(join(output, "worlds.js"), `// Fichier généré, ne pas modifier.\n// Sources : src/worlds/*.json, src/characters/index.ts ; node scripts/build-world-preview.ts\n(() => {\n  globalThis.FLAMEL_ASSET_BASE = new URL("./", document.currentScript.src).href;\n  globalThis.FLAMEL_CHARACTERS = ${characterData};\n  const includeDrafts = new URLSearchParams(location.search).get("drafts") === "1";\n  globalThis.FLAMEL_WORLDS = ${worldData}.filter((world) => world.status === "ready" || includeDrafts);\n})();\n`);
+writeFileSync(join(output, "worlds.js"), `// Fichier généré, ne pas modifier.\n// Sources : src/worlds/*.json, src/worlds/characters.ts ; node scripts/build-world-preview.ts\n(() => {\n  globalThis.FLAMEL_ASSET_BASE = new URL("./", document.currentScript.src).href;\n  globalThis.FLAMEL_CHARACTERS = ${characterData};\n  const includeDrafts = new URLSearchParams(location.search).get("drafts") === "1";\n  globalThis.FLAMEL_WORLDS = ${worldData}.filter((world) => world.status === "ready" || includeDrafts);\n})();\n`);
 writeFileSync(join(output, "preview.html"), html);
 writeFileSync(join(output, "maquette.html"), mockupHtml);
 process.stdout.write(`Registre et planche générés : ${reports.length} univers dans public/worlds/preview.html\n`);

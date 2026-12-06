@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "
 import { join, relative, sep } from "node:path";
 import { XMLValidator } from "fast-xml-parser";
 import { pngDimensions } from "./world-image.js";
+import escape from "escape-html";
 
 const root = join(process.cwd(), "public/worlds");
 const themes: Record<string, string> = {
@@ -34,10 +35,6 @@ function files(directory: string): string[] {
     const path = join(directory, entry.name);
     return entry.isDirectory() ? files(path) : [path];
   });
-}
-
-function escape(value: string): string {
-  return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 }
 
 const packs = Object.entries(themes).flatMap(([world, theme]) => {

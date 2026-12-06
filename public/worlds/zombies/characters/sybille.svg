@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="Sybille, veilleuse et opératrice radio de Saint-Orme">
+  <path fill="#17292D" d="M21 60h24v2H21Z" opacity=".45"/>
+  <path fill="#253B40" d="M25 42h15v15h-6V48h-3v9h-6Z"/>
+  <path fill="#526264" d="M26 43h4v10h-4Zm9 0h4v10h-4Z"/>
+  <path fill="#35474B" d="M25 49h5v4h-5Zm10 0h5v4h-5Z"/>
+  <path fill="#222F33" d="M24 54h7v6H21v-2h3Zm10 0h7v4h2v2h-9Z"/>
+  <path fill="#253B40" d="M24 23h16v3h4v5h2v14h-5v3H23v-3h-5V31h2v-5h4Z"/>
+  <path fill="#45656A" d="M24 25h16v4h3v15H23V29h1Z"/>
+  <path fill="#789B99" d="M24 29h3v12h-4v-9h1Zm4 7h3v4h-3Z"/>
+  <path fill="#354D51" d="M36 27h4v2h3v15h-7Z"/>
+  <path fill="#C4B37E" d="M28 25h7v4h-7Zm3 4h3v8h-3Z"/>
+  <path fill="#87927C" d="M22 26h3v18h-3Zm16 1h2v16h-2Z"/>
+  <path fill="#253B40" d="M22 41h20v3H22Z"/>
+  <path fill="#C4B37E" d="M31 41h4v3h-4Z"/>
+  <path fill="#253B40" d="M18 32h5v13h-5Zm25-1h4v14h-4Z"/>
+  <path fill="#45656A" d="M19 32h3v9h-3Zm24-1h3v10h-3Z"/>
+  <path fill="#DDA583" d="M19 41h3v5h-3Zm24 0h3v5h-3Z"/>
+  <path fill="#253B40" d="M26 5h11v2h3v4h2v16H22V11h2V7h2Z"/>
+  <path fill="#45656A" d="M26 6h11v2h3v18h-4V11h-8v15h-5V11h2V8h1Z"/>
+  <path fill="#789B99" d="M26 7h10v1h-9v3h-2v8h-1V11h2Z"/>
+  <path fill="#5D4C67" d="M28 10h8v2h3v12h-3v3H26V12h2Z"/>
+  <path fill="#DDA583" d="M28 13h8v2h2v7h-2v2h-7v-2h-2v-7h1Z"/>
+  <path fill="#5D4C67" d="M27 12h10v3h-4v-2h-3v3h-3Z"/>
+  <path fill="#8C7186" d="M28 11h5v1h-4v2h-2v-1h1Z"/>
+  <path fill="#253B40" d="M28 17h2v2h-2Zm6 0h2v2h-2Zm-3 6h3v1h-3Z"/>
+  <path fill="#F095A0" d="M28 20h2v1h-2Zm6 0h3v1h-3Z"/>
+  <path fill="#C4B37E" d="M26 21h1v3h-1Zm11 0h1v3h-1Z"/>
+  <path fill="#253B40" d="M18 29h2v8h5v12h-9V37h2Z"/>
+  <path fill="#839B8A" d="M17 38h7v10h-7Z"/>
+  <path fill="#C4B37E" d="M18 39h5v3h-5Z"/>
+  <path fill="#354D51" d="M18 44h5v1h-5Zm0 2h5v1h-5Z"/>
+  <path fill="#253B40" d="M40 34h12v17H40Z"/>
+  <path fill="#87927C" d="M41 35h10v15H41Z"/>
+  <path fill="#E6E0C0" d="M43 35h7v14h-7Z"/>
+  <path fill="#C4B37E" d="M41 35h2v15h-2Z"/>
+  <path fill="#789B99" d="M45 38h3v2h-3Zm-1 2h3v2h-3Zm2 2h3v1h-3Z"/>
+  <path fill="#354D51" d="M44 45h5v1h-5Zm0 2h4v1h-4Z"/>
+  <path fill="#DDA583" d="M40 39h3v5h-3Zm3 1h2v1h-2Z"/>
+</svg>

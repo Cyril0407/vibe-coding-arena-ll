@@ -219,3 +219,30 @@ La base Supabase est à Paris (`eu-west-3`), chaque envoi de cours fait une diza
 Le gain de temps est faible, environ une demi-seconde par envoi, la raison principale est la protection des données.
 Écarté, rester à Washington (aucun risque technique, mais les données des élèves transitent hors d'Europe).
 
+## D-027, une photo d'objet devient une aventure sur l'objet, une photo de personne reste refusée
+
+Date, 2026-12-06. Auteur, Cyril. Statut, validée.
+En production, la photo d'un cookie donnait une aventure de mathématiques sans rapport, un piège qu'un membre du jury pouvait tenter en direct.
+Le pack porte désormais un champ `source`, qui dit ce que montre le document, un cours, un objet nommé (`objectName`, par exemple « un cookie ») ou une personne.
+Ce champ est obligatoire dans la forme imposée à Claude, et optionnel dans le contrat, pour qu'un pack enregistré avant reste lisible comme un cours.
+Le nom de l'objet suit les règles de tout texte du pack (D-019), 40 caractères au plus, sur une seule ligne, sans lien, sans balise, sans caractère invisible ni autre écriture.
+Pour un objet, Claude écrit le pack sur l'objet lui-même, ce qu'un élève de son niveau peut en apprendre de vrai, jamais des notions inventées. L'écran demande à l'élève s'il veut quand même jouer. S'il accepte, le pack est déjà prêt, sans second appel. S'il refuse, il revient à la prise de photo.
+Pour une personne, le serveur arrête au premier tour, jette le pack sans le corriger ni l'enregistrer, et rend `person_photo` avec un message fixe qui ne décrit jamais la personne.
+Écartés, un premier appel court pour classer la photo puis un second pour le pack (25 à 40 s d'attente en plus quand l'élève accepte, pour économiser environ 0,05 $ sur les seuls refus), et le refus de tout ce qui n'est pas un cours (l'objet photographié est une vraie occasion d'apprendre).
+
+
+## D-028, un accueil public pour découvrir Flamel
+
+Date, 2026-12-06. Auteur, demande utilisateur. Statut, validée.
+La présentation publique explique ce que Flamel apporte au visiteur : transformer son cours en aventure, apprendre avec les habitants et réviser dans les défis.
+L’action principale ouvre la démo jouable ; les aperçus et les univers permettent de découvrir l’expérience.
+Les règles détaillées, la chaîne IA, les choix techniques et les fonctions prévues restent dans la spécification ; son §3.4 fixe le rôle de cette page de découverte.
+Le planning, la répartition des tâches, les réponses au jury et le scénario de démonstration restent dans les documents de l’équipe.
+Écarté, présenter le résumé interne du projet comme une page d’accueil, car le visiteur doit comprendre l’expérience et pouvoir l’essayer.
+
+## D-029, la démo s’adapte aux écrans de PC
+
+Date, 2026-12-06. Auteur, Cyril. Statut, validée pour la livraison de la PR #35.
+À partir de 1024 px, la démo utilise la largeur de l’écran : scène et commandes se placent côte à côte, les pages de texte restent bornées pour la lecture.
+Les scènes existantes sont agrandies avec CSS `zoom`, qui réserve leur place dans la mise en page. Sous ce seuil, la disposition téléphone est conservée.
+Écartés, une détection d’appareil en JavaScript et le dessin de nouveaux décors pour le PC, sans nécessité pour la démonstration.
