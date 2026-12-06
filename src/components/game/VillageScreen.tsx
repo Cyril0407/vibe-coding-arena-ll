@@ -30,7 +30,7 @@ export function VillageScreen({ pack, world, onLesson, onAdventure, learned = []
   } as CSSProperties;
 
   return (
-    <div className={`flamel-screen ${styles.screen}`} data-screen-id="hub" data-world-id={world.id} data-world-style={world.style}>
+    <div className={`flamel-screen ${styles.screen} ${styles.villageScreen}`} data-screen-id="hub" data-world-id={world.id} data-world-style={world.style}>
       <div className={styles.hubScene}>
         <div className={`fm-hub-stage ${styles.hubStage}`} style={stageStyle}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

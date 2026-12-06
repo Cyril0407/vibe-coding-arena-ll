@@ -27,6 +27,7 @@
 .shell :global(h1:focus) { outline: none; }
 .topbar { display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: var(--fm-surface); border-bottom: 1px solid var(--fm-border); }
 .topbar :global(.fm-brand-logo) { width: 52px; }
+.menuButton { margin-left: auto; min-height: 44px; padding: 8px 16px; border: 1px solid var(--fm-border); border-radius: var(--fm-radius); background: var(--fm-elevated); color: var(--fm-ink); font-weight: 600; }
 .worldPicker { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .worldPicker select { width: 100%; min-height: 44px; padding: 5px 8px; border: 1px solid var(--fm-border); border-radius: var(--fm-radius); color: var(--fm-ink); background: var(--fm-elevated); font-size: 14px; }
 .mode { margin: 0; padding: 6px 16px; text-align: center; background: var(--fm-elevated); color: var(--fm-muted); font-size: 12px; }
@@ -39,6 +40,15 @@
 .resume p { margin: 0 0 12px; }
 .resume button { min-height: 48px; padding: 10px 16px; }
 .newCourse { display: block; min-height: 48px; margin: 4px auto 16px; padding: 8px 16px; color: var(--fm-muted); background: transparent; border: 0; text-decoration: underline; text-underline-offset: 4px; }
+/* Écran de PC : le cadre s'élargit, la barre du haut garde le sélecteur d'univers à droite. */
+@media (min-width: 1024px) {
+  .shell { width: 100%; box-shadow: none; }
+  .topbar { padding: 12px 32px; }
+  .topbar :global(.fm-brand-logo) { width: 64px; }
+  .worldPicker { flex: none; width: 280px; margin-left: auto; }
+  .mode { padding: 8px 32px; font-size: 13px; }
+  .error, .resume { width: min(100% - 48px, 720px); margin: 16px auto; }
+}
 @media (prefers-reduced-motion: reduce) {
   .shell *, .shell *::before, .shell *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

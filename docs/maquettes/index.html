@@ -165,7 +165,7 @@ kbd{display:inline-block;min-width:20px;padding:0 4px;border:1px solid var(--lin
 .world-pills{display:flex;justify-content:space-between;gap:4px;overflow-x:auto;margin:-2px;padding:2px;scrollbar-width:none}
 .showcase-worlds-label{position:relative;justify-self:start;margin:0;font:700 24px/1.3 var(--display);letter-spacing:.01em;color:#F0CF7E}
 /* Même étincelle que le titre de la présentation, sur le contour des lettres. */
-.showcase-worlds-label::after{content:attr(data-spark);content:attr(data-spark) / "";position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.2px #fff1c4;pointer-events:none;filter:drop-shadow(0 0 3px #ffd36e) drop-shadow(0 0 8px rgb(255 190 80 / 70%));-webkit-mask:linear-gradient(100deg,transparent 46%,#000 49.5%,#000 50.5%,transparent 54%) 75% 0/400% 100% no-repeat;mask:linear-gradient(100deg,transparent 46%,#000 49.5%,#000 50.5%,transparent 54%) 75% 0/400% 100% no-repeat;animation:none}
+.showcase-worlds-label::after{content:attr(data-spark);content:attr(data-spark) / "";position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.2px #fff1c4;pointer-events:none;text-shadow:0 0 4px #ffd36e,0 0 10px rgb(255 190 80 / 80%),0 0 18px rgb(255 170 60 / 45%);-webkit-mask:linear-gradient(100deg,transparent 46%,#000 49.5%,#000 50.5%,transparent 54%) 75% 0/400% 100% no-repeat;mask:linear-gradient(100deg,transparent 46%,#000 49.5%,#000 50.5%,transparent 54%) 75% 0/400% 100% no-repeat;animation:none}
 .doc.sparks-on .showcase-worlds-label::after{animation:worlds-spark 7s cubic-bezier(.45,.05,.55,.95) infinite}
 @keyframes worlds-spark{0%,45%{-webkit-mask-position:75% 0;mask-position:75% 0}85%,100%{-webkit-mask-position:25% 0;mask-position:25% 0}}
 @media (prefers-reduced-motion: reduce){.showcase-worlds-label::after{content:none}}
@@ -318,9 +318,18 @@ pre{margin:16px 0 0;padding:16px;overflow-x:auto;border:1px solid var(--line);bo
 .fm-menu-world>img{width:64px;height:64px;object-fit:contain}
 .fm-menu-world h2{margin-top:4px}
 .fm-menu-world .fm-text-link{justify-content:flex-start}
+.fm-menu-guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fm-menu-guide{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px 14px;background:var(--fm-surface);border:var(--fm-border-width) solid var(--fm-border);border-radius:var(--fm-radius);color:var(--fm-ink);text-align:center;text-decoration:none;transition:background-color .16s var(--ease)}
+.fm-menu-guide:hover{background:var(--fm-elevated)}
+.fm-menu-guide img{width:96px;height:104px;margin-bottom:6px;object-fit:contain;object-position:bottom}
+.fm-menu-guide strong{font-weight:600}
+.fm-menu-links .fm-menu-link{justify-content:flex-start;min-height:60px}
+.fm-menu-link strong{flex:1}
+.fm-menu-link .fm-menu-icon{display:grid;flex:none;place-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,var(--fm-accent) 14%,transparent);color:var(--fm-accent)}
+.fm-menu-icon svg{width:22px;height:22px}
 .fm-orientation-paths{flex:none}
 .fm-orientation-paths .fm-choice{padding-inline:12px}
-.flamel-screen[data-world-style=pixel] :is(.fm-person,.fm-welcome-portrait,.fm-welcome-world img,.fm-menu-world img){image-rendering:pixelated}
+.flamel-screen[data-world-style=pixel] :is(.fm-person,.fm-welcome-portrait,.fm-welcome-world img,.fm-menu-world img,.fm-menu-guide img){image-rendering:pixelated}
 /* Correctifs de rendu par-dessus mockup.css (sans le modifier). */
 .flamel-screen :is(input,select,textarea){color:inherit}
 .flamel-screen [role=status][style*="--scrim"]{color:#EDE8DA}
@@ -494,16 +503,15 @@ pre{margin:16px 0 0;padding:16px;overflow-x:auto;border:1px solid var(--line);bo
 .cam-send{justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--fm-accent,#E4BB73);color:var(--fm-accent-ink,#17120A);font:700 14px/18px var(--fm-font,system-ui);text-align:center;text-decoration:none}
 .cam-send.is-off{background:rgb(255 255 255 / 12%);color:#8E8A80}
 /* Fiche d'un écran : ce que la partie technique doit brancher. */
-.api-note{margin-top:4px;border-radius:8px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;line-height:21px}
-.api-note summary{min-height:40px;padding:9px 14px;color:var(--gold);font-weight:700;cursor:pointer}
-.api-note summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.api-note ul{margin:0;padding:0 16px 12px 32px;color:var(--mute)}
-.api-note li+li{margin-top:6px}
-.api-note code{color:var(--ink);font-size:13px}
 @media (prefers-reduced-motion: reduce){.cam-flash{animation:none;opacity:0}}
 </style>
 <link rel="stylesheet" href="../../public/worlds/atelier.css">
 <link rel="stylesheet" href="../../public/worlds/flamel-brand.css">
+<!-- Les calques du logo partent dès le début du chargement, sans attendre le script qui les pose. -->
+<link rel="preload" as="image" href="../../public/worlds/branding/flamel-logo-rainbow.webp">
+<link rel="preload" as="image" href="../../public/worlds/branding/flamel-logo-book.webp">
+<link rel="preload" as="image" href="../../public/worlds/branding/flamel-logo-text.webp">
+<link rel="preload" as="image" href="../../public/worlds/branding/flamel-logo-star.webp">
 <link rel="stylesheet" href="../../public/worlds/pirate-theme.css">
 <link rel="stylesheet" href="../../public/worlds/flamel-screens.css">
 <link rel="stylesheet" href="../../public/worlds/screens-pc.css">
@@ -552,12 +560,12 @@ pre{margin:16px 0 0;padding:16px;overflow-x:auto;border:1px solid var(--line);bo
   </div>
 
   <section id="r-comment">
-    <p class="welcome-eyebrow">Une leçon, une quête</p>
-    <h2>De ton cours à ta prochaine victoire.</h2>
+    <p class="welcome-eyebrow">Pour tout apprendre, à tout âge</p>
+    <h2>De ce que tu veux apprendre à ta prochaine victoire.</h2>
     <ol class="welcome-steps">
-      <li><span class="welcome-step-number" aria-hidden="true">01</span><h3>Apporte ton cours</h3><p>Une photo de tes pages ou un PDF suffit pour préparer les notions, les explications et les questions de ton aventure.</p></li>
-      <li><span class="welcome-step-number" aria-hidden="true">02</span><h3>Rencontre les habitants</h3><p>Explore le village et parle à ses personnages. Chacun t’explique une notion du cours, avec un exemple pour la comprendre.</p></li>
-      <li><span class="welcome-step-number" aria-hidden="true">03</span><h3>Relève les défis</h3><p>Réponds aux questions pour avancer dans les combats. Un dernier défi rassemble ce que tu viens de travailler.</p></li>
+      <li><span class="welcome-step-number" aria-hidden="true">01</span><h3>Apporte n’importe quel savoir</h3><p>Une page de cours, une fiche de révision, un PDF, ou même un objet pris en photo. Une leçon de collège, un chapitre de fac, une recette ou un cours d’astronomie : Flamel en tire les notions à apprendre.</p></li>
+      <li><span class="welcome-step-number" aria-hidden="true">02</span><h3>Apprends à ton niveau</h3><p>Les habitants du village t’expliquent chaque notion, avec un exemple pour la comprendre. Ils parlent à ton niveau, de l’école primaire aux études supérieures, et à l’adulte qui se forme.</p></li>
+      <li><span class="welcome-step-number" aria-hidden="true">03</span><h3>Relève les défis, dans ton univers</h3><p>Réponds aux questions pour vaincre les gardiens, puis le défi final qui rassemble tout le cours. Pirates, manoir hanté ou étoiles : le décor change, le savoir reste le tien.</p></li>
     </ol>
   </section>
 
@@ -593,7 +601,7 @@ pre{margin:16px 0 0;padding:16px;overflow-x:auto;border:1px solid var(--line);bo
     <p>Essaie Flamel avec ton propre cours ou découvre une aventure déjà préparée.</p>
     <div class="welcome-actions">
       <a class="welcome-button welcome-button-primary" href="/demo">Jouer la démo <span aria-hidden="true">→</span></a>
-      <a class="welcome-button" href="#parcours">Explorer tous les aperçus</a>
+      <a class="welcome-button" href="#parcours">Voir tout le parcours</a>
     </div>
   </div>
 </article>
@@ -682,7 +690,7 @@ function refineFlamelScreens(screens) {
     web: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/>',
     photo: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   };
-  const symbol = new URL('branding/flamel-symbol-on-dark.png', globalThis.FLAMEL_ASSET_BASE).href;
+  const symbol = new URL('branding/flamel-symbol-icon.webp', globalThis.FLAMEL_ASSET_BASE).href;
   const flamelApp = `<a class="phone-app phone-flamel" href="Bienvenue.dc.html" aria-label="Ouvrir l’appli Flamel"><span class="phone-icon"><img src="${symbol}" alt=""><span class="phone-badge">1</span></span>Flamel</a>`;
   const signal = '<svg viewBox="0 0 54 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="28" y="1" width="22" height="10" rx="3" fill="none" stroke="#fff" stroke-width="1.2"/><rect x="30" y="3" width="15" height="6" rx="1.5"/><rect x="51" y="4" width="2" height="4" rx="1"/></svg>';
   screens.unshift({
@@ -700,17 +708,11 @@ function refineFlamelScreens(screens) {
     code: '\nclass Component extends DCLogic { renderVals() { return {}; } }\n',
   });
   get('accueil').tpl = get('accueil').tpl.replace('Passer le tutoriel · Menu général', 'Passer le tutoriel');
-  // Prise de photo du cours, juste avant la lecture par l'IA. « Envoyer » est le point de branchement de la partie technique.
+  // Prise de photo du cours, juste avant la lecture par l'IA.
   const camIcon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   screens.splice(screens.indexOf(get('scan')), 0, {
     file: 'Photo', id: 'photo', title: 'Prise de photo', group: 'Parcours élève',
     desc: 'L’élève photographie son cours page par page, ou importe une photo ou un PDF. Flamel repère la page, puis tout part à l’IA en un seul envoi.',
-    api: [
-      'Avant le premier envoi : session anonyme Supabase et profil (pseudonyme, âge, niveau).',
-      '« Envoyer » réduit les photos avec <code>shrinkPhotos</code>, puis transmet 1 à 10 photos ou 1 PDF, 4 Mo au total.',
-      'Route de Cyril (D-023) : <code>POST /api/course-packs</code>, champ <code>pages</code> répété, jeton de session en en-tête.',
-      'Détail et erreurs : <code>docs/maquettes/branchement-prise-photo.md</code>.',
-    ],
     tpl: `<div class="flamel-screen cam" data-screen-id="photo" data-world-id="{{worldId}}" data-world-style="{{assetStyle}}" style="{{worldThemeStyle}}">`
       + `<header class="cam-top"><a class="cam-icon" href="Menu.dc.html" aria-label="Fermer et revenir au menu">${camIcon('<path d="M6 6l12 12M18 6L6 18"/>')}</a><h1>Photographie ton cours</h1>`
       + `<button type="button" class="cam-icon" aria-pressed="{{flashOn}}" aria-label="Flash" onClick="{{toggleFlash}}">${camIcon('<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>')}</button></header>`
@@ -750,13 +752,6 @@ class Component extends DCLogic {
   // Les entrées « Réviser un cours » mènent d'abord à la prise de photo, et la lecture par l'IA y revient.
   screens.forEach((s) => { if (s.id !== 'photo' && s.id !== 'scan') s.tpl = s.tpl.replaceAll('href="Scan.dc.html"', 'href="Photo.dc.html"'); });
   get('scan').tpl = get('scan').tpl.replace('href="Main.dc.html" aria-label="Retour"', 'href="Photo.dc.html" aria-label="Retour à la prise de photo"');
-  get('scan').api = [
-    'Une seule requête, 25 à 35 s : l’écran joue ses étapes en animation, puis affiche les titres des notions reçues.',
-    'Réponse <code>{ ok: true, pack }</code>, ou <code>{ ok: false, code, message }</code> avec un message prêt à afficher.',
-    'Sans réponse au bout de 60 s, l’écran bascule sur le cours de démonstration Pythagore.',
-    'Le résultat est un <code>CoursePack</code> (<code>src/lib/contracts/course-pack.ts</code>) : chaque notion devient un habitant du QG.',
-    'Détail : <code>docs/maquettes/branchement-prise-photo.md</code>.',
-  ];
   for (const id of ['hub', 'combat']) get(id).tpl = get(id).tpl.replaceAll('fill="{{h}}"', 'style="fill: {{h}}"');
   const welcome = screens.find((s) => s.id === 'bienvenue');
   if (welcome) {
@@ -932,7 +927,7 @@ function mount(s, host) {
 }
 
 const nav = document.getElementById('nav'), navMain = document.getElementById('nav-main'), view = document.getElementById('view');
-navMain.innerHTML = '<a class="chip" href="#presentation">Découvrir</a><a class="chip" href="#parcours">Les aperçus</a><a class="chip" href="#ecrans">Écrans</a>';
+navMain.innerHTML = '<a class="chip" href="#presentation">Découvrir</a><a class="chip" href="#parcours">Parcours</a><a class="chip" href="#ecrans">Écrans</a>';
 // Sommaire de la présentation, repris dans la colonne de gauche.
 const toc = document.getElementById('nav-toc');
 toc.innerHTML = '<p class="side-label">Sommaire</p>' + [...document.getElementById('resume').content.querySelectorAll('.toc a')].map((a) => a.outerHTML).join('');
@@ -1130,13 +1125,6 @@ function focus(s) {
       seg.appendChild(a);
     });
     view.querySelector('.side .desc').after(box);
-  }
-  const api = s.api;
-  if (api) {
-    const note = document.createElement('details');
-    note.className = 'api-note';
-    note.innerHTML = '<summary>Branchement technique</summary><ul>' + api.map((line) => `<li>${line}</li>`).join('') + '</ul>';
-    view.querySelector('.side').appendChild(note);
   }
   // Légende dorée : rappelle que la maquette se manipule.
   const hint = document.createElement('p');

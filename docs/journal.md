@@ -3,6 +3,22 @@
 Une entrée par session de travail, la plus récente en haut.
 Chaque entrée raconte l'image du moment, ce qui a été fait, pourquoi, et ce qui a été corrigé en route.
 
+## 2026-12-06, la démo s’élargit sur PC (D-029)
+
+La PR #35 adapte les scènes, les leçons et la prise de photo aux écrans de PC, à partir de 1024 px, sans modifier la logique de jeu.
+Cyril a comparé neuf écrans téléphone avant et après, sans différence de pixels, et inspecté les vues 1280 × 800 et 1920 × 1080.
+La livraison reçoit une relecture indépendante du CSS, du contexte React et de l’accessibilité ; aucun défaut bloquant n’a été relevé.
+La synchronisation avec les derniers changements de `main` conserve le menu à portraits et les assets du logo.
+
+## 2026-12-06, matin, l'échappement HTML confié à une bibliothèque
+
+La PR #43 supprime `scripts/html-escape.js`, l'échappement maison que Regis classait en alerte critique.
+Les pages d'aperçu des univers utilisent maintenant `escape-html` 1.0.3, la bibliothèque d'Express, en dépendance de développement.
+Le gardien a régénéré `preview.html` et `maquette.html` avant et après, les fichiers sont identiques au caractère près.
+Lint, types, 346 tests, build et audit des dépendances sont verts, un relecteur indépendant n'a rien trouvé de bloquant.
+Deux faiblesses plus anciennes restent à traiter à part, une source de pack d'images acceptée sans `https://` dans `src/worlds/config.ts` et des couleurs insérées sans échappement dans `scripts/build-world-preview.ts`.
+La note Regis ne bouge qu'après un nouvel audit lancé depuis le portail.
+
 ## 2026-12-06, l’accueil explique l’aventure (D-028)
 
 La PR #40 remplace le résumé interne par une page de découverte : promesse courte, bouton vers la démo, trois étapes et aperçus interactifs des univers.

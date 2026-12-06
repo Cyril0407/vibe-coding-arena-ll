@@ -14,16 +14,17 @@ interface LessonScreenProps {
   initialAlternative?: boolean;
   onPractice?: () => void;
   practiceLabel?: string;
+  backLabel?: string;
   onBack: () => void;
 }
 
-export function LessonScreen({ notion, world, index, total, initialAlternative = false, onPractice, practiceLabel = "Reprendre la rencontre", onBack }: LessonScreenProps) {
+export function LessonScreen({ notion, world, index, total, initialAlternative = false, onPractice, practiceLabel = "Reprendre la rencontre", backLabel, onBack }: LessonScreenProps) {
   const [alternative, setAlternative] = useState(initialAlternative);
   const npc = teacherFor(world, index);
   return (
-    <div className={`flamel-screen ${styles.screen} ${styles.padded}`} data-screen-id="lecon" data-world-id={world.id} data-world-style={world.style}>
+    <div className={`flamel-screen ${styles.screen} ${styles.padded} ${styles.lessonScreen}`} data-screen-id="lecon" data-world-id={world.id} data-world-style={world.style}>
       <header className={styles.topbar}>
-        <button className={`fm-icon-btn ${styles.iconButton}`} aria-label={`Retour : ${world.vocab.hub}`} onClick={onBack}>‹</button>
+        <button className={`fm-icon-btn ${styles.iconButton}`} aria-label={backLabel ?? `Retour : ${world.vocab.hub}`} onClick={onBack}>‹</button>
         <strong className="fm-display">{npc.shortName}</strong>
         <span className={styles.small} aria-label={`Notion ${index + 1}${total ? ` sur ${total}` : ""}`}>{index + 1}{total ? `/${total}` : ""}</span>
       </header>
