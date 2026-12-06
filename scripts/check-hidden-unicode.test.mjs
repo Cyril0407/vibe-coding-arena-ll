@@ -12,6 +12,12 @@ describe("findHidden", () => {
   });
 });
 
+describe("les marques de sens oubliées", () => {
+  it("trouve la marque de lettre arabe, qui inverse aussi le sens du texte", () => {
+    expect(findHidden("c.ts", "const nom = \"a\u061Cb\";")).toEqual(["c.ts:1"]);
+  });
+});
+
 describe("le contrôle lui-même", () => {
   it("n'écrit aucun caractère caché en clair, ni dans son code ni dans son test", () => {
     const own = ["scripts/check-hidden-unicode.mjs", "scripts/check-hidden-unicode.test.mjs"];

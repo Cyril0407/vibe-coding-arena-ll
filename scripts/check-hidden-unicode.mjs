@@ -7,8 +7,8 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
-export const HIDDEN = /[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/u;
-const TEXT = /\.(?:[cm]?[jt]sx?|json|md|mdx|css|html|ya?ml|sql|sh|txt)$/u;
+export const HIDDEN = /[\u061C\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/u;
+const TEXT = /\.(?:[cm]?[jt]sx?|json|md|mdx|css|html|ya?ml|sql|sh|txt|svg|xml)$/u;
 
 /** Rend la liste « fichier:ligne » des caractères cachés trouvés dans un texte. */
 export function findHidden(file, text) {
