@@ -7,10 +7,16 @@ describe("parseDemoScreen", () => {
     expect(parseDemoScreen("orientation")).toBe("orientation");
   });
 
-  it("renvoie à l'accueil pour un écran absent, inconnu ou en pleine partie", () => {
+  it("ouvre aussi la leçon, le combat et la victoire, préparés sur la première notion", () => {
+    expect(parseDemoScreen("lesson")).toBe("lesson");
+    expect(parseDemoScreen("battle")).toBe("battle");
+    expect(parseDemoScreen("victory")).toBe("victory");
+  });
+
+  it("renvoie à l'accueil pour un écran absent ou inconnu", () => {
     expect(parseDemoScreen(undefined)).toBe("welcome");
     expect(parseDemoScreen("admin")).toBe("welcome");
-    expect(parseDemoScreen("battle")).toBe("welcome");
+    expect(parseDemoScreen("toString")).toBe("welcome");
   });
 });
 

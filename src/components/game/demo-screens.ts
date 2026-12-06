@@ -5,10 +5,10 @@ export const DEMO_SCREENS = [
 
 export type DemoScreen = (typeof DEMO_SCREENS)[number];
 
-/** Écrans qu'on peut ouvrir directement par l'adresse, par exemple depuis la présentation. */
-const LINKABLE: readonly DemoScreen[] = ["welcome", "worlds", "tutorial", "new-player", "menu", "scan", "flamel", "player", "village", "orientation"];
+/** Écrans qu'on peut ouvrir directement par l'adresse, par exemple depuis le téléphone de la présentation. */
+const LINKABLE: readonly DemoScreen[] = DEMO_SCREENS;
 
-/** Lit le paramètre `screen` de l'adresse ; un écran inconnu ou en cours de partie renvoie à l'accueil. */
+/** Lit le paramètre `screen` de l'adresse ; un écran inconnu renvoie à l'accueil. */
 export function parseDemoScreen(value: string | undefined): DemoScreen {
   return LINKABLE.find((screen) => screen === value) ?? "welcome";
 }

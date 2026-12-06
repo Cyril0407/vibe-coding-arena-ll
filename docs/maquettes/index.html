@@ -116,6 +116,9 @@ dialog.pc-pop[open]{animation:pc-pop-in .22s cubic-bezier(.2,.7,.2,1)}
 /* Téléphones */
 .stage{position:relative;width:var(--cw);height:var(--ch);overflow:hidden;border-radius:32px;background:#07080F;box-shadow:0 0 0 1px var(--line),0 24px 48px rgba(0,0,0,.45)}
 .stage>.scr{position:absolute;left:0;top:0;transform-origin:0 0}
+/* Écrans servis par la vraie appli (/demo) dans le téléphone et la fenêtre PC */
+.scr>.app-frame{display:block;width:100%;height:844px;border:0;background:#07080F}
+.scr.is-pc>.app-frame{height:800px}
 
 /* Vue d'ensemble */
 section.grp{display:flex;flex-direction:column;gap:24px;margin-bottom:48px}
@@ -888,7 +891,35 @@ function build(node, ctx, out) {
   node.childNodes.forEach((n) => build(n, ctx, el));
   out.appendChild(el);
 }
+// Le téléphone de la présentation affiche la vraie appli (/demo) pour chaque écran qu'elle possède.
+// Le téléphone de l'élève, la prise de photo, la carte, l'erreur en combat et l'espace prof restent dessinés.
+// Hors du site (maquette ouverte en local), tous les écrans restent ceux de la maquette.
+const APP_SCREENS = {
+  bienvenue: ['welcome'], main: ['worlds'], accueil: ['tutorial'], 'creation-profil': ['new-player'], menu: ['menu'],
+  scan: ['scan'], hub: ['village'], 'hub-licorne': ['village', 'licorne'], lecon: ['lesson'], combat: ['battle'],
+  victoire: ['victory'], profil: ['player'], flamel: ['flamel'], orientation: ['orientation'], interet: ['orientation'], questionnaire: ['orientation'],
+};
+const APP_BASE = /^https?:$/.test(location.protocol) && location.pathname.startsWith('/worlds/') ? new URL('/demo', location.origin) : null;
+function appUrl(s) {
+  const target = APP_BASE && Object.hasOwn(APP_SCREENS, s.id) ? APP_SCREENS[s.id] : null;
+  if (!target) return null;
+  const url = new URL(APP_BASE);
+  url.searchParams.set('screen', target[0]);
+  url.searchParams.set('world', target[1] || document.getElementById('flamel-world-select')?.value || 'hantee');
+  return url.href;
+}
+function mountApp(s, host, src) {
+  const frame = document.createElement('iframe');
+  frame.className = 'app-frame';
+  frame.src = src;
+  frame.title = `Appli Flamel : ${s.title}`;
+  // Les vignettes du parcours ne chargent l'appli qu'à l'approche de l'écran.
+  frame.loading = host.closest('.card') ? 'lazy' : 'eager';
+  host.replaceChildren(frame);
+}
 function mount(s, host) {
+  const appSrc = appUrl(s);
+  if (appSrc) { mountApp(s, host, appSrc); return; }
   const tpl = new DOMParser().parseFromString('<body>' + s.tpl + '</body>', 'text/html').body;
   const inst = new s.cls({});
   mountFlamelMockup(s, inst);
@@ -1197,10 +1228,19 @@ function route() {
   requestAnimationFrame(syncArrows);
   if (s) window.scrollTo(0, 0);
 }
+function stepScreen(key) {
+  if (key === 'ArrowRight') location.hash = 'ecran-' + SCREENS[(current.index + 1) % SCREENS.length].id;
+  if (key === 'ArrowLeft') location.hash = 'ecran-' + SCREENS[(current.index - 1 + SCREENS.length) % SCREENS.length].id;
+}
 document.addEventListener('keydown', (e) => {
   if (!current || e.defaultPrevented || e.target.closest('input,select,textarea,button,[role=radio],[role=radiogroup],[contenteditable=true]')) return;
-  if (e.key === 'ArrowRight') location.hash = 'ecran-' + SCREENS[(current.index + 1) % SCREENS.length].id;
-  if (e.key === 'ArrowLeft') location.hash = 'ecran-' + SCREENS[(current.index - 1 + SCREENS.length) % SCREENS.length].id;
+  stepScreen(e.key);
+});
+// Flèches tapées dans l'appli du téléphone (même origine) : on change d'écran comme depuis la page.
+window.addEventListener('message', (e) => {
+  if (e.origin !== location.origin || e.data?.type !== 'flamel-arrow' || !current) return;
+  if (document.querySelector('dialog.pc-pop[open]')) return;
+  stepScreen(e.data.key);
 });
 // Flèches de part et d'autre des onglets d'écrans : défilement d'un écran de large, estompées au bout.
 const arrows = [...document.querySelectorAll('#nav-bar .nav-arrow')];
