@@ -10,6 +10,13 @@ La documentation distingue désormais l’accueil de démonstration et le parcou
 La largeur du quiz est bornée à 720 px sur PC, sans changer sa disposition téléphone.
 Ces corrections reprennent le travail du commit `221a062`, adapté au nouvel accueil de la PR #49, pour permettre le nettoyage de l’ancienne branche de démo courte.
 
+## 2026-12-06, les scripts et le dossier du pitch sont livrés
+
+La PR #20 rassemble les scripts de battle et de finale, le dossier et son PDF de 19 pages, la stratégie de marché et la planche choisie par Pierre.
+Une relecture indépendante confronte les faits techniques au code, les hypothèses économiques aux formulations et le PDF à sa source ; aucun défaut bloquant n’est relevé.
+L’index précise l’URL `mode=full&world=hantee` pour répéter le scénario écrit, distinct de l’accueil de l’application livré avec la PR #49.
+Les prix et les premiers essais utilisateurs restent des propositions ; aucune nouvelle décision produit n’est prise par cette livraison.
+
 ## 2026-12-06, la démo s’élargit sur PC (D-029)
 
 La PR #35 adapte les scènes, les leçons et la prise de photo aux écrans de PC, à partir de 1024 px, sans modifier la logique de jeu.
