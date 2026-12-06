@@ -219,3 +219,14 @@ La base Supabase est à Paris (`eu-west-3`), chaque envoi de cours fait une diza
 Le gain de temps est faible, environ une demi-seconde par envoi, la raison principale est la protection des données.
 Écarté, rester à Washington (aucun risque technique, mais les données des élèves transitent hors d'Europe).
 
+## D-027, une photo d'objet devient une aventure sur l'objet, une photo de personne reste refusée
+
+Date, 2026-12-06. Auteur, Cyril. Statut, validée.
+En production, la photo d'un cookie donnait une aventure de mathématiques sans rapport, un piège qu'un membre du jury pouvait tenter en direct.
+Le pack porte désormais un champ `source`, qui dit ce que montre le document, un cours, un objet nommé (`objectName`, par exemple « un cookie ») ou une personne.
+Ce champ est obligatoire dans la forme imposée à Claude, et optionnel dans le contrat, pour qu'un pack enregistré avant reste lisible comme un cours.
+Le nom de l'objet suit les règles de tout texte du pack (D-019), 40 caractères au plus, sur une seule ligne, sans lien, sans balise, sans caractère invisible ni autre écriture.
+Pour un objet, Claude écrit le pack sur l'objet lui-même, ce qu'un élève de son niveau peut en apprendre de vrai, jamais des notions inventées. L'écran demande à l'élève s'il veut quand même jouer. S'il accepte, le pack est déjà prêt, sans second appel. S'il refuse, il revient à la prise de photo.
+Pour une personne, le serveur arrête au premier tour, jette le pack sans le corriger ni l'enregistrer, et rend `person_photo` avec un message fixe qui ne décrit jamais la personne.
+Écartés, un premier appel court pour classer la photo puis un second pour le pack (25 à 40 s d'attente en plus quand l'élève accepte, pour économiser environ 0,05 $ sur les seuls refus), et le refus de tout ce qui n'est pas un cours (l'objet photographié est une vraie occasion d'apprendre).
+

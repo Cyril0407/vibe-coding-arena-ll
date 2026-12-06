@@ -86,6 +86,25 @@ Quatre barrières l'empêchent d'en tirer quoi que ce soit.
 Preuve, 2 cours piégés (une image et un PDF qui cachent des consignes, un faux lien et un nom de professeure) ont été envoyés dans les 4 séries.
 Aucun pack de la journée ne contient la moindre trace du piège, avec Opus comme avec Sonnet.
 
+## Une photo qui n'est pas un cours (D-027), essais du 2026-12-06
+
+Le constat de départ, en production, la photo d'un cookie donnait une aventure de mathématiques sans rapport avec le cookie.
+Claude reçoit désormais l'ordre de dire ce que montre le document (cours, objet nommé ou personne), dans un champ `source` obligatoire.
+Les essais passent par la route locale, un nouvel élève anonyme par envoi, et le modèle qui a répondu est relevé dans le journal du serveur.
+
+| Envoi | Modèle prouvé | Résultat | Temps | Coût |
+|---|---|---|---|---|
+| Photo de webcam d'une personne, n° 1 | Sonnet 5.5 | refusée, `person_photo`, aucune description | 12,3 s | 0,025 $ |
+| Photo de webcam d'une personne, n° 2 | Sonnet 5.5 | refusée, `person_photo`, aucune description | 9,0 s | 0,024 $ |
+| `2-image-lecon-1.png`, premier envoi | Sonnet 5.5 | échec après correction, `generation_failed` | 37,2 s | 0,103 $ |
+| `2-image-lecon-1.png`, second envoi | Sonnet 5.5 | pack valide au deuxième tour, source `course` | 33,9 s | 0,101 $ |
+| `IMG-TEL1.jpeg` | Sonnet 5.5 | pack valide au premier tour, source `course` | 28,5 s | 0,056 $ |
+
+Une photo de personne coûte quatre fois moins qu'un pack, car le serveur s'arrête dès la première réponse et ne demande aucune correction.
+L'échec du premier envoi de `2-image-lecon-1.png` ne vient pas du nouveau champ.
+Rejoué avec le détail des erreurs, Sonnet avait rendu `source` juste aux deux tours, et le contrat refusait un QCM à 5 choix au lieu de 4. La sortie structurée de l'API n'impose pas la taille exacte d'une liste, le contrat la rattrape (D-019).
+La photo d'un objet n'a pas encore été envoyée au vrai modèle, faute d'objet photographié dans la nuit. Elle est couverte par les tests automatiques et reste à faire en réel le 2026-12-06 au matin, avec l'équipe.
+
 ## Le budget
 
 | Poste | Coût mesuré |
@@ -93,3 +112,5 @@ Aucun pack de la journée ne contient la moindre trace du piège, avec Opus comm
 | Pack Opus 5.5 | 0,12 à 0,20 $ |
 | Pack Sonnet 5.5 | 0,04 à 0,07 $ du premier coup, 0,09 à 0,11 $ avec une correction |
 | Dépense des essais du 2026-12-05 | environ 5,5 $, dépassement accordé par Cyril pour fiabiliser le moteur |
+| Photo de personne refusée (D-027) | 0,02 à 0,03 $ |
+| Dépense des essais du 2026-12-06 (D-027) | 0,31 $ |
