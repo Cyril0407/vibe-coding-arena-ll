@@ -6,6 +6,8 @@ export type ChatMessage = Anthropic.Beta.BetaMessageParam;
 
 /** Ce que rend un appel au modèle, réduit à ce dont la génération a besoin. */
 export type ModelReply = {
+  /** Le modèle qui a vraiment répondu (message.model), il peut différer du modèle demandé après une bascule. */
+  model: string;
   stopReason: string;
   /** Le texte du modèle qui a répondu en dernier, sans celui d'un modèle remplacé en cours de route. */
   text: string;
@@ -18,6 +20,8 @@ export type CourseModel = {
 };
 
 export type GenerationMeta = {
+  /** Le modèle de la dernière réponse, relevé pour prouver chaque essai (D-025). */
+  model: string | null;
   attempts: number;
   inputTokens: number;
   outputTokens: number;
@@ -90,7 +94,7 @@ export async function generateCoursePack(input: {
   const now = input.now ?? Date.now;
   const startedAt = now();
   const messages: ChatMessage[] = [buildCourseMessage(input.pages, input.audience.level)];
-  const meta = { attempts: 0, inputTokens: 0, outputTokens: 0 };
+  const meta: Omit<GenerationMeta, "costUsd" | "durationMs"> = { model: null, attempts: 0, inputTokens: 0, outputTokens: 0 };
 
   const finish = (outcome: GenerationOutcome): GenerationResult => {
     const costUsd = (meta.inputTokens * PRICE_PER_MILLION.input + meta.outputTokens * PRICE_PER_MILLION.output) / 1_000_000;
@@ -103,6 +107,7 @@ export async function generateCoursePack(input: {
     while (meta.attempts < MAX_ATTEMPTS) {
       const reply = await input.model.send(messages, { timeoutMs: TOTAL_BUDGET_MS - (now() - startedAt) });
       meta.attempts += 1;
+      meta.model = reply.model;
       meta.inputTokens += reply.usage.inputTokens;
       meta.outputTokens += reply.usage.outputTokens;
 

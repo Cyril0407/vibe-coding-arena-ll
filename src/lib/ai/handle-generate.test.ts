@@ -6,7 +6,7 @@ import type { GenerationResult } from "./generate-course-pack";
 
 const MB = 1024 * 1024;
 const STUDENT = "11111111-1111-1111-1111-111111111111";
-const meta = { attempts: 1, inputTokens: 9000, outputTokens: 4000, costUsd: 0.116, durationMs: 1 };
+const meta = { model: "claude-sonnet-5-5", attempts: 1, inputTokens: 9000, outputTokens: 4000, costUsd: 0.116, durationMs: 1 };
 
 const pdfFile = (body = "%PDF-1.7 un cours de maths") => new File([body], "cours.pdf", { type: "application/pdf" });
 

@@ -7,6 +7,7 @@ const audience = { age: 14, level: "3e" };
 const usage = { inputTokens: 9000, outputTokens: 4000 };
 
 const reply = (body: unknown, stopReason = "end_turn"): ModelReply => ({
+  model: "claude-sonnet-5-5",
   stopReason,
   text: typeof body === "string" ? body : JSON.stringify(body),
   usage,
@@ -124,7 +125,7 @@ describe("generateCoursePack", () => {
   it("reports the tokens and the cost of every attempt", async () => {
     const model = scriptedModel([reply(trapped()), reply(pythagorasPack)]);
     const result = await generateCoursePack({ model, pages, audience });
-    expect(result.meta).toMatchObject({ attempts: 2, inputTokens: 18_000, outputTokens: 8_000 });
+    expect(result.meta).toMatchObject({ model: "claude-sonnet-5-5", attempts: 2, inputTokens: 18_000, outputTokens: 8_000 });
     expect(result.meta.costUsd).toBeCloseTo(0.116, 3);
   });
 });

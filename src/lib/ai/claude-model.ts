@@ -57,6 +57,7 @@ export function createClaudeModel(client = new Anthropic({ maxRetries: 0 })): Co
         .finalMessage();
 
       return {
+        model: message.model,
         stopReason: message.stop_reason ?? "unknown",
         text: finalText(message.content),
         usage: { inputTokens: message.usage.input_tokens, outputTokens: message.usage.output_tokens },
