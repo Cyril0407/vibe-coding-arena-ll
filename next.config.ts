@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
-      // La présentation (/worlds/maquette.html, même origine) affiche l'appli de démo dans son téléphone.
+      // La présentation (page d'accueil, même origine) affiche l'appli de démo dans son téléphone.
       // Seul /demo s'ouvre dans un cadre, et uniquement depuis le site lui-même.
       { source: "/demo", headers: [
         { key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -25,9 +25,15 @@ const nextConfig: NextConfig = {
       ] },
     ];
   },
+  // La page d'accueil est la présentation de Flamel, un seul fichier statique.
+  async rewrites() {
+    return { beforeFiles: [{ source: "/", destination: "/presentation/flamel.html" }], afterFiles: [], fallback: [] };
+  },
   async redirects() {
-    if (process.env.VERCEL_ENV !== "production") return [];
-    return workshopPages.map((source) => ({ source, destination: "/worlds/maquette.html", permanent: false }));
+    // Ancienne adresse de la présentation : les liens déjà partagés gardent leur ?world=… et leur #écran.
+    const moved = [{ source: "/worlds/maquette.html", destination: "/", permanent: true }];
+    if (process.env.VERCEL_ENV !== "production") return moved;
+    return [...moved, ...workshopPages.map((source) => ({ source, destination: "/", permanent: false }))];
   },
   cacheComponents: true,
   partialPrefetching: true,

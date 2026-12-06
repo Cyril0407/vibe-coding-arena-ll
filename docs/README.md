@@ -16,7 +16,7 @@ Ce dossier est tenu à jour à chaque fusion sur `main`, il montre le travail de
 | Vérifier la protection du code et des données | [La sécurité](securite.md) et [le RGPD](rgpd.md) |
 | Comprendre un mot du projet | [Le lexique](lexique.md) |
 | Voir la démo telle qu'elle tourne en ligne | [Les captures réelles sur téléphone](images/demo-telephone.jpg) |
-| Voir les écrans avant le code | [Les maquettes en images](images/parcours-eleve.jpg), [la maquette interactive](maquettes/index.html) et [la spécification du jeu](specification/quetes-de-savoir.md) |
+| Voir les écrans avant le code | [Les maquettes en images](images/parcours-eleve.jpg), [la présentation interactive](../public/presentation/flamel.html), page d’accueil du site et [la spécification du jeu](specification/quetes-de-savoir.md) |
 
 ## Comment l'équipe travaille
 

@@ -24,7 +24,7 @@
   - plan stratégique de l'équipe : `docs/plan-strategie.md` ;
   - roadmap : **à écrire par l'équipe** ;
   - état applicatif : **emplacement à définir** ;
-  - maquettes : `docs/maquettes/index.html` (écrans interactifs, dont l'accueil, le menu général et les entretiens avec Flamel et Sybille) ; le prompt d'assets Codex `prompt-codex-assets.md` reste **à rapatrier**.
+  - maquettes : `public/presentation/flamel.html` (écrans interactifs, dont l'accueil, le menu général et les entretiens avec Flamel et Sybille) ; le prompt d'assets Codex `prompt-codex-assets.md` reste **à rapatrier**.
 - **Liens externes** : page d'équipe avec les maquettes (artifact « Quêtes de Savoir – maquettes ») et canevas modifiable (artifact « Maquettes – Jeu d'aventure éducatif IA »).
 
 ---
@@ -117,7 +117,7 @@ Le menu général propose deux accès directs : **« Parler à Flamel »** et **
 
 **Entretien avec Sybille — explorer son orientation** : accès aux conseils fondés sur le profil, à l'exploration d'un centre d'intérêt exprimé librement et au QCM facultatif détaillés au § 10.
 
-**Maquettes HTML** : `docs/maquettes/index.html` doit présenter l'écran d'accueil, le menu général avec les deux accès directs, l'entretien avec Flamel et les parcours de Sybille (conseils à partir du profil, échange sur un centre d'intérêt, QCM et pistes affinées). Les actions et les retours au menu sont navigables dans la maquette.
+**Maquettes HTML** : `public/presentation/flamel.html` doit présenter l'écran d'accueil, le menu général avec les deux accès directs, l'entretien avec Flamel et les parcours de Sybille (conseils à partir du profil, échange sur un centre d'intérêt, QCM et pistes affinées). Les actions et les retours au menu sont navigables dans la maquette.
 
 | Écran de la maquette | Accès dans le HTML |
 |---|---|
@@ -222,7 +222,7 @@ Trois jokers :
 
 Un univers est un **fichier JSON sans IA** accompagné de ses assets (sprites SVG, musiques, sons). Ajouter un univers = ajouter un JSON et ses assets, sans code.
 
-**Présentation des univers** : dans le même HTML que les maquettes, `docs/maquettes/index.html#univers`. Les huit univers sont réunis sur un écran, sous forme de vignettes avec leur décor de QG et quelques personnages. Un clic sélectionne l'univers et ouvre son QG dans les maquettes. Cette vue simple remplace la planche comparative séparée.
+**Présentation des univers** : dans le même HTML que les maquettes, `public/presentation/flamel.html#univers`. Les huit univers sont réunis sur un écran, sous forme de vignettes avec leur décor de QG et quelques personnages. Un clic sélectionne l'univers et ouvre son QG dans les maquettes. Cette vue simple remplace la planche comparative séparée.
 
 ### 6.1 Système d'assets
 

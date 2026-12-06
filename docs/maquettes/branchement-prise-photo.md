@@ -1,6 +1,6 @@
 # Branchement de la prise de photo
 
-Les écrans sont dans les maquettes, `docs/maquettes/index.html` : écran 7 « Prise de photo », écran 8 « Lecture par l'IA », puis écran 9 « Le QG ».
+Les écrans sont dans les maquettes, `public/presentation/flamel.html` (page d’accueil du site) : écran 7 « Prise de photo », écran 8 « Lecture par l'IA », puis écran 9 « Le QG ».
 Sur chacun, le bloc « Branchement technique » résume ce qui suit.
 
 La route est celle de Cyril, décision D-023 du 2026-12-05 (`docs/decisions.md`), construite sur `feat/ai-engine` (PR #21).
