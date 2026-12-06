@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "
 import { join, relative, sep } from "node:path";
 import { XMLValidator } from "fast-xml-parser";
 import { pngDimensions } from "./world-image.js";
-import { escapeHtml as escape } from "./html-escape.js";
+import escape from "escape-html";
 
 const root = join(process.cwd(), "public/worlds");
 const themes: Record<string, string> = {

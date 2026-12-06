@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import type { WorldConfig } from "../src/worlds/index";
 import { pngDimensions } from "./world-image.js";
 import { worldConfigFiles } from "./world-configs.js";
-import { escapeHtml as escape } from "./html-escape.js";
+import escape from "escape-html";
 import { inspectWorld } from "./world-validation.ts";
 import type { WorldReport } from "./world-validation.ts";
 import { parseAvailableWorlds } from "../src/worlds/config.ts";
