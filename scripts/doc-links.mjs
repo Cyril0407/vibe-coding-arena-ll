@@ -9,7 +9,8 @@ import { pathToFileURL } from "node:url";
 export const PREFIX = "Flamel - ";
 export const REPO_URL = "https://github.com/Cyril0407/vibe-coding-arena-ll";
 
-const LINK = /(!?\[[^\]]*\])\(([^)\s]+)\)/g;
+// Le libellé exclut « [ » et la cible exclut « ( », chaque tentative s'arrête donc au crochet suivant, sans retour en arrière coûteux.
+const LINK = /(!?\[[^[\]]*\])\(([^()\s]+)\)/g;
 const EXTERNAL = /^[a-z][a-z0-9+.-]*:/i;
 
 /** Nom de la copie à plat d'un fichier de docs/, par exemple « Flamel - schemas, README.md ». */

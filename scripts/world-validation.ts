@@ -350,7 +350,7 @@ export async function inspectWorld(root: string, filename: string): Promise<Worl
   const todoFile = path.join(directory, "TODO.md");
   if (existsSync(todoFile)) await attempt(async () => {
     const todo = await readFile(todoFile, "utf8");
-    assert(!/^-\s*\[\s*\]|À REMPLACER/gmi.test(todo), "TODO.md : assets bouchons ou tâches encore à remplacer.");
+    assert(!/(?:^-\s*\[\s*\])|(?:À REMPLACER)/gmi.test(todo), "TODO.md : assets bouchons ou tâches encore à remplacer.");
   });
   report.missingAssets = [...new Set(report.missingAssets)];
   report.issues = [...new Set(report.issues)];

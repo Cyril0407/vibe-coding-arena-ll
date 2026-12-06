@@ -4,6 +4,7 @@ import {
   createLiveClient,
   createMockClient,
   demoCourseResult,
+  resultNotice,
   getCoursePackClient,
   isLiveCourseMode,
   getErrorAction,
@@ -82,6 +83,7 @@ describe("response validation and error actions", () => {
     ["not_signed_in", "reconnect"],
     ["profile_missing", "profile"],
     ["rate_limited", "demo"],
+    ["person_photo", "photo"],
     ["generation_failed", "retry-or-demo"],
     ["new_server_error", "retry-or-demo"],
     ["toString", "retry-or-demo"],
@@ -91,6 +93,20 @@ describe("response validation and error actions", () => {
     const response = { ok: false, code, message: "Message exact reçu du serveur." };
     expect(getErrorAction(code)).toBe(action);
     expect(validateCoursePackResult(response)).toEqual(response);
+  });
+
+  it("never lets a pack flagged as a photo of a person reach the screens (D-027)", () => {
+    const person = success();
+    expect(validateCoursePackResult({ ...person, pack: { ...person.pack, source: { kind: "person" } } }))
+      .toMatchObject({ ok: false, code: "generation_failed" });
+  });
+
+  it("tells a student who sends the same object again that the adventure, not the course, was ready (D-027)", () => {
+    const course = { ...success(), ok: true as const };
+    const object = { ...course, pack: { ...course.pack, source: { kind: "object" as const, objectName: "un cookie" } } };
+    expect(resultNotice(object, false, true)).toBe("Ton aventure était déjà prête.");
+    expect(resultNotice(course, false, true)).toBe("Ton cours était déjà prêt.");
+    expect(resultNotice({ ...course, cached: false }, false, true)).toBe("");
   });
 
   it("rejects an invalid pack as generation_failed", () => {
