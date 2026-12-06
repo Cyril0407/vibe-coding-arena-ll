@@ -54,6 +54,8 @@ Les scripts approuvés par Pierre sont intégrés mot pour mot aux sections 4 à
 
 Le scénario préparé est Pythagore dans le Manoir hanté, avec un cours d'exemple explicitement annoncé comme préchargé. Il comprend une erreur volontaire sur l'hypoténuse, le retour à l'explication et un nouvel essai. Le dossier contient aussi la variante d'introduction pour les mêmes jurés et la phrase exacte de bascule vers la vidéo de secours.
 
+**URL pour suivre les scripts des sections 4 à 6 et du PDF :** ouvrir le [parcours complet dans le Manoir hanté](https://flamel-seven.vercel.app/demo?mode=full&world=hantee), puis choisir « Essayer le cours de démonstration » et « Rejoindre le QG ». L'adresse `/demo` ouvre désormais l'accueil de l'application avec choix d'univers, profil de démonstration et menu ; son parcours préparé propose un combat puis l'orientation avec Sybille. Ses étapes et ses boutons diffèrent du scénario écrit.
+
 Avant le passage, vérifier sur la version exacte du MVP l'import du cours, les contenus générés, la correction, la progression et le parcours de secours. Nommer clairement ce qui est fonctionnel, préchargé, maquetté ou envisagé. L'audit produit du dossier est daté et conserve ses références de commits ; il ne constitue pas une attestation de l'état actuel du déploiement.
 
 Le cadrage sur les familles, le prix de 6,99 euros par mois et par enfant et le pilote de dix familles restent des **propositions à confirmer avec l'équipe**. Les calculs de marge restent une simulation, à distinguer des coûts mesurés dans les essais IA ; aucun résultat pédagogique ou commercial n'est présenté comme acquis.
