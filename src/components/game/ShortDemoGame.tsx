@@ -25,6 +25,9 @@ import { worldThemeStyle } from "./world-theme";
 import styles from "./demo.module.css";
 
 const SAMPLE_PLAYER: DemoPlayer = { nickname: "Lina", age: 14, level: "3e" };
+/** XP affichée sur la victoire quand on l'ouvre directement, sans avoir joué le combat. */
+const SAMPLE_VICTORY_XP = 60;
+const FIRST_NOTION_ID = pythagorasPack.notions[0].id;
 
 /** Parcours de démonstration complet de l'appli, sans compte ni appel à l'IA. */
 export function ShortDemoGame({ worlds, initialWorldId, initialScreen }: {
@@ -38,25 +41,41 @@ export function ShortDemoGame({ worlds, initialWorldId, initialScreen }: {
   const [screen, setScreen] = useState<DemoScreen>(startScreen);
   const [player, setPlayer] = useState<DemoPlayer | null>(screenNeedsPlayer(startScreen) ? SAMPLE_PLAYER : null);
   const [notionIndex, setNotionIndex] = useState(0);
-  const [learned, setLearned] = useState<string[]>([]);
-  const [battle, setBattle] = useState<BattleState | null>(null);
+  const [learned, setLearned] = useState<string[]>(["lesson", "battle", "victory"].includes(startScreen) ? [FIRST_NOTION_ID] : []);
+  const [battle, setBattle] = useState<BattleState | null>(() => startScreen === "battle" ? createBattleState() : null);
   const [battleKey, setBattleKey] = useState(0);
-  const [battleWon, setBattleWon] = useState(false);
+  const [battleWon, setBattleWon] = useState(startScreen === "victory");
   const [review, setReview] = useState(false);
-  const [xp, setXp] = useState(0);
+  const [xp, setXp] = useState(startScreen === "victory" ? SAMPLE_VICTORY_XP : 0);
   const completed = useRef(false);
   const surface = useRef<HTMLDivElement>(null);
+  const leftStartScreen = useRef(false);
   const world = worlds.find((entry) => entry.id === worldId) ?? worlds[0];
   const notion = pythagorasPack.notions[notionIndex];
 
   useEffect(() => {
+    // Dans le téléphone de la présentation, l'appli ne prend pas le focus de la page à son ouverture.
+    if (screen !== startScreen) leftStartScreen.current = true;
+    if (!leftStartScreen.current && window.self !== window.top) return;
     window.scrollTo({ top: 0, behavior: "instant" });
     const heading = surface.current?.querySelector<HTMLElement>("h1");
     if (heading) {
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
     }
-  }, [screen]);
+  }, [screen, startScreen]);
+
+  useEffect(() => {
+    if (window.self === window.top) return;
+    // Dans le téléphone de la présentation, les flèches gauche et droite continuent de changer d'écran.
+    function forwardArrow(event: KeyboardEvent) {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      if (event.target instanceof Element && event.target.closest("input, select, textarea, [contenteditable=true]")) return;
+      window.parent.postMessage({ type: "flamel-arrow", key: event.key }, window.location.origin);
+    }
+    window.addEventListener("keydown", forwardArrow);
+    return () => window.removeEventListener("keydown", forwardArrow);
+  }, []);
 
   if (!world) return <p>Aucun univers prêt à jouer.</p>;
   const nickname = player?.nickname ?? SAMPLE_PLAYER.nickname;

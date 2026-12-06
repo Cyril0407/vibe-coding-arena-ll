@@ -15,7 +15,15 @@ const workshopPages = ["/worlds/preview.html", "/worlds/packs.html", "/worlds/:w
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // La présentation (/worlds/maquette.html, même origine) affiche l'appli de démo dans son téléphone.
+      // Seul /demo s'ouvre dans un cadre, et uniquement depuis le site lui-même.
+      { source: "/demo", headers: [
+        { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+      ] },
+    ];
   },
   async redirects() {
     if (process.env.VERCEL_ENV !== "production") return [];
