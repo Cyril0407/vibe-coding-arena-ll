@@ -298,4 +298,8 @@ describe("coursePackSchema, the source of the pack (D-027)", () => {
   it("rejects an unknown kind of source", () => {
     expect(accepts(withSource({ kind: "recette" }))).toBe(false);
   });
+
+  it("never accepts a pack made from a photo of a person, wherever it comes from (cache, save, screen)", () => {
+    expect(accepts(withSource({ kind: "person" }))).toBe(false);
+  });
 });

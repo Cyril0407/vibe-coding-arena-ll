@@ -272,7 +272,14 @@ function checkIntegrity(pack: PackShape, ctx: z.RefinementCtx): void {
   }
 }
 
-export const coursePackSchema = packShape.superRefine(checkIntegrity);
+/** Un pack fait d'une photo de personne n'est jamais gardé ni affiché (D-027) : le contrat le refuse au cache, à la reprise et à l'écran. */
+export const coursePackSchema = packShape.superRefine((pack, ctx) => {
+  if (pack.source?.kind === "person") {
+    ctx.addIssue({ code: "custom", message: "Une photo de personne ne devient jamais un pack", path: ["source"] });
+    return;
+  }
+  checkIntegrity(pack, ctx);
+});
 
 /** La forme imposée à Claude : la source y est obligatoire, pour qu'il dise toujours ce que montre la photo. */
 export const generatedCoursePackSchema = packShape.extend({ source: courseSourceSchema }).superRefine(checkIntegrity);

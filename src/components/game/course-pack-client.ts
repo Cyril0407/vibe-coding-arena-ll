@@ -1,4 +1,4 @@
-import { parseCoursePack, type CoursePack } from "../../lib/contracts/course-pack";
+import { objectNameOf, parseCoursePack, type CoursePack } from "../../lib/contracts/course-pack";
 import { pythagorasPack } from "../../lib/contracts/course-pack.example";
 
 export type Audience = CoursePack["audience"];
@@ -48,9 +48,15 @@ export function validateCoursePackResult(value: unknown): CoursePackResult {
     return generationFailed();
   }
   const parsed = parseCoursePack(value.pack);
-  // The server never sends a pack made from a photo of a person (D-027), a pack that claims it is refused here too.
-  if (parsed.ok && parsed.pack.source?.kind === "person") return generationFailed();
   return parsed.ok ? { ok: true, packId: value.packId, pack: parsed.pack, cached: value.cached } : generationFailed();
+}
+
+/** The line shown under the scan screen. An object photographed again is not "your course" (D-027). */
+export function resultNotice(result: Extract<CoursePackResult, { ok: true }>, usedFallback: boolean, isLive: boolean): string {
+  if (usedFallback) return "L’attente a dépassé deux minutes : l’aventure continue avec le cours de démonstration Pythagore.";
+  if (!isLive) return "Cours de démonstration · Pythagore";
+  if (!result.cached) return "";
+  return objectNameOf(result.pack) ? "Ton aventure était déjà prête." : "Ton cours était déjà prêt.";
 }
 
 export function demoCourseResult(audience: Audience): CoursePackResult {
