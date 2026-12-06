@@ -230,3 +230,12 @@ Pour un objet, Claude écrit le pack sur l'objet lui-même, ce qu'un élève de 
 Pour une personne, le serveur arrête au premier tour, jette le pack sans le corriger ni l'enregistrer, et rend `person_photo` avec un message fixe qui ne décrit jamais la personne.
 Écartés, un premier appel court pour classer la photo puis un second pour le pack (25 à 40 s d'attente en plus quand l'élève accepte, pour économiser environ 0,05 $ sur les seuls refus), et le refus de tout ce qui n'est pas un cours (l'objet photographié est une vraie occasion d'apprendre).
 
+
+## D-028, un accueil public pour découvrir Flamel
+
+Date, 2026-12-06. Auteur, demande utilisateur. Statut, validée.
+La présentation publique explique ce que Flamel apporte au visiteur : transformer son cours en aventure, apprendre avec les habitants et réviser dans les défis.
+L’action principale ouvre la démo jouable ; les aperçus et les univers permettent de découvrir l’expérience.
+Les règles détaillées, la chaîne IA, les choix techniques et les fonctions prévues restent dans la spécification ; son §3.4 fixe le rôle de cette page de découverte.
+Le planning, la répartition des tâches, les réponses au jury et le scénario de démonstration restent dans les documents de l’équipe.
+Écarté, présenter le résumé interne du projet comme une page d’accueil, car le visiteur doit comprendre l’expérience et pouvoir l’essayer.

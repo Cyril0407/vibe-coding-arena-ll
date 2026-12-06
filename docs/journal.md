@@ -3,6 +3,14 @@
 Une entrée par session de travail, la plus récente en haut.
 Chaque entrée raconte l'image du moment, ce qui a été fait, pourquoi, et ce qui a été corrigé en route.
 
+## 2026-12-06, l’accueil explique l’aventure (D-028)
+
+La PR #40 remplace le résumé interne par une page de découverte : promesse courte, bouton vers la démo, trois étapes et aperçus interactifs des univers.
+Les détails de conception restent dans la spécification et le plan stratégique, avec les fonctions professeur et orientation prévues.
+Le rendu a été essayé sur ordinateur et téléphone, le changement d’univers et l’accès à la démo fonctionnent.
+Lint, types, 346 tests et build ont été exécutés ; la CI vérifie aussi l’audit des dépendances.
+Un ancien style de liste empêchait les trois étapes de se disposer en colonnes sur ordinateur ; il a été corrigé sans modifier les écrans de jeu.
+
 ## 2026-12-06, nuit, la photo qui n'est pas un cours (D-027)
 
 ### L'image
