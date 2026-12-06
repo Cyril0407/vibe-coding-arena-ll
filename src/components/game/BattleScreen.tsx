@@ -45,6 +45,7 @@ export function BattleScreen({ pack, world, notionIndex, onComplete, onRetreat, 
     : defeated ? "Une pause pour mieux comprendre." : `Pas tout à fait. −1 chance, il t’en reste ${hearts} sur ${chanceLimit}. Cette question reviendra.`;
 
   useEffect(() => {
+    if (window.self !== window.top && !document.hasFocus()) return;
     if (result === null) questionHeading.current?.focus();
     else feedbackAction.current?.focus();
   }, [questionIndex, result]);
