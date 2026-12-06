@@ -22,6 +22,7 @@ const ERROR_ACTIONS: Readonly<Record<string, CoursePackErrorAction>> = {
   not_signed_in: "reconnect",
   profile_missing: "profile",
   rate_limited: "demo",
+  person_photo: "photo",
   generation_failed: "retry-or-demo",
 };
 
@@ -47,6 +48,8 @@ export function validateCoursePackResult(value: unknown): CoursePackResult {
     return generationFailed();
   }
   const parsed = parseCoursePack(value.pack);
+  // The server never sends a pack made from a photo of a person (D-027), a pack that claims it is refused here too.
+  if (parsed.ok && parsed.pack.source?.kind === "person") return generationFailed();
   return parsed.ok ? { ok: true, packId: value.packId, pack: parsed.pack, cached: value.cached } : generationFailed();
 }
 

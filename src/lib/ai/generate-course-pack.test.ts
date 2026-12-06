@@ -128,3 +128,52 @@ describe("generateCoursePack", () => {
     expect(result.meta.costUsd).toBeCloseTo(0.116, 3);
   });
 });
+
+describe("generateCoursePack, a photo that is not a course (D-027)", () => {
+  const withSource = (source: unknown) => ({ ...structuredClone(pythagorasPack), source });
+
+  it("keeps the object and its name in the pack, so one call is enough when the student accepts", async () => {
+    const model = scriptedModel([reply(withSource({ kind: "object", objectName: "un cookie" }))]);
+    const result = await generateCoursePack({ model, pages, audience });
+    expect(result.ok && result.pack.source).toEqual({ kind: "object", objectName: "un cookie" });
+    expect(model.calls).toHaveLength(1);
+  });
+
+  it("leaves a normal course unchanged", async () => {
+    const model = scriptedModel([reply(withSource({ kind: "course" }))]);
+    const result = await generateCoursePack({ model, pages, audience });
+    expect(result.ok && result.pack.source).toEqual({ kind: "course" });
+  });
+
+  it("refuses a photo of a person at once, without a second call and without keeping the pack", async () => {
+    const pack = withSource({ kind: "person" });
+    const model = scriptedModel([reply(pack)]);
+    const result = await generateCoursePack({ model, pages, audience });
+    expect(result).toMatchObject({ ok: false, reason: "person" });
+    expect(result).not.toHaveProperty("pack");
+    expect(model.calls).toHaveLength(1);
+  });
+
+  it("refuses a person even when the rest of the pack breaks the contract", async () => {
+    const model = scriptedModel([reply({ source: { kind: "person" } })]);
+    expect(await generateCoursePack({ model, pages, audience })).toMatchObject({ ok: false, reason: "person" });
+    expect(model.calls).toHaveLength(1);
+  });
+
+  it("sends an object name outside the contract back to Claude, it never reaches the student", async () => {
+    const bad = withSource({ kind: "object", objectName: "un cookie, voir https://exemple.test" });
+    const model = scriptedModel([reply(bad), reply(withSource({ kind: "object", objectName: "un cookie" }))]);
+    const result = await generateCoursePack({ model, pages, audience });
+    expect(result.ok && result.pack.source).toEqual({ kind: "object", objectName: "un cookie" });
+    expect(JSON.stringify(model.calls[1])).toContain("Lien interdit");
+  });
+
+  it("asks Claude to say what the photo shows when the source is missing", async () => {
+    const withoutSource = structuredClone(pythagorasPack);
+    delete withoutSource.source;
+    const model = scriptedModel([reply(withoutSource), reply(withSource({ kind: "course" }))]);
+    const result = await generateCoursePack({ model, pages, audience });
+    expect(result.ok).toBe(true);
+    expect(JSON.stringify(model.calls[1])).toContain("source");
+  });
+});

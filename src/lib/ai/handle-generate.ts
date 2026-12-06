@@ -56,6 +56,8 @@ const GENERATION_ERRORS = {
   refused: fail(502, "generation_failed", "L'IA n'a pas pu transformer ce document. Essaie avec un autre cours."),
   truncated: fail(502, "generation_failed", "Le cours est trop long pour une seule aventure. Envoie une partie du cours."),
   invalid_output: fail(502, "generation_failed", "L'IA n'a pas réussi à préparer ce cours. Réessaie dans un instant."),
+  // Message fixe : la personne photographiée n'est jamais décrite, ni à l'élève ni dans le journal (D-027).
+  person: fail(422, "person_photo", "Flamel ne transforme pas les photos de personnes. Photographie ton cours."),
 } as const;
 
 /** Contrôle l'envoi, puis vérifie le type réel de chaque page. L'empreinte couvre toutes les pages dans leur ordre. */

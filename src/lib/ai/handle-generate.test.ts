@@ -212,4 +212,23 @@ describe("handleGenerate", () => {
     expect(store.packs.size).toBe(0);
     expect(store.events).toHaveLength(1);
   });
+  it("refuses a photo of a person with a fixed message that describes nothing, and saves nothing (D-027)", async () => {
+    const failed: GenerationResult = { ok: false, reason: "person", meta };
+    const { deps, store } = setup(fakeStore(), failed);
+    const response = await call(deps);
+    expect(response.status).toBe(422);
+    expect(response.body).toEqual({
+      ok: false,
+      code: "person_photo",
+      message: "Flamel ne transforme pas les photos de personnes. Photographie ton cours.",
+    });
+    expect(store.packs.size).toBe(0);
+  });
+
+  it("gives an object pack to the student with its source, the screen asks before the adventure (D-027)", async () => {
+    const objectPack = { ...pythagorasPack, source: { kind: "object" as const, objectName: "un cookie" } };
+    const { deps } = setup(fakeStore(), { ok: true, pack: objectPack, meta });
+    const response = await call(deps);
+    expect(response.body).toMatchObject({ ok: true, pack: { source: { kind: "object", objectName: "un cookie" } } });
+  });
 });

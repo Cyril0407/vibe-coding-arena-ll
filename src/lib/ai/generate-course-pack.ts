@@ -1,5 +1,5 @@
 import type Anthropic from "@anthropic-ai/sdk";
-import { parseCoursePack, type CoursePack } from "../contracts/course-pack";
+import { courseSourceSchema, parseCoursePack, type CoursePack } from "../contracts/course-pack";
 import { buildCourseMessage, type CourseFile } from "./prompt";
 
 export type ChatMessage = Anthropic.Beta.BetaMessageParam;
@@ -25,7 +25,7 @@ export type GenerationMeta = {
   durationMs: number;
 };
 
-export type GenerationFailure = "invalid_output" | "refused" | "truncated" | "too_long" | "upstream_error";
+export type GenerationFailure = "invalid_output" | "refused" | "truncated" | "too_long" | "upstream_error" | "person";
 
 type GenerationOutcome = { ok: true; pack: CoursePack } | { ok: false; reason: GenerationFailure };
 
@@ -46,15 +46,24 @@ const RETRY_DEADLINE_MS = 130_000;
 /** Tarif Claude Sonnet 5.5 en dollars par million de jetons, réflexion comprise dans la sortie. */
 const PRICE_PER_MILLION = { input: 2, output: 10 };
 
-function readPack(text: string, audience: Audience) {
+const MISSING_SOURCE =
+  "Le champ source manque. Indique si la photo montre un cours (course), un objet (object, avec objectName) ou une personne (person).";
+
+type PackReading = { ok: true; pack: CoursePack } | { ok: false; message: string } | { ok: false; person: true };
+
+function readPack(text: string, audience: Audience): PackReading {
   let raw: unknown;
   try {
     raw = JSON.parse(text);
   } catch {
     return { ok: false as const, message: "La réponse n'est pas un JSON valide. Rends uniquement le pack, dans la forme demandée." };
   }
-  const withAudience = raw !== null && typeof raw === "object" ? { ...raw, audience } : raw;
-  return parseCoursePack(withAudience);
+  if (raw === null || typeof raw !== "object") return parseCoursePack(raw);
+  // Une photo de personne est refusée avant tout contrôle du reste : rien de ce pack n'est gardé ni corrigé (D-027).
+  if ("source" in raw && courseSourceSchema.safeParse(raw.source).data?.kind === "person") return { ok: false, person: true };
+  const parsed = parseCoursePack({ ...raw, audience });
+  if (parsed.ok && !parsed.pack.source) return { ok: false, message: MISSING_SOURCE };
+  return parsed;
 }
 
 /** Le pack refusé est rejoué en texte seul, la réflexion des tours passés n'a pas à être renvoyée. */
@@ -102,6 +111,7 @@ export async function generateCoursePack(input: {
 
       const parsed = readPack(reply.text, input.audience);
       if (parsed.ok) return finish({ ok: true, pack: parsed.pack });
+      if ("person" in parsed) return finish({ ok: false, reason: "person" });
       if (meta.attempts >= MAX_ATTEMPTS || now() - startedAt > RETRY_DEADLINE_MS) break;
       messages.push(...correctionTurns(reply.text, parsed.message));
     }

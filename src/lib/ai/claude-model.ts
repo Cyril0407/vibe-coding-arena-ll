@@ -1,7 +1,7 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
-import { coursePackSchema } from "../contracts/course-pack";
+import { generatedCoursePackSchema } from "../contracts/course-pack";
 import type { CourseModel } from "./generate-course-pack";
 import { SYSTEM_PROMPT } from "./prompt";
 
@@ -11,7 +11,7 @@ export const COURSE_MODEL = "claude-sonnet-5-5";
 const COUNT_TIMEOUT_MS = 45_000;
 
 /** La forme du pack imposée à Claude. Longueurs et cohérence sont revérifiées ensuite par parseCoursePack. */
-const { schema } = zodOutputFormat(coursePackSchema);
+const { schema } = zodOutputFormat(generatedCoursePackSchema);
 
 /** Seul le texte après la dernière bascule de modèle compte, celui d'avant vient du modèle qui a refusé. */
 export function finalText(content: Anthropic.Beta.BetaContentBlock[]): string {
