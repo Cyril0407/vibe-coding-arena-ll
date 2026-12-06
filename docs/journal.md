@@ -3,6 +3,12 @@
 Une entrée par session de travail, la plus récente en haut.
 Chaque entrée raconte l'image du moment, ce qui a été fait, pourquoi, et ce qui a été corrigé en route.
 
+## 2026-12-06, la présentation reste en haut au chargement
+
+La PR #58 empêche les aperçus Combat et Orientation inactifs de prendre le focus et de faire défiler la présentation à son ouverture.
+Les essais navigateur sur le build de production local gardent le haut de page sur ordinateur et en 390 × 844 ; répondre au combat puis passer à la question suivante conserve les déplacements de focus.
+Lint, types, 431 tests, build et audit de la CI sont verts ; une relecture indépendante ne trouve aucun défaut bloquant.
+
 ## 2026-12-06, les écrans de l’application et les liens de démonstration (D-030)
 
 La PR #49 livre les écrans de l’application et inclut le parcours court de la PR #46, fermée comme remplacée.
