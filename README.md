@@ -52,8 +52,11 @@ Le benchmark est dans le [plan de bataille](docs/plan-strategie.md), §3.
 
 ## Une partie, écran par écran
 
-La démo s'ouvre sur [flamel-seven.vercel.app/demo](https://flamel-seven.vercel.app/demo), dans le Manoir des Murmures.
-Elle est pensée pour le téléphone, l'écran de l'élève.
+La [démo de l'application](https://flamel-seven.vercel.app/demo) présente l'accueil, les univers, le tutoriel, un profil de démonstration et le menu.
+Le cours de Pythagore est préparé : tu lis une leçon, joues un combat et reçois ta récompense. Sybille propose aussi quatre questions d'orientation facultatives et des pistes à explorer selon tes envies.
+Ce parcours fonctionne sans compte ni appel à l'IA. Le profil et les réponses du quiz restent en mémoire de la page.
+
+Le [parcours complet](https://flamel-seven.vercel.app/demo?mode=full) permet de photographier ton propre cours et de jouer jusqu'au boss, sur téléphone comme sur PC :
 
 1. **La photo.** Tu photographies 1 à 10 pages de ton cours, ou tu importes un PDF. Le bouton « Essayer le cours de démonstration » lance une partie sans rien envoyer à l'IA.
 2. **Le personnage.** Au premier envoi, tu choisis un pseudonyme, ton âge et ton niveau, une seule fois.
