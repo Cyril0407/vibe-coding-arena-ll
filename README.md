@@ -57,7 +57,7 @@ Elle est pensée pour le téléphone, l'écran de l'élève.
 
 1. **La photo.** Tu photographies 1 à 10 pages de ton cours, ou tu importes un PDF. Le bouton « Essayer le cours de démonstration » lance une partie sans rien envoyer à l'IA.
 2. **Le personnage.** Au premier envoi, tu choisis un pseudonyme, ton âge et ton niveau, une seule fois.
-3. **La lecture.** Flamel lit tes pages, montre les notions qu'il a trouvées et prépare le village. Au-delà de deux minutes d'attente, l'aventure continue avec le cours de démonstration.
+3. **La lecture.** Flamel lit tes pages, montre les notions qu'il a trouvées et prépare le village. Au-delà de deux minutes d'attente, l'aventure continue avec le cours de démonstration. Si la photo montre un objet plutôt qu'un cours, Flamel le nomme (« Ceci n'est pas un cours, mais un cookie ») et te propose une aventure sur cet objet ([D-027](docs/decisions.md#d-027-une-photo-dobjet-devient-une-aventure-sur-lobjet-une-photo-de-personne-reste-refusée)).
 4. **Le village.** Chaque habitant t'explique une notion, avec un exemple.
 5. **La carte.** Le chemin compte une étape par notion, puis le boss.
 6. **Le combat.** Trois questions par notion, cinq cœurs de bravoure, des indices, un joker 50/50 et un objet qui protège un cœur.
@@ -143,6 +143,7 @@ La clé de l'IA ne quitte jamais le serveur.
 Chaque table de la base a ses règles d'accès par ligne, un élève ne lit que ses propres données, et des tentatives d'intrusion ont été testées sur la vraie base.
 Le serveur contrôle chaque envoi, 1 à 10 photos ou 1 PDF, 4 Mo au total, type réel vérifié sur les premiers octets, fichier jamais écrit.
 Les photos sont réduites dans le navigateur avant l'envoi.
+Une photo de personne est refusée avec un message fixe, sans être décrite ni enregistrée ([D-027](docs/decisions.md#d-027-une-photo-dobjet-devient-une-aventure-sur-lobjet-une-photo-de-personne-reste-refusée)).
 Le texte du cours est traité comme une donnée, jamais comme une consigne donnée à l'IA, et les cours piégés envoyés aux essais n'ont laissé aucune trace dans les livres.
 Les appels à l'IA sont limités par élève et pour toute l'application, par défaut 10 générations par heure et par élève et 150 par jour, réglables sur le serveur sans toucher au code.
 Les fonctions serveur tournent à Paris, comme la base ([D-026](docs/decisions.md#d-026-les-fonctions-serveur-tournent-à-paris)), les données de l'élève ne traversent pas l'Atlantique, seul le cours part vers Claude.
