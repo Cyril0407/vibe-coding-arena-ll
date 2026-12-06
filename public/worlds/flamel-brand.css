@@ -100,6 +100,7 @@
   width: 18.625%;
   height: auto;
   animation: fm-star-in .7s cubic-bezier(.2, .9, .25, 1.2) 1.05s both, fm-star-glow 3.2s ease-in-out 1.8s infinite;
+  will-change: transform;
 }
 @keyframes fm-page-left {
   0% { opacity: 0; transform: rotateY(88deg); }
@@ -121,11 +122,12 @@
 @keyframes fm-star-in {
   0% { opacity: 0; transform: scale(.1) rotate(-160deg); filter: drop-shadow(0 0 0 rgb(255 228 160 / 0%)); }
   60% { opacity: 1; transform: scale(1.35) rotate(10deg); filter: drop-shadow(0 0 22px rgb(255 228 160 / 95%)); }
-  100% { opacity: 1; transform: scale(1) rotate(0); filter: drop-shadow(0 0 6px rgb(255 228 160 / 45%)); }
+  100% { opacity: 1; transform: scale(1) rotate(0); filter: drop-shadow(0 0 9px rgb(255 228 160 / 65%)); }
 }
+/* L'étoile respire par un léger agrandissement : animer le halo lui-même recalculait le flou à chaque image. */
 @keyframes fm-star-glow {
-  0%, 100% { filter: drop-shadow(0 0 6px rgb(255 228 160 / 45%)); }
-  50% { filter: drop-shadow(0 0 16px rgb(255 228 160 / 85%)); }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
 }
 /* Gerbe d'étincelles dorées qui jaillit du livre quand il s'ouvre. */
 .fm-spark-burst{position:fixed;z-index:50;width:0;height:0;pointer-events:none}
