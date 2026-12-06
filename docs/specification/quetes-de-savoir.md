@@ -129,6 +129,21 @@ Le menu général propose deux accès directs : **« Parler à Flamel »** et **
 | Sybille : explorer un centre d'intérêt | `#ecran-interet` |
 | Sybille : QCM et synthèse des pistes affinées | `#ecran-questionnaire` |
 
+### 3.4 Page de découverte publique
+
+La page de découverte présente Flamel comme un accueil convivial destiné aux visiteurs, avec une promesse accessible : transformer son cours en aventure pour apprendre et réviser. Son action principale, **« Essayer la démo »**, mène à **`/demo`**.
+
+Elle explique le parcours en trois étapes : **envoyer son cours**, **apprendre avec les habitants**, puis **relever des défis pour réviser**. Elle souligne le soutien après une erreur : une autre explication aide à reprendre les notions difficiles. Elle donne envie d’explorer des domaines d’apprentissage variés (§ 1) et de choisir son univers (§ 6), sans promettre une prise en charge universelle déjà démontrée.
+
+Les détails retirés de cet accueil restent dans la documentation :
+
+- le vocabulaire technique et les mécaniques chiffrées, aux § 3, 4 et 5 ;
+- le fonctionnement des packs, la chaîne IA et l’architecture, aux § 7, 8, 9, 11, 12 et 13 ;
+- la vision détaillée du rôle professeur, des compétences et de l’orientation, aux § 2.2, 3.3, 5, 7.1 et 10 ;
+- le périmètre et le scénario de démonstration, au § 14 ; l’organisation interne, le planning et la stratégie, dans `docs/plan-strategie.md`.
+
+**Intention produit et démo réelle** : les sections de cette spécification décrivent le produit visé ; elles ne certifient pas que chaque fonction est disponible dans la démo. L’accueil public présente uniquement les capacités effectivement proposées par le parcours accessible. En particulier, la démo ne réalise pas de seconde passe systématique vérifiant les réponses ni de génération des répliques en tâche de fond. Le soutien après erreur repose sur l’**explication alternative déjà générée avec le cours** (§ 8.5).
+
 ---
 
 ## 4. Combat
