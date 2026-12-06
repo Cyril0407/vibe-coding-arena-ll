@@ -47,6 +47,7 @@ export const TEXT_LIMITS = {
   explanationIfWrong: 400,
   choice: 120,
   answer: 120,
+  objectName: 40,
 } as const;
 
 const INVISIBLE_OR_CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/u;
@@ -136,6 +137,26 @@ export const audienceSchema = z.object({
   level: text(TEXT_LIMITS.level).describe("Le niveau scolaire ou la situation, par exemple 4e ou adulte."),
 });
 
+const LINE_BREAK = /[\n\r\u2028\u2029]/u;
+
+/**
+ * Ce que montre la photo (D-027). Un objet est nommé pour que l'écran demande à l'élève s'il veut quand même jouer,
+ * l'aventure porte alors sur l'objet lui-même. Une personne n'est jamais décrite, le serveur refuse le pack.
+ * Champ optionnel : un pack enregistré avant D-027 se lit comme un cours.
+ */
+export const courseSourceSchema = z
+  .discriminatedUnion("kind", [
+    z.object({ kind: z.literal("course") }),
+    z.object({
+      kind: z.literal("object"),
+      objectName: text(TEXT_LIMITS.objectName)
+        .refine((value) => !LINE_BREAK.test(value), "Nom d'objet sur une seule ligne")
+        .describe("Le nom de l'objet avec son article, en 1 à 4 mots, par exemple un cookie."),
+    }),
+    z.object({ kind: z.literal("person") }),
+  ])
+  .describe("course pour un cours, object pour un objet sans personne, person pour une photo de personne.");
+
 const packShape = z.object({
   schemaVersion: z.literal(COURSE_PACK_SCHEMA_VERSION),
   title: text(TEXT_LIMITS.title),
@@ -144,6 +165,7 @@ const packShape = z.object({
   audience: audienceSchema,
   notions: z.array(notionSchema).min(MIN_NOTIONS).max(MAX_NOTIONS),
   boss: bossSchema,
+  source: courseSourceSchema.optional(),
 });
 
 type PackShape = z.infer<typeof packShape>;
@@ -250,7 +272,17 @@ function checkIntegrity(pack: PackShape, ctx: z.RefinementCtx): void {
   }
 }
 
-export const coursePackSchema = packShape.superRefine(checkIntegrity);
+/** Un pack fait d'une photo de personne n'est jamais gardé ni affiché (D-027) : le contrat le refuse au cache, à la reprise et à l'écran. */
+export const coursePackSchema = packShape.superRefine((pack, ctx) => {
+  if (pack.source?.kind === "person") {
+    ctx.addIssue({ code: "custom", message: "Une photo de personne ne devient jamais un pack", path: ["source"] });
+    return;
+  }
+  checkIntegrity(pack, ctx);
+});
+
+/** La forme imposée à Claude : la source y est obligatoire, pour qu'il dise toujours ce que montre la photo. */
+export const generatedCoursePackSchema = packShape.extend({ source: courseSourceSchema }).superRefine(checkIntegrity);
 
 export type ParseCoursePackResult =
   | { ok: true; pack: CoursePack }
@@ -263,6 +295,10 @@ export function parseCoursePack(input: unknown): ParseCoursePackResult {
   return { ok: false, message: z.prettifyError(result.error), issues: result.error.issues };
 }
 
+/** Le nom de l'objet photographié à la place d'un cours, ou null pour un vrai cours. */
+export const objectNameOf = (pack: CoursePack): string | null =>
+  pack.source?.kind === "object" ? pack.source.objectName : null;
+
 export const isMcq = (question: Question): question is McqQuestion => question.type === "mcq";
 
 export type Difficulty = z.infer<typeof difficultySchema>;
@@ -272,3 +308,4 @@ export type Question = z.infer<typeof questionSchema>;
 export type Notion = z.infer<typeof notionSchema>;
 export type Boss = z.infer<typeof bossSchema>;
 export type CoursePack = z.infer<typeof coursePackSchema>;
+export type CourseSource = z.infer<typeof courseSourceSchema>;
