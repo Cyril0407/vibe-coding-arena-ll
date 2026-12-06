@@ -3,6 +3,24 @@
 Une entrée par session de travail, la plus récente en haut.
 Chaque entrée raconte l'image du moment, ce qui a été fait, pourquoi, et ce qui a été corrigé en route.
 
+## 2026-12-06, nuit, l'audit de Regis corrigé et verrouillé
+
+### L'image
+
+Regis, l'outil d'analyse de code d'un sponsor, a relu le dépôt comme un contrôleur technique relit une voiture, avec 9 remarques.
+La PR #36 en corrige 8 et pose un contrôle automatique pour qu'elles ne reviennent pas, la neuvième (la maquette de `docs/maquettes/`) attend l'avis de Fred.
+
+### Fait
+
+Les tris de fichiers suivent un ordre fixe et écrit, les expressions régulières ambiguës ou lentes sont réécrites, l'échappement HTML des pages d'aperçu passe par une seule fonction.
+Les caractères invisibles de la barrière anti-injection sont écrits en codes d'échappement, elle refuse exactement les mêmes caractères qu'avant, vérifié sur tout Unicode.
+`npm run lint` refuse désormais tout caractère invisible écrit en clair et lance 3 règles SonarJS sur ces défauts.
+
+### Corrigé en route
+
+Le nouveau contrôle contenait lui-même les caractères qu'il refuse, la CI était rouge alors que le contrôle passait en local.
+Il ne lisait que les fichiers déjà commités, il lit maintenant aussi les nouveaux fichiers, et un test vérifie qu'il ne se signale plus lui-même.
+
 ## 2026-12-06, nuit, l'écran de jeu branché sur la vraie IA
 
 ### L'image
