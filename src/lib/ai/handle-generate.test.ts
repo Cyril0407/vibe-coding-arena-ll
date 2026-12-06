@@ -1,6 +1,7 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { pythagorasPack } from "../contracts/course-pack.example";
-import type { CoursePack } from "../contracts/course-pack";
+import { COURSE_PACK_SCHEMA_VERSION, type CoursePack } from "../contracts/course-pack";
 import { handleGenerate, type GenerateDeps } from "./handle-generate";
 import type { GenerationResult } from "./generate-course-pack";
 
@@ -223,6 +224,17 @@ describe("handleGenerate", () => {
       message: "Flamel ne transforme pas les photos de personnes. Photographie ton cours.",
     });
     expect(store.packs.size).toBe(0);
+    expect(store.events).toHaveLength(1);
+  });
+
+  it("never serves a pack saved before D-027 for the same photo, it was made without the person check", async () => {
+    const bytes = new Uint8Array(await pdfFile().arrayBuffer());
+    const pagesDigest = createHash("sha256").update(createHash("sha256").update(bytes).digest()).digest("hex");
+    const before = createHash("sha256").update(JSON.stringify([COURSE_PACK_SCHEMA_VERSION, 14, "3e", pagesDigest])).digest("hex");
+    const { deps, store, generated } = setup();
+    store.packs.set(`${STUDENT}:${before}`, pythagorasPack);
+    expect((await call(deps)).body).toMatchObject({ ok: true, cached: false });
+    expect(generated).toHaveLength(1);
   });
 
   it("gives an object pack to the student with its source, the screen asks before the adventure (D-027)", async () => {

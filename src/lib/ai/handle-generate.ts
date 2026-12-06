@@ -77,9 +77,12 @@ async function readCourse(files: File[]): Promise<{ pages: CourseFile[]; pagesDi
 }
 
 /** Un même cours redonne le même pack seulement pour la même version du contrat, le même âge et le même niveau. */
+/** Change quand le tri de la photo change : un pack rangé avant D-027 n'a pas eu le refus des photos de personne, il n'est plus resservi. */
+const PHOTO_SORTING = "D-027";
+
 const packFingerprint = (pagesDigest: string, audience: Audience) =>
   createHash("sha256")
-    .update(JSON.stringify([COURSE_PACK_SCHEMA_VERSION, audience.age, audience.level, pagesDigest]))
+    .update(JSON.stringify([COURSE_PACK_SCHEMA_VERSION, PHOTO_SORTING, audience.age, audience.level, pagesDigest]))
     .digest("hex");
 
 /**
