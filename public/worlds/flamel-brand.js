@@ -40,10 +40,11 @@
 
     const logo = document.createElement('img');
     logo.className = 'fm-brand-logo';
-    // Sur fond sombre, la version détourée se pose directement sur le fond de la page.
-    logo.src = new URL(light ? `flamel-${artwork}-on-light.png` : `flamel-${artwork}-transparent.png`, assetBase).href;
+    // Sur fond sombre, la version détourée se pose directement sur le fond de la page,
+    // en WebP réduit : hors présentation, le logo ne dépasse pas 112 pixels.
+    logo.src = new URL(light ? `flamel-${artwork}-on-light.png` : `flamel-${artwork}-small.webp`, assetBase).href;
     logo.alt = 'Flamel, les quêtes du savoir';
-    const size = { logo: light ? [1536, 1024] : [800, 728], symbol: light ? [1254, 1254] : [400, 336] }[artwork];
+    const size = { logo: light ? [1536, 1024] : [256, 233], symbol: light ? [1254, 1254] : [256, 215] }[artwork];
     [logo.width, logo.height] = size;
     logo.decoding = 'async';
     if (variant === 'hero' && !light) {
@@ -55,7 +56,7 @@
       for (const [name, file] of [['rainbow', 'rainbow'], ['page-left', 'book'], ['page-right', 'book'], ['title', 'text'], ['title-shine', 'text'], ['tagline', 'text'], ['tagline-shine', 'text'], ['star', 'star']]) {
         const layer = document.createElement('img');
         layer.className = `fm-brand-${name}`;
-        layer.src = new URL(`flamel-logo-${file}.png`, assetBase).href;
+        layer.src = new URL(`flamel-logo-${file}.webp`, assetBase).href;
         layer.alt = '';
         layer.decoding = 'async';
         art.append(layer);
