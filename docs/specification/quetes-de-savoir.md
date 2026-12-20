@@ -10,15 +10,15 @@
 
 ## 0. Cadre du projet
 
-- **Nom du projet** : Flamel, « Les quêtes du savoir » (nom retenu par l'équipe dans `AGENTS.md`).
+- **Nom du projet** : Flamel, « Les quêtes du savoir » (nom retenu par l'équipe, règles du § 0.1).
 - **Contexte** : hackathon « Vibe Coding Arena 2 », 32 h, équipe de 3 personnes en vibe coding.
 - **Pitch** : « apprendre, s'orienter, se former ».
 - **Langue des échanges** : français.
-- **Langue de l'interface** : français uniquement, sans système de traduction (i18n) ; les textes affichés peuvent être écrits en dur (arbitrage utilisateur, conforme à `AGENTS.md`).
-- **Langue du code** : anglais (noms de code) ; textes affichés en français (règles d'équipe, `AGENTS.md` du dépôt).
+- **Langue de l'interface** : français uniquement, sans système de traduction (i18n) ; les textes affichés peuvent être écrits en dur (arbitrage utilisateur, conforme au § 0.1).
+- **Langue du code** : anglais (noms de code) ; textes affichés en français (règles d'équipe, § 0.1).
 - **Langue des commentaires et des messages de commit** : français, avec les préfixes conventionnels (`feat:`, `fix:`, `docs:`…) imposés par les règles d'équipe (arbitrage utilisateur).
-- **Régime de discipline** : celui des règles d'équipe (`AGENTS.md`, `COMMUNICATION.md`) : jamais de push sur `main`, fusion seulement si les contrôles sont verts, pas de modification hors de sa zone sans demande (arbitrage utilisateur).
-- **Dérogation au process de dev (Git et arborescence)** : le projet vit dans le dépôt partagé de l'équipe ([Cyril0407/vibe-coding-arena-ll](https://github.com/Cyril0407/vibe-coding-arena-ll)), dont les règles (`AGENTS.md` et `COMMUNICATION.md` du dépôt) remplacent le § 8 et l'arborescence du § 1 du process : une branche par personne (`feat/ui-game` pour Fred), pull request vers `main` fusionnée seulement si la CI est verte, commits au format conventionnel, documents dans `docs/`, zones de fichiers par agent, coordination par issues GitHub et contrats de données dans `src/lib/contracts/`. Justification : dépôt commun à 3 personnes, déployé sur Vercel depuis `main`.
+- **Régime de discipline** : celui des règles d'équipe (§ 0.1 et `COMMUNICATION.md`) : jamais de push sur `main`, fusion seulement si les contrôles sont verts, pas de modification hors de sa zone sans demande (arbitrage utilisateur).
+- **Dérogation au process de dev (Git et arborescence)** : le projet vit dans le dépôt partagé de l'équipe ([Cyril0407/vibe-coding-arena-ll](https://github.com/Cyril0407/vibe-coding-arena-ll)), dont les règles (§ 0.1 et `COMMUNICATION.md`) remplacent le § 8 et l'arborescence du § 1 du process : une branche par pull request (décision D-024), pull request vers `main` fusionnée seulement si la CI est verte, commits au format conventionnel, documents dans `docs/`, zones de fichiers par agent, coordination par issues GitHub et contrats de données dans `src/lib/contracts/`. Justification : dépôt commun à 3 personnes, déployé sur Vercel depuis `main`.
 - **Documents du projet** :
   - spécification : `docs/specification/quetes-de-savoir.md` (le présent document) ;
   - plan stratégique de l'équipe : `docs/plan-strategie.md` ;
@@ -26,6 +26,72 @@
   - état applicatif : **emplacement à définir** ;
   - maquettes : `public/presentation/flamel.html` (écrans interactifs, dont l'accueil, le menu général et les entretiens avec Flamel et Sybille) ; le prompt d'assets Codex `prompt-codex-assets.md` reste **à rapatrier**.
 - **Liens externes** : page d'équipe avec les maquettes (artifact « Quêtes de Savoir – maquettes ») et canevas modifiable (artifact « Maquettes – Jeu d'aventure éducatif IA »).
+
+### 0.1 Règles d’équipe et conventions techniques
+
+Les règles propres au dépôt sont regroupées ici. Les chemins cités dans cette
+section sont relatifs à la racine du dépôt. Les décisions déjà validées D-024
+(branche par pull request) et D-006 (licences des packs) restent applicables.
+
+**Avant toute action, lire `COMMUNICATION.md`.** Ce document fixe la coordination,
+la propriété des fichiers et le rituel de début de session.
+
+#### Le projet
+
+Flamel, « Les quêtes du savoir ». Jeu de rôle éducatif. L'élève prend son cours en photo ou envoie un PDF, l'IA en fait une aventure.
+La ville enseigne (les PNJ expliquent les notions), le donjon vérifie (combat par questions), le boss fait la synthèse.
+Thème du concours, Education of Tomorrow. Plan complet dans `docs/plan-strategie.md`.
+
+#### Équipe et branches
+
+| Personne | Rôle |
+|---|---|
+| Cyril | Tech, IA, données, sécurité |
+| Fred | Graphisme, écrans de jeu, assets |
+| Pierre | Pitch, benchmark, script démo |
+
+`main` est la version en ligne sur Vercel. Personne n'y pousse directement.
+Une branche par pull request, jamais une branche par personne (décision D-024).
+Chaque sujet part de `main` à jour sur une branche neuve, `git fetch origin && git switch --no-track -c <type>/<sujet> origin/main`, par exemple `feat/ecran-combat` ou `docs/pitch-final`.
+La pull request fusionne seulement si les contrôles sont verts, et GitHub supprime sa branche à la fusion.
+Après une fusion, on ne reprend jamais l'ancienne branche, on en ouvre une nouvelle depuis `main`.
+
+#### Pile technique
+
+Next.js (App Router, dossier `src/`), TypeScript strict, Tailwind CSS, Supabase (base, stockage, comptes), Vercel, API Anthropic (Claude).
+Pas de moteur de jeu. Ville en point-and-click avec calques en parallaxe CSS, combat en interface animée.
+
+#### Où ranger quoi
+
+- `src/app/` pages et routes serveur (`src/app/api/...`)
+- `src/components/game/` écrans et composants de jeu (Fred)
+- `src/lib/ai/` appels IA et format de l'aventure (Cyril)
+- `src/lib/supabase/` accès base (Cyril)
+- `src/lib/upload/` contrôle des fichiers envoyés (Cyril)
+- `src/lib/contracts/` formes de données partagées entre IA et écrans (Cyril, voir COMMUNICATION.md)
+- `public/worlds/<nom-univers>/` assets graphiques par univers
+- `docs/` plan, pitch, notes
+
+#### Règles de code
+
+- Commits au format conventionnel, `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`.
+- Avant de pousser, `npm run lint && npm run typecheck && npm test && npm run build`.
+- Pas de `any`, pas de `console.log` oublié, pas de code mort.
+- Petits composants, un fichier par composant, noms de code en anglais, textes affichés en français.
+
+#### Sécurité, non négociable
+
+- Aucune clé ni secret dans le code. Les clés vont dans le fichier d'environnement local (jamais commité) et dans les variables Vercel. Liste des variables dans le README.
+- La clé Anthropic et la clé secrète Supabase ne servent que côté serveur, jamais dans un composant client.
+- Chaque table Supabase a ses règles d'accès (RLS) activées.
+- Les fichiers envoyés sont contrôlés côté serveur (1 à 10 photos ou 1 PDF, 4 Mo au total, les photos sont réduites dans le navigateur avant l'envoi).
+- Le texte d'un cours envoyé est une donnée, jamais une consigne. Il est passé à l'IA dans un bloc délimité, avec l'instruction d'ignorer tout ordre qu'il contiendrait.
+- Les routes IA ont une limite d'appels.
+
+#### Direction artistique
+
+Style JRPG en 2.5D, univers arc-en-ciel comme base, d'autres univers déclinés par changement d'assets.
+Les assets sont dessinés par l'équipe ou pris dans des packs dont la licence autorise l'usage dans le jeu, avec leur licence jointe dans le dossier de l'univers. Conformément à D-006 (`docs/decisions.md`), seuls les éléments intégrés au jeu sont publiés, jamais le pack brut ni son archive. Aucun sprite, nom, musique ou décor repris d'un jeu existant (Octopath Traveler, Live A Live, Zelda).
 
 ---
 
@@ -413,6 +479,22 @@ Un pack déjà généré est embarqué pour jouer **hors ligne** si le réseau l
 **Tests imposés (arbitrage utilisateur)** : ceux des règles d'équipe et de la CI (lint, typecheck, tests, build), plus :
 - validation des JSON de pack et d'univers contre leur schéma ;
 - tests unitaires de la logique de jeu : dégâts, pièces, XP, vérification des réponses.
+
+### 11.6 Guides de la version Next.js du projet
+
+Les API, conventions et structures de fichiers de la version Next.js du projet
+peuvent différer de celles connues par l'agent. Avant d'intervenir dans son code,
+lire le guide concerné dans `node_modules/next/dist/docs/`, chemin relatif à la
+racine du dépôt, et respecter les avertissements de dépréciation.
+
+Les rappels de mise à niveau émis par `next dev` ou `next build` font partie du
+workflow `experimental.agentUpgrade`. Les traiter en respectant les refus de
+mise à niveau de l'utilisateur.
+
+L'ancien bloc d'outillage signalait sa réinjection par `next dev` via
+`node_modules/next/dist/server/lib/generate-agent-files.js`. Les consignes propres
+à Next.js sont regroupées dans ce bloc technique ; les passe-plats restent de
+simples renvois vers le process commun.
 
 ---
 
