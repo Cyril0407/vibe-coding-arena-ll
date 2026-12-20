@@ -4,7 +4,7 @@ Plusieurs agents IA travaillent en même temps dans ce dépôt, chacun piloté p
 
 Ce fichier fixe comment ils se coordonnent et se parlent.
 
-Il complète `AGENTS.md` (règles de code) et prime sur les habitudes propres à chaque agent.
+Il complète les règles d'équipe du § 0.1 de `docs/specification/quetes-de-savoir.md` et prime sur les habitudes propres à chaque agent.
 
 Tout agent le lit en entier avant sa première action, puis à chaque fois qu'il change sur `main`.
 
@@ -139,4 +139,3 @@ Ta pull request est relue ligne par ligne, testée et, si c'est un écran, essay
 Un bug, une faille ou un écart aux règles est corrigé directement sur ta branche, par un commit ajouté (jamais de réécriture d'historique), et chaque correction est expliquée en commentaire de la pull request.
 Avant de reprendre ton travail, récupère ta branche (`git pull`) pour partir des corrections.
 Une question de produit, de périmètre ou de données des élèves est remontée à Cyril avant toute correction.
-

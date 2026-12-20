@@ -55,9 +55,9 @@ Fred code donc ses écrans sur un exemple complet, pendant que le moteur IA se c
 
 ## 3. Les règles que chaque agent lit
 
-Chaque agent lit deux fichiers avant toute action, automatiquement.
+Les passe-plats `AGENTS.md` et `CLAUDE.md` renvoient au process commun. L'agent consulte ensuite la spécification et le document de coordination avant d'intervenir.
 
-`AGENTS.md` fixe les règles de code, la pile technique, l'organisation des dossiers et les règles de sécurité non négociables.
+`docs/specification/quetes-de-savoir.md`, § 0.1, fixe les règles de code, la pile technique, l'organisation des dossiers et les règles de sécurité non négociables.
 `COMMUNICATION.md` fixe la coordination, la zone de fichiers de chaque agent, les trois seuls canaux pour se parler (issues, pull requests, contrats) et les interdits.
 
 Ces règles transforment trois IA indépendantes en une équipe.
