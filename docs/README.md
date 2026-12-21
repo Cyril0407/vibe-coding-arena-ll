@@ -10,6 +10,7 @@ Ce dossier est tenu à jour à chaque fusion sur `main`, il montre le travail de
 | Voir comment trois IA sont pilotées et contrôlées | [Notre méthode](methode.md) et [le gardien de main](gardien-de-main.md) |
 | Comprendre le projet en 5 minutes | [Le plan de bataille](plan-strategie.md) |
 | Suivre l'histoire du projet, session par session | [Le journal de chantier](journal.md) |
+| Savoir où va le projet après l'Arena (cap, chantiers, business) | [La réunion de cadrage de décembre 2026](reunions/2026-12-reunion-equipe-cadrage.md) |
 | Savoir pourquoi c'est construit ainsi | [Les décisions](decisions.md), numérotées D-001 et suivantes |
 | Voir comment les morceaux s'emboîtent | [L'architecture](architecture.md) |
 | Voir les schémas, le trajet d'un cours, le parcours élève et le pilotage des agents | [Voir les schémas](schemas/README.md) |
