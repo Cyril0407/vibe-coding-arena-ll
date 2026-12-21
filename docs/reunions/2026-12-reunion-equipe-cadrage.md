@@ -1,0 +1,129 @@
+# Réunion d'équipe de décembre 2026 : cadrer Flamel après l'Arena
+
+Synthèse des échanges vocaux de l'équipe, transcrits et remis le 21 décembre 2026.
+La conversation écrite de l'équipe, annoncée en pièce jointe, n'a pas été reçue : elle reste à intégrer.
+Ce document résume les échanges. **Il ne vaut pas décision produit** : seule la spécification
+(`docs/specification/quetes-de-savoir.md`) fait foi, une fois les arbitrages rendus.
+
+## 1. Le constat
+
+Pendant la Vibe Coding Arena II, l'équipe a travaillé en rush total.
+Le projet n'a pas été cadré : pas de liste des choses à faire, pas de vraie répartition des tâches, et des informations dispersées dans les messages.
+Se réunir plusieurs fois pour se répartir le travail n'est pas pratique non plus.
+
+La base est jugée très solide et déjà bien inventée.
+Il reste beaucoup à finir, et l'équipe peut aller vite, à condition de bien faire les choses.
+
+## 2. Le cap
+
+- **Objectif final : publier l'application sur les stores.**
+- **Sortie visée : fin janvier ou février 2027.** Le travail reprend progressivement en décembre, par sessions de travail.
+- **Moyens : ceux de l'équipe suffisent.** Les abonnements IA et les PC de chacun permettent d'aller jusqu'au bout.
+- **Ordre des étapes :**
+  1. finaliser l'application ;
+  2. la publier et la diffuser ;
+  3. observer ses débuts commerciaux ;
+  4. ensuite seulement, chercher un soutien en communication et en publicité.
+- **Pas de dépendance aux calendriers extérieurs.** Les personnes motivées par le projet sont bienvenues pour la communication ou le financement, mais aucune entité extérieure ne prend la main sur le planning.
+
+## 3. Les chantiers de l'application
+
+1. **Les cours volumineux.**
+   - Aujourd'hui, l'application génère de petites aventures : trois dialogues sur trois sujets et quelques questions.
+   - Elle ne sait pas faire réviser un cours entier et volumineux. C'est la plus grosse lacune actuelle.
+2. **Les univers graphiques.**
+   - Certains éléments sont réussis, d'autres non.
+   - L'ensemble doit devenir cohérent et d'une qualité homogène.
+3. **Les photos libres.**
+   - Les utilisateurs les adorent.
+   - Elles doivent être mieux encadrées : messages d'avertissement et système de modération qui fonctionne bien.
+4. **Le profil utilisateur.** Tout est à cadrer :
+   - son fonctionnement ;
+   - ce qu'il contient ;
+   - ce qu'on affiche, et pourquoi.
+5. **Les établissements.** Comment ils utilisent l'application et créent les aventures.
+6. **L'outillage technique.**
+   - Espaces utilisateurs et back-office.
+   - Un « cockpit » des API pour suivre les coûts.
+   - Une interface de calcul et d'optimisation des coûts et de la consommation de jetons IA.
+   - Les comptes gratuits ne doivent pas brûler les jetons de l'équipe : il faut des jetons de base pour des comptes qu'on peut encore payer.
+7. **Le site vitrine.** Une carte du monde des établissements abonnés.
+
+## 4. Business et développement commercial
+
+- **Modèle économique : à construire.**
+  - Le plan stratégique propose déjà une piste : gratuit pour l'élève avec une limite d'aventures, abonnement famille, licence établissement.
+  - Le dossier de pitch propose un prix et un pilote, eux aussi à confirmer.
+- **Structure juridique à trois : question ouverte.**
+  - Soit une structure dédiée à Flamel.
+  - Soit un studio sous un autre nom, qui diffuse Flamel et pourra porter d'autres applications plus tard, par exemple issues d'autres Vibe Coding Arena.
+- **Financements et subventions.** Ils sont possibles et seraient un plus, mais ils ne conditionnent rien.
+- **BGE.**
+  - Le contact est réactif, mais leur proposition est à côté des besoins : une formation à la communication sur les réseaux sociaux, avec une prochaine date en avril.
+  - Ce rythme est jugé incompatible avec une sortie en janvier ou février.
+  - L'équipe estime ne pas avoir besoin de formations, en particulier sur l'IA.
+- **Le réseau de Pierre.**
+  - Sa structure d'accompagnement (La Ruche) et Nadia, sa formatrice en business plan, connaissent beaucoup de professionnels et sont proches de la French Tech.
+  - Pierre prévoit de présenter Flamel à Nadia, qui pourrait recommander deux ou trois personnes.
+  - Une incubation reste envisageable si besoin.
+- **Les conseils extérieurs.**
+  - Utiles seulement s'ils viennent de quelqu'un qui a mené un projet similaire, avec une approche proche du jeu vidéo.
+  - Un accompagnement générique noierait le projet dans la masse.
+- **Le réseautage.**
+  - Il est jugé très efficace.
+  - Exemple : un professionnel de l'assurance et du financement, rencontré récemment, s'est enthousiasmé pour le projet et a proposé des contacts pour des prêts.
+  - Les personnes soutenues ou testeuses deviennent ensuite les meilleurs ambassadeurs.
+- **Témoignages d'établissements.** Ils serviront dans les dossiers de financement et de communication.
+- **Vidéos de communication.** L'équipe a déjà tout le système en place pour produire des vidéos de communication efficaces pour les réseaux sociaux. Elle n'a pas besoin de formation extérieure pour cela.
+
+## 5. Le terrain : collèges et orientation
+
+- Un membre de l'équipe a été juré dans un collège.
+  - D'autres dates lui sont proposées, et il compte accepter.
+  - Le collège s'était intéressé à son jeu de cartes.
+  - C'est une porte d'entrée possible pour Flamel.
+- Une conseillère d'orientation en collège, dans l'entourage familial, peut être sollicitée.
+- Pierre a déjà un pied dans le monde scolaire : il a beaucoup à apporter sur la communication et la diffusion.
+
+## 6. Méthode de travail
+
+- **Écrire une spécification plus rigoureuse.** L'IA, comme l'équipe, doit connaître le cadre du projet sans qu'on le réexplique à chaque fois. Aujourd'hui, ce cadre est flou.
+- **Centraliser les informations dispersées dans les messages.** L'idée : les faire relire par une IA pour en tirer une liste de tâches, et lui demander son avis.
+- **Choisir un lieu de communication commun.** WhatsApp a été évoqué.
+- **Répartir les rôles :**
+  - technique ;
+  - communication et marketing ;
+  - structure juridique ;
+  - financement.
+
+## 7. Ordre du jour annoncé pour la session de travail suivante
+
+1. **Situation actuelle.**
+2. **Développement commercial et business**, financements compris, en reprenant ce qui s'est dit à midi.
+3. **Technologie :**
+   - espaces utilisateurs ;
+   - back-office ;
+   - cockpit des API et maîtrise des coûts ;
+   - carte du monde des établissements.
+4. **Marketing et acquisition :** qui aller voir, comment, et sur quels canaux diffuser au maximum.
+5. **Plan d'action.**
+
+## 8. Questions ouvertes à trancher
+
+- Le modèle économique : gratuit, famille, établissement, et les prix.
+- La structure : dédiée à Flamel, ou un studio aux applications multiples.
+- La révision d'un cours volumineux : comment la découper et la parcourir.
+- Les règles de modération et d'avertissement des photos libres.
+- Le contenu et l'affichage du profil utilisateur.
+- Le parcours des établissements : création et suivi des aventures.
+- Les plafonds de consommation IA par type de compte.
+- La répartition des rôles et le lieu de communication de l'équipe.
+
+## 9. Prochaines actions proposées
+
+- Intégrer la conversation écrite de l'équipe à cette synthèse.
+- Écrire la roadmap, prévue dans la spécification (§ 0) mais pas encore rédigée, à partir des chantiers du § 3, avec un jalon de sortie sur les stores.
+- Trancher les questions du § 8, puis les reporter dans la spécification.
+- Pierre : présenter Flamel à Nadia et à son réseau.
+- Accepter les dates de jury en collège et sonder la conseillère d'orientation.
+- Recenser les financements accessibles, sans en faire un préalable.
