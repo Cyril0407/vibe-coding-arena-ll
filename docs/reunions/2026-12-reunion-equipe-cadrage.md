@@ -1,6 +1,6 @@
 # Réunion d'équipe de décembre 2026 : cadrer Flamel après l'Arena
 
-Synthèse des échanges vocaux de l'équipe, transcrits et remis le 21 décembre 2026.
+Synthèse des échanges vocaux de l'équipe, transcrits et remis le 21 décembre 2026, complétée par un second enregistrement le même jour.
 La conversation écrite de l'équipe, annoncée en pièce jointe, n'a pas été reçue : elle reste à intégrer.
 Ce document résume les échanges. **Il ne vaut pas décision produit** : seule la spécification
 (`docs/specification/quetes-de-savoir.md`) fait foi, une fois les arbitrages rendus.
@@ -28,14 +28,26 @@ Il reste beaucoup à finir, et l'équipe peut aller vite, à condition de bien f
 
 ## 3. Les chantiers de l'application
 
-1. **Les cours volumineux.**
+1. **Les cours volumineux, le cœur de l'application.**
    - Aujourd'hui, l'application génère de petites aventures : trois dialogues sur trois sujets et quelques questions.
-   - Elle ne sait pas faire réviser un cours entier et volumineux. C'est la plus grosse lacune actuelle.
+   - Elle sait traiter un cours simple, une photo avec un sujet. Mais trois PNJ, un petit village et quatre monstres ne suffisent pas du tout pour réviser un vrai cours.
+   - Le modèle reste à inventer : un gros cours se révise-t-il en **plusieurs aventures**, ou en **une grande aventure qui se sauvegarde** ?
+   - La présentation de ces aventures à l'élève est à penser en même temps.
 2. **Les univers graphiques.**
    - Certains éléments sont réussis, d'autres non.
    - L'ensemble doit devenir cohérent et d'une qualité homogène.
+   - **Combien d'univers au lancement**, pour toucher le plus large public, de l'enfant à l'adulte ? Il en faut un nombre suffisant, avec des univers pour enfants et d'autres réservés aux adultes.
+   - **Limite d'âge** sur les univers qui font trop peur, appliquée selon l'âge saisi par l'utilisateur. Comme il peut mentir, il faut un **contrôle parental**.
+   - **Chaque univers représente beaucoup de travail**, qui reviendrait en grande partie à Frédéric s'il s'en charge :
+     - trouver des packs d'assets, uniquement faits par des artistes ;
+     - les organiser pour que tout soit cohérent dans l'univers : villages, aventures, combats ;
+     - créer des animations propres à l'univers, par exemple pour une bonne ou une mauvaise réponse.
 3. **Les photos libres.**
-   - Les utilisateurs les adorent.
+   - Ce sont des photos qui ne sont pas des cours : n'importe quelle image transformée en aventure.
+   - C'est l'un des plus gros effets « waouh » de l'application, y compris pour l'équipe à l'usage. La fonction est jugée importante.
+   - Elle pose une vraie question de responsabilité, soulevée par Pierre :
+     - Quand l'aventure vient d'un cours ou de notes de l'élève, Flamel ne prend pas position sur la véracité : on aide à réviser ses propres cours.
+     - Quand une photo libre devient une aventure, c'est l'application qui injecte des informations. Doivent-elles être vérifiées ? Modérées ?
    - Elles doivent être mieux encadrées : messages d'avertissement et système de modération qui fonctionne bien.
 4. **Le profil utilisateur.** Tout est à cadrer :
    - son fonctionnement ;
@@ -54,6 +66,7 @@ Il reste beaucoup à finir, et l'équipe peut aller vite, à condition de bien f
 - **Modèle économique : à construire.**
   - Le plan stratégique propose déjà une piste : gratuit pour l'élève avec une limite d'aventures, abonnement famille, licence établissement.
   - Le dossier de pitch propose un prix et un pilote, eux aussi à confirmer.
+- **Vendre des univers ?** C'est une piste. Il faut se renseigner pour savoir si c'est possible, et si ce serait mal perçu.
 - **Structure juridique à trois : question ouverte.**
   - Soit une structure dédiée à Flamel.
   - Soit un studio sous un autre nom, qui diffuse Flamel et pourra porter d'autres applications plus tard, par exemple issues d'autres Vibe Coding Arena.
@@ -112,8 +125,11 @@ Il reste beaucoup à finir, et l'équipe peut aller vite, à condition de bien f
 
 - Le modèle économique : gratuit, famille, établissement, et les prix.
 - La structure : dédiée à Flamel, ou un studio aux applications multiples.
-- La révision d'un cours volumineux : comment la découper et la parcourir.
-- Les règles de modération et d'avertissement des photos libres.
+- La révision d'un cours volumineux : plusieurs aventures, ou une grande aventure sauvegardée, et leur présentation.
+- Le nombre d'univers au lancement et leur répartition entre enfants et adultes.
+- Les limites d'âge des univers et le contrôle parental.
+- La vente d'univers : possible, et bien perçue ?
+- Les règles de modération et d'avertissement des photos libres, et la vérification des informations qu'elles injectent.
 - Le contenu et l'affichage du profil utilisateur.
 - Le parcours des établissements : création et suivi des aventures.
 - Les plafonds de consommation IA par type de compte.
