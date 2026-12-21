@@ -181,3 +181,67 @@ Il reste beaucoup à finir, et l'équipe peut aller vite, à condition de bien f
 - Recenser les financements accessibles, sans en faire un préalable.
 - Sonder les professeurs et les familles de l'entourage pour former des groupes de test.
 - Préparer un courrier au ministère de l'Éducation nationale, appuyé par les premiers témoignages.
+
+## 10. L'équipe et la proposition de répartition des rôles
+
+### Les présentations
+
+- **Frédéric, game designer.** Pendant le hackathon, il s'est concentré sur :
+  - la boucle de jeu, le game design et le gameplay ;
+  - le rendu visuel et cosmétique, les univers ;
+  - l'interface.
+
+  Il a aussi mis en place un process de production vidéo qui fonctionne bien pour Slash Arena.
+- **Cyril, architecture IA et technique (back).**
+  - Il a créé le serveur et les bases de données, et rattaché le moteur IA à l'application.
+  - Il a une bonne connaissance du business et un réseau qu'il fait beaucoup jouer.
+- **Pierre, développement commercial et business.**
+  - Il a été conseiller en insertion professionnelle en mission locale pendant près de deux ans.
+  - Cette année, il fait beaucoup de réseautage et apprend le business plan et l'entrepreneuriat.
+  - Il a des contacts dans des lycées et des collèges, ainsi que du matériel informatique et vidéo.
+  - Il a pitché l'application devant les jurys, et il est très à l'aise en public.
+
+### La proposition de répartition jusqu'à la V1
+
+Il s'agit d'une première proposition, à discuter et à ajuster par l'équipe.
+
+**Le principe :**
+- une seule personne responsable par chantier, qui décide et livre ; les autres l'aident ;
+- deux gardiens des documents : Frédéric pour la spécification produit, Cyril pour son bloc technique.
+
+**Frédéric : le produit et le jeu.**
+- La spécification V1 et la roadmap : il tient la plume, les arbitrages se font à trois.
+- Le modèle des gros cours, côté jeu : chapitres, aventures, progression, et leur présentation à l'élève.
+- Les univers de la V1 : choix, packs d'artistes, cohérence, animations.
+- L'interface : profil, écrans, parcours, et le ton des photos libres (avertissements, « inspiré de ton image »).
+- En appui de Pierre : les visuels de communication, avec le process vidéo déjà rodé.
+- **Point d'attention :** c'est la plus grosse charge, d'où l'intérêt de limiter le nombre d'univers au lancement.
+
+**Cyril : la technique et l'IA.**
+- La génération des gros cours, côté IA : découpage du cours, sauvegarde.
+- La modération automatique : analyse d'image, blocages, avertissements.
+- Les coûts : plafond de jetons par compte et cockpit des coûts.
+- Les comptes : espaces utilisateurs, âge, consentement parental, RGPD.
+- L'empaquetage pour les stores et les comptes développeur, à lancer tout de suite.
+- En appui : le réseau des financeurs et des professionnels.
+
+**Pierre : le terrain, le business et la communication.**
+- Les familles et les classes tests : recrutement, suivi, témoignages.
+- La diffusion dans les écoles : professeurs, chefs d'établissement, courrier au ministère.
+- Le business : modèle économique et prix (à arbitrer à trois), business plan, dossiers de financement avec La Ruche et Nadia.
+- La communication : vidéos pour les réseaux sociaux, fiches des stores, pitchs en public.
+
+**À trois :**
+- les arbitrages de fond, les prix et la structure juridique ;
+- les tests avant la sortie ;
+- la structure juridique : Cyril et Pierre défrichent, la décision se prend à trois avant fin janvier.
+
+### Le calendrier par personne
+
+| Période | Frédéric | Cyril | Pierre |
+|---|---|---|---|
+| Fin décembre | Spécification V1 et roadmap, choix des univers | Lancer l'empaquetage mobile et les comptes développeur | Recruter les testeurs, préparer le courrier au ministère |
+| Début janvier | Écrans des chapitres et du profil | Génération en chapitres, sauvegarde | Premiers contacts avec les écoles, business plan |
+| Mi-janvier | Univers et animations | Modération, plafonds, cockpit, consentement | Dossiers de financement, modèle économique |
+| Fin janvier | Finitions des univers | Corrections issues des tests | Tests en classes et en familles, témoignages |
+| Début février | Visuels des fiches stores | Publication sur les stores | Vidéos de lancement, relance du ministère |
