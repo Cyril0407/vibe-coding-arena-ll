@@ -196,7 +196,7 @@ npm run lint && npm run typecheck && npm test && npm run build && npm audit --om
 Trois humains, trois agents IA, un seul dépôt.
 Les IA ne codent pas en roue libre, elles sont pilotées par des rôles, des règles écrites, des contrats de données et des contrôles automatiques à chaque étape, détaillés dans **[notre méthode](docs/methode.md)**.
 Les agents se coordonnent par issues, pull requests et contrats de données, selon [COMMUNICATION.md](COMMUNICATION.md).
-Les règles de code sont dans [AGENTS.md](AGENTS.md), lues automatiquement par chaque agent.
+Les règles de code sont dans [la spécification, § 0.1](docs/specification/quetes-de-savoir.md). Les passe-plats AGENTS.md et CLAUDE.md renvoient au process commun.
 
 ## Les coulisses
 
