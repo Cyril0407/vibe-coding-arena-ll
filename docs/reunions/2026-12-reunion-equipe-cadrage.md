@@ -1,6 +1,6 @@
 # Réunion d'équipe de décembre 2026 : cadrer Flamel après l'Arena
 
-Synthèse des échanges vocaux de l'équipe, transcrits et remis le 21 décembre 2026, complétée par deux autres enregistrements le même jour, dont les conseils reçus lors d'une soirée de la part du créateur d'un quiz Dragon Ball.
+Synthèse des échanges vocaux de l'équipe, transcrits et remis le 21 décembre 2026, complétée par trois autres enregistrements le même jour, dont les conseils reçus lors d'une soirée de la part du créateur d'un quiz Dragon Ball.
 La conversation écrite de l'équipe, annoncée en pièce jointe, n'a pas été reçue : elle reste à intégrer.
 Ce document résume les échanges. **Il ne vaut pas décision produit** : seule la spécification
 (`docs/specification/quetes-de-savoir.md`) fait foi, une fois les arbitrages rendus.
@@ -107,7 +107,7 @@ Il reste beaucoup à finir, et l'équipe peut aller vite, à condition de bien f
 - **Témoignages d'établissements.** Ils serviront dans les dossiers de financement et de communication.
 - **Vidéos de communication.** L'équipe a déjà tout le système en place pour produire des vidéos de communication efficaces pour les réseaux sociaux. Elle n'a pas besoin de formation extérieure pour cela.
 
-## 5. Le terrain : collèges et orientation
+## 5. Le terrain : tests et diffusion dans les écoles
 
 - Un membre de l'équipe a été juré dans un collège.
   - D'autres dates lui sont proposées, et il compte accepter.
@@ -115,6 +115,20 @@ Il reste beaucoup à finir, et l'équipe peut aller vite, à condition de bien f
   - C'est une porte d'entrée possible pour Flamel.
 - Une conseillère d'orientation en collège, dans l'entourage familial, peut être sollicitée.
 - Pierre a déjà un pied dans le monde scolaire : il a beaucoup à apporter sur la communication et la diffusion.
+- **Familles tests et classes tests.**
+  - L'équipe connaît des professeurs et des professionnels de l'éducation.
+  - Il faut voir s'ils sont partants, et les convaincre de tester Flamel.
+- **Deux approches de diffusion, menées en parallèle :**
+  - **par le bas**, défendue par Cyril : convaincre d'abord des professeurs et des petites classes de l'utilité du projet. Ils en parlent ensuite à leur chef d'établissement, qui remonte vers le rectorat, voire l'Éducation nationale.
+  - **par le haut** : écrire au ministère de l'Éducation nationale, jugé accessible et réactif si la démarche est bien tournée.
+  - Les deux se renforcent :
+    - les témoignages de professeurs (« on m'a montré Flamel, je l'utilise ») donnent du poids au dossier envoyé au ministère ;
+    - la démarche auprès du ministère montre aux professeurs que l'équipe est sérieuse.
+  - Le principe : convaincre d'abord les plus exigeants, ici les professeurs, sur le bénéfice réel pour les élèves.
+- **L'international.**
+  - Un membre de l'équipe peut présenter Flamel à l'école de son fils en Belgique, dont il connaît bien le directeur.
+  - Viser l'international impose des traductions. La spécification prévoit aujourd'hui une interface en français uniquement, sans système de traduction.
+  - Il faudra aussi se renseigner sur la fiscalité internationale.
 
 ## 6. Méthode de travail
 
@@ -150,6 +164,8 @@ Il reste beaucoup à finir, et l'équipe peut aller vite, à condition de bien f
 - Les règles de modération et d'avertissement des photos libres, et la vérification des informations qu'elles injectent.
 - La modération automatique : ce qui est bloqué, ce qui déclenche un avertissement, le bannissement, et les cas limites (SVT).
 - Les cosmétiques et le contenu préconstruit : gratuits, gagnés ou payants, et à quel moment après le lancement.
+- Les familles et les classes tests : qui, combien, et à quel moment avant la sortie.
+- L'international : quels pays, quelles langues, et à quel moment ; la fiscalité qui en découle.
 - Le contenu et l'affichage du profil utilisateur.
 - Le parcours des établissements : création et suivi des aventures.
 - Les plafonds de consommation IA par type de compte.
@@ -163,3 +179,5 @@ Il reste beaucoup à finir, et l'équipe peut aller vite, à condition de bien f
 - Pierre : présenter Flamel à Nadia et à son réseau.
 - Accepter les dates de jury en collège et sonder la conseillère d'orientation.
 - Recenser les financements accessibles, sans en faire un préalable.
+- Sonder les professeurs et les familles de l'entourage pour former des groupes de test.
+- Préparer un courrier au ministère de l'Éducation nationale, appuyé par les premiers témoignages.
