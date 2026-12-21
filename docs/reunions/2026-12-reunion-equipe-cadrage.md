@@ -1,6 +1,6 @@
 # Réunion d'équipe de décembre 2026 : cadrer Flamel après l'Arena
 
-Synthèse des échanges vocaux de l'équipe, transcrits et remis le 21 décembre 2026, complétée par un second enregistrement le même jour.
+Synthèse des échanges vocaux de l'équipe, transcrits et remis le 21 décembre 2026, complétée par deux autres enregistrements le même jour, dont les conseils reçus lors d'une soirée de la part du créateur d'un quiz Dragon Ball.
 La conversation écrite de l'équipe, annoncée en pièce jointe, n'a pas été reçue : elle reste à intégrer.
 Ce document résume les échanges. **Il ne vaut pas décision produit** : seule la spécification
 (`docs/specification/quetes-de-savoir.md`) fait foi, une fois les arbitrages rendus.
@@ -49,6 +49,17 @@ Il reste beaucoup à finir, et l'équipe peut aller vite, à condition de bien f
      - Quand l'aventure vient d'un cours ou de notes de l'élève, Flamel ne prend pas position sur la véracité : on aide à réviser ses propres cours.
      - Quand une photo libre devient une aventure, c'est l'application qui injecte des informations. Doivent-elles être vérifiées ? Modérées ?
    - Elles doivent être mieux encadrées : messages d'avertissement et système de modération qui fonctionne bien.
+   - **Le risque de bad buzz**, signalé par le créateur d'un quiz Dragon Ball :
+     - quelqu'un photographie une image politiquement incorrecte, ou pire ;
+     - il obtient un « cours » dessus, puis le montre sur TikTok, YouTube ou X : « regardez ce que fait l'appli Flamel ».
+     - Pour un outil éducatif qui veut entrer dans les établissements, l'image de marque serait atteinte, même si la responsabilité juridique est discutable.
+   - **Les pistes évoquées :**
+     - modération automatique : le modèle IA analyse l'image avant de générer ;
+     - s'il détecte que ce n'est pas un cours, il prévient et demande si l'on veut continuer ;
+     - blocage immédiat des images explicites ou pornographiques ;
+     - éventuellement un système de bannissement.
+   - Les images ne sont pas stockées sur les serveurs de Flamel.
+   - **Les cas limites existent :** un vrai cours de SVT sur la reproduction ne doit pas être bloqué.
 4. **Le profil utilisateur.** Tout est à cadrer :
    - son fonctionnement ;
    - ce qu'il contient ;
@@ -66,6 +77,13 @@ Il reste beaucoup à finir, et l'équipe peut aller vite, à condition de bien f
 - **Modèle économique : à construire.**
   - Le plan stratégique propose déjà une piste : gratuit pour l'élève avec une limite d'aventures, abonnement famille, licence établissement.
   - Le dossier de pitch propose un prix et un pilote, eux aussi à confirmer.
+- **Les cosmétiques**, idée du créateur du quiz Dragon Ball, pour un second temps :
+  - un avatar ou un compte personnalisable, avec des accessoires, par exemple des chapeaux ;
+  - des cosmétiques gagnés en réussissant des aventures, ou offerts à chaque connexion quotidienne pour donner envie de revenir ;
+  - ou achetés, ce qui ferait une source de revenus.
+- **Le contenu éducatif payant**, lui aussi pour un second temps :
+  - une banque d'aventures préconstruites, à la manière de l'aventure Pythagore ;
+  - des cours préconstruits travaillés avec des professeurs.
 - **Vendre des univers ?** C'est une piste. Il faut se renseigner pour savoir si c'est possible, et si ce serait mal perçu.
 - **Structure juridique à trois : question ouverte.**
   - Soit une structure dédiée à Flamel.
@@ -130,6 +148,8 @@ Il reste beaucoup à finir, et l'équipe peut aller vite, à condition de bien f
 - Les limites d'âge des univers et le contrôle parental.
 - La vente d'univers : possible, et bien perçue ?
 - Les règles de modération et d'avertissement des photos libres, et la vérification des informations qu'elles injectent.
+- La modération automatique : ce qui est bloqué, ce qui déclenche un avertissement, le bannissement, et les cas limites (SVT).
+- Les cosmétiques et le contenu préconstruit : gratuits, gagnés ou payants, et à quel moment après le lancement.
 - Le contenu et l'affichage du profil utilisateur.
 - Le parcours des établissements : création et suivi des aventures.
 - Les plafonds de consommation IA par type de compte.
